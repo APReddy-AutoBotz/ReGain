@@ -11,6 +11,7 @@
 #include <cerrno>
 #include <cinttypes>
 #include <cstdio>
+#include <cstdarg>
 #include <cstring>
 #include <ctime>
 #include <initializer_list>
@@ -21,6 +22,22 @@ using namespace regain::qnx;
 constexpr uint64_t generation = 1, budget = 500000000, client_budget = 5000000000;
 constexpr int fixture_wait_ms = 8000;
 constexpr double candidate = 0.01;
+
+// QNX's unbuffered stdio can split a printf across many writes. Give the
+// shared capture file one write per bounded diagnostic record from each PID.
+void print_line(const char* format, ...) __attribute__((format(printf, 1, 2)));
+void print_line(const char* format, ...) {
+    char row[512];
+    va_list args;
+    va_start(args, format);
+    const int count = std::vsnprintf(row, sizeof(row), format, args);
+    va_end(args);
+    if (count < 0 || static_cast<size_t>(count) >= sizeof(row)) _exit(1);
+    ssize_t wrote;
+    do { wrote = write(STDOUT_FILENO, row, static_cast<size_t>(count)); } while (wrote < 0 && errno == EINTR);
+    if (wrote != count) _exit(1);
+}
+
 struct Endpoint { pid_t pid; int chid; };
 struct Identities { pid_t ingress, policy; };
 enum class Case { approve, hang, stale, cancel, disconnect, unblock, priority };
@@ -46,7 +63,7 @@ bool set_probe_priority(const Trial& t, int offset, const char* role) {
     sched_param param{};
     int scheduler = -1;
     const int get_error = pthread_getschedparam(pthread_self(), &scheduler, &param);
-    std::printf("priority_role=%s scheduler=%d requested=%d assigned=%d effective=%d set_error=%d get_error=%d\n",
+    print_line("priority_role=%s scheduler=%d requested=%d assigned=%d effective=%d set_error=%d get_error=%d\n",
                 role, scheduler, target, param.sched_priority, param.sched_curpriority, set_error, get_error);
     return !set_error && !get_error && param.sched_priority == target;
 }
@@ -54,9 +71,11 @@ bool set_probe_priority(const Trial& t, int offset, const char* role) {
 bool priority_at_reply(const Trial& t, const char* stage, int sender_offset, const Reply& r) {
     if (t.scenario != Case::priority) return true;
     const int expected = t.fixed ? t.server_priority : t.server_priority - sender_offset;
-    std::printf("priority_stage=%s fixed=%d sender=%d server_assigned=%d server_effective=%d expected_effective=%d\n",
+    print_line("priority_stage=%s fixed=%d sender=%d server_assigned=%d server_effective=%d expected_effective=%d\n",
                 stage, t.fixed, t.server_priority - sender_offset, r.assigned_priority, r.effective_priority, expected);
-    return r.assigned_priority == t.server_priority && r.effective_priority == expected;
+    // The guest reports the sender level in both fields on this channel.
+    // Retain both samples; inheritance is measured by the effective level.
+    return r.effective_priority == expected && (!t.fixed || r.assigned_priority == t.server_priority);
 }
 
 // Pipes coordinate the fixture only. The supervisor receives every request
@@ -128,7 +147,7 @@ void* collect(void* argument) {
 bool expected_error(int coid, const char* injection, const Request& m, int expected) {
     Reply reply{};
     const int err = exchange(coid, m, reply);
-    std::printf("injection=%s seq=%u generation=%" PRIu64 " errno=%d expected_errno=%d\n",
+    print_line("injection=%s seq=%u generation=%" PRIu64 " errno=%d expected_errno=%d\n",
                 injection, m.seq, m.generation, err, expected);
     return err == expected;
 }
@@ -145,7 +164,7 @@ int release_policy(int coid, const Pipes& pipes, const Request& observation, con
             if (ready.status != RG_REGISTERED || !priority_at_reply(t, "dispatch-check", 1, ready)) return EPROTO;
             if (t.scenario == Case::stale && !expected_error(coid, "wrong-role",
                     request(Operation::propose, observation.seq), EPERM)) return EPROTO;
-            std::printf("ingress pid=%d seq=1 registered_before_dispatch=1\n", static_cast<int>(getpid()));
+            print_line("ingress pid=%d seq=1 registered_before_dispatch=1\n", static_cast<int>(getpid()));
             return write_record(pipes[dispatch].fds[1], observation) ? 0 : EIO;
         }
         if (err != ESTALE) return err;
@@ -174,12 +193,12 @@ int ingress(const Pipes& p, const Trial& t) {
     if (!released && t.scenario == Case::cancel) {
         Reply confirmation{};
         const int err = exchange(coid, request(Operation::cancel, 1), confirmation);
-        std::printf("cancel_ack seq=%u status=%u errno=%d\n", confirmation.seq, confirmation.status, err);
+        print_line("cancel_ack seq=%u status=%u errno=%d\n", confirmation.seq, confirmation.status, err);
         canceled = !err && confirmation.status == RG_STOP;
     }
     if (pthread_join(thread, nullptr) != 0) return 1;
     const Reply& r = job.terminal;
-    std::printf("ingress_terminal seq=%u status=%u reason=%u ctrl=%.9f received_ns=%" PRIu64
+    print_line("ingress_terminal seq=%u status=%u reason=%u ctrl=%.9f received_ns=%" PRIu64
                 " decided_ns=%" PRIu64 " assigned=%d effective=%d register_error=%d dispatch_error=%d\n",
                 r.seq, r.status, r.reason, r.ankle_ctrl, r.received_ns, r.decided_ns,
                 r.assigned_priority, r.effective_priority, job.error, released);
@@ -198,9 +217,11 @@ int ingress(const Pipes& p, const Trial& t) {
     } else {
         passed = passed && r.status == RG_APPROVED && r.reason == RG_OK && r.ankle_ctrl == candidate &&
                  elapsed < budget && priority_at_reply(t, "retained-ingress", 2, r);
-        if (t.scenario == Case::stale) {
-            char duplicate_checked = 0;
-            passed = read_record(p[policy_ready].fds[0], duplicate_checked) && duplicate_checked == 'D' && passed;
+        if (t.scenario == Case::stale || t.scenario == Case::priority) {
+            // A higher-priority STOP sent here can boost the server before
+            // it samples its priority for the lower-priority proposal ACK.
+            char policy_checked = 0;
+            passed = read_record(p[policy_ready].fds[0], policy_checked) && policy_checked == 'D' && passed;
         }
         Reply stopped{};
         const int err = exchange(coid, request(Operation::stop, 1), stopped);
@@ -220,7 +241,7 @@ int policy(const Pipes& p, const Trial& t) {
     Request observation{};
     if (!read_record(p[dispatch].fds[0], observation) || observation.seq != 1 ||
         observation.operation != Operation::register_observation || observation.generation != generation) return 1;
-    std::printf("policy pid=%d seq=1 withholding_proposal=%d\n", static_cast<int>(getpid()), !expects_approval(t.scenario));
+    print_line("policy pid=%d seq=1 withholding_proposal=%d\n", static_cast<int>(getpid()), !expects_approval(t.scenario));
     if (expects_approval(t.scenario)) {
         auto m = request(Operation::propose, observation.seq);
         m.ankle_ctrl = candidate; // fixed legal fixture proposal for the acceptance test
@@ -234,14 +255,14 @@ int policy(const Pipes& p, const Trial& t) {
         }
         Reply r{};
         const int err = exchange(coid, m, r);
-        std::printf("policy_ack status=%u ctrl=%.9f errno=%d\n", r.status, r.ankle_ctrl, err);
+        print_line("policy_ack status=%u ctrl=%.9f errno=%d\n", r.status, r.ankle_ctrl, err);
         if (err || r.status != RG_IGNORED || r.ankle_ctrl != 0 || !priority_at_reply(t, "proposal-ack", 2, r)) return 1;
-        if (t.scenario == Case::stale &&
-            (!expected_error(coid, "duplicate-settled-proposal", m, ESTALE) ||
-             !write_record(p[policy_ready].fds[1], 'D'))) return 1;
+        if (t.scenario == Case::stale && !expected_error(coid, "duplicate-settled-proposal", m, ESTALE)) return 1;
+        if ((t.scenario == Case::stale || t.scenario == Case::priority) &&
+            !write_record(p[policy_ready].fds[1], 'D')) return 1;
     } else if (t.scenario == Case::disconnect) {
         const int rc = ConnectDetach(coid);
-        std::printf("injection=policy-disconnect seq=1 rc=%d\n", rc);
+        print_line("injection=policy-disconnect seq=1 rc=%d\n", rc);
         if (rc == -1) return 1;
     }
     // The process remains alive through the terminal result. Only the explicit
@@ -262,7 +283,7 @@ int supervisor(const Pipes& p, const Trial& t) {
     if (!write_record(p[channel].fds[1], ep)) { ChannelDestroy(chid); return 1; }
     const Session session{ids.ingress, ids.policy, generation, budget, 0.02};
     const int err = serve_supervisor(chid, session);
-    std::printf("supervisor pid=%d service_errno=%d expected_errno=%d\n",
+    print_line("supervisor pid=%d service_errno=%d expected_errno=%d\n",
                 static_cast<int>(getpid()), err, expected_service_errno(t.scenario));
     return err == expected_service_errno(t.scenario) ? 0 : 1;
 }
@@ -277,7 +298,7 @@ bool collect_children(pid_t (&children)[3], bool startup_ok) {
             int status = 0;
             const pid_t result = waitpid(pid, &status, WNOHANG);
             if (result == pid) {
-                std::printf("child pid=%d wait_status=%d\n", static_cast<int>(pid), status);
+                print_line("child pid=%d wait_status=%d\n", static_cast<int>(pid), status);
                 pid = 0;
                 if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) ok = false;
             } else if (result == -1 && errno != EINTR) {
@@ -313,7 +334,6 @@ int main(int argc, char** argv) {
         std::fputs("usage: supervisor_probe approve|hang|stale|cancel|disconnect|unblock|priority [fixed]\n", stderr);
         return 2;
     }
-    setvbuf(stdout, nullptr, _IONBF, 0);
     signal(SIGPIPE, SIG_IGN);
     Trial trial{mode->scenario, argc == 3, 0};
     if (trial.scenario == Case::priority) {
@@ -322,7 +342,7 @@ int main(int argc, char** argv) {
         if (pthread_getschedparam(pthread_self(), &scheduler, &param) != 0) return 1;
         const int minimum = sched_get_priority_min(scheduler);
         if (minimum == -1 || param.sched_priority - minimum < 2) {
-            std::printf("native_supervisor_probe=NOT_RUN assigned=%d scheduler_minimum=%d\n",
+            print_line("native_supervisor_probe=NOT_RUN assigned=%d scheduler_minimum=%d\n",
                         param.sched_priority, minimum);
             return 77;
         }
@@ -346,9 +366,9 @@ int main(int argc, char** argv) {
     const bool started = children[0] > 0 && ids.ingress > 0 && ids.policy > 0 &&
         write_record(pipes[config].fds[1], ids) && read_record(pipes[channel].fds[0], ep) &&
         ep.pid == children[0] && write_record(pipes[ingress_start].fds[1], ep) && write_record(pipes[policy_start].fds[1], ep);
-    std::printf("case=%s fixed_priority=%d supervisor_pid=%d ingress_pid=%d policy_pid=%d budget_ns=%" PRIu64 "\n",
+    print_line("case=%s fixed_priority=%d supervisor_pid=%d ingress_pid=%d policy_pid=%d budget_ns=%" PRIu64 "\n",
                 argv[1], trial.fixed, static_cast<int>(ep.pid), static_cast<int>(ids.ingress), static_cast<int>(ids.policy), budget);
     const bool passed = collect_children(children, started);
-    std::printf("native_supervisor_probe=%s\n", passed ? "PASS" : "FAIL");
+    print_line("native_supervisor_probe=%s\n", passed ? "PASS" : "FAIL");
     return passed ? 0 : 1;
 }

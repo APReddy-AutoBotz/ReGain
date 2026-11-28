@@ -1,0 +1,13 @@
+HOST-ONLY WSL local shell and PTY
+python3 -B scripts/test_deploy_qnx_serial.py -v
+test_authentication_prompts_send_no_commands (__main__.SerialDeployTests.test_authentication_prompts_send_no_commands) ... ok
+test_partial_or_corrupted_block_preserves_terminal_and_destination (__main__.SerialDeployTests.test_partial_or_corrupted_block_preserves_terminal_and_destination) ... ok
+test_private_socket_rejects_symlink_and_shared_parent (__main__.SerialDeployTests.test_private_socket_rejects_symlink_and_shared_parent) ... ok
+test_raw_openssl_checksum_fallback (__main__.SerialDeployTests.test_raw_openssl_checksum_fallback) ... ok
+test_transfer_repeat_and_preserve_unrelated (__main__.SerialDeployTests.test_transfer_repeat_and_preserve_unrelated) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 12.025s
+
+OK
+exit=0

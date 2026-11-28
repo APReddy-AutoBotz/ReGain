@@ -1,0 +1,115 @@
+Host UTC 2026-11-28T18:43:52.368366+00:00; authenticated guest shell
+
+exclusive private capture directory | $ ( umask 077; mkdir /tmp/regain-20261128/.probe-e16f4320a8f6 )
+
+exit=0
+
+supervisor approve | $ /tmp/regain-20261128/supervisor_probe approve > /tmp/regain-20261128/.probe-e16f4320a8f6/approve.txt 2>&1; rg_app_result=$?; cat /tmp/regain-20261128/.probe-e16f4320a8f6/approve.txt; exit "$rg_app_result"
+case=approve fixed_priority=0 supervisor_pid=9584669 ingress_pid=9584670i ngproelss pid=9584670 siecqy_pid=9584671 budget=_1n s=500000000
+registered_before_dispatch=1
+policy pid=9584671 seq=1 withholding_proposal=0
+poilngress_terminicy_aaclk seq=1 stat uss=t2a tus=0 ctrrleason=0 =c0.t000000000r ler=rn0.o=0
+010000000 received_ns=2028422900412 decided_ns=2028427483880 assigned=10 effective=10 register_error=0 dispatch_error=0
+supervisor pid=9584669 service_errno=0 expected_errno=0
+child pid=9584669 wait_status=0
+child pid=9584670 wait_status=0
+child pid=9584671 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor hang | $ /tmp/regain-20261128/supervisor_probe hang > /tmp/regain-20261128/.probe-e16f4320a8f6/hang.txt 2>&1; rg_app_result=$?; cat /tmp/regain-20261128/.probe-e16f4320a8f6/hang.txt; exit "$rg_app_result"
+case=hang fixeidn_gpriority=0 superrevsis pid=9617438 seq=s1o rr_pegiid=9617437 ingress_pidst=e9617438r poeld_befiocrye__pdiisdp=a9617439t cbhu=d1
+getp_onlsi=c500000000y
+ pid=9617439 seq=1 withholding_proposal=1
+suipnergvreiss_stoerr mpid=9617437 serviicnea_le rsrneq=1 stao=260 expecttuesd_=err4no=260
+ reason=1 ctrl=0.000000000 received_ns=2028851448856 decided_ns=2029352448100 assigned=10 effective=10 register_error=0 dispatch_error=0
+child pid=9617437 wait_status=0
+child pid=9617438 wait_status=0
+child pid=9617439 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor stale | $ /tmp/regain-20261128/supervisor_probe stale > /tmp/regain-20261128/.probe-e16f4320a8f6/stale.txt 2>&1; rg_app_result=$?; cat /tmp/regain-20261128/.probe-e16f4320a8f6/stale.txt; exit "$rg_app_result"
+case=stale fixed_priority=0 supervisor_pid=i9650205n jiecntgiron=wrong-role seq=1e sgse_npide=ra9650206 tpion=1 oelicy_pid=9650207 rbrundoget_n=s1= 500000000
+expected_errno=1
+ingress pid=9650206 seq=1 registered_before_dispatch=1
+policy pid=9650207 seq=1 withholding_proposal=0
+injection=skipped-sequence seq=2 generation=1 errno=122 expected_errno=122
+injection=old-generation seq=1 generation=0 errno=122 expected_errno=122
+ingrpeoslicsy_t_erminal saeckq stat=u1s =s0t ctratusl=2=0.000000000  rererno=0
+iansonj=e0c ctrl=0.010000000 receivtedi_nosn==duplicate-settled-proposal2029750647404 decided_n ss=e2029762196226 asqs=i1g ngeedn=e10ration=1 errn oe=ffective=10 regis122t eexr_erpreor=0 dispatctced_errno=122
+h_error=0
+supervisor pid=9650205 service_errno=0 expected_errno=0
+child pid=9650205 wait_status=0
+child pid=9650206 wait_status=0
+child pid=9650207 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor cancel | $ /tmp/regain-20261128/supervisor_probe cancel > /tmp/regain-20261128/.probe-e16f4320a8f6/cancel.txt 2>&1; rg_app_result=$?; cat /tmp/regain-20261128/.probe-e16f4320a8f6/cancel.txt; exit "$rg_app_result"
+case=cancel fixed_priority=0 supervisor_pid=9682973 ingress_pid=9682974 policy_ipngress piid=9682975 budget_dn=s9682974= s500000000e
+q=1 registered_before_dispatch=1
+scuapnecrel_ack sepvqisor pio=1d =9682973 slsteaircyv ipciedt=_9682975e ussre=rq=1 with4h noeolr=d47i negx_pperrcontpoeo=ds0_a
+elir=nr1gn
+ro=47e
+ss_terminal seq=1 status=4 reason=7 ctrl=0.000000000 received_ns=2030176548485 decided_ns=2030179868049 assigned=10 effective=10 register_error=0 dispatch_error=0
+child pid=9682973 wait_status=0
+child pid=9682974 wait_status=0
+child pid=9682975 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor disconnect | $ /tmp/regain-20261128/supervisor_probe disconnect > /tmp/regain-20261128/.probe-e16f4320a8f6/disconnect.txt 2>&1; rg_app_result=$?; cat /tmp/regain-20261128/.probe-e16f4320a8f6/disconnect.txt; exit "$rg_app_result"
+case=disconnect fixed_priority=0 superingrevss pid=9715742 isseoq=1 registerre_d_before_disppiadtch=1=
+9715741 ingress_pid=9715742 ppoollicy_pid=9715743 buidcgyet_ns=500000000
+ pid=9715743 seq=1 withholding_proposal=1
+insupervijisenocgtrieorn=ps osl_pitciedyr=m-idni9715741a lss ecsrevqoin=ce_ernrect seqn1 st=ao1t= 257urc= 0s
+=expe4cted_errno=257
+ reason=8 ctrl=0.000000000 received_ns=2030633991710 decided_ns=2030638760319 assigned=10 effective=10 register_error=0 dispatch_error=0
+child pid=9715741 wait_status=0
+child pid=9715742 wait_status=0
+child pid=9715743 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor unblock | $ /tmp/regain-20261128/supervisor_probe unblock > /tmp/regain-20261128/.probe-e16f4320a8f6/unblock.txt 2>&1; rg_app_result=$?; cat /tmp/regain-20261128/.probe-e16f4320a8f6/unblock.txt; exit "$rg_app_result"
+case=unblock fixed_priority=0 supervisor_pid=9748509 ingrienss_gpress piidd==97485109748510  speq=1 registeorleicy_pid=9748511 budget_ns=500000000
+d_before_dispatch=1
+policy pid=9748511 seq=1 withholding_proposal=1
+singress_teurpmeirnvails osr epqi=d=0 9748509s tsaetrvuisc=e0 re_asoenr=r0n oc=t47r le=0.000000000 rexcpeeicvted_ns=e0d _deercrindoe=d47_
+ns=0 assigned=0 effective=0 register_error=47 dispatch_error=0
+child pid=9748509 wait_status=0
+child pid=9748510 wait_status=0
+child pid=9748511 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor priority | $ /tmp/regain-20261128/supervisor_probe priority > /tmp/regain-20261128/.probe-e16f4320a8f6/priority.txt 2>&1; rg_app_result=$?; cat /tmp/regain-20261128/.probe-e16f4320a8f6/priority.txt; exit "$rg_app_result"
+priority_role=supervisor scheduler=2 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+capsrepior=ipriorityr fixed_priority=t0i ysou_rolep=errvisor_pid=9781277 ingressi nisgchrtey_edss_pid=9781278 rpuolleir=2 requestedoc=y9_lpid=9781279 bu adsgeset_ins=500000000
+=gpolicyned=9 effective=9 se t_error=s0 chgeet_edrror=u0
+ler=2 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+priority_stage=dispatch-check fixed=0 sender=9 server_assigned=9 server_effective=9 expected_effective=9
+supervisor ipid=9781277 service_errnon=260 expected_gerrno=0
+ress_terminal seq=1 status=4 reason=1 ctrl=0.000000000 received_ns=2031733811168 decided_ns=2032234448282 assigned=10 effective=10 register_error=0 dispatch_ecrhrild pid=9781277 wait_status=256
+native_supervisor_probe=FAIL
+exit=1
+
+supervisor priority fixed | $ /tmp/regain-20261128/supervisor_probe priority fixed > /tmp/regain-20261128/.probe-e16f4320a8f6/priority-fixed.txt 2>&1; rg_app_result=$?; cat /tmp/regain-20261128/.probe-e16f4320a8f6/priority-fixed.txt; exit "$rg_app_result"
+priority_role=supervisor scheduler=2 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+prioricaset=ppriorityy_role= friingressxied_priority=1ori  stupesryvi_srocolrhe_=peipolicyd=9814045du lien gress_pid=9814046 pros=licy_pc2i dh=r9814047 budget_ens=500000000
+equedsted=9 assigned=9 effeuctive=9 set_errlor=0 get_eerrror=0
+=2 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+priority_stage=dispatch-check fixed=1 sender=9 server_assigned=10 server_effective=10 expected_effective=10
+ingress pid=9814046 seq=1 registered_before_dispatch=1
+policy pid=9814047 seq=1 withholding_proposal=0
+policy_ack status=0 ctringrel=0.000000000 errnos=s_terminal seq=1 status=2 reason=0 c0t
+prrl=0.010000000 receivied_ns=2032681880521 decided_ns=2032688882846o assigned=10 effectivrity_stage=eproposal-ack=10  register_erfror=0 dispatch_error=0
+priiority_xstage=retained-ingress fixed=1e dsender=8 server_=assigne1d sen=d10 seerr=8 server_assigned=v10er_e fserfveecrtive=10 expected_effe_cetivef=10
+fescupervisor pid=9814045 service_errno=0 expected_errno=0t
+ive=10 expected_effective=10
+child pid=9814045 wait_status=0
+child pid=9814046 wait_status=0
+child pid=9814047 wait_status=0
+native_supervisor_probe=PASS
+exit=0

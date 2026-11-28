@@ -1,0 +1,8 @@
+2026-11-28T18:40:23.210307+00:00 authenticated QNX guest serial upload
+python3 scripts/deploy-qnx-serial.py --state-dir <owner-private-qemu-state> --build-dir build/qnx
+hello 9320 755a261ee34f0decda1eeb73d63848949bb1432733230d0e6a0814f7b5c73e39 verified published
+ipc_smoke 18584 322a514aecd6f7e89f7719744f33684995ef7ddfd0ab2f72ca5a40b442ee3db6 verified published
+regain-replay 13888 2fe1c912f381c1a96b61f6c0a493a220324f16bf318bfea0fed8a5b9e86abddc verified published
+regain-loop 43104 b71ef5dafd6e6248734524b0eb605ffb4b98d3be112e6a205636dcb04219a7c6 verified published
+supervisor_probe 32832 d48679e3b5d3267d83bc4824598a2c901b26d99accafd51cbda09ee94867f4d5 verified published
+exit=0

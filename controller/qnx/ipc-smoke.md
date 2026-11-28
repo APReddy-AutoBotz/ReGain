@@ -1,6 +1,6 @@
 # Native QNX 8 process and IPC smoke
 
-**Cross-compiled for QNX x86_64. Guest execution pending.** [Build transcript](../../evidence/g0-a/20261128-wsl-qemu/cross-build.txt) Use the licensed SDK and a booted x86_64 QNX 8 guest. The program reports the guest OS and machine, then exchanges a fixed synthetic native message across two guest processes. The host replay bridge and approved-command physics loop have separate acceptance tests. [Source](ipc_smoke.c)
+**QNX 8.0.0 guest IPC smoke passed on November 29 IST.** The cross-process request returned 43, and QNX returned ETIMEDOUT for the withheld reply, blocked send and empty receive. The program exited 0. [Native console transcript](../../evidence/g0-a/20261129-native/guest-probes-184302.txt) [Build transcript](../../evidence/g0-a/20261128-wsl-qemu/cross-build.txt) Use the licensed SDK and a booted x86_64 QNX 8 guest. The program reports the guest OS and machine, then exchanges a fixed synthetic native message across two guest processes. The host replay bridge and approved-command physics loop have separate acceptance tests. [Source](ipc_smoke.c)
 
 ## Build on the licensed Linux SDP host
 
