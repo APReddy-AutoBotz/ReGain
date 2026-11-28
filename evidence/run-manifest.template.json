@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "template_only": true,
   "run_id": null,
   "git_sha": null,
@@ -40,12 +40,29 @@
     "attempted_cycles": null,
     "accepted_cycles": null,
     "missed_deadlines": null,
-    "telemetry_drops": null
+    "telemetry_drops": null,
+    "source_mode": null,
+    "supervisor_mode": null,
+    "effective_priorities": null,
+    "trace_available": null,
+    "terminal_outcome": null
   },
   "outcome": {
     "status": "NOT RUN",
     "reason": null
   },
   "artifacts": [],
-  "limitations": []
+  "limitations": [],
+  "experiment": {
+    "stage": null,
+    "protocol_sha256": null,
+    "force_definition": null,
+    "transition_window": null,
+    "authority_threshold": null,
+    "comparison_group": null,
+    "biological_driver_sha256": null,
+    "external_support_description": null,
+    "config_frozen_at": null,
+    "ablation_features": []
+  }
 }

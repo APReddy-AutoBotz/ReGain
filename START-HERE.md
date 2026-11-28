@@ -1,15 +1,9 @@
-# Start here — first working session
+# Start here — v0.2 local kickoff
 
-Repository: https://github.com/APReddy-AutoBotz/ReGain
-Intended Windows workspace: D:\ReGain
-Deadline: 2026-12-16 00:30 IST; internal freeze 2026-12-15 18:00 IST.
+Repository https://github.com/APReddy-AutoBotz/ReGain; intended workspace D:\ReGain. Deadline Dec 16 00:30 IST; internal Dec 15 18:00 IST. Planning only.
 
-This repository contains the planning package, not an installed or tested implementation. Do not start with UI work.
-
-## 1. Synchronize locally (PowerShell)
-
-Run only on your Windows machine, not a cloud sandbox. If the folder already has unrelated content or an uncommitted working tree, stop and inspect rather than overwrite.
-
+## Safe local synchronization (PowerShell)
+Run on your Windows machine (not cloud sandbox).
 ```powershell
 $repo = 'https://github.com/APReddy-AutoBotz/ReGain.git'
 $dest = 'D:\ReGain'
@@ -17,13 +11,12 @@ if (-not (Test-Path $dest)) {
   git clone $repo $dest
   if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
 } elseif (Test-Path (Join-Path $dest '.git')) {
-  git -C $dest status --short
-  if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect repository' }
-  $origin = (git -C $dest remote get-url origin)
-  if ($origin -notin @($repo, 'https://github.com/APReddy-AutoBotz/ReGain', 'git@github.com:APReddy-AutoBotz/ReGain.git')) {
-    throw 'Unexpected origin; inspect before continuing'
-  }
-  if (git -C $dest status --porcelain) { throw 'Local changes exist; preserve them' }
+  $origin = git -C $dest remote get-url origin
+  if ($origin -notin @($repo, 'https://github.com/APReddy-AutoBotz/ReGain', 'git@github.com:APReddy-AutoBotz/ReGain.git')) { throw 'Unexpected origin' }
+  $changes = git -C $dest status --porcelain
+  if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Inspect and preserve local changes' }
+  git -C $dest fetch origin
+  if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
   git -C $dest switch main
   if ($LASTEXITCODE -ne 0) { throw 'Cannot switch to main' }
   git -C $dest pull --ff-only origin main
@@ -31,23 +24,18 @@ if (-not (Test-Path $dest)) {
 } elseif (-not (Get-ChildItem -Force $dest | Select-Object -First 1)) {
   git clone $repo $dest
   if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
-} else { throw 'Nonempty non-git directory; do not overwrite' }
+} else { throw 'Nonempty non-git folder; do not overwrite' }
 Set-Location $dest
 git log -1 --oneline
+git status --short
 ```
+Open folder in local Codex. Use docs/12-codex-kickoff.md.
 
-Open the folder in Codex Desktop (local) or start Codex CLI from this directory. Paste the prompt in docs/12-codex-kickoff.md.
-
-## 2. G0 — prove the toolchain and data loop (Nov 28–29)
-- Inventory OS, CPU, RAM, disk, virtualization and Git/Python/CMake tools (read-only checks). Identify Windows vs supported Ubuntu environment. Follow docs/11-environment-setup.md.
-- User obtains QNX noncommercial license and installs QNX Software Center and SDP 8.0. User accepts terms, never shares password or activation secrets.
-- Launch supported QEMU target, capture guest OS version (uname -a), compiler target and package version. Compile/deploy a native hello program; run it in the guest.
-- Create native minimal controller echo: host sends session ID + sequence + synthetic sample; QNX validates, returns distinct computed result and sequence via a real transport. Include a genuine QNX MsgSend/MsgReceive/MsgReply exchange and timeout evidence, even in the small smoke test.
-- Host creates a minimal MuJoCo articulated scene and demonstrates a target command affects a simulated joint and therefore changes the next observation. This is a feasibility probe, not the final gait controller.
-- Measure sample round-trip times using one clock and target compute times using a separate QNX clock. Stop/pause on missing target response. Save commands, logs and version manifest.
-- PASS only if target boot, native compile/run, bidirectional communication and command-to-physics feedback all work; otherwise BLOCKED with evidence and remediation. A host stub does not pass this gate.
-
-If G0 is blocked, immediately notify owner with exact errors; spend time on the portable model/tests, not polished UI. Do not buy hardware or attempt unsupported Windows virtualization changes without approval.
-
-## 3. G1 — physical credibility before polish
-Use a reduced planar articulated model, explicitly disclose support constraints, and prove controlled stance-to-stance transfer with non-scripted contact forces. A short walking sequence is a stretch until step transfer works. Follow docs/04-simulation-design.md. Compare baselines before investing in visuals.
+## Start two feasibility tracks together (Nov 28–30)
+Shared minimal versioned schema/units/golden observation fixture first. Separate worktrees if useful; stagger heavy VM/physics runs.
+- G0-A: inventory host; owner accepts QNX noncommercial license and approves installs. Choose viable documented VM route. Boot actual QNX 8.0, native compile/run hello, MsgSend/MsgReceive/MsgReply plus bounded timeout; target-host fixture roundtrip. Probe short kernel trace and priority permissions. Record exact compiler flags, version, exit codes and logs in QNX API worksheet. Trace unavailability documented, not P0 blocker.
+- G0-B: independently select pinned licensed dm_control Walker candidate or Gymnasium Walker2D, validate solver-derived force/contact, standing equilibrium with disclosed supports and genuine virtual command response. Begin control-authority sweep; model provenance worksheet.
+- Early thin vertical slice: QNX approved command changes subsequent physical observation. Do not wait until Dec 5 for first integration. Replay supports native testing, not physics proof. Host-only cannot pass G0-A. Guest and host clocks separately.
+- Assess Nov 29; hard escalate Nov 30 with actual errors, alternatives and owner action. Continue independent authorized work, no destructive changes.
+## G1 by Dec 2
+Supported transfer and mandatory control-authority experiment before C tuning. Predeclare sweep, threshold and window; fixed driver/support, force outcome, transfer and support tradeoffs. Freeze primary metrics and comparison protocol before final trials. If no meaningful influence, timebox alternate model/DOF or narrow experiment; no fabricated improvement. Single step P1, continuous walking stretch.

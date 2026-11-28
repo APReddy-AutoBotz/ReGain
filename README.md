@@ -2,32 +2,36 @@
 
 **Two legs. One rhythm. Renewed confidence.**
 
-ReGain is a simulation-only research prototype for constraint-aware bilateral prosthetic gait coordination, built for the QNX Global Hackathon 2026 (Robotics & Medical). It investigates how a virtual prosthesis can coordinate with a biological limb that may itself have reduced capacity, using bilateral sensing and body-state estimation rather than copying the other limb or blindly equalizing foot forces.
+ReGain Research Studio is a proposed QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
 
-The motivation is greater mobility confidence and independence. The research question is whether adaptive coordination improves **measured simulation outcomes** compared with credible baseline controllers. This is not a medical device, clinical guidance, a fall-prevention guarantee, or software for human or hardware use.
-
-**Status (2026-11-28): planning baseline only.** No implementation, QNX boot, physics results, or clinical validation has been completed. All milestones remain open.
+**SIMULATION ONLY | v0.2 planning baseline | 2026-11-28.** No QNX installation, implementation, physics results, clinical validation or device readiness is asserted. No physical device or human-connected control. Synthetic profiles and limits only; no claims of reduced falls or first-in-world novelty.
 
 ## Start here
+Open the local repo in Codex. Read [AGENTS.md](AGENTS.md), [START-HERE.md](START-HERE.md), [kickoff prompt](docs/12-codex-kickoff.md), [parallel plan](docs/08-delivery-plan.md) and [review decisions](docs/15-review-disposition.md). v0.2 supersedes v0.1.
 
-1. [AGENTS.md](AGENTS.md) — mandatory instructions for Codex.
-2. [START-HERE.md](START-HERE.md) — local setup and first feasibility gate.
-3. [Project charter and product requirements](docs/01-product-requirements.md).
-4. [Research and differentiation](docs/02-research-and-prior-art.md).
-5. [Architecture](docs/03-system-architecture.md), [simulation and control design](docs/04-simulation-design.md), [interface specification](docs/05-interface-contract.md).
-6. [Safety and risk register](docs/06-safety-and-risk.md), [verification plan](docs/07-verification-and-evidence.md).
-7. [Delivery plan](docs/08-delivery-plan.md), [UX specification](docs/09-experience-design.md), [hackathon submission](docs/10-hackathon-submission.md).
-8. [Technical setup and troubleshooting](docs/11-environment-setup.md), [Codex kickoff](docs/12-codex-kickoff.md), [decision log](docs/13-decisions-and-status.md), [post-hackathon roadmap](docs/14-future-roadmap.md).
-9. [Traceability matrix](docs/traceability.csv) and [evidence templates](evidence/README.md).
+## Intended product workflow
+Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis command loop, compare A/B/C policies against identical physics and biological driver, examine actual force/transfer/support outcomes and fault handling, export evidence. First prove that the virtual prosthetic actuator has meaningful influence on the opposite limb's measured force. Passive reference and C-ablation support scientific comparison. One coherent workbench; no cloud, hardware, or LLM control.
 
-## Intended architecture
+## QNX evidence map (planned, NOT implemented)
 
-Host physics engine (MuJoCo) <--> native QNX 8.0 controller inside QEMU <--> read-only engineering studio. The host generates simulated sensor observations and applies only validated virtual commands. QNX is responsible for the candidate coordination policy and independent supervision, not just logging. A clearly labelled portable host test adapter may be used for development; it does not count as QNX execution.
+| Capability | Planned code location | Verification |
+|---|---|---|
+| Native message passing and bounded timeouts | controller/qnx/ | T01, T07, T16 |
+| Event-driven independent supervisor and timer pulses | controller/qnx/ | T07, T08, T16 |
+| Scheduling and effective priorities | controller/qnx/ | T09, T16 |
+| Causal virtual physics loop, bilateral policy | sim/, controller/core/, controller/qnx/ | T02, T03, T05, T15, T17 |
+| Kernel trace (competitive target) | evidence/ | T14 |
+| Read-only native diagnostics (optional) | controller/qnx/ | T19 |
+| One-command launch after prerequisites | scripts/ | T20, T12 |
 
-## Submission target
+Replace planned locations with exact implemented file/function links and measured evidence before submission. Host-only/replay tests never stand in for native integrated execution.
 
-Official deadline: 15 Dec 2026, 14:00 EST / 16 Dec 2026, 00:30 IST. Internal target: 15 Dec 2026, 18:00 IST. [Official rules](https://qnx.devpost.com/rules). Public repository; original source, reproducible build/run instructions, open-source license, real target footage, public YouTube video under three minutes. Verify the live rules before submission.
+## Engineering documentation
+- [Requirements](docs/01-product-requirements.md), [research](docs/02-research-and-prior-art.md), [architecture](docs/03-system-architecture.md), [simulation and authority](docs/04-simulation-design.md).
+- [Protocol](docs/05-interface-contract.md), [safety](docs/06-safety-and-risk.md), [verification](docs/07-verification-and-evidence.md), [parallel plan](docs/08-delivery-plan.md).
+- [UX](docs/09-experience-design.md), [submission](docs/10-hackathon-submission.md), [environment](docs/11-environment-setup.md), [kickoff](docs/12-codex-kickoff.md), [decisions/status](docs/13-decisions-and-status.md), [future roadmap](docs/14-future-roadmap.md), [review disposition](docs/15-review-disposition.md).
+- Evidence worksheets: [QNX API/build reference](docs/qnx8-api-ref.md), [model provenance](docs/model-provenance.md), [experiment protocol](docs/experiment-protocol.md).
+- [Traceability](docs/traceability.csv), [evidence templates](evidence/README.md).
 
-## License and scope
-
-Project source and documentation: MIT (see [LICENSE](LICENSE)). External QNX SDKs, images, binaries, model assets and libraries retain their own terms; do not redistribute restricted packages or credentials. The license does not imply fitness for human use or regulatory approval. All numerical limits in the prototype are synthetic engineering parameters, not patient-specific or clinical limits.
+## Hackathon and license
+[Official rules](https://qnx.devpost.com/rules), Robotics & Medical. Native QNX 8.0 virtual target allowed. Deadline Dec 15 14:00 EST = Dec 16 00:30 IST; internal target Dec 15 18:00 IST. Target category and QNX-specific bonus; Grand Prize ambition. One overall + one bonus = $13,500 maximum cash; tutorial is an alternate bonus. Recheck live rules/eligibility. Public source, exact QNX evidence, reproducible build/run, public demo under three minutes. MIT for original project materials; external SDK, images, model assets and dependencies retain own terms. No personal health data, secrets, restricted SDK redistribution or new costs without approval.

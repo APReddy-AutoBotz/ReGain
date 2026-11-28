@@ -7,7 +7,8 @@
 - Run ID and manifest:
 - Preconditions and actual commands:
 - Exit codes and raw artifact paths:
-- Expected behavior / frozen acceptance:
+- Experiment protocol, model/driver/profile hashes, force definition, support constraints:
+- Expected behavior / frozen acceptance (including authority threshold where relevant):
 - Actual behavior (include failures):
 - Clock domain / sample count (if timing):
 - Status: NOT RUN / PASS / FAIL / BLOCKED
