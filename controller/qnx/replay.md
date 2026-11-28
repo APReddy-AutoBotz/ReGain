@@ -4,7 +4,7 @@ This adapter accepts one exact, canonical v1 observation per process. The build 
 
 ## Prepare and build
 
-In the licensed Linux SDK shell, from the repository root, select the installed x86_64 C target and generate the header before compiling. The embedded fixture can only change through a rebuild. These QNX build and deployment steps are pending actual target availability.
+In the licensed Linux SDK shell, from the repository root, select the installed x86_64 C target and generate the header before compiling. The embedded fixture can only change through a rebuild. The QNX 8.0 x86_64 build succeeded. Deployment and guest replay remain pending. [Build transcript](../../evidence/g0-a/20261128-wsl-qemu/cross-build.txt)
 
 ```sh
 qcc --version
@@ -31,4 +31,4 @@ The standalone native message-passing probe supplies separate T01 evidence. This
 
 ## Host verification on November 28, 2026
 
-Python 3.12.9 encoded the fixture as 556 body bytes with CRC-32 `3fb6774c` and SHA-256 `749142f5a89eec81de393f597040e85c1dd083e8c5b180df7f74ae0af20f1241`. Both header generation and `python -m unittest -v protocol.test_replay` exited 0. Five HOST-ONLY tests exercised the response verifier, private endpoint and pin file checks, a local subprocess fixture, and deadlines. The `-G` local configuration display in OpenSSH for Windows 9.5p2 confirmed strict checking, Ed25519, batch mode, no forwarding and the exclusive pin file (exit 0). Clang 19.0.1 syntax-checked the C source against the Android NDK POSIX headers under the explicit host-test build mode (exit 0). QNX compilation, guest execution and an actual SSH replay remain NOT RUN. [Host tests](../../protocol/test_replay.py) · [OpenSSH command options](https://man.openbsd.org/ssh) · [Host key checking](https://man.openbsd.org/ssh_config)
+Python 3.12.9 encoded the fixture as 556 body bytes with CRC-32 `3fb6774c` and SHA-256 `749142f5a89eec81de393f597040e85c1dd083e8c5b180df7f74ae0af20f1241`. Both header generation and `python -m unittest -v protocol.test_replay` exited 0. Five HOST-ONLY tests exercised the response verifier, private endpoint and pin file checks, a local subprocess fixture, and deadlines. The `-G` local configuration display in OpenSSH for Windows 9.5p2 confirmed strict checking, Ed25519, batch mode, no forwarding and the exclusive pin file (exit 0). Clang 19.0.1 syntax-checked the C source against the Android NDK POSIX headers under the explicit host-test build mode (exit 0). The subsequent SDP cross-build succeeded. Guest execution and an actual SSH replay remain NOT RUN. [Host tests](../../protocol/test_replay.py) · [OpenSSH command options](https://man.openbsd.org/ssh) · [Host key checking](https://man.openbsd.org/ssh_config)

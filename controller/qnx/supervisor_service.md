@@ -1,6 +1,6 @@
 # G2 supervisor adapter for the virtual QNX target
 
-**UNCOMPILED / UNVERIFIED on QNX.** T07, T08 and T16 native tests are NOT RUN. This source implements the receiving side of one local QNX session. G0-A still requires a real guest boot, compiler, hello, bounded IPC smoke test and fixture round trip. The count of G2 target trials, priorities and recorded timing samples is zero at this checkpoint. [Service](supervisor_service.cpp) · [Same-build ABI](supervisor_service.h)
+**Cross-compiled for QNX x86_64. Guest execution unverified.** T07, T08 and T16 native tests are NOT RUN. This source implements the receiving side of one local QNX session. G0-A still requires guest boot, hello execution, bounded IPC and fixture round trip. The count of G2 target trials, priorities and recorded timing samples is zero at this checkpoint. [Service](supervisor_service.cpp) · [Same-build ABI](supervisor_service.h)
 
 ## Wiring the single-session service
 
@@ -8,7 +8,7 @@ The target launcher must create the channel inside the supervisor process, arran
 
 1. Ingress and policy independently attach and send a zero-initialized BIND with sequence zero. The receiver gets their PID and server connection ID from the kernel, checks the launcher-specified PID and pins the kernel connection. Startup/reaping and PID lifetime belong to the launcher. All local clients must bound both SEND and REPLY waits. [Kernel message metadata](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/m/_msg_info.html) · [Blocking timeouts](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/timertimeout.html)
 2. Ingress validates the complete host v1 frame, maps the correct session to its immutable generation and sends REGISTER from its result-collection thread. The request carries the guard's measured pitch, COM height and simulation time. The supervisor retains the kernel receive ID. The ingress process needs a second, independently scheduled, bounded dispatch thread. It sends CHECK_REGISTERED for the exact generation and sequence. Only a REGISTERED acknowledgement releases dispatch of the same observation to the separate policy. A check preceding registration gets a stale result and must respect the original dispatch deadline. The supervisor records whether it released dispatch.
-3. Policy computes the candidate with its own bounded inputs and sends PROPOSE. The supervisor compares sender, generation, sequence, independent observation, model bounds, slew and its clock. Only ingress's held request receives the terminal decision and potential command. Policy receives an acknowledgement. The host must separately validate response provenance, identity, freshness and command bounds before advancing the virtual plant. The public host transport, trusted launcher and native client/dispatch integration remain outstanding.
+3. Policy computes the candidate with its own bounded inputs and sends PROPOSE. The supervisor compares sender, generation, sequence, independent observation, model bounds, slew and its clock. Only ingress's held request receives the terminal decision and potential command. Policy receives an acknowledgement. The host must separately validate response provenance, identity, freshness and command bounds before advancing the virtual plant. The [lockstep session](native-loop.md) implements this sequence over a pinned private host transport and awaits guest execution.
 
 ## Deadlines and termination
 
@@ -20,7 +20,7 @@ The channel factory accepts an explicit fixed-priority choice. Each successful r
 
 ## Native acceptance after G0-A
 
-Build the service and the existing portable guard with the installed QNX 8 C++17 target compiler. Record the selected compiler variant, SDK/guest versions, flags, resulting architecture, process IDs and channel permissions in the native run manifest. These flags and a launch command await a real licensed installation.
+Build the service and the existing portable guard with the installed QNX 8 C++17 target compiler. Record the selected compiler variant, SDK/guest versions, flags, resulting architecture, process IDs and channel permissions in the native run manifest. The verified cross-build uses `q++ -Vgcc_ntox86_64_cxx` with C++17. The object awaits integration and guest execution. [Build transcript](../../evidence/g0-a/20261128-wsl-qemu/cross-build.txt)
 
 | Test | Inject on the guest | Required evidence |
 |---|---|---|

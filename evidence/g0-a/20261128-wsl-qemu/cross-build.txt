@@ -1,0 +1,33 @@
+QNX x86_64 cross-build on Ubuntu | 2026-11-28
+Command: sh -x scripts/build-qnx.sh
+Exit: 0
+Toolchain:  gcc	Version:  12.2.0
+
++ set -eu
++ : ~/qnx800/host/linux/x86_64
++ : ~/qnx800/target/qnx
++ build=build/qnx
++ mkdir -p build/qnx
++ python3 -m protocol.replay header build/qnx/replay_fixture.h
++ compile_c controller/qnx/hello.c -o build/qnx/hello
++ qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror controller/qnx/hello.c -o build/qnx/hello
++ compile_c controller/qnx/ipc_smoke.c -o build/qnx/ipc_smoke
++ qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror controller/qnx/ipc_smoke.c -o build/qnx/ipc_smoke
++ compile_c -Ibuild/qnx controller/qnx/replay.c -o build/qnx/regain-replay
++ qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror -Ibuild/qnx controller/qnx/replay.c -o build/qnx/regain-replay
++ compile_cpp -c controller/core/policy.cpp -o build/qnx/policy.o
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror -c controller/core/policy.cpp -o build/qnx/policy.o
++ compile_cpp -c controller/supervision/guard.cpp -o build/qnx/guard.o
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror -c controller/supervision/guard.cpp -o build/qnx/guard.o
++ compile_cpp -c controller/qnx/supervisor_service.cpp -o build/qnx/supervisor_service.o
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror -c controller/qnx/supervisor_service.cpp -o build/qnx/supervisor_service.o
++ compile_cpp controller/qnx/supervisor_probe.cpp build/qnx/supervisor_service.o build/qnx/guard.o -o build/qnx/supervisor_probe
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror controller/qnx/supervisor_probe.cpp build/qnx/supervisor_service.o build/qnx/guard.o -o build/qnx/supervisor_probe
++ compile_cpp controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp build/qnx/supervisor_service.o build/qnx/guard.o build/qnx/policy.o -o build/qnx/regain-loop
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp build/qnx/supervisor_service.o build/qnx/guard.o build/qnx/policy.o -o build/qnx/regain-loop
++ file build/qnx/hello build/qnx/ipc_smoke build/qnx/regain-replay build/qnx/supervisor_probe build/qnx/regain-loop
+build/qnx/hello:            ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=99bba01089a552e9bbfeed7de3a70f53, with debug_info, not stripped
+build/qnx/ipc_smoke:        ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=24ec3151df423b49ef14f166e7667a52, with debug_info, not stripped
+build/qnx/regain-replay:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=d3c1eb30c6e61e3508b9be9b5344fb01, with debug_info, not stripped
+build/qnx/supervisor_probe: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=ecacd25bfedeff4c1aa2e4a9543c85bf, with debug_info, not stripped
+build/qnx/regain-loop:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=45195515a8903570fbfce4c4ea6e26c4, with debug_info, not stripped

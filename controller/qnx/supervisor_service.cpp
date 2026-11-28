@@ -1,4 +1,4 @@
-// UNCOMPILED/UNVERIFIED on QNX 8. Target acceptance is tracked in supervisor_service.md.
+// Target process behavior and fault acceptance are tracked in supervisor_service.md.
 #if !defined(__QNXNTO__)
 #error "Build the native supervisor only with the installed QNX target SDK."
 #endif
@@ -207,7 +207,7 @@ struct Server {
 
 int monotonic(uint64_t& ns) {
     timespec now{};
-    if (clock_gettime(CLOCK_MONOTONIC, &now) == -1) return errno;
+    if (clock_gettime(CLOCK_MONOTONIC, &now) == -1) return errno ? errno : EIO;
     ns = static_cast<uint64_t>(now.tv_sec) * one_second + static_cast<uint64_t>(now.tv_nsec);
     return 0;
 }
@@ -245,7 +245,7 @@ int serve_supervisor(int chid, const Session& cfg) {
         }
         const rcvid_t id = MsgReceive(chid, buffer, sizeof(buffer), &info);
         const int receive_error = id == -1 ? errno : 0;
-        uint64_t now;
+        uint64_t now = 0;
         failure = monotonic(now);
         if (!failure) failure = s.check_pending(now);
         if (failure || rg_guard_stopped(&s.guard)) {
@@ -271,7 +271,7 @@ int serve_supervisor(int chid, const Session& cfg) {
             Request request{};
             std::memcpy(&request, buffer, sizeof(request));
             // Charge validation / pending-owner checks to elapsed guest time.
-            uint64_t decision_ns;
+            uint64_t decision_ns = 0;
             failure = monotonic(decision_ns);
             if (!failure) failure = s.receive_message(id, info, request,
                 request.operation == Operation::register_observation ? now : decision_ns);

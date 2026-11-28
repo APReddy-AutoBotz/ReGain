@@ -1,0 +1,251 @@
+// Lockstep simulation experiment over a dedicated, pinned SSH session.
+// Only the ingress process owns the host stream. The supervisor owns approvals.
+#include "observation_reader.h"
+#include "supervisor_service.h"
+#include "../core/policy.h"
+#include "../supervision/guard.h"
+
+#include <array>
+#include <cerrno>
+#include <cmath>
+#include <csignal>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <functional>
+#include <inttypes.h>
+#include <string_view>
+#include <sys/neutrino.h>
+#include <sys/wait.h>
+#include <thread>
+#include <unistd.h>
+
+namespace {
+using namespace regain::qnx;
+constexpr uint64_t watchdog_ns = 250000000;
+constexpr uint64_t ipc_budget_ns = 1000000000;
+constexpr uint64_t generation = 1;
+constexpr double period_s = 0.01;
+constexpr unsigned session_seconds = 45; // Disposable lockstep process lifetime.
+constexpr const char* arms[] = {"A", "B", "C", "C-ablation", "phase", "passive"};
+
+struct Config { const char* session; int arm; double weight, envelope; };
+struct Work { uint32_t seq; WalkerSensors sensors; };
+
+bool valid_session(std::string_view s) {
+    return !s.empty() && s.size() <= 64 &&
+        s.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-") == s.npos;
+}
+
+bool number(const char* s, double& out) {
+    char* end = nullptr;
+    errno = 0;
+    out = std::strtod(s, &end);
+    return end != s && *end == '\0' && !errno && std::isfinite(out) && out > 0;
+}
+
+enum class Read { ok, eof, failed };
+Read read_exact(int fd, void* buffer, size_t n) {
+    auto* dst = static_cast<unsigned char*>(buffer);
+    for (size_t used = 0; used < n;) {
+        const auto count = read(fd, dst + used, n - used);
+        if (count < 0 && errno == EINTR) continue;
+        if (count <= 0) return count == 0 && used == 0 ? Read::eof : Read::failed;
+        used += static_cast<size_t>(count);
+    }
+    return Read::ok;
+}
+
+bool write_all(int fd, const void* buffer, size_t n) {
+    const auto* src = static_cast<const unsigned char*>(buffer);
+    for (size_t used = 0; used < n;) {
+        const auto count = write(fd, src + used, n - used);
+        if (count < 0 && errno == EINTR) continue;
+        if (count <= 0) return false;
+        used += static_cast<size_t>(count);
+    }
+    return true;
+}
+
+bool output_frame(const char* body, int length, size_t capacity) {
+    if (length <= 0 || static_cast<size_t>(length) >= capacity || length > 16384) return false;
+    const unsigned char prefix[] = {0, 0, static_cast<unsigned char>(length >> 8),
+                                    static_cast<unsigned char>(length)};
+    return write_all(STDOUT_FILENO, prefix, sizeof(prefix)) &&
+           write_all(STDOUT_FILENO, body, static_cast<size_t>(length));
+}
+
+Request message(Operation op, uint32_t seq = 0) {
+    Request m{};
+    m.version = 1;
+    m.bytes = sizeof(m);
+    m.operation = op;
+    m.generation = generation;
+    m.seq = seq;
+    return m;
+}
+
+int send_request(int coid, const Request& m, Reply& r) {
+    if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY,
+                     nullptr, &ipc_budget_ns, nullptr) == -1) return errno;
+    if (MsgSend(coid, &m, sizeof(m), &r, sizeof(r)) == -1) return errno;
+    return r.version == 1 && r.bytes == sizeof(r) && r.seq == m.seq &&
+        r.generation == m.generation ? 0 : EPROTO;
+}
+
+int bind_peer(pid_t server, int chid) {
+    const int coid = ConnectAttach(0, server, chid, _NTO_SIDE_CHANNEL, 0);
+    if (coid == -1) return -1;
+    Reply reply{};
+    if (!send_request(coid, message(Operation::bind), reply) && reply.status == RG_IGNORED) return coid;
+    ConnectDetach(coid);
+    return -1;
+}
+
+int policy(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
+    const int coid = bind_peer(parent, chid);
+    if (coid == -1 || !write_all(ready, "P", 1)) return 1;
+    close(ready);
+    PolicyState state{};
+    Work work{};
+    for (;;) {
+        const auto read = read_exact(jobs, &work, sizeof(work));
+        if (read == Read::eof) return 0;
+        if (read != Read::ok) return 1;
+        WalkerCandidate proposal{};
+        if (!regain_propose(&state, &work.sensors, cfg.arm, cfg.weight, cfg.envelope, period_s, &proposal))
+            return 1;
+        auto m = message(Operation::propose, work.seq);
+        m.ankle_ctrl = proposal.command;
+        Reply ack{};
+        if (send_request(coid, m, ack) || ack.status != RG_IGNORED) return 1;
+    }
+}
+
+void dispatch(int coid, int jobs, const Work& work) {
+    // Registration blocks its sending thread. This thread must receive a
+    // positive supervisor acknowledgement before releasing work to the policy.
+    for (int attempt = 0; attempt < 200; ++attempt) {
+        Reply ack{};
+        const int err = send_request(coid, message(Operation::check_registered, work.seq), ack);
+        if (!err && ack.status == RG_REGISTERED) {
+            write_all(jobs, &work, sizeof(work)); // Loss of worker triggers the supervisor watchdog.
+            return;
+        }
+        if (err != ESTALE) return;
+        const timespec interval{0, 1000000};
+        nanosleep(&interval, nullptr);
+    }
+}
+
+bool emit_decision(const Config& cfg, const GuestObservation& sample, const Reply& r) {
+    const char* status = r.status == RG_APPROVED ? "APPROVED" : r.status == RG_STOP ? "STOP" :
+                         r.status == RG_REJECTED ? "REJECTED" : nullptr;
+    if (!status || r.reason > RG_CLOCK || r.decided_ns < r.received_ns) return false;
+    const char* reasons[] = {"OK","TIMEOUT","IDENTITY","INVALID_OBS","BOUNDS","SLEW",
+                             "UNAUTHORIZED","CANCELED","DISCONNECTED","OVERLAP","CLOCK"};
+    char command[64] = "null";
+    if (r.status == RG_APPROVED) {
+        if (!std::isfinite(r.ankle_ctrl)) return false;
+        std::snprintf(command, sizeof(command), "%.17g", r.ankle_ctrl);
+    }
+    char body[768];
+    const int n = std::snprintf(body, sizeof(body),
+        "{\"type\":\"DECISION\",\"version\":1,\"generation\":1,\"session_id\":\"%s\","
+        "\"seq\":%" PRIu32 ",\"host_sent_monotonic_ns\":\"%s\",\"status\":\"%s\","
+        "\"ankle_ctrl\":%s,\"phase\":\"UNREPORTED\",\"reason\":\"%s\","
+        "\"received_ns\":\"%" PRIu64 "\",\"decided_ns\":\"%" PRIu64 "\"}",
+        cfg.session, sample.seq, sample.host_token, status, command, reasons[r.reason],
+        r.received_ns, r.decided_ns);
+    return output_frame(body, n, sizeof(body));
+}
+
+int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
+    char mark = 0;
+    const int coid = bind_peer(parent, chid);
+    if (coid == -1 || read_exact(ready, &mark, 1) != Read::ok || mark != 'P') return 1;
+    close(ready);
+    char notice[192];
+    int n = std::snprintf(notice, sizeof(notice),
+        "{\"type\":\"READY\",\"version\":1,\"session_id\":\"%s\",\"generation\":1,\"arm\":\"%s\"}",
+        cfg.session, arms[cfg.arm]);
+    if (!output_frame(notice, n, sizeof(notice))) return 1;
+    std::array<char, 16384> body;
+    for (uint32_t seq = 1; seq <= INT32_MAX; ++seq) {
+        unsigned char prefix[4];
+        const Read got = read_exact(STDIN_FILENO, prefix, sizeof(prefix));
+        if (got == Read::eof) {
+            Reply done{};
+            return send_request(coid, message(Operation::stop, seq), done) || done.status != RG_STOP;
+        }
+        if (got != Read::ok) return 1;
+        const uint32_t bytes = (uint32_t(prefix[0]) << 24) | (uint32_t(prefix[1]) << 16) |
+                               (uint32_t(prefix[2]) << 8) | prefix[3];
+        if (!bytes || bytes > body.size() || read_exact(STDIN_FILENO, body.data(), bytes) != Read::ok)
+            return 1;
+        GuestObservation sample{};
+        if (!read_observation_body(body.data(), bytes, cfg.session, seq, sample)) return 1;
+        auto m = message(Operation::register_observation, seq);
+        m.valid = 1;
+        m.sim_time_s = sample.sim_time_s;
+        m.pitch_rad = sample.sensors.pitch_rad;
+        m.com_z_m = sample.com_z_m;
+        const Work work{seq, sample.sensors};
+        Reply decision{};
+        std::thread other(dispatch, coid, jobs, std::cref(work));
+        const int err = send_request(coid, m, decision);
+        other.join();
+        if (err || !emit_decision(cfg, sample, decision) || decision.status != RG_APPROVED) return 1;
+    }
+    return 1;
+}
+
+bool child_ok(pid_t pid) {
+    int status = 0;
+    pid_t result;
+    do { result = waitpid(pid, &status, 0); } while (result == -1 && errno == EINTR);
+    return result == pid && WIFEXITED(status) && WEXITSTATUS(status) == 0;
+}
+} // namespace
+
+int main(int argc, char** argv) {
+    if (argc != 5 || !valid_session(argv[1])) return 2;
+    Config cfg{argv[1], -1, 0, 0};
+    for (int i = Local; i <= Passive; ++i) if (std::strcmp(arms[i], argv[2]) == 0) cfg.arm = i;
+    if (cfg.arm < 0 || !number(argv[3], cfg.weight) || !number(argv[4], cfg.envelope) || cfg.envelope > 2)
+        return 2;
+    const pid_t parent = getpid();
+    const int chid = create_supervisor_channel(false);
+    int jobs[2], ready[2];
+    if (chid == -1 || pipe(jobs) == -1 || pipe(ready) == -1) { perror("native loop setup"); return 1; }
+    signal(SIGPIPE, SIG_IGN);
+    alarm(session_seconds);
+    const pid_t worker = fork();
+    if (worker == -1) { perror("policy fork"); return 1; }
+    if (worker == 0) {
+        alarm(session_seconds);
+        close(STDIN_FILENO); close(STDOUT_FILENO); close(jobs[1]); close(ready[0]);
+        _exit(policy(parent, chid, cfg, jobs[0], ready[1]));
+    }
+    const pid_t input = fork();
+    if (input == -1) {
+        kill(worker, SIGTERM);
+        child_ok(worker);
+        return 1;
+    }
+    if (input == 0) {
+        alarm(session_seconds);
+        close(jobs[0]); close(ready[1]);
+        _exit(ingress(parent, chid, cfg, jobs[1], ready[0]));
+    }
+    close(STDIN_FILENO); close(STDOUT_FILENO);
+    close(jobs[0]); close(jobs[1]); close(ready[0]); close(ready[1]);
+    const Session session{input, worker, generation, watchdog_ns, 2.0 * period_s};
+    const int error = serve_supervisor(chid, session);
+    const bool ingress_ok = child_ok(input);
+    const bool worker_ok = child_ok(worker);
+    if (error) std::fprintf(stderr, "supervisor errno=%d\n", error);
+    return error || !ingress_ok || !worker_ok;
+}

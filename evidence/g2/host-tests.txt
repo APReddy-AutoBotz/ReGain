@@ -27,6 +27,11 @@ test_predeadline_race_one_terminal (protocol.test_host_gate.SupervisorEventTests
 test_registration_before_dispatch_and_exactly_one_approval (protocol.test_host_gate.SupervisorEventTests.test_registration_before_dispatch_and_exactly_one_approval) ... ok
 test_stale_generation_and_pulse_after_reset (protocol.test_host_gate.SupervisorEventTests.test_stale_generation_and_pulse_after_reset) ... ok
 test_timestamp_boundary_independent_of_delivery_order (protocol.test_host_gate.SupervisorEventTests.test_timestamp_boundary_independent_of_delivery_order) ... ok
+test_closed_decision_shape_and_clock_domains (protocol.test_native_loop.FramedNativeAdapterTests.test_closed_decision_shape_and_clock_domains) ... ok
+test_failed_decision_latches_stop (protocol.test_native_loop.FramedNativeAdapterTests.test_failed_decision_latches_stop) ... ok
+test_host_only_peer_drives_matched_one_interval_probe (protocol.test_native_loop.FramedNativeAdapterTests.test_host_only_peer_drives_matched_one_interval_probe) ... ok
+test_two_fragmented_approvals_consumed_once (protocol.test_native_loop.FramedNativeAdapterTests.test_two_fragmented_approvals_consumed_once) ... ok
+test_wrong_startup_and_startup_timeout (protocol.test_native_loop.FramedNativeAdapterTests.test_wrong_startup_and_startup_timeout) ... ok
 test_golden_roundtrip (protocol.test_observation.ObservationTests.test_golden_roundtrip) ... ok
 test_incomplete_extra_malformed_or_ambiguous_body (protocol.test_observation.ObservationTests.test_incomplete_extra_malformed_or_ambiguous_body) ... ok
 test_invalid_fields_types_units_and_bounds (protocol.test_observation.ObservationTests.test_invalid_fields_types_units_and_bounds) ... ok
@@ -45,6 +50,6 @@ test_vendored_files_match_upstream_hashes (sim.test_walker.WalkerChecks.test_ven
 test_world_force_matches_independent_body_force_with_shear (sim.test_walker.WalkerChecks.test_world_force_matches_independent_body_force_with_shear) ... ok
 
 ----------------------------------------------------------------------
-Ran 41 tests in 3.120s
+Ran 46 tests in 15.740s
 
 OK

@@ -41,7 +41,7 @@ def emit_header(destination):
         encoding="ascii", newline="\n")
 
 
-def ssh_command(address, port, user, pin_file):
+def ssh_command(address, port, user, pin_file, identity_file=None):
     """The operator verifies this exact target address/key against the guest console."""
     ip = ipaddress.IPv4Address(address)
     if not any(ip in net for net in PRIVATE_V4) or not 1 <= port <= 65535:
@@ -62,7 +62,13 @@ def ssh_command(address, port, user, pin_file):
         raise ReplayError("invalid public host key") from error
     if len(key) != 51 or not key.startswith(b"\0\0\0\x0bssh-ed25519\0\0\0\x20"):
         raise ReplayError("invalid Ed25519 public host key")
-    return ["ssh", "-F", "none", "-T", "-o", "BatchMode=yes", "-o", "ClearAllForwardings=yes",
+    identity_options = []
+    if identity_file is not None:
+        identity = identity_file.resolve(strict=True)
+        if not identity.is_file():
+            raise ReplayError("expected local SSH identity file")
+        identity_options = ["-o", "IdentitiesOnly=yes", "-i", str(identity)]
+    return ["ssh", *identity_options, "-F", "none", "-T", "-o", "BatchMode=yes", "-o", "ClearAllForwardings=yes",
             "-o", "ForwardAgent=no", "-o", "StrictHostKeyChecking=yes", "-o", "UpdateHostKeys=no",
             "-o", "GlobalKnownHostsFile=none", "-o", "HostKeyAlgorithms=ssh-ed25519",
             "-o", f'UserKnownHostsFile="{path_text}"', "-p", str(port), "-l", user, str(ip), "./regain-replay"]
@@ -146,10 +152,11 @@ if __name__ == "__main__":
     run.add_argument("--port", type=int, default=22)
     run.add_argument("--user", required=True)
     run.add_argument("--known-hosts", required=True, type=Path)
+    run.add_argument("--identity", type=Path, help="local identity for the private guest session")
     run.add_argument("--timeout-s", type=float, default=10.0)
     args = parser.parse_args()
     if args.action == "header":
         emit_header(args.destination)
     else:
-        command = ssh_command(args.address, args.port, args.user, args.known_hosts)
+        command = ssh_command(args.address, args.port, args.user, args.known_hosts, args.identity)
         print(json.dumps(exchange(command, timeout_s=args.timeout_s), indent=2))
