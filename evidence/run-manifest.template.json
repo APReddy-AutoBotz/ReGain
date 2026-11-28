@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "template_only": true,
+  "run_id": null,
+  "git_sha": null,
+  "recorded_at_utc": null,
+  "test_ids": [],
+  "scenario_id": null,
+  "controller": null,
+  "profile": {
+    "id": null,
+    "sha256": null,
+    "synthetic": true
+  },
+  "seed": null,
+  "model": {
+    "id": null,
+    "sha256": null,
+    "license": null,
+    "support_constraints": null,
+    "physics_step_s": null
+  },
+  "environment": {
+    "host_os": null,
+    "cpu": null,
+    "ram_bytes": null,
+    "python": null,
+    "mujoco": null,
+    "qnx_version": null,
+    "qemu_version": null,
+    "compiler": null,
+    "target_build_id": null
+  },
+  "execution": {
+    "mode": null,
+    "target_native": null,
+    "control_period_ns": null,
+    "guest_clock": null,
+    "host_clock": null,
+    "attempted_cycles": null,
+    "accepted_cycles": null,
+    "missed_deadlines": null,
+    "telemetry_drops": null
+  },
+  "outcome": {
+    "status": "NOT RUN",
+    "reason": null
+  },
+  "artifacts": [],
+  "limitations": []
+}

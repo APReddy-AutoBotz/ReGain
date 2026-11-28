@@ -1,0 +1,46 @@
+# Local dependencies and build products
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+node_modules/
+dist/
+build/
+out/
+.cache/
+.vscode/
+.idea/
+*.exe
+*.obj
+*.o
+*.so
+*.dll
+*.a
+*.core
+# Credentials, private files and licensed target media
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.qcow2
+*.vmdk
+*.vdi
+*.iso
+*.img
+*.ova
+*.ovf
+*.tar.gz
+*.tar.gz.*
+qnx-sdk/
+qnx-images/
+local/
+private/
+# Raw run output (publish reviewed evidence selectively)
+runs/
+*.mp4
+*.mov
+.DS_Store
+Thumbs.db
