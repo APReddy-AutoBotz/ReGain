@@ -13,6 +13,7 @@ import sys
 import threading
 import time
 
+from .qnx_ssh_session import guest_command
 from .observation import body_length, encode_observation
 
 
@@ -177,11 +178,18 @@ if __name__ == "__main__":
     serial = modes.add_parser("serial", help="exchange the fixture over the signed-in private QEMU serial console")
     serial.add_argument("--runtime", required=True, help="owner-only runtime under ~/.local/state/regain")
     serial.add_argument("--timeout-s", type=float, default=30.0)
+    master = modes.add_parser("ssh-session", help="reuse the owner's temporary local SSH session")
+    master.add_argument("--runtime", required=True)
+    master.add_argument("--timeout-s", type=float, default=15.0)
     args = parser.parse_args()
     if args.action == "header":
         emit_header(args.destination)
+    elif args.action == "ssh-session":
+        result = exchange(guest_command(args.runtime, ["regain-replay"]), timeout_s=args.timeout_s)
+        result["transport"] = "PRIVATE-SSH-CONTROL-SESSION"
+        print(json.dumps(result, indent=2))
     elif args.action == "serial":
-        command = [*serial_helper_command(args.runtime, args.timeout_s), "replay"]
+        command = [*serial_helper_command(args.runtime, 0.85 * args.timeout_s), "replay"]
         result = exchange(command, timeout_s=args.timeout_s)
         result["host_round_trip_including_wsl_serial_ns"] = result.pop("host_rtt_including_ssh_ns")
         result["transport"] = "PRIVATE-QEMU-SERIAL"

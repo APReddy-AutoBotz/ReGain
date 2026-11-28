@@ -1,4 +1,4 @@
-"""Linux socketpair fixtures for the serial adapter. No QEMU console is opened."""
+"""HOST-ONLY interactive Linux PTY and socket tests. No QEMU endpoint is opened."""
 
 import hashlib
 import importlib.util
@@ -13,102 +13,86 @@ import unittest
 from unittest import mock
 
 
-def load_adapter():
-    path = Path(__file__).with_name("guest-serial-stream.py")
-    spec = importlib.util.spec_from_file_location("regain_serial_stream", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def module(name, filename):
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(filename))
+    result = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(result)
+    return result
 
 
-adapter = load_adapter()
+adapter = module("serial_stream", "guest-serial-stream.py")
+fixture = module("shell_fixture", "test_deploy_qnx_serial.py")
 
 
-def framed(payload):
-    return struct.pack("!I", len(payload)) + payload
+def framed(body):
+    return struct.pack("!I", len(body)) + body
 
 
 class SerialStreamTests(unittest.TestCase):
-    def run_pair(self, action, status, request):
-        line_seen = []
-        output = []
-        guest_errors = []
-        host, guest = socket.socketpair()
-        caller, terminal_in = socket.socketpair()
-        terminal_out, observer = socket.socketpair()
-        deadline = time.monotonic() + 3
+    def run_pair(self, mode, request, expected_exit=0):
+        with tempfile.TemporaryDirectory() as work, fixture.shell_link() as link:
+            script = Path(work) / "host_only_peer.py"
+            script.write_text(
+                "import struct,sys,pathlib\n"
+                "def frame(b): return struct.pack('!I',len(b))+b\n"
+                "if sys.argv[1]=='loop':\n"
+                " sys.stdout.buffer.write(frame(b'READY')); sys.stdout.buffer.flush()\n"
+                "data=sys.stdin.buffer.read()\n"
+                "pathlib.Path(sys.argv[2]).write_bytes(data)\n"
+                "sys.stdout.buffer.write(frame(bytes(range(256)))); sys.stdout.buffer.flush()\n"
+                "sys.exit(int(sys.argv[3]))\n", encoding="ascii")
+            saved = Path(work) / "received"
+            program = f"python3 {script} {mode} {saved} {expected_exit}"
+            host_in, caller = socket.socketpair()
+            host_out, observer = socket.socketpair()
+            output, errors = [], []
+            deadline = time.monotonic() + 12
 
-        def remote():
-            try:
-                self.assertEqual(adapter.read_exact(guest.fileno(), 1, deadline), b"\r")
-                guest.sendall(b"\r\n\x1b[?2004h$ ")
-                line = bytearray()
-                while not line.endswith(b"\r"):
-                    line.extend(adapter.read_exact(guest.fileno(), 1, deadline))
-                line_seen.append(bytes(line))
-                tag = adapter.re.search(rb"RG_BEGIN_ ([a-f0-9]{20});", line).group(1)
-                guest.sendall(bytes(line) + b"\x1b[?2004lRG_BEGIN_" + tag + b"|")
-                if action == "loop":
-                    guest.sendall(framed(b"READY"))
-                self.assertEqual(adapter.frame(guest.fileno(), 16384, deadline), request)
-                guest.sendall(framed(b"DECISION") + b"\r\nRG_END_" + tag + b"=" + status + b"\r\n")
-            except BaseException as exc:
-                guest_errors.append(exc)
-            finally:
-                guest.close()
+            def client():
+                try:
+                    if mode == "loop":
+                        output.append(adapter.frame(observer.fileno(), 2048, deadline))
+                    caller.sendall(request)
+                    if mode == "replay":
+                        caller.shutdown(socket.SHUT_WR)
+                    if not expected_exit:
+                        output.append(adapter.frame(observer.fileno(), 2048, deadline))
+                except Exception as error:
+                    errors.append(error)
+                finally:
+                    caller.close()
+                    observer.close()
 
-        def client():
-            try:
-                if action == "loop":
-                    output.append(adapter.frame(observer.fileno(), 2048, deadline))
-                caller.sendall(request)
-                if action == "replay":
-                    caller.shutdown(socket.SHUT_WR)
-                if status == b"0":
-                    output.append(adapter.frame(observer.fileno(), 2048, deadline))
-            finally:
-                caller.close()
-                observer.close()
+            thread = threading.Thread(target=client)
+            thread.start()
+            with host_in, host_out:
+                if expected_exit:
+                    with self.assertRaisesRegex(ValueError, f"guest process exit {expected_exit}"):
+                        adapter.exchange(link, mode, program, host_in.fileno(), host_out.fileno(), deadline)
+                else:
+                    adapter.exchange(link, mode, program, host_in.fileno(), host_out.fileno(), deadline)
+            thread.join(3)
+            self.assertFalse(thread.is_alive())
+            self.assertEqual(errors, [])
+            self.assertEqual(saved.read_bytes(), request)
+            return output
 
-        sender = threading.Thread(target=remote)
-        driver = threading.Thread(target=client)
-        sender.start()
-        driver.start()
-        try:
-            if status == b"0":
-                adapter.exchange(host, action, "fixed-test-program", terminal_in.fileno(), terminal_out.fileno(), deadline)
-            else:
-                with self.assertRaisesRegex(ValueError, "restoration failed"):
-                    adapter.exchange(host, action, "fixed-test-program", terminal_in.fileno(), terminal_out.fileno(), deadline)
-        finally:
-            host.close()
-            terminal_out.close()
-            terminal_in.close()
-            sender.join(3)
-            driver.join(3)
-        self.assertFalse(sender.is_alive() or driver.is_alive())
-        self.assertFalse(guest_errors, guest_errors)
-        self.assertIn(b"stty $rg_saved", line_seen[0])
-        return output
-
-    def test_loop_marker_fragment_and_verified_exit(self):
-        self.assertEqual(self.run_pair("loop", b"0", framed(b"observation")), [framed(b"READY"), framed(b"DECISION")])
-        self.assertEqual(self.run_pair("loop", b"1", framed(b"observation")), [framed(b"READY")])
+    def test_loop_exposes_process_ready_and_verifies_final_status(self):
+        request = framed(bytes(reversed(range(256))) * 3)
+        self.assertEqual(self.run_pair("loop", request), [framed(b"READY"), framed(bytes(range(256)))])
+        self.assertEqual(self.run_pair("loop", request, 1), [framed(b"READY")])
 
     def test_frozen_replay(self):
         root = Path(__file__).resolve().parents[1]
         tree = json.loads((root / "protocol/fixtures/observation-v1.json").read_bytes())
         payload = json.dumps(tree, separators=(",", ":")).encode()
         self.assertEqual(hashlib.sha256(payload).hexdigest(), adapter.GOLDEN_DIGEST)
-        self.assertEqual(self.run_pair("replay", b"0", framed(payload)), [framed(b"DECISION")])
+        self.assertEqual(self.run_pair("replay", framed(payload)), [framed(bytes(range(256)))])
 
-    def test_login_prompt_is_refused_without_input(self):
-        host, peer = socket.socketpair()
-        with host, peer:
-            peer.sendall(b"\r\nQNX login: ")
-            with self.assertRaisesRegex(ValueError, "personal authentication"):
-                adapter.shell_prompt(host.fileno(), time.monotonic() + 1)
-            self.assertEqual(peer.recv(512), b"\r")
+    def test_incomplete_and_unbounded_output_is_refused(self):
+        for payload in (b"", b"\x00\x00", framed(b""), framed(b"abc")[:-1], framed(b"x" * 2049)):
+            with self.subTest(payload=payload[:5]), self.assertRaises(ValueError):
+                adapter.take_frame(payload)
 
     def test_private_runtime(self):
         with tempfile.TemporaryDirectory() as work:
