@@ -1,0 +1,29 @@
+2026-11-28 | QNX QSTI for QEMU 0.5.0.00050 | Ubuntu 24.04.3 under WSL2
+
+Official raw disk, SHA-256 over the logical contents
+12530f3117efc07701bde2b8d864b22b93bc330f418692b896c8c8dc64f06e3d
+disk_bytes=50826834432 data_bytes_written=5265158656
+Windows sparse extraction exit=0
+
+QEMU QMP
+qmp_version {'micro': 2, 'minor': 2, 'major': 8}
+query-status {'status': 'running', 'singlestep': False, 'running': True}
+query-kvm {'enabled': True, 'present': True}
+vCPUs 4
+
+Private guest display, bootloader excerpt
+Booting from Hard Disk...
+QNX v1.2d Boot Loader: qnx_sdp.ifs
+
+Guest serial, selected pre-login lines
+/system/etc/startup/post_startup.sh[62]: cannot create /dev/screen/command: No such file or directory
+login:
+
+Windows host, passive read of loopback forward
+SSH-2.0-OpenSSH_10.3
+exit=0
+
+The first SSH check during loader startup timed out (exit 1). The subsequent
+post-boot banner came from the private forward. The screen service error
+limits graphical evidence for this headless launch. The guest OS identity,
+process execution, IPC and scheduling require authenticated guest commands.

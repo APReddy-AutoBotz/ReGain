@@ -4,7 +4,7 @@
 
 ReGain Research Studio is a proposed QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
 
-**SIMULATION ONLY · Engineering checkpoint, 2026-11-28.** A virtual left-ankle input changed peak right-foot force during a completed, supported MuJoCo transfer. The free-pitch model passed the predeclared authority test. The original pitch-supported model failed because the lower-load condition required more external pitch support. Native QNX work is blocked on licensed target setup. [Gate status and evidence](docs/13-decisions-and-status.md)
+**SIMULATION ONLY · Engineering checkpoint, 2026-11-28.** A virtual left-ankle input changed peak right-foot force during a completed, supported MuJoCo transfer. The free-pitch model passed the predeclared authority test. The original pitch-supported model failed because the lower-load condition required more external pitch support. Five QNX executables cross-compiled. The stock QNX 8 image reached serial login. Native execution evidence is pending. [Gate status and evidence](docs/13-decisions-and-status.md)
 
 ## Reproduce the host feasibility check on Windows
 
@@ -33,8 +33,8 @@ Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis 
 
 | Capability | Planned code location | Verification |
 |---|---|---|
-| Native message passing and bounded timeouts | [IPC probe](controller/qnx/ipc-smoke.md) and [replay](controller/qnx/replay.md) | T01, T07, T16 · native build and execution pending |
-| Event-driven independent supervisor and timer pulses | [Supervisor service](controller/qnx/supervisor_service.md) | T07, T08, T16 · native integration and execution pending |
+| Native message passing and bounded timeouts | [IPC probe](controller/qnx/ipc-smoke.md) and [replay](controller/qnx/replay.md) | T01, T07, T16 · cross-compiled, guest execution pending |
+| Event-driven independent supervisor and timer pulses | [Supervisor service](controller/qnx/supervisor_service.md) | T07, T08, T16 · cross-compiled, guest integration and execution pending |
 | Scheduling and effective priorities | controller/qnx/ | T09, T16 |
 | Causal virtual physics loop, bilateral policy | sim/, controller/core/, controller/qnx/ | T02, T03, T05, T15, T17 |
 | Kernel trace (competitive target) | evidence/ | T14 |

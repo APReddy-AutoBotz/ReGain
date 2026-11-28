@@ -1,5 +1,5 @@
 requirement,priority,milestone,test_ids,status,evidence_path
-R-01,P0,G0-A;G2,T01;T16;T03,BLOCKED - host virtualization verified / native NOT RUN,evidence/g0-a/20261128-wsl-qemu/report.md
+R-01,P0,G0-A;G2,T01;T16;T03,BLOCKED - QSTI boot and cross-build verified / guest T01 NOT RUN,evidence/g0-a/20261128-wsl-qemu/report.md
 R-02,P0,G0-B;G1;G2,T02;T03,G0-B PASS HOST-ONLY / native T03 NOT RUN,evidence/g0-b/20261128-stand-01/result.json
 R-03,P0,G0-B;G1;G2,T02;T04,T02 PASS HOST-ONLY / T04 NOT RUN,evidence/g0-b/20261128-stand-01/command-pair.json
 R-04,P0,G2,T04,HOST-ONLY estimator cases PASS / native NOT RUN,evidence/g2/host-tests.txt
@@ -22,7 +22,7 @@ NFR-04,P0,G5,T07;T12,NOT RUN,
 NFR-05,P0,G4,T11,NOT RUN,
 NFR-06,P0,G5,T12,NOT RUN,
 R-17,P0,G1,T15,PASS HOST-ONLY free pitch / pitch-supported configuration FAIL,docs/experiment-protocol.md
-R-18,P0,G2;G3,T16;T09,Native service source prepared / native NOT RUN,controller/qnx/supervisor_service.md
+R-18,P0,G2;G3,T16;T09,Native service cross-compiled / guest tests NOT RUN,controller/qnx/supervisor_service.md
 R-19,P0,G3,T17;T06,HOST-ONLY passive and ablation complete / native NOT RUN,evidence/g2/runner/20261128-matched-v1/report.md
 R-20,P1,G4,T18,NOT RUN,
 R-21,P1,G4,T19,NOT RUN,
