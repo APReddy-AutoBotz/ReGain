@@ -4,6 +4,7 @@ import argparse
 import base64
 import hashlib
 import importlib.util
+import json
 import math
 import os
 from pathlib import Path
@@ -109,7 +110,7 @@ def publish(link, directory, request):
     link.command("\n".join(lines), "atomic framed observation publish")
 
 
-def snapshot(link, directory, completed):
+def snapshot(link, directory, completed, *, audit=False):
     # Both binaries write original big-endian-length-framed native bytes to out.bin.
     # A zero status file is published atomically after native exit. The READY path reads
     # the first frame while native input is still awaiting the host observation.
@@ -117,19 +118,38 @@ def snapshot(link, directory, completed):
     lines = ["(", f"cd {directory} || exit 1", "n=0", f'while [ ! -s {target} ] && [ "$n" -lt 8 ]; do',
              "sleep 1", "n=$((n+1))", "done", f"test -s {target} || exit 2"]
     if completed:
-        lines += ['rc=$(cat status) || exit 3', '''printf '\\nRC=%s\\n' "$rc"''', 'if [ "$rc" != 0 ]; then exit 0; fi']
+        lines += ['rc=$(cat status) || exit 3', "printf '\\nRC=%s\\n' \"$rc\""]
+        if audit:
+            lines += ['test "$(wc -c <err)" -le 4096 || exit 7',
+                      "printf '\\nRGERR='", "openssl base64 -A -in err || exit 7", "printf '\\n'"]
+        else:
+            lines.append('if [ "$rc" != 0 ]; then exit 0; fi')
     lines += [f'[ "$(wc -c <out.bin)" -le {2 * (MAX_REPLY + 4)} ] || exit 5',
               "printf '\\nRGDATA='", "openssl base64 -A -in out.bin || exit 6", '''printf '\\n' ''', ")"]
     text = link.command("\n".join(lines), "completed native output" if completed else "native READY output",
                         wait_seconds=13)
     if completed:
         status = re.findall(r"(?m)^RC=([0-9]{1,3})\r*$", text)
-        if status != ["0"]:
+        if audit:
+            diag = re.findall(r"(?m)^RGERR=([A-Za-z0-9+/=]*)\r*$", text)
+            if len(diag) != 1 or len(status) != 1:
+                raise ValueError("incomplete native stderr or exit code")
+            sys.stderr.buffer.write(base64.b64decode(diag[0], validate=True))
+            print("native_exit=" + status[0], file=sys.stderr, flush=True)
+        elif status != ["0"]:
             raise ValueError(f"guest process exit {status[0]}" if len(status) == 1 else "missing guest process status")
     matches = re.findall(r"(?m)^RGDATA=([A-Za-z0-9+/=]+)\r*$", text)
     if len(matches) != 1:
         raise ValueError("missing or ambiguous base64 guest output")
-    return base64.b64decode(matches[0], validate=True)
+    raw = base64.b64decode(matches[0], validate=True)
+    if completed and audit and status != ["0"]:
+        # A failed process can report its STOP or rejection but cannot authorize a step.
+        _, offset = take_frame(raw)
+        if offset != len(raw):
+            terminal, end = take_frame(raw, offset)
+            if end != len(raw) or json.loads(terminal[4:]).get("status") not in ("STOP", "REJECTED"):
+                raise ValueError("failed guest process offered an invalid terminal outcome")
+    return raw
 
 
 class IncompleteFrame(ValueError):
@@ -148,7 +168,7 @@ def take_frame(payload, offset=0):
     return payload[offset:end], end
 
 
-def exchange(link, action, program, input_fd, output_fd, deadline):
+def exchange(link, action, program, input_fd, output_fd, deadline, *, audit=False):
     request = None
     if action == "replay":
         request = frame(input_fd, MAX_REQUEST, deadline)
@@ -194,7 +214,7 @@ def exchange(link, action, program, input_fd, output_fd, deadline):
             request = frame(input_fd, MAX_REQUEST, deadline)
             publish(link, directory, request)
 
-        final = snapshot(link, directory, True)
+        final = snapshot(link, directory, True, audit=audit)
         if not final.startswith(ready):
             raise ValueError("native READY changed before completion")
         reply, end = take_frame(final, len(ready))

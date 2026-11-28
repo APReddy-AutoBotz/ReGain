@@ -274,7 +274,7 @@ def deploy(port, payloads, destination=DESTINATION):
         if port.at_shell:
             try:
                 if staged:
-                    files = " ".join(f"{stage}/{n}" for n in (*BINARIES, "encoded"))
+                    files = " ".join(f"{stage}/{n}" for n in (*payloads, "encoded"))
                     port.command(f"rm -f {files}\nrmdir {stage}", "private staging cleanup")
             finally:
                 if port.at_shell:
