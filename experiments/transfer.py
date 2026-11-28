@@ -8,6 +8,15 @@ from sim.walker import Walker
 class TransferWalker(Walker):
     """Moves leg posture references. All generalized coordinates remain dynamic."""
 
+    def __init__(self, free_pitch=False):
+        super().__init__()
+        self.free_pitch = free_pitch
+
+    def drive(self, ankle_ctrl, posture=None):
+        super().drive(ankle_ctrl, posture)
+        if self.free_pitch:
+            self.data.joint("rooty").qfrc_applied[0] = 0.0
+
     def transfer_step(self, fraction, flexion, command):
         left = (1 - fraction) * flexion
         right = fraction * flexion

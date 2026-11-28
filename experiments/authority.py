@@ -19,6 +19,7 @@ from .transfer import TransferWalker, command_pulse, smooth_fraction
 
 
 CONFIG = Path(__file__).with_name("authority-v1.json")
+FREE_PITCH_CONFIG = CONFIG.with_name("free-pitch-v1.json")
 SUPPORT_METRICS = (
     "peak_abs_support_x_n", "rms_support_x_n", "peak_abs_support_y_nm", "rms_support_y_nm",
     "peak_abs_support_z_n",
@@ -47,14 +48,19 @@ def measure_step(plant, index, command):
 
 
 def condition(config, offset):
-    plant = TransferWalker()
-    for i in range(1, config["setup_ramp_steps"] + 1):
-        plant.transfer_step(0, config["flexion_rad"] * smooth_fraction(i, config["setup_ramp_steps"]), 0)
-    for _ in range(config["setup_hold_steps"]):
-        plant.transfer_step(0, config["flexion_rad"], 0)
+    plant = TransferWalker(free_pitch=config.get("free_pitch", False))
+    setup_steps = config["setup_ramp_steps"] + config["setup_hold_steps"]
+    for step in range(1, setup_steps + 1):
+        fraction = smooth_fraction(step, config["setup_ramp_steps"])
+        plant.transfer_step(0, config["flexion_rad"] * fraction, 0)
+        if config.get("free_pitch"):
+            setup_row = measure_step(plant, step - setup_steps, 0.0)
+            failure = abort_reason(setup_row, config)
+            if failure:
+                return integration_state(plant), (setup_row, f"setup step {step}: {failure}")
     plant.data.joint("rootx").qvel[0] += offset
     mujoco.mj_forward(plant.model, plant.data)
-    return integration_state(plant)
+    return integration_state(plant), None
 
 
 def abort_reason(row, config):
@@ -67,11 +73,14 @@ def abort_reason(row, config):
     return None
 
 
-def replay(config, state, amplitude):
-    plant = TransferWalker()
+def replay(config, state, amplitude, setup_failure=None):
+    plant = TransferWalker(free_pitch=config.get("free_pitch", False))
     mujoco.mj_setState(plant.model, plant.data, state, mujoco.mjtState.mjSTATE_INTEGRATION)
     mujoco.mj_forward(plant.model, plant.data)
     state_id = hashlib.sha256(integration_state(plant).astype("<f8").tobytes()).hexdigest()
+    if setup_failure:
+        row, reason = setup_failure
+        return [row], reason, state_id, plant.weight_n
     rows = [measure_step(plant, 0, 0.0)]
     reason = abort_reason(rows[-1], config)
     if rows[0]["right_fz_n"] < config["min_initial_right_and_terminal_left_normal_fraction_weight"] * plant.weight_n:
@@ -174,6 +183,12 @@ def write_manifest(destination, config, result):
 
     inputs = [CONFIG, CONFIG.with_name("authority.py"), CONFIG.with_name("transfer.py"),
               CONFIG.with_name("authority-protocol.md"), repo / "sim/walker.py", MODEL_XML]
+    protocol_file = CONFIG.with_name("authority-protocol.md")
+    support = "Planar root with horizontal and pitch spring-dampers"
+    if config.get("free_pitch"):
+        protocol_file = CONFIG.with_name("free-pitch-protocol.md")
+        inputs.extend([FREE_PITCH_CONFIG, protocol_file])
+        support = "Planar root with horizontal spring-damper, free pitch, zero vertical support"
     manifest = json.loads((repo / "evidence/run-manifest.template.json").read_text())
     manifest.update(template_only=False, run_id=destination.name,
                     git_sha=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
@@ -182,13 +197,13 @@ def write_manifest(destination, config, result):
     manifest["input_sha256"] = {p.relative_to(repo).as_posix(): digest(p) for p in inputs}
     manifest["profile"].update(id=config["scenario"], sha256=digest(CONFIG))
     manifest["model"].update(id="dm_control-walker-1.0.34", sha256=digest(MODEL_XML), license="Apache-2.0",
-                             support_constraints="Planar root with horizontal and pitch spring-dampers",
+                             support_constraints=support,
                              physics_step_s=0.0025)
     manifest["environment"].update(host_os=platform.platform(), python=platform.python_version(),
                                    numpy=np.__version__, mujoco=mujoco.mj_versionString())
     manifest["execution"].update(mode="LOCKSTEP", source_mode="HOST-ONLY", target_native=False,
                                  supervisor_mode="isolated plant experiment", terminal_outcome=result["status"])
-    manifest["experiment"].update(stage="G1/T15", protocol_sha256=digest(CONFIG.with_name("authority-protocol.md")),
+    manifest["experiment"].update(stage="G1/T15", protocol_sha256=digest(protocol_file),
                                   biological_driver_sha256=digest(CONFIG.with_name("transfer.py")),
                                   force_definition="Norm of summed world ground-on-right-foot force in N",
                                   transition_window=config["window_steps_inclusive"],
@@ -208,9 +223,9 @@ def run(destination, config):
         writer = None
         for variation, offset in enumerate(config["initial_root_x_velocity_offsets_m_s"]):
             for rep in range(1, config["repeats"] + 1):
-                initial = condition(config, offset)
+                initial, setup_failure = condition(config, offset)
                 for arm, amplitude in config["amplitudes"].items():
-                    rows, reason, state_id, weight = replay(config, initial, amplitude)
+                    rows, reason, state_id, weight = replay(config, initial, amplitude, setup_failure)
                     identity = {"variation": variation, "offset_m_s": offset, "repeat": rep, "arm": arm}
                     if writer is None:
                         writer = csv.DictWriter(f, fieldnames=[*identity, *rows[0]])
@@ -227,6 +242,10 @@ def run(destination, config):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new_output_directory", type=Path)
+    parser.add_argument("--free-pitch", action="store_true", help="Use the preregistered free-pitch alternate.")
     args = parser.parse_args()
-    result = run(args.new_output_directory, json.loads(CONFIG.read_text()))
+    config = json.loads(CONFIG.read_text())
+    if args.free_pitch:
+        config.update(json.loads(FREE_PITCH_CONFIG.read_text()))
+    result = run(args.new_output_directory, config)
     raise SystemExit(0 if result["status"] == "PASS" else 1)

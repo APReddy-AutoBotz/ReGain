@@ -2,10 +2,22 @@ import json
 import unittest
 
 from .authority import CONFIG, score
-from .transfer import command_pulse, smooth_fraction
+from .transfer import TransferWalker, command_pulse, smooth_fraction
 
 
 class TestAuthority(unittest.TestCase):
+    def test_free_pitch_changes_only_external_pitch_moment(self):
+        fixed, free = TransferWalker(), TransferWalker(free_pitch=True)
+        for plant in (fixed, free):
+            plant.data.joint("rootx").qpos[0] = 0.02
+            plant.data.joint("rooty").qpos[0] = 0.02
+            plant.drive(0.2)
+        self.assertNotEqual(fixed.data.joint("rooty").qfrc_applied[0], 0.0)
+        self.assertEqual(free.data.joint("rooty").qfrc_applied[0], 0.0)
+        self.assertEqual(fixed.data.ctrl.tolist(), free.data.ctrl.tolist())
+        self.assertEqual(fixed.data.joint("rootx").qfrc_applied[0], free.data.joint("rootx").qfrc_applied[0])
+        self.assertEqual(free.data.joint("rootz").qfrc_applied[0], 0.0)
+
     def test_command_window_and_reference_endpoints(self):
         self.assertEqual(command_pulse(0, 640, 0.5), 0)
         self.assertEqual(command_pulse(640, 640, 0.5), 0)
