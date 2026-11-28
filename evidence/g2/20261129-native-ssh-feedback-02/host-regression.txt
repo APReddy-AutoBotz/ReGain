@@ -1,0 +1,11 @@
+test_closed_decision_shape_and_clock_domains (protocol.test_native_loop.FramedNativeAdapterTests.test_closed_decision_shape_and_clock_domains) ... ok
+test_driver_progresses_across_approved_intervals (protocol.test_native_loop.FramedNativeAdapterTests.test_driver_progresses_across_approved_intervals) ... ok
+test_failed_decision_latches_stop (protocol.test_native_loop.FramedNativeAdapterTests.test_failed_decision_latches_stop) ... ok
+test_host_only_peer_drives_matched_one_interval_probe (protocol.test_native_loop.FramedNativeAdapterTests.test_host_only_peer_drives_matched_one_interval_probe) ... ok
+test_two_fragmented_approvals_consumed_once (protocol.test_native_loop.FramedNativeAdapterTests.test_two_fragmented_approvals_consumed_once) ... ok
+test_wrong_startup_and_startup_timeout (protocol.test_native_loop.FramedNativeAdapterTests.test_wrong_startup_and_startup_timeout) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 5.906s
+
+OK

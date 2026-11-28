@@ -1,0 +1,65 @@
+{
+  "status": "MEASURED",
+  "arms": [
+    {
+      "arm": "C",
+      "session": "feedback-b9377e21a1f34dd783d34f73e0e097bd",
+      "guest_argv": [
+        "regain-loop",
+        "feedback-b9377e21a1f34dd783d34f73e0e097bd",
+        "C",
+        "279.98055941166155",
+        "0.8"
+      ],
+      "weight_n": 279.98055941166155,
+      "initial_state_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+      "approved": 120,
+      "physics_steps": 480,
+      "first_measured_both_feet_above_5pct_bw_seq": null,
+      "status": "COMPLETE",
+      "channel_exit": 0
+    },
+    {
+      "arm": "C-ablation",
+      "session": "feedback-0d3d06b49fbc4fac85efe3b00651653c",
+      "guest_argv": [
+        "regain-loop",
+        "feedback-0d3d06b49fbc4fac85efe3b00651653c",
+        "C-ablation",
+        "279.98055941166155",
+        "0.8"
+      ],
+      "weight_n": 279.98055941166155,
+      "initial_state_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+      "approved": 120,
+      "physics_steps": 480,
+      "first_measured_both_feet_above_5pct_bw_seq": null,
+      "status": "COMPLETE",
+      "channel_exit": 0
+    }
+  ],
+  "scope": "One initial state, one synthetic profile, fixed partial transfer.",
+  "matched_initial_states": true,
+  "paired_approved_cycles": 120,
+  "first_abs_command_difference_over_1e-12": null,
+  "largest_absolute_difference_signed": {
+    "command": {
+      "seq": 1,
+      "delta": 0
+    },
+    "post_right_normal_n": {
+      "seq": 1,
+      "delta": 0.0
+    },
+    "post_right_resultant_n": {
+      "seq": 1,
+      "delta": 0.0
+    },
+    "post_left_ankle_rad": {
+      "seq": 1,
+      "delta": 0.0
+    }
+  },
+  "difference_convention": "C minus C-ablation, post values at the end of the corresponding gated interval",
+  "runner_exit": 0
+}

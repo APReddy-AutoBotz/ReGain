@@ -22,8 +22,8 @@ from sim.g0_probe import integration_state
 from sim.walker import MODEL_XML
 
 
-def one_interval(plant, config, peer, session):
-    sample = plant.observation(session, 1, time.monotonic_ns())
+def one_interval(plant, config, peer, session, seq=1):
+    sample = plant.observation(session, seq, time.perf_counter_ns())
     before = integration_state(plant)
     episode = {"initial_state_sha256": hashlib.sha256(before.astype("<f8").tobytes()).hexdigest(),
                "before": sample, "physics_steps": 0}
@@ -31,7 +31,8 @@ def one_interval(plant, config, peer, session):
 
     def advance(command):
         episode["host_to_approval_ns"] = time.perf_counter_ns() - start
-        for step in range(1, 5):
+        episode["applied_command"] = command
+        for step in range((seq - 1) * 4 + 1, seq * 4 + 1):
             plant.transfer_step(smooth_fraction(step, config["transfer_steps"]), config["flexion_rad"], command)
             episode["physics_steps"] += 1
             if failure := authority.abort_reason(authority.measure_step(plant, step, command), config):
@@ -43,7 +44,7 @@ def one_interval(plant, config, peer, session):
                        guest_service_ns=decision.decided_ns - decision.received_ns)
     except (GateStopped, OSError, ValueError) as error:
         episode.update(status="STOP", reason=str(error))
-    episode["after"] = plant.observation(session, 2, time.monotonic_ns())
+    episode["after"] = plant.observation(session, seq + 1, time.perf_counter_ns())
     return episode
 
 

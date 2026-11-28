@@ -1,6 +1,6 @@
 # Native supervisor acceptance probe
 
-The initial guest trial and repeat each passed six approval/fault cases and the fixed-priority comparator. The original default-priority case failed its fixture assertion twice. The native report retains the raw results, diagnosis and revised probe build. [Native fault and scheduling trials](../../evidence/g2/guard/native-20261129.md)
+The initial guest trial and repeat each passed six approval/fault cases and the fixed-priority comparator. The original default-priority case failed its fixture assertion twice. The corrected probe passed both the inherited and fixed cases on the same guest, recording effective server priorities 9/8/8 and 10/10/10. The native report retains the original failures, target measurements and revised build hash. [Native fault and scheduling trials](../../evidence/g2/guard/native-20261129.md)
 
 The probe runs one synthetic transaction per invocation. A launcher forks three children and gives the supervisor the actual ingress and policy PIDs. Ingress binds to the supervisor, registers the observation from a collector thread, and dispatches work only after a second thread receives REGISTERED. The policy supplies a fixed dimensionless candidate for the approval case. During the hang case it receives the dispatched work and deliberately withholds its proposal while keeping its connection open.
 

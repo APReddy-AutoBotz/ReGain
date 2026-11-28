@@ -1,0 +1,55 @@
+{
+  "test": "native paired feedback smoke",
+  "started_utc": "2026-11-28T18:58:37.883116+00:00",
+  "branch": "codex/g2-integration",
+  "git_sha": "76215d2c9c8a1e8b93cdb03ad6f838333b87a5c9",
+  "input_sha256": {
+    "experiments/native_feedback.py": "5d05cd4fc73d2ec5ce175dbf7c3a704b819deacba95c018d59fffd789f63d1d8",
+    "experiments/native_authority.py": "fcfd1ce5fbcfd05690bd83441e4254dd4299c68c8ca8b96bb75404414d65e736",
+    "experiments/transfer.py": "cd1dad1b4b7da9f08918a52c655c75494688ccbdbe2e3a14950d90ed29351e3c",
+    "experiments/authority.py": "24111c577b4fb774ccd1079a1f37d9fe89afec72f441f0846e2701018e5da2be",
+    "experiments/authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "experiments/free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "sim/walker.py": "2c049add27930782ce7fe09b84b81020a4990d2df6a9afa4ce79dc52ce44f625",
+    "sim/g0_probe.py": "32b29bf8089dfd8a36bcc04d347efaff191ad34a15e138c048aeca539621fc2d",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "protocol/host_gate.py": "c61c6a7f9b0ace2aefd460edc0147de3a37a3049e6bd6b39a8aafc2a968329d5",
+    "protocol/native_loop.py": "70e3abb9dcc4b2dce3db4ccfea557e35f0955f02a4459224fdfb544eacf954f9",
+    "protocol/qnx_ssh_session.py": "bf0b304b15e7353017414b08968074790aaa3f6cf56a6076b5ce3d28aa47c322",
+    "controller/core/policy.cpp": "7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b",
+    "controller/qnx/native_loop.cpp": "669b97ee7517f41ea5a50b1a1ea671f711fb845cbd4c141eb1fee4c4c622008e",
+    "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
+    "build/qnx/regain-loop": "b71ef5dafd6e6248734524b0eb605ffb4b98d3be112e6a205636dcb04219a7c6",
+    "sim/third_party/dm_control/walker.xml": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c"
+  },
+  "mujoco": "3.3.7",
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "experiments.native_feedback",
+    "evidence/g2/20261129-native-ssh-feedback-01",
+    "--ssh-control-runtime",
+    "qsti-20261128-a"
+  ],
+  "guest_identity_evidence": "evidence/g0-a/20261129-native/deploy-184023.txt",
+  "mode": "native QNX policy and supervisor, temporary private SSH, lockstep MuJoCo",
+  "arms": [
+    "C",
+    "C-ablation"
+  ],
+  "planned_cycles_per_arm": 120,
+  "physics_steps_per_cycle": 4,
+  "control_period_s": 0.01,
+  "guest_watchdog_ms": 250,
+  "host_watchdog_ms": 5000,
+  "per_arm_watchdog_s": 90,
+  "conditioning": "G1 free pitch, zero root velocity offset",
+  "envelope": "0.8 simulated body weight, right normal force",
+  "tuning": "none",
+  "ended_utc": "2026-11-28T18:58:43.723454+00:00",
+  "runner_exit": 0,
+  "output_sha256": {
+    "cycles.jsonl.gz": "45971af8437b5fc913fb6443d9720850208a467707a1ea1830f3df5cbe6d7bf5",
+    "result.json": "fd84130c1c7fb0c2feba2c00b5e8ae806cdf9f7c0146b696aead83debaba0bac"
+  }
+}

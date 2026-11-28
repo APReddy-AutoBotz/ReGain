@@ -1,6 +1,6 @@
 # G2 supervisor adapter for the virtual QNX target
 
-**Executed on the QNX 8.0.0 x86pc guest.** Two native runs each passed approval, policy hang, stale/duplicate proposal, explicit cancel, policy disconnect and receiver unblock. The initial inheriting-channel priority probe failed its assigned-priority assertion. The fixed-priority control passed. The target trial report gives the measured fields and remaining cases. [Fault and scheduling evidence](../../evidence/g2/guard/native-20261129.md) · [Service](supervisor_service.cpp) · [Same-build ABI](supervisor_service.h)
+**Executed on the QNX 8.0.0 x86pc guest.** Two native runs each passed approval, policy hang, stale/duplicate proposal, explicit cancel, policy disconnect and receiver unblock. The initial inheriting-channel priority probe failed its assigned-priority assertion. After the fixture correction, the server measured effective priorities 9/8/8 at three stages with inheritance enabled and 10/10/10 with fixed priority. Both target cases passed. A separate expired native session produced host STOP on two subsequent attempts with zero virtual plant steps. [Fault and scheduling evidence](../../evidence/g2/guard/native-20261129.md) · [Service](supervisor_service.cpp) · [Same-build ABI](supervisor_service.h)
 
 ## Wiring the single-session service
 

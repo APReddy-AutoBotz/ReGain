@@ -189,6 +189,11 @@ class NativeSession:
             self._proc.wait(timeout=1)
         self._worker.join(timeout=1)
 
+    @property
+    def returncode(self):
+        """SSH channel process exit, available after closing this session."""
+        return self._proc.poll()
+
     def __enter__(self):
         return self
 

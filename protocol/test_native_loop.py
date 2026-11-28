@@ -108,6 +108,21 @@ class FramedNativeAdapterTests(unittest.TestCase):
             with self.assertRaises(GateStopped):
                 _decision(bad)
 
+    def test_driver_progresses_across_approved_intervals(self):
+        from unittest.mock import patch
+        from experiments import authority
+        from experiments.native_authority import one_interval
+        from experiments.transfer import TransferWalker, smooth_fraction
+
+        cfg = {**json.loads(authority.CONFIG.read_bytes()), **json.loads(authority.FREE_PITCH_CONFIG.read_bytes())}
+        plant = TransferWalker(free_pitch=True)
+        with connect("normal", "passive") as peer, patch.object(plant, "transfer_step", wraps=plant.transfer_step) as move:
+            for seq in (1, 2):
+                sample = one_interval(plant, cfg, peer, GOLDEN["session_id"], seq)
+                self.assertEqual(sample["status"], "APPROVED")
+        fractions = [call.args[0] for call in move.call_args_list]
+        self.assertEqual(fractions, [smooth_fraction(step, cfg["transfer_steps"]) for step in range(1, 9)])
+
     def test_host_only_peer_drives_matched_one_interval_probe(self):
         import mujoco
         from experiments import authority
