@@ -1,12 +1,12 @@
 # Start here — v0.2 local kickoff
 
-Repository https://github.com/APReddy-AutoBotz/ReGain; intended workspace D:\ReGain. Deadline Dec 16 00:30 IST; internal Dec 15 18:00 IST. Planning only.
+Repository https://github.com/APReddy-AutoBotz/ReGain; intended workspace F:\ReGain. Deadline Dec 16 00:30 IST; internal Dec 15 18:00 IST. Planning only.
 
 ## Safe local synchronization (PowerShell)
 Run on your Windows machine (not cloud sandbox).
 ```powershell
 $repo = 'https://github.com/APReddy-AutoBotz/ReGain.git'
-$dest = 'D:\ReGain'
+$dest = 'F:\ReGain'
 if (-not (Test-Path $dest)) {
   git clone $repo $dest
   if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }

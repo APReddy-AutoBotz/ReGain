@@ -30,7 +30,7 @@ $parts = (& wsl -d Ubuntu --exec sh -c 'wslpath -w "$HOME/qnx800/images/qemu"').
 Start the guest as the normal Ubuntu user. The state directory must be fresh and reside on the Ubuntu filesystem. A separate private overlay preserves the vendor disk. Open a second Ubuntu terminal for the interactive console.
 
 ```sh
-cd /mnt/d/ReGain
+cd /mnt/f/ReGain
 python3 scripts/run-qsti.py private/qsti-runtime/disk-qemu ~/.local/state/regain/my-qsti --ssh-port 45222
 # In a second Ubuntu terminal from the same repository:
 python3 scripts/qsti-console.py ~/.local/state/regain/my-qsti/serial.sock
