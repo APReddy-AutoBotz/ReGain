@@ -1,0 +1,14 @@
+{
+  "id": "walker-free-pitch-host-matched-v1",
+  "arms": ["A", "B", "C", "C-ablation", "phase", "passive"],
+  "right_normal_envelope_fraction": {"nominal": 1.0, "restricted": 0.8},
+  "root_x_velocity_offsets_m_s": [-0.025, -0.0125, 0.0, 0.0125, 0.025],
+  "repeats": 2,
+  "physics_steps_per_control": 4,
+  "host_watchdog_ns": 1000000000,
+  "max_abs_command": 0.5,
+  "slew_limit_per_s": 2.0,
+  "comparison_baselines": ["A", "B", "C-ablation", "phase"],
+  "repeat_tolerance_si": 1e-8,
+  "peak_effect_fraction_weight": 0.02
+}
