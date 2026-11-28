@@ -1,0 +1,17 @@
+{
+  "id": "g0-b-walker-stand-v1",
+  "mode": "HOST-ONLY",
+  "steps": 1600,
+  "last_steps": 200,
+  "repeat_count": 2,
+  "max_vertical_force_error_fraction_weight": 0.01,
+  "min_each_normal_n": 2.0,
+  "max_abs_joint_or_root_speed": 0.05,
+  "max_abs_torso_pitch_rad": 0.03,
+  "max_abs_repeat_difference_si": 1e-9,
+  "lift_root_z_m": 0.10,
+  "max_airborne_ground_force_n": 1e-9,
+  "ankle_ctrl_pair": [0.0, 0.2],
+  "min_abs_next_ankle_velocity_difference_rad_s": 1e-6,
+  "min_abs_next_ankle_angle_difference_rad": 1e-10
+}
