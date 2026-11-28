@@ -4,7 +4,7 @@
 
 ReGain Research Studio is a proposed QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
 
-**SIMULATION ONLY · Engineering checkpoint, 2026-11-28.** The host MuJoCo probe passed the standing-force and ankle-response checks. Native QNX work is blocked on licensed target setup. [Gate status and evidence](docs/13-decisions-and-status.md)
+**SIMULATION ONLY · Engineering checkpoint, 2026-11-28.** A virtual left-ankle input changed peak right-foot force during a completed, supported MuJoCo transfer. The free-pitch model passed the predeclared authority test. The original pitch-supported model failed because the lower-load condition required more external pitch support. Native QNX work is blocked on licensed target setup. [Gate status and evidence](docs/13-decisions-and-status.md)
 
 ## Reproduce the host feasibility check on Windows
 
@@ -18,6 +18,8 @@ python -m venv .venv
 ```
 
 Use a fresh output directory for each run. The probe writes both feet's measured forces, applied support and the observations before and after the paired ankle inputs. It runs headless and uses a fixed virtual posture driver. For native target prerequisites see the [QNX worksheet](docs/qnx8-api-ref.md).
+
+To reproduce the G1 transfer in the same environment, run `.\.venv\Scripts\python.exe -m experiments.authority --free-pitch runs/my-first-transfer`. Omit `--free-pitch` and choose another fresh directory to reproduce the original failed support check (exit 1). Each run writes every trial's raw measurements and scoring decisions. [T15 comparison and raw evidence](docs/experiment-protocol.md)
 
 ## Start here
 Open the local repo in Codex. Read [AGENTS.md](AGENTS.md), [START-HERE.md](START-HERE.md), [kickoff prompt](docs/12-codex-kickoff.md), [parallel plan](docs/08-delivery-plan.md) and [review decisions](docs/15-review-disposition.md). v0.2 supersedes v0.1.

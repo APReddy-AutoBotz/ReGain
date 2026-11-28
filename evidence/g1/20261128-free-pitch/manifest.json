@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "template_only": false,
+  "run_id": "20261128-free-pitch",
+  "git_sha": "ad46f2605ebab1a143439c97d6d36502feb8be57",
+  "recorded_at_utc": "2026-11-28T12:55:56.844948+00:00",
+  "test_ids": [
+    "T15"
+  ],
+  "scenario_id": "synthetic-restricted-single-transfer",
+  "controller": "open-loop left ankle pulses",
+  "profile": {
+    "id": "synthetic-restricted-single-transfer",
+    "sha256": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "synthetic": true
+  },
+  "seed": null,
+  "model": {
+    "id": "dm_control-walker-1.0.34",
+    "sha256": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "license": "Apache-2.0",
+    "support_constraints": "Planar root with horizontal spring-damper, free pitch, zero vertical support",
+    "physics_step_s": 0.0025
+  },
+  "environment": {
+    "host_os": "Windows-11-10.0.26300-SP0",
+    "cpu": null,
+    "ram_bytes": null,
+    "python": "3.12.9",
+    "mujoco": "3.3.7",
+    "qnx_version": null,
+    "qemu_version": null,
+    "compiler": null,
+    "target_build_id": null,
+    "numpy": "2.5.5"
+  },
+  "execution": {
+    "mode": "LOCKSTEP",
+    "target_native": false,
+    "control_period_ns": null,
+    "guest_clock": null,
+    "host_clock": null,
+    "attempted_cycles": null,
+    "accepted_cycles": null,
+    "missed_deadlines": null,
+    "telemetry_drops": null,
+    "source_mode": "HOST-ONLY",
+    "supervisor_mode": "isolated plant experiment",
+    "effective_priorities": null,
+    "trace_available": null,
+    "terminal_outcome": "PASS"
+  },
+  "outcome": {
+    "status": "PASS",
+    "reason": "See all paired checks in results.json"
+  },
+  "artifacts": [
+    "raw.csv.gz",
+    "results.json"
+  ],
+  "limitations": [
+    "Five initial velocity variations, each repeated deterministically.",
+    "Planar sagittal model with a fixed virtual posture driver and external support."
+  ],
+  "experiment": {
+    "stage": "G1/T15",
+    "protocol_sha256": "8edc4ad44e2253fc89672e5b608c4cd47c007cfdba018ee8cc627faf5f42204d",
+    "force_definition": "Norm of summed world ground-on-right-foot force in N",
+    "transition_window": [
+      160,
+      480
+    ],
+    "authority_threshold": 0.02,
+    "comparison_group": null,
+    "biological_driver_sha256": "cd1dad1b4b7da9f08918a52c655c75494688ccbdbe2e3a14950d90ed29351e3c",
+    "external_support_description": "Planar root with horizontal spring-damper, free pitch, zero vertical support",
+    "config_frozen_at": null,
+    "ablation_features": []
+  },
+  "input_sha256": {
+    "experiments/authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "experiments/authority.py": "24111c577b4fb774ccd1079a1f37d9fe89afec72f441f0846e2701018e5da2be",
+    "experiments/transfer.py": "cd1dad1b4b7da9f08918a52c655c75494688ccbdbe2e3a14950d90ed29351e3c",
+    "experiments/authority-protocol.md": "067f40c85ccb5d397c51679b5ed6f70470077aef62a137c07c72cbbdfa1ca547",
+    "sim/walker.py": "2c049add27930782ce7fe09b84b81020a4990d2df6a9afa4ce79dc52ce44f625",
+    "sim/third_party/dm_control/walker.xml": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "experiments/free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "experiments/free-pitch-protocol.md": "8edc4ad44e2253fc89672e5b608c4cd47c007cfdba018ee8cc627faf5f42204d"
+  }
+}
