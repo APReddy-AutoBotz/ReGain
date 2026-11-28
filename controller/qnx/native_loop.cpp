@@ -31,7 +31,7 @@ constexpr double period_s = 0.01;
 constexpr unsigned session_seconds = 45; // Disposable lockstep process lifetime.
 constexpr const char* arms[] = {"A", "B", "C", "C-ablation", "phase", "passive"};
 
-struct Config { const char* session; int arm; double weight, envelope; };
+struct Config { const char* session; int arm; double weight, envelope; bool once; };
 struct Work { uint32_t seq; WalkerSensors sensors; };
 
 bool valid_session(std::string_view s) {
@@ -198,6 +198,10 @@ int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
         const int err = send_request(coid, m, decision);
         other.join();
         if (err || !emit_decision(cfg, sample, decision) || decision.status != RG_APPROVED) return 1;
+        if (cfg.once) {
+            Reply done{};
+            return send_request(coid, message(Operation::stop, seq + 1), done) || done.status != RG_STOP;
+        }
     }
     return 1;
 }
@@ -211,8 +215,9 @@ bool child_ok(pid_t pid) {
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 5 || !valid_session(argv[1])) return 2;
-    Config cfg{argv[1], -1, 0, 0};
+    if ((argc != 5 && argc != 6) || !valid_session(argv[1])) return 2;
+    if (argc == 6 && std::strcmp(argv[5], "once") != 0) return 2;
+    Config cfg{argv[1], -1, 0, 0, argc == 6};
     for (int i = Local; i <= Passive; ++i) if (std::strcmp(arms[i], argv[2]) == 0) cfg.arm = i;
     if (cfg.arm < 0 || !number(argv[3], cfg.weight) || !number(argv[4], cfg.envelope) || cfg.envelope > 2)
         return 2;

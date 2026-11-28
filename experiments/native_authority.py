@@ -16,6 +16,7 @@ from experiments import authority
 from experiments.transfer import TransferWalker, smooth_fraction
 from protocol.host_gate import GateStopped
 from protocol.native_loop import NativeSession, native_ssh_command
+from protocol.replay import serial_helper_command
 from sim.g0_probe import integration_state
 from sim.walker import MODEL_XML
 
@@ -45,18 +46,29 @@ def one_interval(plant, config, peer, session):
     return episode
 
 
+def serial_command(runtime, session, arm, weight_n, envelope, timeout_s):
+    return [*serial_helper_command(runtime, timeout_s), "loop", session, arm,
+            format(weight_n, ".17g"), format(envelope, ".17g")]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new_output_directory", type=Path)
-    parser.add_argument("--address", required=True)
-    parser.add_argument("--user", required=True)
+    route = parser.add_mutually_exclusive_group(required=True)
+    route.add_argument("--address", help="private IPv4 guest or SSH forward")
+    route.add_argument("--serial-runtime", help="owner-only QEMU runtime under ~/.local/state/regain in WSL Ubuntu")
+    parser.add_argument("--user")
     parser.add_argument("--port", type=int, default=22)
-    parser.add_argument("--known-hosts", required=True, type=Path)
+    parser.add_argument("--known-hosts", type=Path)
     parser.add_argument("--identity", type=Path)
     parser.add_argument("--startup-timeout-s", type=float, default=15.0)
     parser.add_argument("--cycle-timeout-ms", type=float, default=1000.0)
     parser.add_argument("--run-timeout-s", type=float, default=60.0)
     args = parser.parse_args()
+    if args.address and (not args.user or not args.known_hosts):
+        parser.error("SSH requires --user and --known-hosts")
+    if args.serial_runtime and (args.user or args.known_hosts or args.identity or args.port != 22):
+        parser.error("SSH options cannot be used with a serial runtime")
     if (not 0 < args.startup_timeout_s <= 60 or not 0 < args.cycle_timeout_ms <= 10000 or
             not 0 < args.run_timeout_s <= 180):
         parser.error("timeouts outside probe bounds")
@@ -64,7 +76,7 @@ def main():
     deadline = time.monotonic() + args.run_timeout_s
     config = {**json.loads(authority.CONFIG.read_bytes()), **json.loads(authority.FREE_PITCH_CONFIG.read_bytes())}
     initial, failed = authority.condition(config, 0.0)
-    report = {"mode": "PINNED-SSH LOCKSTEP", "test_id": "T03", "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+    report = {"mode": "PRIVATE-SERIAL LOCKSTEP" if args.serial_runtime else "PINNED-SSH LOCKSTEP", "test_id": "T03", "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
               "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=authority.CONFIG.parent, text=True).strip(),
               "walker_xml_sha256": hashlib.sha256(MODEL_XML.read_bytes()).hexdigest(), "mujoco": mujoco.mj_versionString(),
               "host_watchdog_ms": args.cycle_timeout_ms, "guest_watchdog_ms": 250,
@@ -80,8 +92,12 @@ def main():
             mujoco.mj_forward(plant.model, plant.data)
             session = "t03-" + uuid.uuid4().hex
             try:
-                command = native_ssh_command(args.address, args.port, args.user, args.known_hosts, session,
-                                             arm, float(plant.weight_n), 0.8, args.identity)
+                if args.serial_runtime:
+                    command = serial_command(args.serial_runtime, session, arm, float(plant.weight_n), 0.8,
+                                             min(args.run_timeout_s, 120))
+                else:
+                    command = native_ssh_command(args.address, args.port, args.user, args.known_hosts, session,
+                                                 arm, float(plant.weight_n), 0.8, args.identity)
                 startup = min(args.startup_timeout_s, deadline - time.monotonic())
                 if startup <= 0:
                     raise GateStopped("run deadline before startup")

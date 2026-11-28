@@ -1,13 +1,15 @@
-"""G0 host replay of exactly one frozen v1 observation over private, pinned SSH."""
+"""G0 host replay of exactly one frozen v1 observation over a private guest stream."""
 
 import argparse
 import binascii
 import hashlib
 import ipaddress
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import threading
 import time
 
@@ -74,6 +76,18 @@ def ssh_command(address, port, user, pin_file, identity_file=None):
             "-o", f'UserKnownHostsFile="{path_text}"', "-p", str(port), "-l", user, str(ip), "./regain-replay"]
 
 
+def serial_helper_command(runtime, timeout_s):
+    helper = Path(__file__).resolve().parents[1] / "scripts/guest-serial-stream.py"
+    if os.name == "nt":
+        if len(helper.drive) != 2 or helper.drive[1] != ":":
+            raise ValueError("serial helper must reside on a local drive mounted in WSL")
+        linux_path = "/mnt/" + helper.drive[0].lower() + "/" + "/".join(helper.parts[1:])
+        launch = ["wsl.exe", "-d", "Ubuntu", "--exec", "python3", linux_path]
+    else:
+        launch = [sys.executable, str(helper)]
+    return [*launch, "--runtime", str(runtime), "--timeout-s", str(timeout_s)]
+
+
 def verify_reply(encoded, sample, request, platform):
     size = body_length(encoded[:4])
     if size > MAX_REPLY or len(encoded) != size + 4:
@@ -101,14 +115,20 @@ def verify_reply(encoded, sample, request, platform):
 
 
 def exchange(command, *, timeout_s, platform="QNX"):
-    """Bound the whole SSH/stdio round trip including startup, EOF, and exit."""
+    """Bound the whole stdio round trip including startup, EOF, and exit."""
     if not 0 < timeout_s <= 30:
         raise ReplayError("invalid replay timeout")
     sample, request = frozen_request()
     start = time.monotonic_ns()
     deadline = start + int(timeout_s * 1e9)
     proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
-    timer = threading.Timer(max(0.0, (deadline-time.monotonic_ns())/1e9), proc.kill)
+    deadline_fired = threading.Event()
+
+    def expire():
+        deadline_fired.set()
+        proc.kill()
+
+    timer = threading.Timer(max(0.0, (deadline-time.monotonic_ns())/1e9), expire)
     timer.daemon = True
     timer.start()
     try:
@@ -125,12 +145,12 @@ def exchange(command, *, timeout_s, platform="QNX"):
             raise ReplayError("replay peer exited unsuccessfully")
         reply = verify_reply(encoded, sample, request, platform)
         end = time.monotonic_ns()
-        if end >= deadline:
+        if deadline_fired.is_set() or end >= deadline:
             raise TimeoutError("replay host deadline expired")
         return {"mode": "HOST-REPLAY", "host_rtt_including_ssh_ns": end-start,
                 "request_body_sha256": hashlib.sha256(request[4:]).hexdigest(), "reply": reply}
     except (OSError, ValueError) as error:
-        if time.monotonic_ns() >= deadline:
+        if deadline_fired.is_set() or time.monotonic_ns() >= deadline:
             raise TimeoutError("replay host deadline expired") from error
         raise
     finally:
@@ -154,9 +174,18 @@ if __name__ == "__main__":
     run.add_argument("--known-hosts", required=True, type=Path)
     run.add_argument("--identity", type=Path, help="local identity for the private guest session")
     run.add_argument("--timeout-s", type=float, default=10.0)
+    serial = modes.add_parser("serial", help="exchange the fixture over the signed-in private QEMU serial console")
+    serial.add_argument("--runtime", required=True, help="owner-only runtime under ~/.local/state/regain")
+    serial.add_argument("--timeout-s", type=float, default=30.0)
     args = parser.parse_args()
     if args.action == "header":
         emit_header(args.destination)
+    elif args.action == "serial":
+        command = [*serial_helper_command(args.runtime, args.timeout_s), "replay"]
+        result = exchange(command, timeout_s=args.timeout_s)
+        result["host_round_trip_including_wsl_serial_ns"] = result.pop("host_rtt_including_ssh_ns")
+        result["transport"] = "PRIVATE-QEMU-SERIAL"
+        print(json.dumps(result, indent=2))
     else:
         command = ssh_command(args.address, args.port, args.user, args.known_hosts, args.identity)
         print(json.dumps(exchange(command, timeout_s=args.timeout_s), indent=2))
