@@ -1,7 +1,7 @@
-# Experiment protocol worksheet — NOT FROZEN / NOT RUN
+# Experiment protocols
 
 ## G1 authority feasibility
-Before sweep freeze model/driver/profile/config hashes, bounded synthetic virtual assistance variations, fixed initial states/supports, solver, transition window, force definition/frame, repeat/variation plan, meaningfulness threshold and numerical tolerance. Measure resultant/normal opposite-limb GRF where valid, load excess, transfer completion/abort, body/COM proxy, support and saturation. Reduced load from fall/incomplete transfer or greater support is not success. Record actual gate PASS/FAIL/BLOCKED and alternative scope.
+The first T15 protocol is frozen before the assistance sweep. It specifies a single supported right-to-left transfer, matched initial states, four input amplitudes, an opposite-limb force threshold, and explicit limits for completion, stability and external support. The five initial velocity variations each have a deterministic repeat. [Frozen protocol](../experiments/authority-protocol.md) · [Configuration](../experiments/authority-v1.json)
 
 ## Final comparison (freeze after G1, before evaluation)
 Same plant, initial state, driver, support, synthetic profile, seed/variation grid, perturbations, supervisor and actuator limits across A/B/C/C-ablation; passive reference separately characterized. Explicit available observations and ablated feature(s); same C tuning otherwise. Fairly tune baselines on separate development trials; freeze policy parameters before final runs.
