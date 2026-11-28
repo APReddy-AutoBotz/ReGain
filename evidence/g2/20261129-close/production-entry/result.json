@@ -1,0 +1,25 @@
+{
+  "mode": "PRIVATE-SERIAL LOCKSTEP",
+  "test_id": "T03",
+  "recorded_at_utc": "2026-11-28T22:38:18.001166+00:00",
+  "source_sha": "a0d20b0d8ab8dbfbe2ce06f53112917be52a10d2",
+  "walker_xml_sha256": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+  "mujoco": "3.3.7",
+  "host_watchdog_ms": 10000.0,
+  "guest_watchdog_ms": 250,
+  "host_approval_clock": "QueryPerformanceCounter()",
+  "host_approval_clock_resolution_s": 1e-07,
+  "guest_service_clock": "QNX CLOCK_MONOTONIC",
+  "scope": "One interval per arm, each in a fresh native ingress, policy and supervisor session.",
+  "conditioning": "Host zero-input preparation from the G1 free-pitch reference",
+  "status": "FAIL",
+  "runs": [
+    {
+      "arm": "A",
+      "status": "STOP",
+      "reason": "guest stream disconnected",
+      "physics_steps": 0
+    }
+  ],
+  "reason": "guest stream disconnected"
+}

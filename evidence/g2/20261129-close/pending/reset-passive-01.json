@@ -1,0 +1,131 @@
+{
+  "case": "reset-passive",
+  "test": "T03/T08 fresh session",
+  "recorded_utc": "2026-11-28T22:22:28.787243+00:00",
+  "mode": "QNX native lockstep",
+  "host_sha": "39e93022349234a84391865c1a9049ff85f5f06c",
+  "elf_sha256": "e7047adff0819078f9222e6e815bd32925abfbf195472e3c942b75aca1772b6b",
+  "mujoco": "3.3.7",
+  "host_watchdog_ms": 25000,
+  "guest_watchdog_ms": 250,
+  "session": "g2-8ff13edefa3f44e4b5163d02f3414d16",
+  "initial_hash": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+  "initial_time_s": 3.999999999999926,
+  "status": "PASS",
+  "episodes": [
+    {
+      "initial_state_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+      "before": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "g2-8ff13edefa3f44e4b5163d02f3414d16",
+        "seq": 1,
+        "sim_time_s": 3.999999999999926,
+        "host_sent_monotonic_ns": "1258608923539500",
+        "valid": true,
+        "torso_pitch_rad": 0.011687729582438994,
+        "pitch_rate_rad_s": 0.0003520005008578351,
+        "com_xz_m": [
+          0.0275679239569928,
+          0.7778182532388799
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0001932515101501243,
+          -6.011289014407335e-06
+        ],
+        "left": {
+          "normal_force_n": 6.217453409911377,
+          "resultant_force_n": 6.738917083029757,
+          "ground_force_vector_n": [
+            2.599283852820173,
+            0.0,
+            6.217453409911377
+          ],
+          "contact": true,
+          "position_rad": 0.04831991112884686,
+          "velocity_rad_s": 0.0005678112222662985
+        },
+        "right": {
+          "normal_force_n": 273.7632722133665,
+          "resultant_force_n": 273.76436501785605,
+          "ground_force_vector_n": [
+            0.7735248283785913,
+            0.0,
+            273.7632722133665
+          ],
+          "contact": true,
+          "position_rad": 0.005802970950344696,
+          "velocity_rad_s": -7.370756999380363e-05
+        }
+      },
+      "physics_steps": 4,
+      "host_to_approval_ns": 4214947900,
+      "applied_command": 0,
+      "status": "APPROVED",
+      "decision": {
+        "version": 1,
+        "generation": 1,
+        "session_id": "g2-8ff13edefa3f44e4b5163d02f3414d16",
+        "seq": 1,
+        "host_token": "1258608923539500",
+        "status": "APPROVED",
+        "command": 0,
+        "phase": "UNREPORTED",
+        "reason": "OK",
+        "received_ns": 14054896974139,
+        "decided_ns": 14054897222849
+      },
+      "guest_service_ns": 248710,
+      "after": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "g2-8ff13edefa3f44e4b5163d02f3414d16",
+        "seq": 2,
+        "sim_time_s": 4.009999999999927,
+        "host_sent_monotonic_ns": "1258613142646500",
+        "valid": true,
+        "torso_pitch_rad": 0.011691248279194807,
+        "pitch_rate_rad_s": 0.0003510093378688441,
+        "com_xz_m": [
+          0.027565991407269792,
+          0.7778181659034225
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0001931755739755363,
+          -1.2431033375485745e-05
+        ],
+        "left": {
+          "normal_force_n": 6.236685471474238,
+          "resultant_force_n": 6.744935239451213,
+          "ground_force_vector_n": [
+            2.5686388835904825,
+            0.0,
+            6.236685471474238
+          ],
+          "contact": true,
+          "position_rad": 0.04832607301714471,
+          "velocity_rad_s": 0.0006834932775800778
+        },
+        "right": {
+          "normal_force_n": 273.7056978287833,
+          "resultant_force_n": 273.7068745867624,
+          "ground_force_vector_n": [
+            0.8026033344393088,
+            0.0,
+            273.7056978287833
+          ],
+          "contact": true,
+          "position_rad": 0.005803134542403266,
+          "velocity_rad_s": 0.0001338236932820648
+        }
+      }
+    }
+  ],
+  "ready": true,
+  "step_calls": 4,
+  "pending": false,
+  "stopped_reason": null,
+  "next_seq": 2,
+  "final_hash": "04e4d511471454a8525787bbfdfc1ec635840a43d3bdf7b881d1d1b55391a89d",
+  "final_time_s": 4.009999999999927
+}

@@ -1,0 +1,1 @@
+guest_exit=1 stdout_bytes=7741 stdout_sha256=836eb773cb68c8d6ddf87e4cd77057460842b7b9d8b64a4f644ea9e189c6e06b

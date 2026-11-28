@@ -8,3 +8,7 @@
 *.jsonl text eol=lf
 *.csv text eol=lf
 experiments/*.md text eol=lf
+
+# Retain the exact recorded bytes of the G2 transcripts across checkout platforms.
+evidence/g2/20261129-close/**/*.txt -text
+evidence/g2/20261129-close/*.txt -text

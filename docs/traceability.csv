@@ -1,13 +1,13 @@
 requirement,priority,milestone,test_ids,status,evidence_path
-R-01,P0,G0-A;G2,T01;T16;T03,G0-A PASS native QNX 8.0.0 / native feedback and fault smoke run / G2 broader suite open,evidence/g0-a/20261129-native/checkpoint.md
-R-02,P0,G0-B;G1;G2,T02;T03,G0-B PASS HOST-ONLY / native T03 paired causal physics PASS,evidence/g2/20261129-native-ssh-t03-qpc/result.json
-R-03,P0,G0-B;G1;G2,T02;T04,T02 PASS HOST-ONLY / T04 NOT RUN,evidence/g0-b/20261128-stand-01/command-pair.json
-R-04,P0,G2,T04,HOST-ONLY estimator cases PASS / native NOT RUN,evidence/g2/host-tests.txt
-R-05,P0,G2,T05,HOST-ONLY input sensitivity cases PASS / native NOT RUN,evidence/g2/host-tests.txt
-R-06,P0,G2,T03;T05,T03 native paired causal feedback PASS / 120 cycles per arm C vs ablation / full comparative study open,evidence/g0-a/20261129-native/checkpoint.md
+R-01,P0,G0-A;G2,T01;T16;T03,PASS native QNX T01 / G2 causal feedback and T16 scheduling and races,evidence/g2/20261129-close/report.md
+R-02,P0,G0-B;G1;G2,T02;T03,G0-B PASS HOST-ONLY / native T03 default launch PASS,evidence/g2/20261129-close/production-entry-03/result.json
+R-03,P0,G0-B;G1;G2,T02;T04,T02 PASS HOST-ONLY / native T04 contact estimation PASS,evidence/g2/20261129-close/policy/report.md
+R-04,P0,G2,T04,PASS native estimator / both start sides and hysteresis and recovery,evidence/g2/20261129-close/policy/report.md
+R-05,P0,G2,T05,PASS native policy constraint and opposite-input response,evidence/g2/20261129-close/policy/report.md
+R-06,P0,G2,T03;T05,PASS native T03 and T05 / comparative study belongs to G3,evidence/g2/20261129-close/report.md
 R-07,P0,G3,T06,HOST-ONLY matched matrix completed / native G3 NOT RUN,evidence/g2/runner/20261128-matched-v1/report.md
-R-08,P0,G2,T07;T08;T16,Native supervision fault probes and independent host STOP after session loss exercised / wider races open,evidence/g2/guard/native-20261129.md
-R-09,P0,G3,T09;T16,NOT RUN,
+R-08,P0,G2,T07;T08;T16,PASS native T07 T08 T16 / host STOP and explicit fresh controls,evidence/g2/20261129-close/report.md
+R-09,P0,G3,T09;T16,T16 loaded native supervision PASS / T09 paced target NOT RUN,evidence/g2/20261129-close/scheduling/report.md
 R-10,P0,G3,T06;T10;T17,HOST-ONLY comparison reproduced / final native study NOT RUN,evidence/g2/runner/20261128-matched-v1/report.md
 R-11,P0,G4,T11,NOT RUN,
 R-12,P0,G5,T12,NOT RUN,
@@ -15,14 +15,14 @@ R-13,P1,G4,T13,NOT RUN,
 R-14,P1,G4,T13,NOT RUN,
 R-15,P1,G0-A;G3,T14,Native T14 capability probe executed / kernel capture blocked by guest privilege,evidence/g0-a/20261129-native/guest-probes-184302.txt
 R-16,P2,POST-HACKATHON,,DEFERRED,
-NFR-01,P0,G2,T07;T08;T16,Portable validation and native fault probes exercised / extended races open,evidence/g2/guard/native-20261129.md
+NFR-01,P0,G2,T07;T08;T16,PASS T07 T08 T16 / native terminal counts and verified host step gate,evidence/g2/20261129-close/report.md
 NFR-02,P0,G3,T09,NOT RUN,
 NFR-03,P0,G5,T10;T12,NOT RUN,
 NFR-04,P0,G5,T07;T12,NOT RUN,
 NFR-05,P0,G4,T11,NOT RUN,
 NFR-06,P0,G5,T12,NOT RUN,
 R-17,P0,G1,T15,PASS HOST-ONLY free pitch / pitch-supported configuration FAIL,docs/experiment-protocol.md
-R-18,P0,G2;G3,T16;T09,Native timeout cancel disconnect unblock and corrected priority comparisons PASS / load trials open,evidence/g2/guard/native-20261129.md
+R-18,P0,G2;G3,T16;T09,T16 native fault races and loaded scheduling PASS / T09 paced target NOT RUN,evidence/g2/20261129-close/report.md
 R-19,P0,G3,T17;T06,HOST-ONLY passive and ablation complete / native NOT RUN,evidence/g2/runner/20261128-matched-v1/report.md
 R-20,P1,G4,T18,NOT RUN,
 R-21,P1,G4,T19,NOT RUN,

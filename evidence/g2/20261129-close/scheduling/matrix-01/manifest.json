@@ -1,0 +1,31 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnx-guest-probe.py",
+    "--runtime",
+    "qsti-20261128-a",
+    "--seconds",
+    "240",
+    "run",
+    "build/qnx/scheduling_probe",
+    "matrix"
+  ],
+  "branch": "codex/g2-integration",
+  "head": "39e93022349234a84391865c1a9049ff85f5f06c",
+  "sha256": {
+    "build/qnx/scheduling_probe": "7d694819ab61ec85e97cf440d096dac412f1b15a9d95a10e772e9a2a6b5aa8c5",
+    "controller/qnx/supervisor_service.cpp": "cfabc672f77e545b990c78a8db8b1b3647395a0a5ce6ba326278e19a4e342aeb",
+    "controller/qnx/supervisor_service.h": "08f072b02730a3bc3b9f78e80e185e95654d31bcc017ec2ceef24aae79968229",
+    "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
+    "controller/supervision/guard.h": "be1b67095e1f1da0306764bc08c52efddc670c0ed8826a2121d7a2bb1979dedf",
+    "scripts/qnx-guest-probe.py": "7be1437fcc93a803a461f3fae20ec986769a4fb40df98f67028e9e30c9d08e65",
+    "scripts/deploy-qnx-serial.py": "57720d8fd53a6901a06b5052fd1e754d60ea025bb950dc01fd66872c4583739e",
+    "experiments/native_scheduling.py": "a0941cd289d4aff0b1dc33fa8d1b782c810a5ec88e7474e157706cc3509aef8b",
+    "evidence/g2/20261129-close/scheduling/predeclared.md": "b4c4da98a289166dabf5669b1890a4a0264819ac92f8f774b79616a32ec3ec6c",
+    "controller/qnx/scheduling_probe.cpp": "0a2b558fc73fd65c5e9bd81e7249a3d78c02db5f99ee1907af4153589465eda0"
+  },
+  "started_utc": "2026-11-28T22:21:39.513407+00:00",
+  "exit_code": 0,
+  "ended_utc": "2026-11-28T22:21:51.711655+00:00"
+}

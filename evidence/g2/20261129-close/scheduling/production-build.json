@@ -1,0 +1,35 @@
+{
+  "utc": "2026-11-28T22:22:30.434793+00:00",
+  "sources_sha256": {
+    "controller/qnx/native_loop.cpp": "eb3403296d8348c09bd2a985d46fb338604ccf624cfc7ccf70dde53a14a190e8",
+    "controller/qnx/observation_reader.cpp": "d11952d97d60c3d2b06bb4b119458963da9207417c28fe98f2fde392ef6573e4",
+    "controller/core/policy.cpp": "7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b",
+    "controller/qnx/supervisor_service.cpp": "cfabc672f77e545b990c78a8db8b1b3647395a0a5ce6ba326278e19a4e342aeb",
+    "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
+    "controller/qnx/supervisor_service.h": "08f072b02730a3bc3b9f78e80e185e95654d31bcc017ec2ceef24aae79968229",
+    "controller/qnx/observation_reader.h": "ed81173b396b30b7f0af23c137ea05f0555b99bf5a34ee8634fd57b37e6e4925",
+    "controller/core/policy.h": "800ba455031b85af38537647021b2527803b477e177a85a8f8bef93cc809806d",
+    "controller/supervision/guard.h": "be1b67095e1f1da0306764bc08c52efddc670c0ed8826a2121d7a2bb1979dedf"
+  },
+  "command": [
+    "q++",
+    "-Vgcc_ntox86_64_cxx",
+    "-std=c++17",
+    "-D_QNX_SOURCE",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "controller/qnx/native_loop.cpp",
+    "controller/qnx/observation_reader.cpp",
+    "controller/core/policy.cpp",
+    "controller/qnx/supervisor_service.cpp",
+    "controller/supervision/guard.cpp",
+    "-o",
+    "build/qnx/regain-loop-scheduled-crosscheck"
+  ],
+  "exit_code": 0,
+  "output": "",
+  "previous_elf_sha256": "e7047adff0819078f9222e6e815bd32925abfbf195472e3c942b75aca1772b6b",
+  "rebuilt_elf_sha256": "c0a5088076e39a016bdadc2d85f288b972ef19015367a20748d030421c3353c3"
+}

@@ -1,0 +1,17 @@
++ sh scripts/build-qnx.sh
+build/qnx/hello:            ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=99bba01089a552e9bbfeed7de3a70f53, with debug_info, not stripped
+build/qnx/ipc_smoke:        ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=24ec3151df423b49ef14f166e7667a52, with debug_info, not stripped
+build/qnx/regain-replay:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=d3c1eb30c6e61e3508b9be9b5344fb01, with debug_info, not stripped
+build/qnx/supervisor_probe: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=62d0a99eecd8b262dd07be91ec55a55b, with debug_info, not stripped
+build/qnx/regain-loop:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=49300d1e97ee0314e516454d797133da, with debug_info, not stripped
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -Wall -Wextra -Werror -O2 controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp controller/qnx/supervisor_service.cpp controller/supervision/guard.cpp controller/core/policy.cpp controller/tests/pending_loss_policy.cpp -Wl,--wrap=regain_propose -o build/qnx/regain-loop-loss
++ sha256sum build/qnx/regain-loop build/qnx/regain-loop-scheduled build/qnx/regain-loop-loss controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp controller/qnx/supervisor_service.cpp controller/supervision/guard.cpp controller/core/policy.cpp controller/tests/pending_loss_policy.cpp
+cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365  build/qnx/regain-loop
+c0a5088076e39a016bdadc2d85f288b972ef19015367a20748d030421c3353c3  build/qnx/regain-loop-scheduled
+41f72371779f56cae2c5f4777a6ccc2db9b4afe46e6e0206ba24a3331e11de94  build/qnx/regain-loop-loss
+eb3403296d8348c09bd2a985d46fb338604ccf624cfc7ccf70dde53a14a190e8  controller/qnx/native_loop.cpp
+d11952d97d60c3d2b06bb4b119458963da9207417c28fe98f2fde392ef6573e4  controller/qnx/observation_reader.cpp
+cfabc672f77e545b990c78a8db8b1b3647395a0a5ce6ba326278e19a4e342aeb  controller/qnx/supervisor_service.cpp
+47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca  controller/supervision/guard.cpp
+7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b  controller/core/policy.cpp
+6c44ee7295fd4a1c775784dcf3ad1f03c10e0d33fa957b500ee2c149d926ee7b  controller/tests/pending_loss_policy.cpp

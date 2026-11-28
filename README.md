@@ -6,6 +6,8 @@ ReGain Research Studio is a proposed QNX 8.0-powered virtual development and ver
 
 **SIMULATION ONLY · November 29, 2026.** A native QNX 8.0.0 controller and independent supervisor changed the next state of a MuJoCo virtual ankle. In identical starting states, the local active and passive commands produced a 0.0043902 rad/s difference in ankle velocity after 10 ms of simulated time. Native feasibility passed. The original failed pitch-supported experiment and successful free-pitch experiment remain available. [Native checkpoint](evidence/g0-a/20261129-native/checkpoint.md) · [T15 reports](docs/experiment-protocol.md)
 
+G2 passed all six native integration tests. The final scheduling matrix passed 48/48 trials, including 24 with measured CPU load. Eight fault races passed twice. The full matched native comparison and paced timing are next in G3. [G2 results](evidence/g2/20261129-close/report.md)
+
 ## Reproduce the host feasibility check on Windows
 
 From the repository root, using CPython 3.12 x64 and an approved project-local dependency installation:
@@ -33,9 +35,9 @@ Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis 
 
 | Capability | Planned code location | Verification |
 |---|---|---|
-| Native message passing and bounded timeouts | [IPC probe](controller/qnx/ipc-smoke.md) and [replay](controller/qnx/replay.md) | T01, T07, T16 Â· cross-compiled, guest execution pending |
-| Event-driven independent supervisor and timer pulses | [Supervisor service](controller/qnx/supervisor_service.md) | T07, T08, T16 Â· cross-compiled, guest integration and execution pending |
-| Scheduling and effective priorities | controller/qnx/ | T09, T16 |
+| Native message passing and bounded timeouts | [IPC probe](controller/qnx/ipc-smoke.md) and [replay](controller/qnx/replay.md) | T01, T07, T16 · [native execution](evidence/g2/20261129-close/report.md) |
+| Event-driven independent supervisor and timer pulses | [Supervisor service](controller/qnx/supervisor_service.md) | T07, T08, T16 · [host STOP](evidence/g2/20261129-close/pending/report.md) and [native races](evidence/g2/20261129-close/races/report.md) |
+| Scheduling and effective priorities | [Native controller](controller/qnx/native_loop.cpp) | [T16 loaded results](evidence/g2/20261129-close/scheduling/report.md) · T09 paced timing pending |
 | Causal virtual physics loop, bilateral policy | sim/, controller/core/, controller/qnx/ | T02, T03, T05, T15, T17 |
 | Kernel trace (competitive target) | evidence/ | T14 |
 | Read-only native diagnostics (optional) | controller/qnx/ | T19 |

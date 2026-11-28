@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-28T22:27:11.264185+00:00",
+  "ended_utc": "2026-11-28T22:28:12.484349+00:00",
+  "exit": 0,
+  "argv": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "experiments.native_t07_gate",
+    "positive_bound",
+    "evidence\\g2\\20261129-close\\policy\\host-gate-final\\positive_bound\\result.json",
+    "--runtime",
+    "qsti-20261128-a"
+  ],
+  "git": "39e93022349234a84391865c1a9049ff85f5f06c",
+  "branch": "codex/g2-integration",
+  "sha256": {
+    "result.json": "33dad33f873749b1726a7f6000cd1c1b23b209e53f93eaa60656751ee63450e2",
+    "stdout.txt": "c02a0e5d5459f7eb521f346f03d3ddffe6a53404e8b12c5dd5076b3d8a31f6b8",
+    "stderr.txt": "fa2c4787fdbf3fa800eada3b3f5df98ee8a15f08746ad094594aa85033d72055"
+  }
+}

@@ -1,0 +1,12 @@
++ compile controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp controller/qnx/supervisor_service.cpp controller/supervision/guard.cpp controller/core/policy.cpp controller/qnx/candidate_fault_fixture.cpp -Wl,--wrap=regain_propose -o build/qnx/regain-loop-bad-candidate
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp controller/qnx/supervisor_service.cpp controller/supervision/guard.cpp controller/core/policy.cpp controller/qnx/candidate_fault_fixture.cpp -Wl,--wrap=regain_propose -o build/qnx/regain-loop-bad-candidate
++ file build/qnx/regain-loop-bad-candidate
+build/qnx/regain-loop-bad-candidate: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=fb44cf9fa08f76e2d7adfe3db7eb5ba7, with debug_info, not stripped
++ sha256sum build/qnx/regain-loop-bad-candidate controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp controller/qnx/supervisor_service.cpp controller/supervision/guard.cpp controller/core/policy.cpp controller/qnx/candidate_fault_fixture.cpp
+3b4780c3e4dd19f79de2fac01eb4aa8e8392601ae3d3f6310912ce33de65dbbd  build/qnx/regain-loop-bad-candidate
+eb3403296d8348c09bd2a985d46fb338604ccf624cfc7ccf70dde53a14a190e8  controller/qnx/native_loop.cpp
+d11952d97d60c3d2b06bb4b119458963da9207417c28fe98f2fde392ef6573e4  controller/qnx/observation_reader.cpp
+454e27c91f1855deba49f7b08ffac4ef3bc6d7f4d57d6fd4fd0dd3f88c86f8a9  controller/qnx/supervisor_service.cpp
+47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca  controller/supervision/guard.cpp
+7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b  controller/core/policy.cpp
+4a86e17228045ffa1d89c6a89172a2054292c4cfd0b1a28978c8a7c7a8f3f828  controller/qnx/candidate_fault_fixture.cpp

@@ -1,0 +1,109 @@
+mode=NATIVE_POLICY_ACCEPTANCE input=EXPLICIT_SYNTHETIC_FIXTURES force_unit=N
+phase=cold left_n=0 right_n=80 contact=0,1 expected=unknown actual=unknown
+guest_exit=0 stdout_bytes=6403 stdout_sha256=80e90dfdcd5fc076ff828715771cb088b4c68032d438ee67865ddb1ee0f5c1e8
+check=cold status=PASS
+phase=support left_n=0 right_n=80 contact=0,1 expected=right actual=right
+check=support status=PASS
+phase=bilateral_first left_n=25 right_n=85 contact=1,1 expected=right actual=right
+check=bilateral_first status=PASS
+phase=bilateral_second left_n=25 right_n=85 contact=1,1 expected=double actual=double
+check=bilateral_second status=PASS
+phase=no_contact_first left_n=0 right_n=0 contact=0,0 expected=double actual=double
+check=no_contact_first status=PASS
+phase=no_contact_second left_n=0 right_n=0 contact=0,0 expected=unknown actual=unknown
+check=no_contact_second status=PASS
+phase=reattach_first left_n=0 right_n=80 contact=0,1 expected=unknown actual=unknown
+check=reattach_first status=PASS
+phase=reattach_second left_n=0 right_n=80 contact=0,1 expected=right actual=right
+check=reattach_second status=PASS
+phase=invalid_resets left_n=0 right_n=80 contact=0,1 expected=unknown actual=unknown
+check=invalid_resets status=PASS
+phase=after_reset_first left_n=0 right_n=80 contact=0,1 expected=unknown actual=unknown
+check=after_reset_first status=PASS
+phase=after_reset_second left_n=0 right_n=80 contact=0,1 expected=right actual=right
+check=after_reset_second status=PASS
+phase=cold left_n=80 right_n=0 contact=1,0 expected=unknown actual=unknown
+check=cold status=PASS
+phase=support left_n=80 right_n=0 contact=1,0 expected=left actual=left
+check=support status=PASS
+phase=bilateral_first left_n=25 right_n=85 contact=1,1 expected=left actual=left
+check=bilateral_first status=PASS
+phase=bilateral_second left_n=25 right_n=85 contact=1,1 expected=double actual=double
+check=bilateral_second status=PASS
+phase=no_contact_first left_n=0 right_n=0 contact=0,0 expected=double actual=double
+check=no_contact_first status=PASS
+phase=no_contact_second left_n=0 right_n=0 contact=0,0 expected=unknown actual=unknown
+check=no_contact_second status=PASS
+phase=reattach_first left_n=80 right_n=0 contact=1,0 expected=unknown actual=unknown
+check=reattach_first status=PASS
+phase=reattach_second left_n=80 right_n=0 contact=1,0 expected=left actual=left
+check=reattach_second status=PASS
+phase=invalid_resets left_n=80 right_n=0 contact=1,0 expected=unknown actual=unknown
+check=invalid_resets status=PASS
+phase=after_reset_first left_n=80 right_n=0 contact=1,0 expected=unknown actual=unknown
+check=after_reset_first status=PASS
+phase=after_reset_second left_n=80 right_n=0 contact=1,0 expected=left actual=left
+check=after_reset_second status=PASS
+phase=hysteresis left_n=4.9 right_n=0 contact=1,0 expected=unknown actual=unknown
+check=hysteresis status=PASS
+phase=hysteresis left_n=4.9 right_n=0 contact=1,0 expected=unknown actual=unknown
+check=hysteresis status=PASS
+phase=hysteresis left_n=5 right_n=0 contact=1,0 expected=unknown actual=unknown
+check=hysteresis status=PASS
+phase=hysteresis left_n=3 right_n=0 contact=1,0 expected=left actual=left
+check=hysteresis status=PASS
+phase=hysteresis left_n=2.4 right_n=0 contact=1,0 expected=left actual=left
+check=hysteresis status=PASS
+phase=hysteresis left_n=6 right_n=0 contact=1,0 expected=left actual=left
+check=hysteresis status=PASS
+phase=hysteresis left_n=2.5 right_n=0 contact=1,0 expected=left actual=left
+check=hysteresis status=PASS
+phase=hysteresis left_n=2.49 right_n=0 contact=1,0 expected=left actual=left
+check=hysteresis status=PASS
+phase=hysteresis left_n=2.49 right_n=0 contact=1,0 expected=unknown actual=unknown
+check=hysteresis status=PASS
+series=restricted arm=2 left_n=25.00000 right_n=85.00000 resultant_n=85.00000 envelope=0.80000 cmd16=-0.13788337831240982 cmd36=-0.22028694255603401
+check=restricted status=PASS
+series=healthy arm=2 left_n=25.00000 right_n=85.00000 resultant_n=85.00000 envelope=1.00000 cmd16=0 cmd36=0
+check=healthy status=PASS
+series=under_cap arm=2 left_n=25.00000 right_n=75.00000 resultant_n=75.00000 envelope=0.80000 cmd16=0 cmd36=0
+check=under_cap status=PASS
+check=restricted_vs_healthy status=PASS
+check=under_cap_zero status=PASS
+check=exposure_changes_assistance status=PASS
+series=normal_only arm=2 left_n=25.00000 right_n=79.00000 resultant_n=79.00000 envelope=0.80000 cmd16=0 cmd36=0
+check=normal_only status=PASS
+series=with_shear arm=2 left_n=25.00000 right_n=79.00000 resultant_n=99.20181 envelope=0.80000 cmd16=-0.055210886997205395 cmd36=-0.055210886997205395
+check=with_shear status=PASS
+check=resultant_changes_assistance status=PASS
+check=native_optional_fields status=PASS
+series=absent_optional_fields arm=2 left_n=25.00000 right_n=79.00000 resultant_n=79.00000 envelope=0.80000 cmd16=0 cmd36=0
+check=absent_optional_fields status=PASS
+check=normal_fallback_series status=PASS
+series=body_motion arm=2 left_n=25.00000 right_n=85.00000 resultant_n=85.00000 envelope=0.80000 cmd16=-0.049244063683003506 cmd36=-0.078673908055726438
+check=body_motion status=PASS
+check=attenuation status=PASS
+series=masked_low arm=3 left_n=25.00000 right_n=75.00000 resultant_n=75.00000 envelope=0.80000 cmd16=0 cmd36=0
+check=masked_low status=PASS
+series=masked_high arm=3 left_n=25.00000 right_n=85.00000 resultant_n=85.00000 envelope=0.80000 cmd16=0 cmd36=0
+check=masked_high status=PASS
+check=mask_isolates_continuous_load status=PASS
+series=fresh_repeat arm=2 left_n=25.00000 right_n=85.00000 resultant_n=85.00000 envelope=0.80000 cmd16=-0.13788337831240982 cmd36=-0.22028694255603401
+check=fresh_repeat status=PASS
+check=repeat_same_commands status=PASS
+velocity_reversal_arm=0 samples=100 max_abs=0.5 max_slew=0.020000000000000018
+check=velocity_reversal_bounds status=PASS
+velocity_reversal_arm=1 samples=100 max_abs=0.5 max_slew=0.020000000000000018
+check=velocity_reversal_bounds status=PASS
+velocity_reversal_arm=2 samples=100 max_abs=0.5 max_slew=0.020000000000000018
+check=velocity_reversal_bounds status=PASS
+velocity_reversal_arm=3 samples=100 max_abs=0.5 max_slew=0.020000000000000018
+check=velocity_reversal_bounds status=PASS
+velocity_reversal_arm=4 samples=100 max_abs=0.17999999999999999 max_slew=0.020000000000000004
+check=velocity_reversal_bounds status=PASS
+velocity_reversal_arm=5 samples=100 max_abs=0 max_slew=0
+check=velocity_reversal_bounds status=PASS
+check=policy_refuses_invalid status=PASS
+check=policy_refuses_zero_envelope status=PASS
+check=policy_refuses_invalid_arm status=PASS
+failed_checks=0
