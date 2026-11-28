@@ -1,29 +1,29 @@
 requirement,priority,milestone,test_ids,status,evidence_path
-R-01,P0,G0-A;G2,T01;T16;T03,BLOCKED,evidence/g0-a/result.md
+R-01,P0,G0-A;G2,T01;T16;T03,BLOCKED - host virtualization verified / native NOT RUN,evidence/g0-a/20261128-wsl-qemu/report.md
 R-02,P0,G0-B;G1;G2,T02;T03,G0-B PASS HOST-ONLY / native T03 NOT RUN,evidence/g0-b/20261128-stand-01/result.json
 R-03,P0,G0-B;G1;G2,T02;T04,T02 PASS HOST-ONLY / T04 NOT RUN,evidence/g0-b/20261128-stand-01/command-pair.json
-R-04,P0,G2,T04,NOT RUN,
-R-05,P0,G2,T05,NOT RUN,
-R-06,P0,G2,T03;T05,NOT RUN,
-R-07,P0,G3,T06,NOT RUN,
-R-08,P0,G2,T07;T08;T16,portable observation checks PASS / G2 NOT RUN,evidence/g0-a/observation-tests.txt
+R-04,P0,G2,T04,HOST-ONLY estimator cases PASS / native NOT RUN,evidence/g2/host-tests.txt
+R-05,P0,G2,T05,HOST-ONLY input sensitivity cases PASS / native NOT RUN,evidence/g2/host-tests.txt
+R-06,P0,G2,T03;T05,Portable policy and host study exercised / native causality NOT RUN,evidence/g2/runner/20261128-matched-v1/report.md
+R-07,P0,G3,T06,HOST-ONLY matched matrix completed / native G3 NOT RUN,evidence/g2/runner/20261128-matched-v1/report.md
+R-08,P0,G2,T07;T08;T16,Portable guard and host STOP exercised / native T16 NOT RUN,evidence/g2/guard/host-tests.txt
 R-09,P0,G3,T09;T16,NOT RUN,
-R-10,P0,G3,T06;T10;T17,NOT RUN,
+R-10,P0,G3,T06;T10;T17,HOST-ONLY comparison reproduced / final native study NOT RUN,evidence/g2/runner/20261128-matched-v1/report.md
 R-11,P0,G4,T11,NOT RUN,
 R-12,P0,G5,T12,NOT RUN,
 R-13,P1,G4,T13,NOT RUN,
 R-14,P1,G4,T13,NOT RUN,
 R-15,P1,G0-A;G3,T14,NOT RUN,
 R-16,P2,POST-HACKATHON,,DEFERRED,
-NFR-01,P0,G2,T07;T08;T16,NOT RUN,
+NFR-01,P0,G2,T07;T08;T16,Portable faults exercised / native NOT RUN,evidence/g2/guard/host-tests.txt
 NFR-02,P0,G3,T09,NOT RUN,
 NFR-03,P0,G5,T10;T12,NOT RUN,
 NFR-04,P0,G5,T07;T12,NOT RUN,
 NFR-05,P0,G4,T11,NOT RUN,
 NFR-06,P0,G5,T12,NOT RUN,
 R-17,P0,G1,T15,PASS HOST-ONLY free pitch / pitch-supported configuration FAIL,docs/experiment-protocol.md
-R-18,P0,G2;G3,T16;T09,NOT RUN,
-R-19,P0,G3,T17;T06,NOT RUN,
+R-18,P0,G2;G3,T16;T09,Native service source prepared / native NOT RUN,controller/qnx/supervisor_service.md
+R-19,P0,G3,T17;T06,HOST-ONLY passive and ablation complete / native NOT RUN,evidence/g2/runner/20261128-matched-v1/report.md
 R-20,P1,G4,T18,NOT RUN,
 R-21,P1,G4,T19,NOT RUN,
 R-22,P0,G4;G5,T20;T12,NOT RUN,

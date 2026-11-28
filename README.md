@@ -21,18 +21,20 @@ Use a fresh output directory for each run. The probe writes both feet's measured
 
 To reproduce the G1 transfer in the same environment, run `.\.venv\Scripts\python.exe -m experiments.authority --free-pitch runs/my-first-transfer`. Omit `--free-pitch` and choose another fresh directory to reproduce the original failed support check (exit 1). Each run writes every trial's raw measurements and scoring decisions. [T15 comparison and raw evidence](docs/experiment-protocol.md)
 
+The six-arm HOST-ONLY controller study completed 120 matched transfers. Under the restricted loading envelope the bilateral controller lowered peak opposite-foot force and exposure compared with local active control, while requiring more horizontal support and command movement. It failed the frozen combined criterion against local active control and its own ablation. [Full results and reproduction](evidence/g2/runner/20261128-matched-v1/report.md)
+
 ## Start here
 Open the local repo in Codex. Read [AGENTS.md](AGENTS.md), [START-HERE.md](START-HERE.md), [kickoff prompt](docs/12-codex-kickoff.md), [parallel plan](docs/08-delivery-plan.md) and [review decisions](docs/15-review-disposition.md). v0.2 supersedes v0.1.
 
 ## Intended product workflow
 Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis command loop, compare A/B/C policies against identical physics and biological driver, examine actual force/transfer/support outcomes and fault handling, export evidence. First prove that the virtual prosthetic actuator has meaningful influence on the opposite limb's measured force. Passive reference and C-ablation support scientific comparison. One coherent workbench; no cloud, hardware, or LLM control.
 
-## QNX evidence map (planned, NOT implemented)
+## QNX evidence map
 
 | Capability | Planned code location | Verification |
 |---|---|---|
-| Native message passing and bounded timeouts | controller/qnx/ | T01, T07, T16 |
-| Event-driven independent supervisor and timer pulses | controller/qnx/ | T07, T08, T16 |
+| Native message passing and bounded timeouts | [IPC probe](controller/qnx/ipc-smoke.md) and [replay](controller/qnx/replay.md) | T01, T07, T16 · native build and execution pending |
+| Event-driven independent supervisor and timer pulses | [Supervisor service](controller/qnx/supervisor_service.md) | T07, T08, T16 · native integration and execution pending |
 | Scheduling and effective priorities | controller/qnx/ | T09, T16 |
 | Causal virtual physics loop, bilateral policy | sim/, controller/core/, controller/qnx/ | T02, T03, T05, T15, T17 |
 | Kernel trace (competitive target) | evidence/ | T14 |

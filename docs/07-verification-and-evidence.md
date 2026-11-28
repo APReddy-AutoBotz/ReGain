@@ -1,6 +1,6 @@
 # Verification plan, acceptance and honest comparison
 
-v0.2 planning baseline. No test has run yet. P0 gates are release conditions, not assertions of actual results.
+The procedures below define the v0.2 acceptance criteria. The [gate ledger](13-decisions-and-status.md) records executions, failures and outstanding native tests.
 
 ## Tests
 | Test | Requirements | Procedure and pass condition |

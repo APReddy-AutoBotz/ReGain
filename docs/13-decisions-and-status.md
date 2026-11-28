@@ -8,7 +8,7 @@ Active baseline v0.2, 2026-11-28 IST. The baseline incorporates two independent 
 | D02 Robotics & Medical + QNX-specific bonus | Retained | One overall + one bonus; $13,500 cash ceiling |
 | D03 Simulation only | Fixed | No human, physical or clinical use |
 | D04 Native QNX controller + host MuJoCo | Retained | Genuine causal feedback required |
-| D05 Prefer x86_64 QEMU, documented alternate VM | Revised | Ubuntu QSTI restriction; WSL2 unverified, inspect actual host |
+| D05 Prefer x86_64 QEMU, documented alternate VM | WSL2 route selected for first guest | Ubuntu QEMU started empty machines with KVM and TCG. Licensed guest boot pending. |
 | D06 Left virtual powered ankle / planar model | Verified for the G1 maneuver | Pinned Walker with horizontal support and free root pitch passed T15. Other movements and profiles need evidence. |
 | D07 Supported transfer P0; single step P1 | Revised | Authority before tuning, continuous walking stretch |
 | D08 Local/mirroring/C + passive/C-ablation | Revised | Isolate contribution, freeze matched protocol |
@@ -27,16 +27,16 @@ Active baseline v0.2, 2026-11-28 IST. The baseline incorporates two independent 
 ## Gate status
 | Gate | Status | Evidence / blocker |
 |---|---|---|
-| G0-A | BLOCKED | Windows and WSL2 inventories completed. No discoverable QNX compiler, SDK or guest. Native T01, priority/trace probes and QNX-to-physics integration NOT RUN. [Inventory and exit codes](../evidence/g0-a/result.md) |
-| G0-B | PASS (HOST-ONLY) | Pinned Walker assets, solver force sign and balance, repeatable supported stance and paired one-step response. [Raw result](../evidence/g0-b/20261128-stand-01/result.json) |
-| G1 | PASS (HOST-ONLY, free pitch) | All 40 transfers completed. Higher left-ankle input increased peak right-foot resultant by 30.888–30.900 N across the five initial velocity variations. The original pitch-supported configuration failed its support guard. [Both protocols and results](experiment-protocol.md) |
-| G2 | NOT RUN | Native supervisor, policies, integrated feedback not implemented |
-| G3 | NOT RUN | No comparative/fault/timing evidence |
+| G0-A | BLOCKED | Software Center lists the SDP 8.0 baseline as accessible. SDK installation, QNX guest boot, native T01, scheduling and trace probes remain pending. [Commands and observations](../evidence/g0-a/20261128-wsl-qemu/report.md) |
+| G0-B | Owner accepted · PASS (HOST-ONLY) | Pinned Walker assets, solver force sign and balance, repeatable supported stance and paired one-step response. [Raw result](../evidence/g0-b/20261128-stand-01/result.json) |
+| G1 | Owner accepted · PASS (HOST-ONLY, free pitch) | All 40 transfers completed. Higher left-ankle input increased peak right-foot resultant by 30.888–30.900 N across the five initial velocity variations. The original pitch-supported configuration failed its support guard. [Both protocols and results](experiment-protocol.md) |
+| G2 | BLOCKED on native G0-A | Six portable policies/arms, host guard, independent host timeout and runner exercised. Native service source prepared. Native compilation, process integration, fault handling and QNX-to-MuJoCo causality remain unverified. [Guard checks](../evidence/g2/guard/host-tests.txt) · [Native service](../controller/qnx/supervisor_service.md) |
+| G3 | Native evaluation NOT RUN | All 120 matched portable transfers completed and reproduced. C failed the frozen combined benefit rule against A and C-ablation in both profiles. Paced target timing and native fault trials remain outstanding. [Raw data and report](../evidence/g2/runner/20261128-matched-v1/report.md) |
 | G4 | NOT RUN | Workbench/launch not implemented |
 | G5 | NOT RUN | Reproduction and audit not done |
 | G6 | NOT RUN | Submission not made |
 
-Open questions include target availability, controller behavior and timing on QNX, and how the candidate compares with fair baselines. The authority result covers one synthetic transfer. The final comparison protocol awaits baseline development and freeze. Owner handles license and final approval.
+Open questions include actual guest boot, native controller behavior and timing, and whether the host mechanical observations reproduce under native supervision. Final comparison requires a separate native runtime freeze.
 
 ## November 28 engineering checkpoint
 
@@ -47,4 +47,10 @@ The owner approved MuJoCo 3.3.7 and its dependencies in the repository-local Win
 Native setup is on the critical path for December 5. The owner handles QNX registration, license deployment and SDP installation. Check feasibility November 29 and escalate by November 30 if a supported target remains unavailable. [Routes and native test queue](qnx8-api-ref.md)
 
 On `codex/g1-control-authority`, the `715049d` preregistration fixed the 0.4–1.2 s measurement window, 5.60 N minimum effect for this model, five initial velocity variations, deterministic repeats and support limits. The original T15 command exited 1. All 40 transfers completed, but the lower-load input required more external pitch support. The single alternate froze free root pitch at `ad46f26` with the same thresholds. It exited 0 and all 40 transfers completed. At zero initial velocity offset, the −0.3 input produced a 250.07 N peak right-foot resultant and the +0.5 input produced 280.97 N. Applied vertical support and pitch moment were zero throughout the alternate. R-17/T15 passes for this specific plant and maneuver. A/B/C, ablation and native supervision remain NOT RUN. [Original failure](../evidence/g1/20261128-ankle-v1/report.md) · [Alternate result](../evidence/g1/20261128-free-pitch/report.md)
-Update with date/time IST, author, branch/SHA, exact commands/exit codes, test and requirement IDs, evidence path, status, limitations, alternatives, owner action and next gate. Keep failed results.
+### Continuation checkpoint · November 28 IST
+
+The owner accepted G0-B and G1 for their documented host scope and confirmed license deployment. QNX Software Center lists the SDP 8.0 baseline. Ubuntu QEMU and normal-user KVM access are working. Native T01 and T03 evidence remains on the November 30 critical path. The target installation and verification sequence is in the [QNX worksheet](qnx8-api-ref.md).
+
+The host study crossed six arms, two configured normal-force envelopes, five initial velocity offsets and two repeats. The biological driver, mechanics, external support and initial state were matched. The restricted-envelope C runs improved opposite-foot peak, excess integral and duration relative to A, with greater horizontal support and command variation. A clean checkout at `4d3c2eb` reproduced all primary results and physics samples exactly. The full portable suite with the additional replay checks ran 41 tests (exit 0). The experimental limits and failed prespecified comparisons are in the [host study](../evidence/g2/runner/20261128-matched-v1/report.md).
+
+PR #1 ends at `291c66a` (five commits after `f8cc82e`). PR #2 includes that history and ends at `c332522` (four further commits). Each was ready for owner review with no reported merge conflict. The independent PR1 suite ran 11 tests and PR2 ran 14 (exit 0 for each). Merge #1 preserving commit ancestry, then refresh and review #2 against main. The G2 branch descends from #2. Owner merge authorization remains pending.
