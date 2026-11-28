@@ -1,0 +1,1 @@
+Host invocation exited 1. PowerShell expanded the leading tilde to the Windows home, so the WSL adapter did not connect. The output writer then received an empty result. No guest replay result was recorded for this attempt.

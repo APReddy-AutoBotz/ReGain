@@ -1,0 +1,26 @@
+{
+  "mode": "replay",
+  "transport": "Private signed-in QEMU serial socket, QNX guest; WSL Ubuntu stdio adapter",
+  "git_branch": "codex/g2-integration",
+  "git_head": "051423718a5375c897a816b1bb4533fa5eb12030",
+  "working_tree_sha256": {
+    "protocol/replay.py": "1e74e6f8a053d06d34515b4892c9368e066637d8b3313652e79e3de6a0a1998e",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "protocol/fixtures/observation-v1.json": "c294017f8e3110c4b94ebb7b2bc6c053199f34ad305d30f034377d8a46140a32",
+    "scripts/guest-serial-stream.py": "d139e0bfd25d78bc3f0c4ee74e845520fbc624a8c856548fb6d0e505199cf1e5",
+    "build/qnx/regain-replay": "2fe1c912f381c1a96b61f6c0a493a220324f16bf318bfea0fed8a5b9e86abddc"
+  },
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "protocol.replay",
+    "serial",
+    "--runtime",
+    "~/.local/state/regain/qsti-20261128-a",
+    "--timeout-s",
+    "30"
+  ],
+  "started_utc": "2026-11-28T18:44:12.690348+00:00",
+  "ended_utc": "2026-11-28T18:44:43.202895+00:00",
+  "exit_code": 1
+}

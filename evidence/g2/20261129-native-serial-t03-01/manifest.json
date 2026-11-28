@@ -1,0 +1,35 @@
+{
+  "mode": "t03",
+  "transport": "Private signed-in QEMU serial socket, QNX guest; WSL Ubuntu stdio adapter",
+  "git_branch": "codex/g2-integration",
+  "git_head": "9dd9cbd0fb94deb61824498f301daf747e7d3992",
+  "working_tree_sha256": {
+    "protocol/replay.py": "cf0b03514692e606189a31c522d211a79c2ddd1f18a920d048b749db48afeeb8",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "protocol/fixtures/observation-v1.json": "c294017f8e3110c4b94ebb7b2bc6c053199f34ad305d30f034377d8a46140a32",
+    "scripts/guest-serial-stream.py": "7c272b142cc860af6718fe67a44b94e28854c15277eced1ea26693030b3704c2",
+    "scripts/deploy-qnx-serial.py": "ac5a8471245f4083959e3756374c76eca7e2193375780cd77f1bde53bad410e8",
+    "build/qnx/regain-loop": "b71ef5dafd6e6248734524b0eb605ffb4b98d3be112e6a205636dcb04219a7c6",
+    "experiments/native_authority.py": "a2a71a0177633ca72db3c9a75a65689708939e20ee2786d2fb0185ef381b7f47",
+    "protocol/native_loop.py": "23624edd751a14443c096abd6178e8f37d2116cfdd47ccd9de660dd1ba91041f",
+    "protocol/host_gate.py": "c61c6a7f9b0ace2aefd460edc0147de3a37a3049e6bd6b39a8aafc2a968329d5",
+    "controller/qnx/native_loop.cpp": "669b97ee7517f41ea5a50b1a1ea671f711fb845cbd4c141eb1fee4c4c622008e"
+  },
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "experiments.native_authority",
+    "evidence\\g2\\20261129-native-serial-t03-01",
+    "--serial-runtime",
+    "~/.local/state/regain/qsti-20261128-a",
+    "--startup-timeout-s",
+    "25",
+    "--cycle-timeout-ms",
+    "8000",
+    "--run-timeout-s",
+    "90"
+  ],
+  "started_utc": "2026-11-28T18:53:01.209071+00:00",
+  "ended_utc": "2026-11-28T18:53:12.707839+00:00",
+  "exit_code": 1
+}

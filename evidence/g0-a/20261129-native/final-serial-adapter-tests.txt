@@ -1,0 +1,14 @@
+test_authentication_prompts_send_no_commands (test_deploy_qnx_serial.SerialDeployTests.test_authentication_prompts_send_no_commands) ... ok
+test_partial_or_corrupted_block_preserves_terminal_and_destination (test_deploy_qnx_serial.SerialDeployTests.test_partial_or_corrupted_block_preserves_terminal_and_destination) ... ok
+test_private_socket_rejects_symlink_and_shared_parent (test_deploy_qnx_serial.SerialDeployTests.test_private_socket_rejects_symlink_and_shared_parent) ... ok
+test_raw_openssl_checksum_fallback (test_deploy_qnx_serial.SerialDeployTests.test_raw_openssl_checksum_fallback) ... ok
+test_transfer_repeat_and_preserve_unrelated (test_deploy_qnx_serial.SerialDeployTests.test_transfer_repeat_and_preserve_unrelated) ... ok
+test_frozen_replay (test_guest_serial_stream.SerialStreamTests.test_frozen_replay) ... ok
+test_incomplete_and_unbounded_output_is_refused (test_guest_serial_stream.SerialStreamTests.test_incomplete_and_unbounded_output_is_refused) ... ok
+test_loop_exposes_process_ready_and_verifies_final_status (test_guest_serial_stream.SerialStreamTests.test_loop_exposes_process_ready_and_verifies_final_status) ... ok
+test_private_runtime (test_guest_serial_stream.SerialStreamTests.test_private_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 24.275s
+
+OK

@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "F:\ReGain\protocol\replay.py", line 138, in exchange
+    length = body_length(header)
+             ^^^^^^^^^^^^^^^^^^^
+  File "F:\ReGain\protocol\observation.py", line 87, in body_length
+    raise ObservationError("incomplete length prefix")
+protocol.observation.ObservationError: incomplete length prefix
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "F:\ReGain\protocol\replay.py", line 185, in <module>
+    result = exchange(command, timeout_s=args.timeout_s)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\ReGain\protocol\replay.py", line 154, in exchange
+    raise TimeoutError("replay host deadline expired") from error
+TimeoutError: replay host deadline expired
