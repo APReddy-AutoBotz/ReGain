@@ -1,0 +1,26 @@
+distribution=Ubuntu 24.04.3 LTS
+6.6.87.2-microsoft-standard-WSL2 x86_64
+MemTotal:        7975104 kB
+    1B-blocks        Avail Mounted on
+1081101176832 993273688064 /
+qcc: missing from PATH
+q++: missing from PATH
+mkqnximage: missing from PATH
+qnxsoftwarecenter: missing from PATH
+qemu-system-x86_64: missing from PATH
+gcc: missing from PATH
+cmake: missing from PATH
+python3: present
+git: present
+QNX-named install candidates under /opt: 0
+QNX-named install candidates under /usr/local: 0
+QNX-named install candidates under /usr: 0
+QNX-named install candidates under home: 0
+QNX_HOST configured: no
+QNX_TARGET configured: no
+KVM mode=crw-rw---- group=kvm
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+PermissionError: [Errno 13] Permission denied: '/dev/kvm'
+KVM API probe exited 1
+running QEMU system processes: 0

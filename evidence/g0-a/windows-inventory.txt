@@ -1,0 +1,40 @@
+Windows: edition=CoreSingleLanguage release=26H2 build=26300.9974 arch=X64
+CPU: 13th Gen Intel(R) Core(TM) i7-13620H logical_processors=16
+installed_ram_KiB=16777216
+os_visible_physical_ram_bytes=16857817088
+PF_VIRT_FIRMWARE_ENABLED=False
+C:\ capacity_bytes=252025237504 free_bytes=24911007744
+D:\ capacity_bytes=96635711488 free_bytes=44392824832
+E:\ capacity_bytes=161060220928 free_bytes=14575685632
+F:\ capacity_bytes=1000186310656 free_bytes=813160935424
+git on_PATH=True
+python on_PATH=True
+py on_PATH=True
+cmake on_PATH=False
+qcc on_PATH=False
+q++ on_PATH=False
+mkqnximage on_PATH=False
+qnxsoftwarecenter on_PATH=False
+qemu-system-x86_64 on_PATH=False
+VBoxManage on_PATH=False
+vmrun on_PATH=False
+wsl on_PATH=True
+git version 2.52.0.windows.1
+git --version exit=0
+Python 3.12.9
+py --version exit=0
+QNX_HOST configured=False
+QNX_TARGET configured=False
+C:\ direct QNX/QEMU/VMware/VirtualBox directories=0
+D:\ direct QNX/QEMU/VMware/VirtualBox directories=0
+E:\ direct QNX/QEMU/VMware/VirtualBox directories=0
+F:\ direct QNX/QEMU/VMware/VirtualBox directories=0
+%USERPROFILE% direct QNX/QEMU/VMware/VirtualBox directories=0
+C:\Program Files direct QNX/QEMU/VMware/VirtualBox directories=0
+C:\Program Files (x86) direct QNX/QEMU/VMware/VirtualBox directories=0
+%LOCALAPPDATA% direct QNX/QEMU/VMware/VirtualBox directories=0
+%LOCALAPPDATA%\Programs direct QNX/QEMU/VMware/VirtualBox directories=0
+HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall matching product records=0
+HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall matching product records=0
+HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall matching product records=0
+QNX/QEMU/VMware guest/VirtualBox guest processes=0

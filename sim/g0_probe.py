@@ -2,9 +2,12 @@
 
 import argparse
 import csv
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import platform
+import subprocess
 import time
 
 import mujoco
@@ -14,6 +17,41 @@ from .walker import MODEL_XML, Walker
 
 
 CRITERIA = Path(__file__).with_name("g0-criteria.json")
+
+
+def write_manifest(output, result, plant):
+    repo = CRITERIA.resolve().parents[1]
+    manifest = json.loads((repo / "evidence/run-manifest.template.json").read_text())
+    manifest.update({
+        "template_only": False, "run_id": output.name,
+        "git_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
+        "recorded_at_utc": datetime.now(timezone.utc).isoformat(), "test_ids": ["T02", "T03 (plant only)"],
+        "scenario_id": "G0-B-stance-causality", "controller": "fixed posture driver and explicit probe input",
+    })
+    manifest["model"].update({
+        "id": "dm_control-walker-1.0.34", "sha256": result["walker_xml_sha256"],
+        "license": "Apache-2.0", "support_constraints": "Planar root, horizontal and pitch spring-dampers",
+        "physics_step_s": plant.model.opt.timestep,
+    })
+    manifest["environment"].update({
+        "host_os": platform.platform(), "cpu": platform.processor(), "python": platform.python_version(),
+        "mujoco": result["mujoco"], "numpy": result["numpy"],
+    })
+    manifest["execution"].update({
+        "mode": "LOCKSTEP", "source_mode": "HOST-ONLY", "target_native": False,
+        "host_clock": "time.monotonic_ns (observation token only)", "terminal_outcome": result["status"],
+        "supervisor_mode": "absent in isolated plant probe",
+    })
+    manifest["experiment"].update({
+        "stage": "G0-B stance and one-step response", "protocol_sha256": result["criteria_sha256"],
+        "biological_driver_sha256": hashlib.sha256(CRITERIA.with_name("walker.py").read_bytes()).hexdigest(),
+        "force_definition": "World floor-on-foot vector sum in N, upward Z normal, Euclidean resultant",
+        "external_support_description": "Root horizontal force and pitch moment, zero vertical support",
+    })
+    manifest["outcome"] = {"status": result["status"], "reason": "See individually evaluated checks in result.json"}
+    manifest["artifacts"] = ["stance.csv", "command-pair.json", "result.json"]
+    manifest["limitations"] = ["Standing only", "Model-specific, planar", "Native approval and T15 untested"]
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 
 def stand(plant, criteria, repeat):
@@ -122,6 +160,7 @@ def run(output):
     }
     report = json.dumps(result, indent=2, allow_nan=False)
     (output / "result.json").write_text(report + "\n")
+    write_manifest(output, result, ref)
     print(report)
     return result
 
