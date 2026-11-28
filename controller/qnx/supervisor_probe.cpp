@@ -16,10 +16,17 @@
 #include <ctime>
 #include <initializer_list>
 #include <iterator>
+#ifdef REGAIN_T16_PROBE
+#include "supervisor_race_hooks.h"
+#include <atomic>
+#include <new>
+#include <sys/mman.h>
+#endif
 
 namespace {
 using namespace regain::qnx;
-constexpr uint64_t generation = 1, budget = 500000000, client_budget = 5000000000;
+uint64_t generation = 1;
+constexpr uint64_t budget = 500000000, client_budget = 5000000000;
 constexpr int fixture_wait_ms = 8000;
 constexpr double candidate = 0.01;
 
@@ -40,7 +47,11 @@ void print_line(const char* format, ...) {
 
 struct Endpoint { pid_t pid; int chid; };
 struct Identities { pid_t ingress, policy; };
-enum class Case { approve, hang, stale, cancel, disconnect, unblock, priority };
+enum class Case { approve, hang, stale, cancel, disconnect, unblock, priority
+#ifdef REGAIN_T16_PROBE
+    , cancel_before, cancel_at, late, crash, race_hang, stale_timer, failed_delivery, fresh_reuse
+#endif
+};
 struct Trial { Case scenario; bool fixed; int server_priority; };
 
 bool expects_approval(Case c) {
@@ -48,6 +59,12 @@ bool expects_approval(Case c) {
 }
 
 int expected_service_errno(Case c) {
+#ifdef REGAIN_T16_PROBE
+    if (c == Case::race_hang || c == Case::late || c == Case::cancel_at) return ETIMEDOUT;
+    if (c == Case::cancel_before) return ECANCELED;
+    if (c == Case::crash) return ENOTCONN;
+    if (c == Case::failed_delivery) return ESRCH;
+#endif
     if (c == Case::hang) return ETIMEDOUT;
     if (c == Case::disconnect) return ENOTCONN;
     if (c == Case::cancel || c == Case::unblock) return ECANCELED;
@@ -164,7 +181,7 @@ int release_policy(int coid, const Pipes& pipes, const Request& observation, con
             if (ready.status != RG_REGISTERED || !priority_at_reply(t, "dispatch-check", 1, ready)) return EPROTO;
             if (t.scenario == Case::stale && !expected_error(coid, "wrong-role",
                     request(Operation::propose, observation.seq), EPERM)) return EPROTO;
-            print_line("ingress pid=%d seq=1 registered_before_dispatch=1\n", static_cast<int>(getpid()));
+            print_line("ingress pid=%d seq=%u registered_before_dispatch=1\n", static_cast<int>(getpid()), observation.seq);
             return write_record(pipes[dispatch].fds[1], observation) ? 0 : EIO;
         }
         if (err != ESTALE) return err;
@@ -273,6 +290,208 @@ int policy(const Pipes& p, const Trial& t) {
     return ok ? 0 : 1;
 }
 
+#ifdef REGAIN_T16_PROBE
+// Shared only by children of this disposable launcher. A writer publishes
+// individual application events; the tested controller never reads a policy
+// command from this page.
+struct RaceState {
+    std::atomic<uint64_t> deadline[3]{};
+    std::atomic<int> sender_tid[3]{}, decisions[3]{}, attempts[3]{}, errors[3]{};
+    std::atomic<unsigned> status[3]{}, reason[3]{};
+    std::atomic<int> stale_pulses{}, channel_closed{};
+};
+static_assert(std::atomic<int>::is_always_lock_free && std::atomic<uint64_t>::is_always_lock_free);
+RaceState* race_state = nullptr;
+Case race_case = Case::approve;
+
+bool is_race(Case scenario) { return scenario >= Case::cancel_before; }
+
+bool wait_until(uint64_t target) {
+    const timespec deadline{static_cast<time_t>(target / 1000000000), static_cast<long>(target % 1000000000)};
+    int error;
+    do { error = clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &deadline, nullptr); } while (error == EINTR);
+    return !error;
+}
+
+bool wait_for(const std::atomic<int>& flag) {
+    const uint64_t end = now_ns() + client_budget;
+    while (!flag.load() && now_ns() < end) usleep(1000);
+    return flag.load() != 0;
+}
+
+bool unavailable(int error, const Reply& reply) {
+    return (error == ESRCH || error == EBADF || error == ECANCELED) && reply.version == 0;
+}
+
+struct CollectRace {
+    Registration jobs[2];
+    int n;
+};
+
+void* collect_race(void* context) {
+    auto& all = *static_cast<CollectRace*>(context);
+    for (int i = 0; i < all.n; ++i) {
+        // Reuse the same native sender thread across successive operations.
+        if (i && !wait_until(race_state->deadline[1].load() - 200000000)) break;
+        collect(&all.jobs[i]);
+        if (all.jobs[i].error) break;
+    }
+    return nullptr;
+}
+
+int race_ingress(const Pipes& p, const Trial& t) {
+    keep(p, {p[ingress_start].fds[0], p[policy_ready].fds[0], p[dispatch].fds[1], p[finish].fds[1]});
+    Endpoint ep{};
+    if (!read_record(p[ingress_start].fds[0], ep)) return 1;
+    const int coid = attach_and_bind(ep);
+    char bound = 0;
+    if (coid == -1 || !read_record(p[policy_ready].fds[0], bound) || bound != 'B') return 1;
+    CollectRace all{{{coid, request(Operation::register_observation, 1), client_budget},
+                     {coid, request(Operation::register_observation, 2), client_budget}},
+                    t.scenario == Case::stale_timer ? 2 : 1};
+    for (int i = 0; i < all.n; ++i) {
+        auto& m = all.jobs[i].observation;
+        m.valid = 1; m.sim_time_s = 0.01 * i; m.pitch_rad = 0.05; m.com_z_m = 0.80;
+    }
+    pthread_t collector{};
+    if (pthread_create(&collector, nullptr, collect_race, &all) != 0) return 1;
+    for (int i = 0; i < all.n; ++i)
+        if (release_policy(coid, p, all.jobs[i].observation, t)) return 1;
+    if (t.scenario == Case::cancel_before || t.scenario == Case::cancel_at) {
+        const uint64_t deadline = race_state->deadline[1].load();
+        const uint64_t target = deadline - (t.scenario == Case::cancel_before ? 100000000 : 0);
+        if (!deadline || !wait_until(target)) return 1;
+        Reply ack{};
+        const uint64_t sent = now_ns();
+        const int err = exchange(coid, request(Operation::cancel, 1), ack);
+        print_line("cancel target_ns=%" PRIu64 " sent_ns=%" PRIu64 " deadline_ns=%" PRIu64 " errno=%d ack_status=%u\n",
+                   target, sent, deadline, err, ack.status);
+        if (t.scenario == Case::cancel_before && (err || ack.status != RG_STOP)) return 1;
+        if (t.scenario == Case::cancel_at && !(unavailable(err, ack) || (!err && ack.status == RG_STOP))) return 1;
+    }
+    if (pthread_join(collector, nullptr)) return 1;
+    if (t.scenario == Case::failed_delivery) {
+        const auto& j = all.jobs[0];
+        print_line("ingress_delivery_lost errno=%d reply_version=%u\n", j.error, j.terminal.version);
+        return j.error == ESRCH && j.terminal.version == 0 ? 0 : 1;
+    }
+    const bool approve = t.scenario == Case::stale_timer || t.scenario == Case::fresh_reuse;
+    for (int i = 0; i < all.n; ++i) {
+        const auto& j = all.jobs[i];
+        const Reply& r = j.terminal;
+        unsigned reason = RG_TIMEOUT;
+        if (approve) reason = RG_OK;
+        if (t.scenario == Case::cancel_before) reason = RG_CANCELED;
+        if (t.scenario == Case::crash) reason = RG_DISCONNECTED;
+        const uint64_t deadline = race_state->deadline[i + 1].load();
+        print_line("ingress_result generation=%" PRIu64 " seq=%u errno=%d status=%u reason=%u command=%.3f"
+                   " received_ns=%" PRIu64 " decided_ns=%" PRIu64 " deadline_ns=%" PRIu64 "\n",
+                   r.generation, r.seq, j.error, r.status, r.reason, r.ankle_ctrl,
+                   r.received_ns, r.decided_ns, deadline);
+        if (j.error || r.seq != static_cast<unsigned>(i + 1) || r.status != (approve ? RG_APPROVED : RG_STOP) ||
+            r.reason != reason || r.ankle_ctrl != (approve ? candidate : 0.0) || r.received_ns + budget != deadline ||
+            r.decided_ns < r.received_ns || (r.decided_ns >= deadline) != (reason == RG_TIMEOUT)) return 1;
+    }
+    if (approve) {
+        Reply ack{};
+        if (exchange(coid, request(Operation::stop, all.n), ack) || ack.status != RG_STOP) return 1;
+    }
+    if (t.scenario != Case::crash && !write_record(p[finish].fds[1], 'F')) return 1;
+    ConnectDetach(coid);
+    return 0;
+}
+
+int race_policy(const Pipes& p, const Trial& t) {
+    keep(p, {p[policy_start].fds[0], p[policy_ready].fds[1], p[dispatch].fds[0], p[finish].fds[0]});
+    Endpoint ep{};
+    if (!read_record(p[policy_start].fds[0], ep)) return 1;
+    const int coid = attach_and_bind(ep);
+    if (coid == -1 || !write_record(p[policy_ready].fds[1], 'B')) return 1;
+    const int count = t.scenario == Case::stale_timer ? 2 : 1;
+    for (int i = 1; i <= count; ++i) {
+        Request obs{};
+        if (!read_record(p[dispatch].fds[0], obs) || obs.seq != static_cast<unsigned>(i) ||
+            obs.generation != generation || obs.operation != Operation::register_observation) return 1;
+        print_line("policy_work generation=%" PRIu64 " seq=%u pid=%d\n", generation, obs.seq, static_cast<int>(getpid()));
+        if (t.scenario == Case::crash) _exit(42);
+        if (t.scenario == Case::cancel_before || t.scenario == Case::cancel_at || t.scenario == Case::race_hang) continue;
+        auto m = request(Operation::propose, obs.seq);
+        m.ankle_ctrl = candidate;
+        if (t.scenario == Case::fresh_reuse) {
+            auto old = m;
+            --old.generation;
+            if (!expected_error(coid, "prior-session-proposal", old, ESTALE)) return 1;
+        }
+        if (t.scenario == Case::late && !wait_until(race_state->deadline[i].load() + 50000000)) return 1;
+        if (i == 2 && !wait_for(race_state->stale_pulses)) return 1;
+        Reply ack{};
+        const uint64_t sent = now_ns();
+        const int err = exchange(coid, m, ack);
+        print_line("policy_submission seq=%u sent_ns=%" PRIu64 " errno=%d reply_version=%u ack_status=%u\n",
+                   m.seq, sent, err, ack.version, ack.status);
+        if (t.scenario == Case::failed_delivery) {
+            if (err != ESRCH || ack.version) return 1;
+            ++m.seq;
+            Reply next{};
+            const int next_error = exchange(coid, m, next);
+            print_line("old_channel_retry seq=%u errno=%d reply_version=%u\n", m.seq, next_error, next.version);
+            return unavailable(next_error, next) ? 0 : 1;
+        }
+        if (t.scenario == Case::late) {
+            if (!unavailable(err, ack)) return 1;
+        } else if (err || ack.status != RG_IGNORED || ack.ankle_ctrl != 0) return 1;
+    }
+    char finished = 0;
+    if (!read_record(p[finish].fds[0], finished) || finished != 'F') return 1;
+    ConnectDetach(coid);
+    return 0;
+}
+
+bool verify_race() {
+    const int wanted = race_case == Case::stale_timer ? 2 : 1;
+    bool ok = true;
+    for (int seq = 1; seq <= 2; ++seq) {
+        const int decisions = race_state->decisions[seq].load(), attempts = race_state->attempts[seq].load();
+        const int err = race_state->errors[seq].load();
+        print_line("terminal_audit seq=%d decisions=%d delivery_attempts=%d reply_errno=%d"
+                   " logical_status=%u logical_reason=%u register_tid=%d\n",
+                   seq, decisions, attempts, err, race_state->status[seq].load(), race_state->reason[seq].load(),
+                   race_state->sender_tid[seq].load());
+        const int n = seq <= wanted ? 1 : 0;
+        if (decisions != n || attempts != n || err != (seq == 1 && race_case == Case::failed_delivery ? ESRCH : 0))
+            ok = false;
+    }
+    if (race_case == Case::failed_delivery)
+        ok = ok && race_state->channel_closed.load() && race_state->status[1].load() == RG_APPROVED;
+    if (race_case == Case::stale_timer)
+        ok = ok && race_state->stale_pulses.load() == 1 && race_state->sender_tid[1].load() > 0 &&
+             race_state->sender_tid[1].load() == race_state->sender_tid[2].load();
+    return ok;
+}
+
+int run_race_suite(const char* path) {
+    const char* names[] = {"deadline-before", "deadline-at", "late-proposal", "policy-crash", "race-hang",
+                           "stale-timer", "failed-delivery", "fresh-reuse"};
+    bool ok = true;
+    for (const char* name : names) {
+        const pid_t pid = fork();
+        if (pid < 0) return 1;
+        if (!pid) {
+            execl(path, path, name, static_cast<char*>(nullptr));
+            _exit(127);
+        }
+        int status = 0;
+        pid_t result;
+        do { result = waitpid(pid, &status, 0); } while (result == -1 && errno == EINTR);
+        const int rc = result == pid && WIFEXITED(status) ? WEXITSTATUS(status) : -1;
+        print_line("race_case=%s exit=%d\n", name, rc);
+        if (rc) ok = false;
+    }
+    print_line("native_t16_suite=%s\n", ok ? "PASS" : "FAIL");
+    return ok ? 0 : 1;
+}
+#endif
+
 int supervisor(const Pipes& p, const Trial& t) {
     keep(p, {p[config].fds[0], p[channel].fds[1]});
     Identities ids{};
@@ -299,8 +518,12 @@ bool collect_children(pid_t (&children)[3], bool startup_ok) {
             const pid_t result = waitpid(pid, &status, WNOHANG);
             if (result == pid) {
                 print_line("child pid=%d wait_status=%d\n", static_cast<int>(pid), status);
+                int expected_exit = 0;
+#ifdef REGAIN_T16_PROBE
+                if (race_case == Case::crash && &pid == &children[2]) expected_exit = 42;
+#endif
                 pid = 0;
-                if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) ok = false;
+                if (!WIFEXITED(status) || WEXITSTATUS(status) != expected_exit) ok = false;
             } else if (result == -1 && errno != EINTR) {
                 if (errno == ECHILD) pid = 0;
                 ok = false;
@@ -322,10 +545,68 @@ bool collect_children(pid_t (&children)[3], bool startup_ok) {
 }
 }
 
+#ifdef REGAIN_T16_PROBE
+namespace regain::qnx::race {
+void before_arm(uint32_t seq, uint64_t deadline_ns, int tid) {
+    if (!race_state) return;
+    if (!seq || seq > 2) _exit(1);
+    race_state->sender_tid[seq].store(tid);
+    race_state->deadline[seq].store(deadline_ns);
+    if (race_case == Case::stale_timer && seq == 2) {
+        const uint64_t old = race_state->deadline[1].load();
+        const uint64_t entered = now_ns();
+        if (entered >= old || !wait_until(old + 10000000) || now_ns() >= deadline_ns) _exit(1);
+        print_line("old_timer_expiry previous_deadline_ns=%" PRIu64 " new_registration_hook_ns=%" PRIu64
+                   " rearm_ns=%" PRIu64 " new_deadline_ns=%" PRIu64 "\n", old, entered, now_ns(), deadline_ns);
+    }
+}
+
+void timer_received(uint32_t pending_seq, uint64_t now) {
+    if (!race_state || race_case != Case::stale_timer || pending_seq != 2) return;
+    print_line("timer_pulse pending_seq=%u observed_ns=%" PRIu64 " old_deadline_ns=%" PRIu64
+               " current_deadline_ns=%" PRIu64 "\n",
+               pending_seq, now, race_state->deadline[1].load(), race_state->deadline[2].load());
+    if (now >= race_state->deadline[1].load() && now < race_state->deadline[2].load())
+        race_state->stale_pulses.fetch_add(1);
+}
+
+void before_terminal(int& chid, uint32_t seq, uint32_t status, uint32_t reason) {
+    if (!race_state) return;
+    if (!seq || seq > 2) _exit(1);
+    race_state->decisions[seq].fetch_add(1);
+    race_state->status[seq].store(status);
+    race_state->reason[seq].store(reason);
+    if (race_case == Case::failed_delivery) {
+        // Ordinary shutdown of the channel owned by this disposable server.
+        // Let the real terminal MsgReply report the outcome of lost clients.
+        const int rc = ChannelDestroy(chid);
+        print_line("supervisor_channel_closed after_guard_decision=1 before_terminal_reply=1 rc=%d\n", rc);
+        if (rc != 0) _exit(1);
+        chid = -1;
+        race_state->channel_closed.store(1);
+    }
+}
+
+void after_terminal(uint32_t seq, int reply_error) {
+    if (!race_state) return;
+    race_state->attempts[seq].fetch_add(1);
+    race_state->errors[seq].store(reply_error);
+}
+}
+#endif
+
 int main(int argc, char** argv) {
+#ifdef REGAIN_T16_PROBE
+    if (argc == 2 && !std::strcmp(argv[1], "suite")) return run_race_suite(argv[0]);
+#endif
     const struct { const char* name; Case scenario; } modes[] = {
         {"approve", Case::approve}, {"hang", Case::hang}, {"stale", Case::stale}, {"cancel", Case::cancel},
-        {"disconnect", Case::disconnect}, {"unblock", Case::unblock}, {"priority", Case::priority}
+        {"disconnect", Case::disconnect}, {"unblock", Case::unblock}, {"priority", Case::priority},
+#ifdef REGAIN_T16_PROBE
+        {"deadline-before", Case::cancel_before}, {"deadline-at", Case::cancel_at}, {"late-proposal", Case::late},
+        {"policy-crash", Case::crash}, {"race-hang", Case::race_hang}, {"stale-timer", Case::stale_timer},
+        {"failed-delivery", Case::failed_delivery}, {"fresh-reuse", Case::fresh_reuse}
+#endif
     };
     const auto* mode = std::find_if(std::begin(modes), std::end(modes), [=](const auto& entry) {
         return argc > 1 && !std::strcmp(entry.name, argv[1]);
@@ -336,6 +617,15 @@ int main(int argc, char** argv) {
     }
     signal(SIGPIPE, SIG_IGN);
     Trial trial{mode->scenario, argc == 3, 0};
+#ifdef REGAIN_T16_PROBE
+    if (is_race(trial.scenario)) {
+        race_case = trial.scenario;
+        void* page = mmap(nullptr, sizeof(RaceState), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANON, -1, 0);
+        if (page == MAP_FAILED) { std::perror("race shared memory"); return 1; }
+        race_state = new (page) RaceState{};
+        generation = race_case == Case::fresh_reuse ? 2 : 1;
+    }
+#endif
     if (trial.scenario == Case::priority) {
         sched_param param{};
         int scheduler = -1;
@@ -356,6 +646,9 @@ int main(int argc, char** argv) {
         if (children[role] < 0) { std::perror("fork"); break; }
         if (!children[role]) {
             if (role == 0) _exit(supervisor(pipes, trial));
+#ifdef REGAIN_T16_PROBE
+            if (race_state) _exit(role == 1 ? race_ingress(pipes, trial) : race_policy(pipes, trial));
+#endif
             if (role == 1) _exit(ingress(pipes, trial));
             _exit(policy(pipes, trial));
         }
@@ -368,7 +661,10 @@ int main(int argc, char** argv) {
         ep.pid == children[0] && write_record(pipes[ingress_start].fds[1], ep) && write_record(pipes[policy_start].fds[1], ep);
     print_line("case=%s fixed_priority=%d supervisor_pid=%d ingress_pid=%d policy_pid=%d budget_ns=%" PRIu64 "\n",
                 argv[1], trial.fixed, static_cast<int>(ep.pid), static_cast<int>(ids.ingress), static_cast<int>(ids.policy), budget);
-    const bool passed = collect_children(children, started);
+    bool passed = collect_children(children, started);
+#ifdef REGAIN_T16_PROBE
+    if (race_state) passed = verify_race() && passed;
+#endif
     print_line("native_supervisor_probe=%s\n", passed ? "PASS" : "FAIL");
     return passed ? 0 : 1;
 }

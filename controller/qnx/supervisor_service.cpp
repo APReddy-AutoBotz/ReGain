@@ -3,6 +3,9 @@
 #error "Build the native supervisor only with the installed QNX target SDK."
 #endif
 #include "supervisor_service.h"
+#ifdef REGAIN_T16_PROBE
+#include "supervisor_race_hooks.h"
+#endif
 #include "../supervision/guard.h"
 
 #include <cerrno>
@@ -44,7 +47,7 @@ struct Server {
         // An exceptional exit destroys the channel, waking blocked senders.
         if (has_timer) timer_delete(timer);
         if (self_connection != -1) ConnectDetach(self_connection);
-        ChannelDestroy(chid);
+        if (chid != -1) ChannelDestroy(chid);
     }
 
     rg_decision event(uint32_t kind, uint64_t peer, uint64_t now, const Request* msg = nullptr) {
@@ -98,7 +101,14 @@ struct Server {
         if (!held.id || outcome.status == RG_IGNORED || outcome.status == RG_REGISTERED) return 0;
         rcvid_t id = held.id;
         held = {}; // Consume this receive ID before the sole terminal delivery attempt.
-        return send_reply(id, outcome);
+#ifdef REGAIN_T16_PROBE
+        race::before_terminal(chid, outcome.seq, outcome.status, outcome.reason);
+#endif
+        const int result = send_reply(id, outcome);
+#ifdef REGAIN_T16_PROBE
+        race::after_terminal(outcome.seq, result);
+#endif
+        return result;
     }
 
     int ack(rcvid_t id, uint32_t seq, uint32_t status) {
@@ -175,6 +185,9 @@ struct Server {
             itimerspec alarm{};
             alarm.it_value.tv_sec = static_cast<time_t>(deadline / one_second);
             alarm.it_value.tv_nsec = static_cast<long>(deadline % one_second);
+#ifdef REGAIN_T16_PROBE
+            race::before_arm(m.seq, deadline, info.tid);
+#endif
             return timer_settime(timer, TIMER_ABSTIME, &alarm, nullptr) == -1 ? errno : 0;
         }
         if (!held.id || m.seq != guard.seq) { MsgError(id, ESTALE); return 0; }
@@ -257,6 +270,9 @@ int serve_supervisor(int chid, const Session& cfg) {
         } else if (id == 0) {
             _pulse p{};
             std::memcpy(&p, buffer, sizeof(p));
+#ifdef REGAIN_T16_PROBE
+            if (p.code == wake_pulse) race::timer_received(s.held.id ? s.guard.seq : 0, now);
+#endif
             // Every pulse above checked the actual outstanding receive ID and
             // absolute deadline; a stale timer/unblock carries no authority.
             if (p.code == _PULSE_CODE_DISCONNECT) {

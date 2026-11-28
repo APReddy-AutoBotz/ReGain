@@ -5,6 +5,7 @@
 #include "../core/policy.h"
 #include "../supervision/guard.h"
 
+#include <algorithm>
 #include <array>
 #include <cerrno>
 #include <cmath>
@@ -16,6 +17,8 @@
 #include <ctime>
 #include <functional>
 #include <inttypes.h>
+#include <pthread.h>
+#include <sched.h>
 #include <string_view>
 #include <sys/neutrino.h>
 #include <sys/wait.h>
@@ -31,8 +34,28 @@ constexpr double period_s = 0.01;
 constexpr unsigned session_seconds = 45; // Disposable lockstep process lifetime.
 constexpr const char* arms[] = {"A", "B", "C", "C-ablation", "phase", "passive"};
 
-struct Config { const char* session; int arm; double weight, envelope; bool once; };
+struct Config { const char* session; int arm; double weight, envelope; bool once; int supervisor_priority; };
 struct Work { uint32_t seq; WalkerSensors sensors; };
+
+// No role requests a priority above the launcher's assigned level or 10.
+bool configure_role(const char* role, int level, bool report = true) {
+    sched_param requested{};
+    requested.sched_priority = level;
+    const int set_error = pthread_setschedparam(pthread_self(), SCHED_FIFO, &requested);
+    sched_param actual{};
+    int scheduler = -1;
+    const int get_error = pthread_getschedparam(pthread_self(), &scheduler, &actual);
+    const bool ok = !set_error && !get_error && scheduler == SCHED_FIFO &&
+                    actual.sched_priority == level && actual.sched_curpriority == level;
+    if (report || !ok) {
+        char row[192];
+        const int n = std::snprintf(row, sizeof(row),
+            "role=%s fifo=%d scheduler=%d requested=%d assigned=%d effective=%d set_error=%d get_error=%d\n",
+            role, SCHED_FIFO, scheduler, level, actual.sched_priority, actual.sched_curpriority, set_error, get_error);
+        if (n > 0 && static_cast<size_t>(n) < sizeof(row)) (void)write(STDERR_FILENO, row, static_cast<size_t>(n));
+    }
+    return ok;
+}
 
 bool valid_session(std::string_view s) {
     return !s.empty() && s.size() <= 64 &&
@@ -105,6 +128,7 @@ int bind_peer(pid_t server, int chid) {
 }
 
 int policy(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
+    if (!configure_role("policy", cfg.supervisor_priority - 2)) return 1;
     const int coid = bind_peer(parent, chid);
     if (coid == -1 || !write_all(ready, "P", 1)) return 1;
     close(ready);
@@ -124,7 +148,8 @@ int policy(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
     }
 }
 
-void dispatch(int coid, int jobs, const Work& work) {
+void dispatch(int coid, int jobs, const Work& work, int priority) {
+    if (!configure_role("dispatch", priority, work.seq == 1)) return;
     // Registration blocks its sending thread. This thread must receive a
     // positive supervisor acknowledgement before releasing work to the policy.
     for (int attempt = 0; attempt < 200; ++attempt) {
@@ -163,6 +188,7 @@ bool emit_decision(const Config& cfg, const GuestObservation& sample, const Repl
 }
 
 int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
+    if (!configure_role("ingress", cfg.supervisor_priority - 1)) return 1;
     char mark = 0;
     const int coid = bind_peer(parent, chid);
     if (coid == -1 || read_exact(ready, &mark, 1) != Read::ok || mark != 'P') return 1;
@@ -194,9 +220,13 @@ int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
         m.com_z_m = sample.com_z_m;
         const Work work{seq, sample.sensors};
         Reply decision{};
-        std::thread other(dispatch, coid, jobs, std::cref(work));
+        std::thread other(dispatch, coid, jobs, std::cref(work), cfg.supervisor_priority - 1);
         const int err = send_request(coid, m, decision);
         other.join();
+        if (!err && seq == 1) {
+            std::fprintf(stderr, "service_decision seq=1 channel=fixed assigned=%d effective=%d\n",
+                         decision.assigned_priority, decision.effective_priority);
+        }
         if (err || !emit_decision(cfg, sample, decision) || decision.status != RG_APPROVED) return 1;
         if (cfg.once) {
             Reply done{};
@@ -217,12 +247,19 @@ bool child_ok(pid_t pid) {
 int main(int argc, char** argv) {
     if ((argc != 5 && argc != 6) || !valid_session(argv[1])) return 2;
     if (argc == 6 && std::strcmp(argv[5], "once") != 0) return 2;
-    Config cfg{argv[1], -1, 0, 0, argc == 6};
+    Config cfg{argv[1], -1, 0, 0, argc == 6, 0};
     for (int i = Local; i <= Passive; ++i) if (std::strcmp(arms[i], argv[2]) == 0) cfg.arm = i;
     if (cfg.arm < 0 || !number(argv[3], cfg.weight) || !number(argv[4], cfg.envelope) || cfg.envelope > 2)
         return 2;
     const pid_t parent = getpid();
-    const int chid = create_supervisor_channel(false);
+    sched_param launch{};
+    if (sched_getparam(0, &launch) == -1) { perror("launch scheduling"); return 1; }
+    cfg.supervisor_priority = std::min(10, launch.sched_priority);
+    const int minimum = sched_get_priority_min(SCHED_FIFO);
+    if (minimum == -1 || cfg.supervisor_priority - 2 < minimum ||
+        !configure_role("supervisor", cfg.supervisor_priority)) return 1;
+    // Preserve the watchdog's priority while serving lower-priority callers.
+    const int chid = create_supervisor_channel(true);
     int jobs[2], ready[2];
     if (chid == -1 || pipe(jobs) == -1 || pipe(ready) == -1) { perror("native loop setup"); return 1; }
     signal(SIGPIPE, SIG_IGN);
