@@ -1,12 +1,12 @@
 requirement,priority,milestone,test_ids,status,evidence_path
-R-01,P0,G0-A;G2,T01;T16;T03,NOT RUN,
-R-02,P0,G0-B;G1;G2,T02;T03,NOT RUN,
-R-03,P0,G0-B;G1;G2,T02;T04,NOT RUN,
+R-01,P0,G0-A;G2,T01;T16;T03,BLOCKED,evidence/g0-a/result.md
+R-02,P0,G0-B;G1;G2,T02;T03,G0-B PASS HOST-ONLY / native T03 NOT RUN,evidence/g0-b/20261128-stand-01/result.json
+R-03,P0,G0-B;G1;G2,T02;T04,T02 PASS HOST-ONLY / T04 NOT RUN,evidence/g0-b/20261128-stand-01/command-pair.json
 R-04,P0,G2,T04,NOT RUN,
 R-05,P0,G2,T05,NOT RUN,
 R-06,P0,G2,T03;T05,NOT RUN,
 R-07,P0,G3,T06,NOT RUN,
-R-08,P0,G2,T07;T08;T16,NOT RUN,
+R-08,P0,G2,T07;T08;T16,portable observation checks PASS / G2 NOT RUN,evidence/g0-a/observation-tests.txt
 R-09,P0,G3,T09;T16,NOT RUN,
 R-10,P0,G3,T06;T10;T17,NOT RUN,
 R-11,P0,G4,T11,NOT RUN,

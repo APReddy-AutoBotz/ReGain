@@ -1,6 +1,6 @@
 # Host <-> QNX protocol and telemetry
 
-The G0 observation subset of v1 is frozen in [the golden observation](../protocol/fixtures/observation-v1.json). It is synthetic replay input. Other message types below remain design requirements.
+The G0 observation subset of v1 is frozen. The machine-readable schema describes its fields. The host codec also checks framing, numeric representation and pending request identity. The golden observation supplies synthetic replay input. Other message types below remain design requirements. [Schema](../protocol/observation-v1.schema.json) · [Host codec](../protocol/observation.py) · [Golden observation](../protocol/fixtures/observation-v1.json)
 
 The body is one UTF-8 JSON object following a four-byte unsigned big-endian byte count (1–16384). Field names and nesting in the fixture are exact. No additional fields or duplicate keys. Session IDs use 1–64 ASCII letters, digits, underscores or hyphens. Sequence starts at 1 after reset and advances by one, up to 2147483647. The host timestamp is a canonical decimal uint64 string. Simulation time is nonnegative. All numeric measurements are finite. For this feasibility subset an invalid or incomplete observation stops processing. A valid observation may have null resultant/vector if unavailable. Optional support and CoP channels are deferred from the wire subset and can be recorded locally.
 

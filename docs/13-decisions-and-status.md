@@ -1,6 +1,6 @@
 # Decisions and execution status
 
-Active baseline v0.2, 2026-11-28 IST. Owner requested consolidation of two independent LLM reviews and ChatGPT's adjudication. See docs/15-review-disposition.md. Documentation only: all technical gates NOT RUN. Local sync, QNX license and target not verified.
+Active baseline v0.2, 2026-11-28 IST. The baseline incorporates two independent reviews and the owner's adjudicated decisions. [Review disposition](15-review-disposition.md)
 
 | Decision | Status | Rationale / revisit trigger |
 |---|---|---|
@@ -27,8 +27,8 @@ Active baseline v0.2, 2026-11-28 IST. Owner requested consolidation of two indep
 ## Gate status
 | Gate | Status | Evidence / blocker |
 |---|---|---|
-| G0-A | NOT RUN | License, host, VM/native IPC unverified |
-| G0-B | NOT RUN | Model/license/contact/causal response unverified |
+| G0-A | BLOCKED | Windows and WSL2 inventories completed. No discoverable QNX compiler, SDK or guest. Native T01, priority/trace probes and QNX-to-physics integration NOT RUN. [Inventory and exit codes](../evidence/g0-a/result.md) |
+| G0-B | PASS (HOST-ONLY) | Pinned Walker assets, solver force sign and balance, repeatable supported stance and paired one-step response. [Raw result](../evidence/g0-b/20261128-stand-01/result.json) |
 | G1 | NOT RUN | Supported transfer and control authority unverified |
 | G2 | NOT RUN | Native supervisor, policies, integrated feedback not implemented |
 | G3 | NOT RUN | No comparative/fault/timing evidence |
@@ -37,4 +37,12 @@ Active baseline v0.2, 2026-11-28 IST. Owner requested consolidation of two indep
 | G6 | NOT RUN | Submission not made |
 
 Open questions: host compatibility/SDK/permissions; model and support; actual virtual ankle authority; primary metric and tolerances; observed timing; no clinical expert/patent/trademark review complete. Owner handles license and final approval; Codex leads authorized engineering.
+
+## November 28 engineering checkpoint
+
+On `codex/g0-feasibility`, the initial clean checkout at `839b891` fast-forwarded to approved baseline `f8cc82e2675de215f509c223e939e8f61b2d6bf5` with `git pull --ff-only origin main` (exit 0). Commit `9ac5411` freezes the v1 observation fields, units, 16 KiB bound and golden fixture. Seven portable test methods exercise malformed frames, numeric ranges, identity/sequence matching and exact preservation of the host clock token. Integrated T07 remains open. [Protocol](05-interface-contract.md) · [Test output](../evidence/g0-a/observation-tests.txt)
+
+The owner approved MuJoCo 3.3.7 and its dependencies in the repository-local Windows Python 3.12.9 environment. Commit `41a0623` records the upstream Walker files and the G0-B thresholds before solver trials. Unit checks verify control ownership, force frame/sign under shear, wire encoding of measured observations, and asset digests. The paired physics probe began in identical MuJoCo integration states. [Model and reproducibility details](model-provenance.md)
+
+Native setup is on the critical path for December 5. The owner handles QNX registration, license deployment and SDP installation. Check feasibility November 29 and escalate by November 30 if a supported target remains unavailable. [Routes and native test queue](qnx8-api-ref.md)
 Update with date/time IST, author, branch/SHA, exact commands/exit codes, test and requirement IDs, evidence path, status, limitations, alternatives, owner action and next gate. Keep failed results.

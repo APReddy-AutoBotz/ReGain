@@ -4,7 +4,20 @@
 
 ReGain Research Studio is a proposed QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
 
-**SIMULATION ONLY | v0.2 planning baseline | 2026-11-28.** No QNX installation, implementation, physics results, clinical validation or device readiness is asserted. No physical device or human-connected control. Synthetic profiles and limits only; no claims of reduced falls or first-in-world novelty.
+**SIMULATION ONLY · Engineering checkpoint, 2026-11-28.** The host MuJoCo probe passed the standing-force and ankle-response checks. Native QNX work is blocked on licensed target setup. [Gate status and evidence](docs/13-decisions-and-status.md)
+
+## Reproduce the host feasibility check on Windows
+
+From the repository root, using CPython 3.12 x64 and an approved project-local dependency installation:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r sim/requirements-win-py312.txt
+.\.venv\Scripts\python.exe -m unittest -v protocol.test_observation sim.test_walker
+.\.venv\Scripts\python.exe -m sim.g0_probe runs/my-first-stance
+```
+
+Use a fresh output directory for each run. The probe writes both feet's measured forces, applied support and the observations before and after the paired ankle inputs. It runs headless and uses a fixed virtual posture driver. For native target prerequisites see the [QNX worksheet](docs/qnx8-api-ref.md).
 
 ## Start here
 Open the local repo in Codex. Read [AGENTS.md](AGENTS.md), [START-HERE.md](START-HERE.md), [kickoff prompt](docs/12-codex-kickoff.md), [parallel plan](docs/08-delivery-plan.md) and [review decisions](docs/15-review-disposition.md). v0.2 supersedes v0.1.
