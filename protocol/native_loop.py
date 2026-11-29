@@ -99,7 +99,7 @@ def _read_body(stream):
 class NativeSession:
     """One pending request on one private session. Every error latches STOP."""
 
-    def __init__(self, command, session, arm, *, startup_timeout_s=15, timeout_ns=1_000_000_000):
+    def __init__(self, command, session, arm, *, startup_timeout_s=15, timeout_ns=1_000_000_000, stderr=None):
         if not _label(session) or arm not in ARMS or not 0 < startup_timeout_s <= 60:
             raise ValueError("invalid native session configuration")
         self._authority = object()
@@ -108,7 +108,7 @@ class NativeSession:
         self._replies = queue.Queue(maxsize=1)
         self._closed = False
         start = time.monotonic()
-        self._proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
+        self._proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr, bufsize=0)
         self._worker = threading.Thread(target=self._io, daemon=True, name="regain-native-stdio")
         self._worker.start()
         try:

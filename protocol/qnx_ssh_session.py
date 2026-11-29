@@ -23,7 +23,7 @@ def guest_command(runtime, program_args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runtime", type=Path)
-    parser.add_argument("program", choices=("regain-replay", "regain-loop"))
+    parser.add_argument("program", choices=("regain-replay", "regain-loop", "g3-paced", "g3-matched"))
     parser.add_argument("arguments", nargs="*")
     args = parser.parse_args()
     candidate = args.runtime.expanduser()
@@ -39,7 +39,11 @@ def main():
             raise ValueError("the guest runtime and SSH session must be private to this account")
     if not stat.S_ISSOCK(master.lstat().st_mode):
         raise ValueError("the authenticated SSH control socket is unavailable")
-    remote = shlex.join(["/tmp/regain-20261128/" + args.program, *args.arguments])
+    executable = args.program
+    if args.program in ("g3-paced", "g3-matched"):
+        from experiments.g3_transport import artifact
+        executable = artifact(args.program == "g3-paced")
+    remote = shlex.join(["/tmp/regain-20261128/" + executable, *args.arguments])
     # A missing master must not trigger a second connection or credential prompt.
     os.execvp("ssh", ["ssh", "-F", "/dev/null", "-T", "-S", str(master),
                      "-o", "ControlMaster=no", "-o", "BatchMode=yes",

@@ -1,0 +1,34 @@
+"""Select a digest-pinned production or instrumented QNX session for the G3 studies."""
+import json
+import math
+from pathlib import Path
+import re
+
+from protocol.native_loop import ARMS
+from protocol.qnx_ssh_session import guest_command
+
+
+FREEZE = Path(__file__).with_name("g3-runtime-v1.json")
+
+
+def artifact(paced):
+    builds = json.loads(FREEZE.read_bytes())["guest_elf_sha256"]
+    name = "regain-loop-paced" if paced else "regain-loop"
+    digest = builds[name]
+    if not re.fullmatch("[0-9a-f]{64}", digest):
+        raise ValueError("Invalid frozen guest digest")
+    return f"{name}-{digest[:16]}"
+
+
+def native_command(session, arm, weight, envelope, *, load=False, paced=False):
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", session) or arm not in ARMS:
+        raise ValueError("Invalid G3 session or policy")
+    if not math.isfinite(weight) or weight <= 0 or not 0 < envelope <= 2:
+        raise ValueError("Invalid model weight or envelope")
+    if load and not paced:
+        raise ValueError("Only the paced fixture has a bounded load worker")
+    args = ["g3-paced" if paced else "g3-matched", session, arm,
+            format(weight, ".17g"), format(envelope, ".17g")]
+    if paced:
+        args.append("load" if load else "idle")
+    return guest_command("qsti-20261128-a", args)
