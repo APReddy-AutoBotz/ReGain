@@ -230,6 +230,7 @@ class LiveRuns:
                     "scenario": SCENARIO["id"], "seed": None, "deterministic_driver": True, "steps_per_interval": GROUP,
                     "physics_timestep_s": float(plant.model.opt.timestep), "requested_intervals": INTERVALS,
                     "display_interval_s": DISPLAY_PERIOD_S, "host_gate_timeout_ns": MATRIX["host_watchdog_ns"],
+                    "host_interval_clock": "perf_counter_ns", "host_token_clock": "monotonic_ns",
                     "guest_watchdog_ns": 250000000, "right_normal_envelope_fraction": envelope,
                 }
 
@@ -272,14 +273,14 @@ class LiveRuns:
                 observed = plant.observation(session, seq, time.monotonic_ns())
                 sent = {**observed, "torso_pitch_rad": 0.75} if inject else observed
                 first_step, applied, approved_ns = step, None, None
-                host_start = time.monotonic_ns()
+                host_start = time.perf_counter_ns()
 
                 def advance(value):
                     nonlocal step, applied, approved_ns
                     with self._lock:
                         if self._state["status"] != "running":
                             raise GateStopped("Host stop requested")
-                        approved_ns = time.monotonic_ns()
+                        approved_ns = time.perf_counter_ns()
                         if inject:
                             raise GateStopped("Unexpected approval of the injected pitch, host withheld physics")
                         applied = value
@@ -298,7 +299,7 @@ class LiveRuns:
                 except (GateStopped, OSError, ValueError, subprocess.SubprocessError) as exc:
                     failure = str(exc) or type(exc).__name__
                     reply = None
-                end_ns = time.monotonic_ns()
+                end_ns = time.perf_counter_ns()
                 packet = peer.packet()
                 # Only HostStepGate's identity-checked terminal reply can confirm native STOP.
                 native_stop = (failure == "INVALID_OBS" and isinstance(packet, dict) and
@@ -307,7 +308,7 @@ class LiveRuns:
                                packet.get("seq") == seq and packet.get("host_sent_monotonic_ns") == sent["host_sent_monotonic_ns"])
                 decision = reply.status if reply else ("STOP" if native_stop else "HOST_STOP")
                 guest_phase = packet.get("phase") if isinstance(packet, dict) else None
-                after = plant.observation(session, seq, end_ns)
+                after = plant.observation(session, seq, time.monotonic_ns())
                 sample = _sample(plant, after, origin, applied, decision, guest_phase)
                 service_ms = None
                 if reply:
