@@ -1,0 +1,44 @@
+{
+  "live": {
+    "id": "studio-43bc007e34784cf3b5a676a6ee960388",
+    "status": "completed",
+    "approvals": 260,
+    "steps": 1040,
+    "ended_utc": "2026-11-29T03:14:14.015530+00:00",
+    "simulated_seconds": 2.600000000000406,
+    "guest_channel_exit": 0,
+    "max_absolute_error_vs_G3": {
+      "left": 0.0,
+      "right": 0.0,
+      "command": 0.0,
+      "t": 4.0589753780295723e-13
+    }
+  },
+  "fault": {
+    "id": "studio-ab64569e6ed24259885505baadf829d9",
+    "decision": {
+      "type": "DECISION",
+      "version": 1,
+      "generation": 1,
+      "session_id": "studio-ab64569e6ed24259885505baadf829d9",
+      "seq": 3,
+      "host_sent_monotonic_ns": "1276049531000000",
+      "status": "STOP",
+      "ankle_ctrl": null,
+      "phase": "UNREPORTED",
+      "reason": "INVALID_OBS",
+      "received_ns": "30065466653843",
+      "decided_ns": "30065466653843"
+    },
+    "steps_at_fault": 8,
+    "final_steps": 8
+  },
+  "comparison": {
+    "arms": 6,
+    "samples_per_arm": 1041,
+    "all_rules_met": 40,
+    "total_pairs": 80,
+    "idle_on_time": 724,
+    "loaded_on_time": 525
+  }
+}

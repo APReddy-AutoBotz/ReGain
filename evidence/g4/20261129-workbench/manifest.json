@@ -1,0 +1,13 @@
+{
+  "tested_revision": "6e400e0e1428ecc64b0ced1bf51191bb1ae387b4",
+  "sha256": {
+    "evidence/g4/20261129-workbench/fault-run.zip": "f688d5918e2d1fe4d24d58b9e00fa196fa2dbc2db4abc77404d33d8fe938dbe5",
+    "evidence/g4/20261129-workbench/first-attempt.zip": "a1ece89cdbc8eb66b57fe28f0f2ff26ef8897a0c374c6e1608d6086222dc731f",
+    "evidence/g4/20261129-workbench/full-run.zip": "f0e36ff1f6033a5f3f1074c930e77a3ad06f22976a70f90dfb1a7e5bb535e55e",
+    "evidence/g4/20261129-workbench/comparison-export.json.gz": "b713f704409a0d2e99b4c2d96da457f81c9df776956a9cdf1385dcd23a2eddf1",
+    "output/playwright/g4-comparison.png": "2fec9a8e89aa15735c4d56253d64d888740676ed304465a8dda43024eb93f6fe",
+    "output/playwright/g4-fault.png": "060d683d0be8b01f0ad58a8b37f2f4fcfaa2d59db36d9d5c75e3377d57fa50dd",
+    "output/playwright/g4-live.png": "acdd45dda997b04575c4aa0aefb5b98dc0ac09062375dc6de3c42efec371fa82",
+    "output/playwright/g4-mobile.png": "57ab272beaedd3c7181d4ee42c6f9779747c044a6e71e1752d0c41274afec877"
+  }
+}

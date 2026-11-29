@@ -1,0 +1,19 @@
+{
+  "fault": {
+    "state": "Fault",
+    "reason": "Native supervisor STOP \u00b7 INVALID_OBS. Host physics is latched.",
+    "steps": "8 solver steps"
+  },
+  "full": {
+    "state": "Completed",
+    "runId": "studio-43bc007e34784cf3b5a676a6ee960388",
+    "progress": "1040 solver steps",
+    "during": "MODEL VIEWPORT\n\nPlanar Walker\nLIVE \u00b7 QNX TARGET\nZ \u2191 \u00a0 X \u2192\nSagittal plane\nSIM TIME\n0.72 s\nLeft \u00b7 virtual ankle\nRight \u00b7 biological driver\nstudio-43bc007e34784cf3b5a676a6ee960388\n\nMEASURED TELEMETRY\n\nFoot normal force\nNewtons \u00b7 N\nLeft foot\nRight foot\nRight envelope\nLeft foot\n46.1 N\nRight foot\n231.5 N\nContact phase\ndouble support\n\nNATIVE OUTPUT\n\nApproved ankle command\nNormalized control\n\nEXPERIMENT SETUP\n\nRun controls\n\u2637\nController\nC \u00b7 Bilateral coordination\nA \u00b7 Local active\nB \u00b7 Bounded mirroring\nC-ablation\nPhase reference\nPassive reference\nSynthetic right-foot envelope\nRestricted \u00b7 0.8 \u00d7 model weight\nNominal \u00b7 1.0 \u00d7 model weight\nInitial horizontal velocity offset\n-0.025 m/s\n-0.0125 m/s\n0 m/s\n+0.0125 m/s\n+0.025 m/s\n\u25b7 Run experiment\nStop run\nRunning\n288 solver steps\n\nVERIFIED INTERVAL\n\nSupervisor\n\u2301\nNative decision\nAPPROVED\nApproved command\n-0.2811\nHorizontal support\n3.44 N\nTorso pitch\n-0.0039 rad\nGuest service\n0.216 ms\nHost round trip\n5.222 ms\nModel and session details\nFault and evidence\n\nSend one synthetic invalid observation to the native supervisor.\n\nInject invalid observation\nGuest OS and controller digest verified.Check target"
+  },
+  "recorded": {
+    "recordedSummary": "\u00b7 1041 samples per arm\n\nA \u00b7 Local active\n257.68 N\nPeak right resultant\nB \u00b7 Mirroring\n265.36 N\nPeak right resultant\nC \u00b7 Bilateral\n235.40 N\nPeak right resultant\n\nSELECTED CONDITION\n\nController outcomes\nAll six arms\nMeasured outcomes for each matched controller\nController\tPeak resultant\nN\tNormal excess\nN\u00b7s\tRMS support\nN\tSteps\nA \u00b7 Local active\t257.68\t10.463\t9.092\t1040\nB \u00b7 Mirroring\t265.36\t16.797\t16.364\t1040\nC \u00b7 Bilateral\t235.40\t1.914\t9.147\t1040\nC-ablation\t257.67\t10.462\t9.093\t1040\nPhase reference\t270.24\t18.540\t11.516\t1040\nPassive\t270.24\t18.540\t11.675\t1040\nCompletion, support and command bounds\n\nFROZEN COMBINED CRITERION\n\n40 / 80 pairs\n\nC met every criterion in 40 of 80 matched comparisons. It passed against B and phase in both profiles. Peak horizontal support increased against A and C-ablation, and nominal peak force reductions also fell below the frozen threshold.\n\nC versus A\nCriteria missed\nC versus B\nCriteria met\nC versus C-ablation\nCriteria missed\nC versus phase\nCriteria met\n\nSEPARATE TIMING EXPERIMENT\n\n100 Hz pacing\n\nSome scheduled releases missed 10 ms.\n\nIdle guest\nOn time\n724 / 780\nHost cycle p99\n11.626 ms\nHard watchdog timeouts\n0\nLoaded guest\nOn time\n525 / 780\nHost cycle p99\n13.170 ms\nHard watchdog timeouts\n0\n\nOn-time counts include every scheduled release. Cycle p99 uses the host clock.\n\nEvidence files\n\n120 completed trajectories \u00b7 31,200 scored approvals \u00b7 revision 3052f67b32\n\nDownload selection JSON \u2193\nFull physics CSV.gz\nStudy manifest\nNumerical audit\nPaced timing JSON",
+    "alternative": "/export/comparison.json?profile=nominal&offset=0.025&repeat=1",
+    "narrowWidth": 390,
+    "overflow": false
+  }
+}

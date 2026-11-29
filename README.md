@@ -2,13 +2,23 @@
 
 **Two legs. One rhythm. Renewed confidence.**
 
-ReGain Research Studio is a proposed QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
+ReGain Research Studio is a QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
 
 **SIMULATION ONLY · November 29, 2026.** A native QNX 8.0.0 controller and independent supervisor changed the next state of a MuJoCo virtual ankle. In identical starting states, the local active and passive commands produced a 0.0043902 rad/s difference in ankle velocity after 10 ms of simulated time. Native feasibility passed. The original failed pitch-supported experiment and successful free-pitch experiment remain available. [Native checkpoint](evidence/g0-a/20261129-native/checkpoint.md) · [T15 reports](docs/experiment-protocol.md)
 
 G2 passed all six native integration tests. The final scheduling matrix passed 48/48 trials, including 24 with measured CPU load. Eight fault races passed twice. The G3 results below extend this evidence. [G2 results](evidence/g2/20261129-close/report.md)
 
 G3 completed 120 matched native transfers. Under the restricted envelope, C reduced peak opposite-foot resultant force relative to A and required more horizontal support. C failed the frozen combined criterion against A and C-ablation in both profiles. The separate 100 Hz trials completed 724/780 scheduled releases on time without added load and 525/780 with added load. [G3 evidence and review](evidence/g3/20261129-native/report.md)
+
+## Launch the workbench
+
+From the prepared Windows installation, run one command.
+
+```powershell
+F:\ReGain\regain.cmd
+```
+
+The browser opens the local live experiment and recorded G3 comparison. Choose a controller and envelope before starting. Use **Reset run** to begin another session after completion or a latched stop. Shut down with `F:\ReGain\regain.cmd --stop`. [Operator guide and prerequisites](docs/g4-workbench.md) · [G4 measured evidence](evidence/g4/20261129-workbench/report.md)
 
 ## Reproduce the host feasibility check on Windows
 
