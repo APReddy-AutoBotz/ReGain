@@ -1,0 +1,34 @@
+{
+  "protocol_revision": "3c3fc064ca308fadbb346ee3ffe369e91b7cd826",
+  "production_revision": "4b9a17a149b62ea833e9e3c20a1fdd9ceb6d654e",
+  "route": "operator-authenticated loopback SSH control connection",
+  "guest_elf_sha256": {
+    "regain-loop": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365",
+    "regain-loop-paced": "893e097d9eebc868b5b5e50e953d9461503a2a7bcca080f6c8769cb2123eb887"
+  },
+  "python": "3.12.9",
+  "windows_build": "10.0.26300",
+  "architecture": "AMD64",
+  "mujoco": "3.3.7",
+  "numpy": "2.5.5",
+  "source_hash_encoding": "UTF-8 file bytes with CRLF normalized to LF",
+  "input_sha256": {
+    "experiments/g3-protocol.md": "5feafe7e7c26caf0fe909a4943415c3fe85cf907d469c390c349c612f6c71baf",
+    "experiments/paced-v1.json": "a58699cb2cfc679cf39cd2ceac1041186ccefe1ca53e8456aef0f670dfc3c2ba",
+    "experiments/paced-protocol.md": "d85fb9d10d96515c433eec22938ccbeaa1c67fd0783386d455fe715869774ca2",
+    "experiments/matched-host-v1.json": "b9b3e637e92a52a1b6399607e3251e2a7198fd55a0003736afb3d870034f084d",
+    "experiments/matched-host-protocol.md": "b8ac793a31e3a04131da2503125e40ec1dfb1d6791e629430eed70a132c6b39e",
+    "experiments/authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "experiments/free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "controller/core/policy.cpp": "7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b",
+    "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
+    "controller/qnx/native_loop.cpp": "6ecf413de7be3226d781aa2fffefe7fd4088a1de516f0416608f038e0417d3ed",
+    "controller/qnx/supervisor_service.cpp": "cfabc672f77e545b990c78a8db8b1b3647395a0a5ce6ba326278e19a4e342aeb",
+    "controller/qnx/observation_reader.cpp": "d11952d97d60c3d2b06bb4b119458963da9207417c28fe98f2fde392ef6573e4",
+    "sim/requirements-win-py312.txt": "6b9247f8f997029f77e4925e431508ecd4e37a1e64c0e1e5eab0653339025ee2",
+    "sim/third_party/dm_control/common/materials.xml": "83ee4f7d3f0c9b3003ad121c2c35169a32a922c437321278f27db60d577ccfac",
+    "sim/third_party/dm_control/common/skybox.xml": "71db77c7c88dd4e1b54eb394deecfba673bbf539d110de68aa229dee00abf107",
+    "sim/third_party/dm_control/common/visual.xml": "1e338ca511de35b902c4ca944d857c23fe4e7a5aea46a475cdc317dd454245b0",
+    "sim/third_party/dm_control/walker.xml": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c"
+  }
+}
