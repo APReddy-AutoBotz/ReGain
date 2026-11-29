@@ -19,7 +19,8 @@ import subprocess
 PUBLISH = """
 set -eu
 umask 077
-test "$(uname -s)" = QNX && test "$(uname -r)" = 8.0.0
+test "$(uname -s)" = QNX
+test "$(uname -r)" = 8.0.0
 dir=/tmp/regain-20261128
 test ! -L "$dir"
 test -d "$dir" || mkdir "$dir" || test -d "$dir"

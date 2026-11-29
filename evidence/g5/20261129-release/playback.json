@@ -1,0 +1,11 @@
+{
+  "width": 1280,
+  "height": 900,
+  "duration": 20.583,
+  "seek_seconds": [
+    0.25,
+    8,
+    19.583
+  ],
+  "distinct_visible_frames": true
+}

@@ -4,15 +4,18 @@ Official sources: https://qnx.devpost.com/ and https://qnx.devpost.com/rules (ch
 
 Target Robotics & Medical and Best Use of QNX-specific Technologies; Grand Prize ambition. Official section 8 allows one overall + one bonus + one noncash Community Choice; maximum cash $13,500. Codelab alternate bonus if P0 finished. Section 6 viability screen and possible automated AI analysis; no predicted winning odds.
 
-## Required submission checklist (owner completes)
+## Submission checklist
+
+Checked engineering items refer to the G5 candidate. The owner chooses the submission revision and confirms its public links at filing. [G5 release review](../evidence/g5/20261129-release/report.md)
+
 - [ ] Register on Devpost; read/accept live rules and license terms; confirm personal eligibility.
 - [ ] Choose Robotics & Medical only.
-- [ ] Public GitHub repository with detectable open-source LICENSE, original source, all necessary permitted assets, documented dependencies and source provenance.
-- [ ] Actual QNX 8.0 build/run instructions: exact version, actual x86_64 virtual target (QEMU preferred), host, compiler, native binaries/process execution and verification commands. Do not redistribute proprietary QNX materials.
-- [ ] Identify exact files/functions for native IPC, event-driven supervisor, timer/pulse, scheduling/timeout, actual evidence in README; trace if supported, optional diagnostic resource manager; tested one-command start after prerequisites; no host-only substitute.
-- [ ] Description of working features, actual results, limitations and motivation. No claims of clinical benefit or patent novelty.
+- [x] Public GitHub repository with detectable open-source LICENSE, original source, all necessary permitted assets, documented dependencies and source provenance.
+- [x] Actual QNX 8.0 build/run instructions: exact version, actual x86_64 virtual target (QEMU preferred), host, compiler, native binaries/process execution and verification commands. Do not redistribute proprietary QNX materials.
+- [x] Identify exact files/functions for native IPC, event-driven supervisor, timer/pulse, scheduling/timeout, actual evidence in README; trace if supported, optional diagnostic resource manager; tested one-command start after prerequisites; no host-only substitute.
+- [x] Description of working features, actual results, limitations and motivation. No claims of clinical benefit or patent novelty.
 - [ ] Public YouTube demo under 3 minutes, actual target/simulation footage, no unlicensed music, marks or third-party assets. Founder story optional; no personal health details unless owner chooses independently.
-- [ ] Reproduce from clean clone, verify links without login and check repository visibility/license before submission.
+- [x] Reproduce from clean clone, verify links without login and check repository visibility/license before submission.
 - [ ] Optional codelab URL in designated field if authored within submission window and complete.
 - [ ] Submit ahead of deadline, verify confirmation and archive final SHA, URL and receipt. No fake votes or vote automation.
 
@@ -34,8 +37,11 @@ QNX-specific bonus: native message passing is integral to approval path; demonst
 1:55–2:25 — QNX native execution, trace if supported, separate timing domains and exact source links.
 2:25–2:45 — Evidence export, tested launch and reproducibility, limitations and future vision. Under three minutes. No predetermined winning curve or clinical claims.
 
-## Draft description (replace placeholders with measured facts)
-ReGain Research Studio is a virtual development and verification workbench exploring real-time coordination between a virtual powered prosthesis and a biological limb that may have reduced loading capacity. A native QNX 8.0 controller and independent command supervisor exchange observations and approved commands with a physics-based simulation. The testbed compares local sensing, mirroring and constraint-aware bilateral control under matched conditions. [Insert measured results with run IDs, sample counts, hardware/clock details and limitations after verification.] The project is an open-source research prototype, not a medical device or demonstration of clinical fall reduction.
+## Measured project description for owner review
+
+ReGain Research Studio runs a supported planar weight transfer in MuJoCo. A QNX 8.0 controller proposes a command for the virtual left ankle, and an independent QNX supervisor decides whether the host may advance physics. A browser operator can inspect both feet's measured forces, trigger an invalid observation, and download the commands and decisions.
+
+Across 120 matched transfers, the bilateral controller lowered peak right-foot resultant force relative to local active control under the restricted envelope. It also needed more external horizontal support, so those comparisons missed the frozen combined criterion. The separate 100 Hz experiment recorded deadline misses at idle and under CPU load. The measurements apply to this virtual maneuver and environment. [G3 results](../evidence/g3/20261129-native/report.md) · [G5 release review](../evidence/g5/20261129-release/report.md)
 
 ## Optional tutorial
 Explain how to cross-compile a tiny QNX service, exchange native messages, set a bounded blocking timeout, connect a host simulation and reproduce a stopped fault. Use actual tested commands and output; publish only if verified.

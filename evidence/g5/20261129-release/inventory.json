@@ -1,0 +1,96 @@
+{
+  "revision": "bc74f5df0721acc37793c53a18b4251cbbc28d66",
+  "tracked_files": 487,
+  "tracked_bytes": 64151806,
+  "file_extensions": {
+    "(no extension)": 5,
+    ".md": 64,
+    ".py": 65,
+    ".cpp": 13,
+    ".h": 5,
+    ".c": 3,
+    ".csv": 3,
+    ".txt": 178,
+    ".json": 113,
+    ".gz": 17,
+    ".hex": 1,
+    ".zip": 3,
+    ".png": 4,
+    ".cmd": 1,
+    ".sh": 4,
+    ".ps1": 1,
+    ".xml": 4,
+    ".js": 1,
+    ".html": 1,
+    ".css": 1
+  },
+  "objects_including_expanded_members": 509,
+  "archive_contents": {
+    "evidence/g1/20261128-ankle-v1/raw.csv.gz": {
+      "expanded_bytes": 11001395
+    },
+    "evidence/g1/20261128-free-pitch/raw.csv.gz": {
+      "expanded_bytes": 10347729
+    },
+    "evidence/g2/20261129-native-ssh-feedback-01/cycles.jsonl.gz": {
+      "expanded_bytes": 538534
+    },
+    "evidence/g2/20261129-native-ssh-feedback-02/cycles.jsonl.gz": {
+      "expanded_bytes": 535893
+    },
+    "evidence/g2/runner/20261128-matched-v1/conditioning.jsonl.gz": {
+      "expanded_bytes": 457390
+    },
+    "evidence/g2/runner/20261128-matched-v1/physics.csv.gz": {
+      "expanded_bytes": 36243222
+    },
+    "evidence/g2/runner/20261128-matched-v1/requests.jsonl.gz": {
+      "expanded_bytes": 34612069
+    },
+    "evidence/g3/20261129-native/matched/physics.csv.gz": {
+      "expanded_bytes": 67130443
+    },
+    "evidence/g3/20261129-native/matched/requests.jsonl.gz": {
+      "expanded_bytes": 49967796
+    },
+    "evidence/g3/20261129-native/matched/states.jsonl.gz": {
+      "expanded_bytes": 11630
+    },
+    "evidence/g3/20261129-native/paced/trial-01/slots.jsonl.gz": {
+      "expanded_bytes": 718787
+    },
+    "evidence/g3/20261129-native/paced/trial-02/slots.jsonl.gz": {
+      "expanded_bytes": 594547
+    },
+    "evidence/g3/20261129-native/paced/trial-03/slots.jsonl.gz": {
+      "expanded_bytes": 662933
+    },
+    "evidence/g3/20261129-native/paced/trial-04/slots.jsonl.gz": {
+      "expanded_bytes": 705288
+    },
+    "evidence/g3/20261129-native/paced/trial-05/slots.jsonl.gz": {
+      "expanded_bytes": 713492
+    },
+    "evidence/g3/20261129-native/paced/trial-06/slots.jsonl.gz": {
+      "expanded_bytes": 608239
+    },
+    "evidence/g4/20261129-workbench/comparison-export.json.gz": {
+      "expanded_bytes": 537186
+    },
+    "evidence/g4/20261129-workbench/fault-run.zip": [
+      "run.json",
+      "telemetry.csv"
+    ],
+    "evidence/g4/20261129-workbench/first-attempt.zip": [
+      "run.json"
+    ],
+    "evidence/g4/20261129-workbench/full-run.zip": [
+      "run.json",
+      "telemetry.csv"
+    ]
+  },
+  "link_targets_checked": 363,
+  "unresolved_relative_links": [],
+  "restricted_path_magic_or_token_findings": [],
+  "scope": "Candidate Git tree including expanded ZIP and gzip evidence. Content signatures and path inventory supplemented by manual provenance and claims review."
+}

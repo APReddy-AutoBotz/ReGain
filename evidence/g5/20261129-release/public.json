@@ -1,0 +1,45 @@
+{
+  "anonymous_repository": "public",
+  "license": "MIT",
+  "default_branch": "main",
+  "candidate_sha": "bc74f5df0721acc37793c53a18b4251cbbc28d66",
+  "upstream_model": {
+    "LICENSE": {
+      "source": "https://raw.githubusercontent.com/google-deepmind/dm_control/3831fa523c160fe653d83a829d0a0c59715f5725/LICENSE",
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "git_blob_matches": true,
+      "checkout_matches": true
+    },
+    "walker.xml": {
+      "source": "https://raw.githubusercontent.com/google-deepmind/dm_control/3831fa523c160fe653d83a829d0a0c59715f5725/dm_control/suite/walker.xml",
+      "sha256": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+      "git_blob_matches": true,
+      "checkout_matches": true
+    },
+    "common/materials.xml": {
+      "source": "https://raw.githubusercontent.com/google-deepmind/dm_control/3831fa523c160fe653d83a829d0a0c59715f5725/dm_control/suite/common/materials.xml",
+      "sha256": "83ee4f7d3f0c9b3003ad121c2c35169a32a922c437321278f27db60d577ccfac",
+      "git_blob_matches": true,
+      "checkout_matches": true
+    },
+    "common/visual.xml": {
+      "source": "https://raw.githubusercontent.com/google-deepmind/dm_control/3831fa523c160fe653d83a829d0a0c59715f5725/dm_control/suite/common/visual.xml",
+      "sha256": "1e338ca511de35b902c4ca944d857c23fe4e7a5aea46a475cdc317dd454245b0",
+      "git_blob_matches": true,
+      "checkout_matches": true
+    },
+    "common/skybox.xml": {
+      "source": "https://raw.githubusercontent.com/google-deepmind/dm_control/3831fa523c160fe653d83a829d0a0c59715f5725/dm_control/suite/common/skybox.xml",
+      "sha256": "71db77c7c88dd4e1b54eb394deecfba673bbf539d110de68aa229dee00abf107",
+      "git_blob_matches": true,
+      "checkout_matches": true
+    }
+  },
+  "public_candidate_files": [
+    "README.md",
+    "LICENSE",
+    "regain.cmd",
+    "evidence/g3/20261129-native/report.md",
+    "evidence/g4/20261129-workbench/report.md"
+  ]
+}

@@ -10,7 +10,8 @@ Use an empty destination. The SHA below identifies the reviewed workbench. The G
 git clone --branch codex/g5-release-review https://github.com/APReddy-AutoBotz/ReGain.git F:\ReGain-G5-clean
 cd F:\ReGain-G5-clean
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -I -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple -r sim/requirements-win-py312.txt
+New-Item -ItemType Directory -Force runs/g5 | Out-Null
+.\.venv\Scripts\python.exe -I -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple --report runs/g5/deps.json -r sim/requirements-win-py312.txt
 .\.venv\Scripts\python.exe -B -m pip check
 ```
 
@@ -52,5 +53,7 @@ The host regression suite also exercises two native Windows test DLLs. Build the
 .\.venv\Scripts\python.exe -B -m unittest discover -v
 .\.venv\Scripts\python.exe -B -m studio.audit_exports evidence/g5/20261129-release
 ```
+
+For the online public-source and rights checks, run `.\.venv\Scripts\python.exe -I evidence/g5/20261129-release/review-candidate.py` from the clean checkout after installing with the report option above. It writes the current revision’s inventory to the ignored `runs/g5` directory. The reviewed commit must already be accessible on GitHub for the anonymous comparison.
 
 Use `.\regain.cmd --port 8775 --stop` to stop the G5 instance, or omit the port when using the default. The QNX guest is independently managed. Full timing quantiles and the mechanical comparison can be checked on the host from the recorded native inputs. [Recomputed audits](../evidence/g5/20261129-release/g3-readback.json)

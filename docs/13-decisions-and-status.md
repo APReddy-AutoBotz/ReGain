@@ -81,3 +81,7 @@ The G3 protocol froze the mechanical comparison and paced deadline rules before 
 ### November 29 G4 workbench
 
 T11 and T20 passed on the prepared installation. The live workbench completed a fresh native C transfer with 260 approved commands and 1,040 solver steps. A synthetic invalid observation caused the independent supervisor to return STOP and left physics at its last authorized step. The recorded comparison reproduced the G3 measurements and timing shortfalls. The next gate is G5 clean reproduction and release review. [G4 results](../evidence/g4/20261129-workbench/report.md)
+
+### November 29 G5 clean-clone release review
+
+T12 passed on a fresh Windows checkout using the existing licensed SDK and guest. The production and paced QNX rebuilds matched their frozen digests. A native C transfer completed 1,040 simulation steps and a separate invalid observation stopped physics at step 24. The original G3 audit outputs reproduced byte for byte, including the failed comparisons and missed 10 ms deadlines. The clean launcher lifecycle and all 67 host regression tests passed. G6 owner review, public video and submission remain open. [G5 review and footage](../evidence/g5/20261129-release/report.md)
