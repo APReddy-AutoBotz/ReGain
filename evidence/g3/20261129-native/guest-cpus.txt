@@ -1,0 +1,6 @@
+pidin info (processor rows)
+Processor1: 721582 Intel 686 F6M186S2 3184MHz FPU
+Processor2: 721582 Intel 686 F6M186S2 3184MHz FPU
+Processor3: 721582 Intel 686 F6M186S2 3184MHz FPU
+Processor4: 721582 Intel 686 F6M186S2 3184MHz FPU
+exit=0

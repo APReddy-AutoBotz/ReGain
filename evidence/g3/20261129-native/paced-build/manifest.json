@@ -1,0 +1,32 @@
+{
+  "utc": "2026-11-29T02:11:58.092076+00:00",
+  "branch": "codex/g3-native-evaluation",
+  "base": "7dc4f8c4ba0bc71d50f94b43e0becb5661e3e07b",
+  "build": "source installed qnxsdp-env.sh and run sh scripts/build-qnx-paced.sh",
+  "build_exit": 0,
+  "sha256": {
+    "controller/qnx/paced_instrumentation.cpp": "cbf86f0921f0d18bb457bc4da3c38cf3e934402f051d88bc6e8cdaf361e99b28",
+    "scripts/build-qnx-paced.sh": "ca9a66e074b8d42e90d1725d14551a3eceeb1369fcde6e12935f92bc3e891d76",
+    "controller/qnx/native_loop.cpp": "eb3403296d8348c09bd2a985d46fb338604ccf624cfc7ccf70dde53a14a190e8",
+    "controller/qnx/observation_reader.cpp": "d11952d97d60c3d2b06bb4b119458963da9207417c28fe98f2fde392ef6573e4",
+    "controller/qnx/supervisor_service.cpp": "cfabc672f77e545b990c78a8db8b1b3647395a0a5ce6ba326278e19a4e342aeb",
+    "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
+    "controller/core/policy.cpp": "7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b",
+    "controller/core/policy.h": "800ba455031b85af38537647021b2527803b477e177a85a8f8bef93cc809806d",
+    "controller/qnx/observation_reader.h": "ed81173b396b30b7f0af23c137ea05f0555b99bf5a34ee8634fd57b37e6e4925",
+    "controller/qnx/supervisor_service.h": "08f072b02730a3bc3b9f78e80e185e95654d31bcc017ec2ceef24aae79968229",
+    "controller/supervision/guard.h": "be1b67095e1f1da0306764bc08c52efddc670c0ed8826a2121d7a2bb1979dedf",
+    "build/qnx/regain-loop-paced": "893e097d9eebc868b5b5e50e953d9461503a2a7bcca080f6c8769cb2123eb887"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnx-guest-probe.py",
+    "--runtime",
+    "qsti-20261128-a",
+    "upload",
+    "build/qnx/regain-loop-paced"
+  ],
+  "executed_guest_trials": 0,
+  "upload_exit": 0
+}
