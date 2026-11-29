@@ -15,3 +15,5 @@ Recommended layout: evidence/g0-a/ (native boot/build/IPC/timeout/replay/trace),
 Use manifest fields for model support, force definition, protocol/config hashes, authority or final comparison, frozen threshold, applied command provenance, termination/degraded state and clock domains. Replay/host-only evidence is not integrated target proof.
 
 The [G2 gate report](g2/20261129-close/report.md) links the native scheduling matrix, fault races, pending-request STOP and restart tests, estimator, policy, wire and host-gate audits, including unsuccessful attempts.
+
+The [G3 native evaluation](g3/20261129-native/report.md) links the frozen 100 Hz timing protocol, native matched comparison, controls and physics rows, missed releases and independent audits.
