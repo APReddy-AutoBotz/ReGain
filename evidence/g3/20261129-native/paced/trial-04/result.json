@@ -1,0 +1,184 @@
+{
+  "complete_stage_rows": 247,
+  "stage_value_count": 988,
+  "scheduled": 260,
+  "attempted": 247,
+  "approved": 247,
+  "counts": {
+    "APPROVED": 247,
+    "SKIPPED_BUSY": 13
+  },
+  "soft_misses": 9,
+  "soft_miss_fraction_attempted": 0.03643724696356275,
+  "approval_misses": 2,
+  "first_soft_miss_slot": 1,
+  "first_approval_miss_slot": 1,
+  "first_skipped_slot": 2,
+  "first_timeout_slot": null,
+  "first_stopped_slot": null,
+  "hard_timeouts": 0,
+  "stop_categories": {},
+  "skipped": 13,
+  "unattempted_after_stop": 0,
+  "slots_without_on_time_completion": 22,
+  "scheduled_miss_fraction": 0.08461538461538462,
+  "physics_steps": 988,
+  "metrics_ns": {
+    "release_lateness_ns": {
+      "n": 247,
+      "p50": 373900,
+      "p95": 602600,
+      "p99": 679100,
+      "max": 2924000
+    },
+    "host_validated_rtt_ns": {
+      "n": 247,
+      "p50": 4537400,
+      "p95": 5916500,
+      "p99": 7874500,
+      "max": 16091300
+    },
+    "host_cycle_from_release_ns": {
+      "n": 247,
+      "p50": 7358300,
+      "p95": 9720500,
+      "p99": 12560000,
+      "max": 18809800
+    },
+    "host_physics_ns": {
+      "n": 247,
+      "p50": 2028700,
+      "p95": 3253700,
+      "p99": 3648500,
+      "max": 3792500
+    },
+    "guest_service_ns": {
+      "n": 247,
+      "p50": 387549,
+      "p95": 655655,
+      "p99": 843233,
+      "max": 1211814
+    },
+    "inter_attempt_release_ns": {
+      "n": 246,
+      "p50": 10026600,
+      "p95": 17374800,
+      "p99": 20156600,
+      "max": 20354800
+    },
+    "release_spacing_error_ns": {
+      "n": 246,
+      "p50": 138900,
+      "p95": 383500,
+      "p99": 543100,
+      "max": 2625200
+    },
+    "guest_decode_ns": {
+      "n": 247,
+      "p50": 30726,
+      "p95": 97245,
+      "p99": 200103,
+      "max": 273017
+    },
+    "guest_register_guard_ns": {
+      "n": 247,
+      "p50": 211,
+      "p95": 357,
+      "p99": 488,
+      "max": 228366
+    },
+    "guest_policy_ns": {
+      "n": 247,
+      "p50": 1739,
+      "p95": 2337,
+      "p99": 8205,
+      "max": 104006
+    },
+    "guest_proposal_guard_ns": {
+      "n": 247,
+      "p50": 149,
+      "p95": 240,
+      "p99": 343,
+      "max": 179515
+    }
+  },
+  "trial": 4,
+  "loaded": false,
+  "session": "g3t09-4-23d40dcb685f4f4db97bb5befd8c90ab",
+  "state_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+  "startup_failure": null,
+  "native_channel_exit": 0,
+  "close_error": null,
+  "guest_meta": {
+    "loaded": 0,
+    "native_rc": 0,
+    "worker_ok": 1,
+    "rows": 247,
+    "overflow": 0,
+    "decode_mask": 1,
+    "policy_mask": 1,
+    "supervisor_mask": 1,
+    "dispatch_mask": 1,
+    "load_mask": 0,
+    "load_policy": -1,
+    "load_assigned": -1,
+    "load_effective": -1,
+    "load_cpu": 0,
+    "load_wall": 0,
+    "checksum": 0
+  },
+  "role_readbacks": {
+    "supervisor": {
+      "fifo": 1,
+      "scheduler": 1,
+      "requested": 10,
+      "assigned": 10,
+      "effective": 10,
+      "set_error": 0,
+      "get_error": 0
+    },
+    "policy": {
+      "fifo": 1,
+      "scheduler": 1,
+      "requested": 8,
+      "assigned": 8,
+      "effective": 8,
+      "set_error": 0,
+      "get_error": 0
+    },
+    "ingress": {
+      "fifo": 1,
+      "scheduler": 1,
+      "requested": 9,
+      "assigned": 9,
+      "effective": 9,
+      "set_error": 0,
+      "get_error": 0
+    },
+    "dispatch": {
+      "fifo": 1,
+      "scheduler": 1,
+      "requested": 9,
+      "assigned": 9,
+      "effective": 9,
+      "set_error": 0,
+      "get_error": 0
+    }
+  },
+  "service_priority": [
+    {
+      "assigned": 10,
+      "effective": 10
+    }
+  ],
+  "telemetry_problems": [],
+  "unmatched_host_requests": [],
+  "missing_stage_values": {
+    "guest_decode_ns": 0,
+    "guest_register_guard_ns": 0,
+    "guest_policy_ns": 0,
+    "guest_proposal_guard_ns": 0
+  },
+  "load_fraction_one_cpu": 0.0,
+  "condition_qualified": true
+}

@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "scope": "offline timing reconciliation",
+  "counts": {
+    "idle": {
+      "scheduled": 780,
+      "attempted": 749,
+      "soft_misses": 25,
+      "on_time": 724,
+      "approval_misses": 6,
+      "physics_steps": 2996,
+      "skipped": 31
+    },
+    "loaded": {
+      "scheduled": 780,
+      "attempted": 645,
+      "soft_misses": 120,
+      "on_time": 525,
+      "approval_misses": 14,
+      "physics_steps": 2580,
+      "skipped": 135
+    }
+  }
+}
