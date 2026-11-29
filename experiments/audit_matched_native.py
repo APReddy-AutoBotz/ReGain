@@ -11,6 +11,7 @@ import json
 import math
 from pathlib import Path
 import re
+import subprocess
 
 import mujoco
 import numpy as np
@@ -248,8 +249,16 @@ def audit(directory):
     matrix = json.loads(matched_host.MATRIX.read_bytes())
     same(manifest["matrix"],matrix,"frozen design")
     same(manifest["native_elf_sha256"],PROD_SHA,"production guest ELF")
+    auditor_name = Path(__file__).resolve().relative_to(matched_host.REPO).as_posix()
+    executing_auditor = hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     for name,digest in manifest["input_sha256"].items():
-        actual = hashlib.sha256((matched_host.REPO/name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if name == auditor_name:
+            # An evidence reader can be repaired after measurement. Authenticate
+            # the exact original reader and record the new reader independently.
+            frozen = subprocess.check_output(["git", "show", manifest["git_sha"] + ":" + name], cwd=matched_host.REPO)
+            actual = hashlib.sha256(frozen.replace(b"\r\n", b"\n")).hexdigest()
+        else:
+            actual = hashlib.sha256((matched_host.REPO/name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         same(actual,digest,"input "+name)
     for name,digest in manifest["artifact_sha256"].items():
         same(matched_host.sha256(directory/name),digest,"artifact "+name)
@@ -267,7 +276,7 @@ def audit(directory):
         sid=item["conditioning_id"]
         require(sid not in cached and digest==item["sha256"]==sessions[sid]["snapshot_sha256"],"invalid setup snapshot")
         plant=TransferWalker(free_pitch=True)
-        mujoco.mj_setState(plant.model,plant.data,np.frombuffer(buf,dtype="<f8"),mujoco.mjtState.mjSTATE_INTEGRATION)
+        mujoco.mj_setState(plant.model,plant.data,np.frombuffer(buf,dtype="<f8").copy(),mujoco.mjtState.mjSTATE_INTEGRATION)
         mujoco.mj_forward(plant.model,plant.data)
         normalized=hashlib.sha256(integration_state(plant).astype("<f8").tobytes()).hexdigest()
         cached[sid]=(normalized,plant.observation("audit",1,1))
@@ -320,7 +329,9 @@ def audit(directory):
         for key in matched_host.DELTAS:
             vals = [t[key] for t in refs if t["completed"] and t[key] is not None]
             passive[profile]["metric_ranges"][key] = [min(vals),max(vals)] if vals else None
-    return {"audit":"PASS","study_status":results["status"], "passive_reference":passive,
+    return {"audit":"PASS", "executing_auditor_sha256":executing_auditor,
+            "measurement_auditor_sha256":manifest["input_sha256"][auditor_name],
+            "study_status":results["status"], "passive_reference":passive,
             "bit_identical_physics_repeat_pairs":sum(len(set(v))==1 for v in repeated_physics.values()),
             "bit_identical_command_repeat_pairs":sum(len(set(v))==1 for v in repeated_commands.values()),
             "total_repeat_pairs":len(repeated_physics),"completed_scored":complete,"completed_conditioning":setup_complete,
