@@ -1,0 +1,17 @@
+{
+  "baseline": "experiments/v2-runtime-v1.json",
+  "guest_elf_sha256": {
+    "regain-two-diag": "2dfb839d3ca14416e1dba0de0ed88e149da3e4e46d63bcb64acca3bb7f27fabc",
+    "regain-two-loop": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35"
+  },
+  "input_sha256": {
+    "controller/qnx/regain_pair_diag.cpp": "deb8dd1a02bb6f108310c82aad43f697b2be4d0dcb24b81c7c8d940cb9d0c390",
+    "controller/qnx/two_loop.cpp": "a0df1f09f7cff55952b3819f05c673cbf8ab823768ed49372b1c8fca6b5a4e35",
+    "controller/qnx/two_service.cpp": "53a544bf210372b2c30d98528d02dfd987b5d10a22ac01eddd8483979811ebca",
+    "controller/qnx/two_service.h": "324f304dabf17fa7f7b95c42b7ea4c6df416ab93706777d6ec10f0aa27204e90",
+    "experiments/two-host-v1.json": "a401a0a9c9587c891955783cfb8168d6b648feb82c8ec745d968b5ab1bc4d7cc",
+    "experiments/two_faults.py": "5317f57630650efea242d3f0549177d26f04775c9b7f8377e06996db87043e1f",
+    "protocol/two_guest.py": "602cc7f80cbc12702d621e113f023d1c950cfa62ee4a08df6d25a7e412aaa875",
+    "scripts/build-two-qnx.sh": "372fc522a05d9588930c55f0c86ec12e99db4eaa1c48930f8f1a13d5ca264dbf"
+  }
+}

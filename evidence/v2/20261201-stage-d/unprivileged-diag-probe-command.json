@@ -1,0 +1,27 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "ssh",
+    "-F",
+    "/dev/null",
+    "-T",
+    "-S",
+    "/home/mailtoapreddy/.local/state/regain/qsti-20261128-a/session-ssh.sock",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ProxyCommand=/bin/false",
+    "-o",
+    "ClearAllForwardings=yes",
+    "-p",
+    "45222",
+    "qnxuser@127.0.0.1",
+    "/tmp/regain-20261128/regain-two-diag-2dfb839d3ca14416 --probe"
+  ],
+  "exit": 1,
+  "started_utc": "2026-12-01T15:06:57.269890+00:00",
+  "ended_utc": "2026-12-01T15:06:57.483476+00:00"
+}

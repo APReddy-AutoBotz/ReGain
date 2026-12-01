@@ -1,0 +1,18 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--cd",
+    "/mnt/d/ReGain/v2-worktree",
+    "--exec",
+    "python3",
+    "-B",
+    "scripts/deploy-frozen-controllers.py",
+    "--two",
+    "--diag"
+  ],
+  "exit": 0,
+  "started_utc": "2026-12-01T14:46:51.378323+00:00",
+  "ended_utc": "2026-12-01T14:46:52.344895+00:00"
+}

@@ -1,0 +1,5 @@
+QNX_HOST=/home/mailtoapreddy/qnx800/host/linux/x86_64
+QNX_TARGET=/home/mailtoapreddy/qnx800/target/qnx
+MAKEFLAGS=-I/home/mailtoapreddy/qnx800/target/qnx/usr/include
+build/qnx/regain-two-loop: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=b0709bbd790030f164e521b77c66a1e8, with debug_info, not stripped
+build/qnx/regain-two-diag: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=499ce80cd5584e618e2f449b57bb6e85, with debug_info, not stripped

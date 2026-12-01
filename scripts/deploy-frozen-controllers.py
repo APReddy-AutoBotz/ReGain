@@ -56,12 +56,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paced", action="store_true", help="Also provision the instrumented timing controller.")
     series = parser.add_mutually_exclusive_group()
+    series.add_argument("--two", action="store_true", help="Provision the separate two-commanded-ankle executable.")
     series.add_argument("--v2", action="store_true", help="Select the preview runtime.")
     series.add_argument("--p1-1", action="store_true", help="Select the P1.1 follow-up freeze.")
     series.add_argument("--p1", action="store_true", help="Select the separately frozen P1 executables.")
     parser.add_argument("--diag", action="store_true", help="Also provision the read-only P1 diagnostic manager.")
     args = parser.parse_args()
-    if args.diag and not (args.p1 or args.p1_1 or args.v2):
+    if args.diag and not (args.p1 or args.p1_1 or args.v2 or args.two):
         parser.error("--diag requires --p1")
     runtime = Path.home() / ".local/state/regain/qsti-20261128-a"
     master = runtime / "session-ssh.sock"
@@ -74,10 +75,16 @@ def main():
         freeze = "p1-1-runtime-v1.json"
     if args.v2:
         freeze = "v2-runtime-v1.json"
+    if args.two:
+        if args.paced:
+            parser.error("The two-ankle preview supports lockstep execution")
+        freeze = "two-native-v1.json"
     pins = json.loads((Path("experiments") / freeze).read_bytes())["guest_elf_sha256"]
     programs = ["regain-loop", "regain-loop-paced"] if args.paced else ["regain-loop"]
+    if args.two:
+        programs = ["regain-two-loop"]
     if args.diag:
-        programs.append("regain-diag")
+        programs.append("regain-two-diag" if args.two else "regain-diag")
     for program in programs:
         payload = (Path("build/qnx") / program).read_bytes()
         digest = hashlib.sha256(payload).hexdigest()
