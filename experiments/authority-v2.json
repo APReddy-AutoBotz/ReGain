@@ -1,0 +1,22 @@
+{
+  "id": "two-prosthesis-authority-v2",
+  "base": "authority-v1.json",
+  "plant": "free-pitch-v1.json",
+  "roles": "two-prosthesis",
+  "movements": [
+    "right-to-left",
+    "left-to-right"
+  ],
+  "commanded_ankles": [
+    "left",
+    "right"
+  ],
+  "reference": "A",
+  "conditioning": "both ankles passive",
+  "control_substeps": 4,
+  "amplitudes": [
+    "low",
+    "nominal",
+    "high"
+  ]
+}
