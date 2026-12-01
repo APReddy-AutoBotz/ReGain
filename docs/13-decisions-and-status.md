@@ -77,3 +77,7 @@ The licensed QNX guest passed the frozen scheduling and fault suites. Production
 ### November 29 G3 native results
 
 The G3 protocol froze the mechanical comparison and paced deadline rules before evaluation. The signed-in QNX guest returned all 35,200 matched-study approvals. Both the independent metric audit and offline reintegration passed. The measured 100 Hz schedule missed deadlines with and without added CPU load. The frozen hypothesis failed against local active control and the bilateral ablation in both envelopes. [Protocol](../experiments/g3-protocol.md) · [Native evidence and reproducible commands](../evidence/g3/20261129-native/report.md)
+
+### November 29 G4 workbench
+
+T11 and T20 passed on the prepared installation. The live workbench completed a fresh native C transfer with 260 approved commands and 1,040 solver steps. A synthetic invalid observation caused the independent supervisor to return STOP and left physics at its last authorized step. The recorded comparison reproduced the G3 measurements and timing shortfalls. The next gate is G5 clean reproduction and release review. [G4 results](../evidence/g4/20261129-workbench/report.md)
