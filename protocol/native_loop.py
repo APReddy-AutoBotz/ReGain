@@ -5,6 +5,8 @@ import math
 import queue
 import re
 import subprocess
+import secrets
+import socket
 import threading
 import time
 
@@ -99,7 +101,8 @@ def _read_body(stream):
 class NativeSession:
     """One pending request on one private session. Every error latches STOP."""
 
-    def __init__(self, command, session, arm, *, startup_timeout_s=15, timeout_ns=1_000_000_000, stderr=None):
+    def __init__(self, command, session, arm, *, startup_timeout_s=15, timeout_ns=1_000_000_000,
+                 stderr=None, transport="stdio"):
         if not _label(session) or arm not in ARMS or not 0 < startup_timeout_s <= 60:
             raise ValueError("invalid native session configuration")
         self._authority = object()
@@ -107,6 +110,10 @@ class NativeSession:
         self._requests = queue.Queue(maxsize=1)
         self._replies = queue.Queue(maxsize=1)
         self._closed = False
+        if transport not in ("stdio", "tcp"):
+            raise ValueError("invalid native transport")
+        self._tcp = transport == "tcp"
+        self._socket = None
         start = time.monotonic()
         self._proc = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr, bufsize=0)
         self._worker = threading.Thread(target=self._io, daemon=True, name="regain-native-stdio")
@@ -125,22 +132,36 @@ class NativeSession:
     def _io(self):
         # Pipe I/O on Windows can block even when the guest is unresponsive.
         # Only this worker touches the pipes; the simulation times its own wait.
+        reader, writer = self._proc.stdout, self._proc.stdin
         try:
-            self._replies.put_nowait(_read_body(self._proc.stdout))
+            if self._tcp:
+                token = secrets.token_bytes(32)
+                if writer.write(token) != len(token) or _read_exact(reader, 7) != b"LISTEN\n":
+                    raise GateStopped("guest TCP listener unavailable")
+                self._socket = socket.create_connection(("127.0.0.1", 45223), timeout=5)
+                self._socket.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                self._socket.sendall(len(token).to_bytes(4, "big") + token)
+                reader = self._socket.makefile("rb", buffering=0)
+                writer = self._socket.makefile("wb", buffering=0)
+            self._replies.put_nowait(_read_body(reader))
             while True:
                 frame = self._requests.get()
                 if frame is None:
                     return
                 view = memoryview(frame)
                 while view:
-                    written = self._proc.stdin.write(view)
+                    written = writer.write(view)
                     if not written:
                         raise EOFError("guest input disconnected")
                     view = view[written:]
-                self._replies.put_nowait(_read_body(self._proc.stdout))
+                self._replies.put_nowait(_read_body(reader))
         except (EOFError, OSError, ValueError, GateStopped) as error:
             self._replies.put_nowait(GateStopped(str(error)))
         finally:
+            if self._socket is not None:
+                reader.close()
+                writer.close()
+                self._socket.close()
             self._proc.stdin.close()
             self._proc.stdout.close()
 
@@ -170,6 +191,11 @@ class NativeSession:
     def _abort(self, reason):
         self.host.stop(reason)
         if not self._closed:
+            if self._socket is not None:
+                try:
+                    self._socket.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass
             self._proc.kill()
             self.close()
 

@@ -21,7 +21,7 @@ def artifact(paced, *, p1=False):
     return f"{name}-{digest[:16]}"
 
 
-def native_command(session, arm, weight, envelope, *, load=False, paced=False, p1=False):
+def native_command(session, arm, weight, envelope, *, load=False, paced=False, p1=False, transport="stdio"):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", session) or arm not in ARMS:
         raise ValueError("Invalid G3 session or policy")
     if not math.isfinite(weight) or weight <= 0 or not 0 < envelope <= 2:
@@ -33,4 +33,8 @@ def native_command(session, arm, weight, envelope, *, load=False, paced=False, p
             format(weight, ".17g"), format(envelope, ".17g")]
     if paced:
         args.append("load" if load else "idle")
+    if transport == "tcp" and p1:
+        args.append("tcp")
+    elif transport != "stdio":
+        raise ValueError("TCP requires a P1 executable")
     return guest_command("qsti-20261128-a", args)

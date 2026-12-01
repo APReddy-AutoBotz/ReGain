@@ -24,5 +24,5 @@ compile_cpp -c controller/qnx/supervisor_service.cpp -o "$build/supervisor_servi
 compile_cpp controller/qnx/supervisor_probe.cpp "$build/supervisor_service.o" "$build/guard.o" \
     -o "$build/supervisor_probe"
 compile_cpp controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp \
-    "$build/supervisor_service.o" "$build/guard.o" "$build/policy.o" -o "$build/regain-loop"
+    controller/qnx/tcp_ingress.cpp "$build/supervisor_service.o" "$build/guard.o" "$build/policy.o" -lsocket -o "$build/regain-loop"
 file "$build/hello" "$build/ipc_smoke" "$build/regain-replay" "$build/supervisor_probe" "$build/regain-loop"

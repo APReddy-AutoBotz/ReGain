@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = (
     "controller/qnx/native_loop.cpp", "controller/qnx/supervisor_service.cpp",
-    "controller/qnx/supervisor_service.h", "controller/qnx/paced_instrumentation.cpp",
+    "controller/qnx/supervisor_service.h", "controller/qnx/paced_instrumentation.cpp", "controller/qnx/tcp_ingress.cpp",
     "controller/supervision/guard.cpp", "controller/supervision/guard.h",
     "experiments/g3_transport.py", "experiments/matched_native.py", "experiments/release_equivalence.py",
     "protocol/qnx_ssh_session.py", "protocol/native_loop.py", "protocol/host_gate.py",

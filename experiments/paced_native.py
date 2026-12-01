@@ -238,9 +238,11 @@ def trial(index, output, settings):
         else:
             try:
                 command = native_command(session,settings["arm"],float(plant.weight_n),settings["envelope_fraction"],
-                                         load=loaded,paced=True)
+                                         load=loaded,paced=True,p1=settings.get("transport") == "tcp",
+                                         transport=settings.get("transport", "stdio"))
                 peer = NativeSession(command,session,settings["arm"],startup_timeout_s=settings["startup_timeout_s"],
-                                     timeout_ns=settings["hard_watchdog_ns"],stderr=err)
+                                     timeout_ns=settings["hard_watchdog_ns"],stderr=err,
+                                     transport=settings.get("transport", "stdio"))
             except (GateStopped,OSError,ValueError) as exc:
                 startup_reason = f"startup: {exc}"
         try:
@@ -300,9 +302,11 @@ def read_rows(directory):
 
 def collect(output, settings):
     output.mkdir(parents=True,exist_ok=False)
-    runtime = ROOT/"experiments/g3-runtime-v1.json"
+    tcp = settings.get("transport") == "tcp"
+    runtime = ROOT/"experiments"/("p1-runtime-v1.json" if tcp else "g3-runtime-v1.json")
     files = [
-        PROTOCOL, Path(__file__), ROOT/"experiments/paced-protocol.md", ROOT/"experiments/g3_transport.py",
+        PROTOCOL.with_name("paced-v2.json") if tcp else PROTOCOL, Path(__file__),
+        ROOT/"experiments"/("paced-v2-protocol.md" if tcp else "paced-protocol.md"), ROOT/"experiments/g3_transport.py",
         ROOT/"scripts/build-qnx-paced.sh", ROOT/"controller/qnx/paced_instrumentation.cpp", runtime,
         ROOT/"protocol/native_loop.py", ROOT/"protocol/host_gate.py", ROOT/"protocol/observation.py",
         ROOT/"protocol/qnx_ssh_session.py", ROOT/"experiments/authority.py", ROOT/"experiments/transfer.py",
@@ -328,6 +332,8 @@ def collect(output, settings):
     for i, load in enumerate(settings["chronological_load"],1):
         directory = output/f"trial-{i:02}"
         command = [sys.executable,"-m","experiments.paced_native",str(directory),"--trial",str(i)]
+        if tcp:
+            command.append("--tcp")
         try:
             p = subprocess.run(command,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                timeout=settings["outer_trial_timeout_s"])
@@ -423,8 +429,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new_output_directory",type=Path)
     parser.add_argument("--trial",type=int,choices=range(1,7),help=argparse.SUPPRESS)
+    parser.add_argument("--tcp",action="store_true",help="Run the predeclared P1 loopback TCP study")
     args=parser.parse_args()
-    settings=json.loads(PROTOCOL.read_bytes())
+    settings=json.loads((PROTOCOL.with_name("paced-v2.json") if args.tcp else PROTOCOL).read_bytes())
     directory=args.new_output_directory.resolve()
     if args.trial is not None:
         trial(args.trial,directory,settings)

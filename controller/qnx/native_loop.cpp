@@ -25,6 +25,7 @@
 #include <thread>
 #include <unistd.h>
 
+bool open_tcp_ingress();
 namespace {
 using namespace regain::qnx;
 constexpr uint64_t watchdog_ns = 250000000;
@@ -34,7 +35,7 @@ constexpr double period_s = 0.01;
 constexpr unsigned session_seconds = 45; // Disposable lockstep process lifetime.
 constexpr const char* arms[] = {"A", "B", "C", "C-ablation", "phase", "passive"};
 
-struct Config { const char* session; int arm; double weight, envelope; bool once; int supervisor_priority; };
+struct Config { const char* session; int arm; double weight, envelope; bool once; int supervisor_priority; bool tcp; };
 struct Work { uint32_t seq; WalkerSensors sensors; };
 
 // No role requests a priority above the launcher's assigned level or 10.
@@ -194,6 +195,7 @@ int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
     if (coid == -1 || read_exact(ready, &mark, 1) != Read::ok || mark != 'P') return 1;
     close(ready);
     char notice[192];
+    if (cfg.tcp && !open_tcp_ingress()) return 1;
     int n = std::snprintf(notice, sizeof(notice),
         "{\"type\":\"READY\",\"version\":1,\"session_id\":\"%s\",\"generation\":1,\"arm\":\"%s\"}",
         cfg.session, arms[cfg.arm]);
@@ -206,11 +208,13 @@ int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
             Reply done{};
             return send_request(coid, message(Operation::stop, seq), done) || done.status != RG_STOP;
         }
-        if (got != Read::ok) return 1;
+        if (got != Read::ok) { std::fputs("incomplete observation prefix\n", stderr); return 1; }
         const uint32_t bytes = (uint32_t(prefix[0]) << 24) | (uint32_t(prefix[1]) << 16) |
                                (uint32_t(prefix[2]) << 8) | prefix[3];
-        if (!bytes || bytes > body.size() || read_exact(STDIN_FILENO, body.data(), bytes) != Read::ok)
+        if (!bytes || bytes > body.size() || read_exact(STDIN_FILENO, body.data(), bytes) != Read::ok) {
+            std::fputs("invalid observation frame length or truncated body\n", stderr);
             return 1;
+        }
         GuestObservation sample{};
         if (!read_observation_body(body.data(), bytes, cfg.session, seq, sample)) return 1;
         auto m = message(Operation::register_observation, seq);
@@ -246,8 +250,10 @@ bool child_ok(pid_t pid) {
 
 int main(int argc, char** argv) {
     if ((argc != 5 && argc != 6) || !valid_session(argv[1])) return 2;
-    if (argc == 6 && std::strcmp(argv[5], "once") != 0) return 2;
-    Config cfg{argv[1], -1, 0, 0, argc == 6, 0};
+    const bool once = argc == 6 && std::strcmp(argv[5], "once") == 0;
+    const bool tcp = argc == 6 && std::strcmp(argv[5], "tcp") == 0;
+    if (argc == 6 && !once && !tcp) return 2;
+    Config cfg{argv[1], -1, 0, 0, once, 0, tcp};
     for (int i = Local; i <= Passive; ++i) if (std::strcmp(arms[i], argv[2]) == 0) cfg.arm = i;
     if (cfg.arm < 0 || !number(argv[3], cfg.weight) || !number(argv[4], cfg.envelope) || cfg.envelope > 2)
         return 2;
