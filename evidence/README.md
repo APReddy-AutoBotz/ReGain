@@ -1,6 +1,6 @@
 # Evidence and reproducibility
 
-No measurements or executed tests exist yet. This directory contains templates, not results. Keep raw working runs in ignored runs/; selectively publish reviewed synthetic evidence here. Do not commit patient data, licenses, target images, credentials or large binary captures.
+The [G0-A inventory](g0-a/result.md) records the native setup blocker. The [G0-B results](g0-b/) contain the host solver measurements. Files named `*.template.*` are blank evidence forms. Keep raw working runs in ignored runs/ and publish selected synthetic evidence here. Exclude patient data, licenses, target images, credentials and large binary captures.
 
 For each gate and trial, record exact commands, exit codes, stdout/stderr, environment, QNX target identity, commit SHA, source/model/profile hashes, seed, controller, scenario, physics mode, clock domains, declared constraints, sample counts, run outcome, metric definitions, failures and limitations. Use run-manifest.template.json and test-result.template.md. Add actual reviewed results by run ID; preserve unfavorable outcomes. No synthetic charts presented as actual measurements. Lockstep experiments and paced timing runs must be separately labelled.
 

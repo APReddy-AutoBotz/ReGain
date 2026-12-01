@@ -1,0 +1,29 @@
+{
+  "type": "OBSERVATION",
+  "version": 1,
+  "session_id": "synthetic-g0-replay",
+  "seq": 1,
+  "sim_time_s": 0.0,
+  "host_sent_monotonic_ns": "9007199254740993",
+  "valid": true,
+  "left": {
+    "normal_force_n": 20.0,
+    "resultant_force_n": 25.0,
+    "ground_force_vector_n": [15.0, 0.0, 20.0],
+    "contact": true,
+    "position_rad": 0.1,
+    "velocity_rad_s": -0.2
+  },
+  "right": {
+    "normal_force_n": 30.0,
+    "resultant_force_n": 30.0,
+    "ground_force_vector_n": [0.0, 0.0, 30.0],
+    "contact": true,
+    "position_rad": -0.05,
+    "velocity_rad_s": 0.0
+  },
+  "torso_pitch_rad": 0.02,
+  "pitch_rate_rad_s": 0.0,
+  "com_xz_m": [0.01, 1.0],
+  "com_velocity_xz_m_s": [0.0, 0.0]
+}

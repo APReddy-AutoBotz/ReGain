@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReGain G0 valid observation v1",
+  "description": "Use with the v1 wire rules in docs/05-interface-contract.md. The receiver checks framing, UTF-8, finite numbers, integer tokens, uint64 overflow, duplicate keys and pending request identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type", "version", "session_id", "seq", "sim_time_s", "host_sent_monotonic_ns",
+    "valid", "left", "right", "torso_pitch_rad", "pitch_rate_rad_s", "com_xz_m", "com_velocity_xz_m_s"
+  ],
+  "properties": {
+    "type": {"const": "OBSERVATION"},
+    "version": {"const": 1},
+    "session_id": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[A-Za-z0-9_-]+$"},
+    "seq": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "sim_time_s": {"type": "number", "minimum": 0},
+    "host_sent_monotonic_ns": {"type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$"},
+    "valid": {"const": true},
+    "left": {"$ref": "#/$defs/limb"},
+    "right": {"$ref": "#/$defs/limb"},
+    "torso_pitch_rad": {"type": "number"},
+    "pitch_rate_rad_s": {"type": "number"},
+    "com_xz_m": {"$ref": "#/$defs/xz"},
+    "com_velocity_xz_m_s": {"$ref": "#/$defs/xz"}
+  },
+  "$defs": {
+    "xz": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+    "limb": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["normal_force_n", "resultant_force_n", "ground_force_vector_n", "contact", "position_rad", "velocity_rad_s"],
+      "properties": {
+        "normal_force_n": {"type": "number", "minimum": 0},
+        "resultant_force_n": {"type": ["number", "null"], "minimum": 0},
+        "ground_force_vector_n": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "contact": {"type": "boolean"},
+        "position_rad": {"type": "number"},
+        "velocity_rad_s": {"type": "number"}
+      }
+    }
+  }
+}

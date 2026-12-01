@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "template_only": false,
+  "run_id": "g0-a-host-inventory-20261128",
+  "git_sha": "41a0623761a08aed65ee3c8d646ecbe68ad45a63",
+  "recorded_at_utc": "2026-11-28T12:39:22Z",
+  "test_ids": [],
+  "scenario_id": null,
+  "controller": null,
+  "profile": {
+    "id": null,
+    "sha256": null,
+    "synthetic": true
+  },
+  "seed": null,
+  "model": {
+    "id": null,
+    "sha256": null,
+    "license": null,
+    "support_constraints": null,
+    "physics_step_s": null
+  },
+  "environment": {
+    "host_os": "Windows x64 CoreSingleLanguage 26H2 build 26300.9974; Ubuntu 24.04.3 x86_64 on WSL2 kernel 6.6.87.2",
+    "cpu": "Intel Core i7-13620H, 16 logical processors visible to Windows",
+    "ram_bytes": 17179869184,
+    "python": "Windows 3.12.9 (py launcher)",
+    "mujoco": null,
+    "qnx_version": null,
+    "qemu_version": null,
+    "compiler": null,
+    "target_build_id": null
+  },
+  "execution": {
+    "mode": "HOST-ONLY",
+    "target_native": false,
+    "control_period_ns": null,
+    "guest_clock": null,
+    "host_clock": null,
+    "attempted_cycles": 0,
+    "accepted_cycles": 0,
+    "missed_deadlines": null,
+    "telemetry_drops": null,
+    "source_mode": "local prerequisite inventory",
+    "supervisor_mode": null,
+    "effective_priorities": null,
+    "trace_available": null,
+    "terminal_outcome": null
+  },
+  "outcome": {
+    "status": "BLOCKED",
+    "reason": "QNX SDK and guest undiscovered on checked hosts. Ubuntu QEMU missing and KVM open denied."
+  },
+  "artifacts": [
+    "windows-inventory.txt",
+    "ubuntu-inventory.txt",
+    "result.md"
+  ],
+  "limitations": [
+    "Native T01 and T14 not run. No guest or host latency samples.",
+    "Presence checks cover PATH and named installation locations. Private entitlement and arbitrarily placed copies are unknown.",
+    "Inventory scripts were working-tree additions at the recorded HEAD. Their byte-level SHA-256 values are recorded below."
+  ],
+  "experiment": {
+    "stage": "G0-A",
+    "protocol_sha256": null,
+    "force_definition": null,
+    "transition_window": null,
+    "authority_threshold": null,
+    "comparison_group": null,
+    "biological_driver_sha256": null,
+    "external_support_description": null,
+    "config_frozen_at": null,
+    "ablation_features": []
+  },
+  "inventory_sha256": {
+    "scripts/g0-windows-inventory.ps1": "4ea416194f6ae76ec7d8528c29d5af094ec755c424cdc9aefec228f58d0313f1",
+    "scripts/g0-wsl-inventory.sh": "3da0110071d3448458a32df4dc4c1ab7b04f3ca9997dd823f5542e5b052291d4"
+  }
+}

@@ -1,0 +1,16 @@
+Mode: HOST-ONLY
+Source commit: 9ac5411
+Command: python -m unittest -v protocol.test_observation
+test_golden_roundtrip (protocol.test_observation.ObservationTests.test_golden_roundtrip) ... ok
+test_incomplete_extra_malformed_or_ambiguous_body (protocol.test_observation.ObservationTests.test_incomplete_extra_malformed_or_ambiguous_body) ... ok
+test_invalid_fields_types_units_and_bounds (protocol.test_observation.ObservationTests.test_invalid_fields_types_units_and_bounds) ... ok
+test_length_prefix_before_body (protocol.test_observation.ObservationTests.test_length_prefix_before_body) ... ok
+test_nonfinite_rejected_on_wire (protocol.test_observation.ObservationTests.test_nonfinite_rejected_on_wire) ... ok
+test_stale_skipped_and_cross_session_rejected (protocol.test_observation.ObservationTests.test_stale_skipped_and_cross_session_rejected) ... ok
+test_unavailable_force_is_preserved (protocol.test_observation.ObservationTests.test_unavailable_force_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.012s
+
+OK
+Exit code: 0

@@ -1,0 +1,39 @@
+{
+  "mode": "HOST-ONLY",
+  "status": "PASS",
+  "criteria_sha256": "c88f44cac3757ea6489a039e2d01fbaad387de4078512b1dffb715ca137514ce",
+  "walker_xml_sha256": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+  "mujoco": "3.3.7",
+  "numpy": "2.5.5",
+  "physics_step_s": 0.0025,
+  "checks": {
+    "max_abs_torso_pitch_rad": true,
+    "max_vertical_force_error_fraction_weight": true,
+    "max_abs_joint_or_root_speed": true,
+    "max_abs_repeat_difference_si": true,
+    "max_airborne_ground_force_n": true,
+    "bilateral_load": true,
+    "only_feet_touch_floor": true,
+    "matched_initial_integration_state": true,
+    "independent_ankle_velocity_response": true,
+    "independent_ankle_position_response": true,
+    "no_solver_warnings": true,
+    "all_samples_finite": true
+  },
+  "metrics": {
+    "weight_n": 279.98055941166155,
+    "n_samples_final_window_per_repeat": 200,
+    "min_each_normal_n": 139.81066931498833,
+    "max_vertical_force_error_fraction_weight": 2.8060158213302915e-09,
+    "max_abs_joint_or_root_speed": 7.41794780407259e-06,
+    "max_abs_torso_pitch_rad": 7.264693161649172e-05,
+    "max_abs_repeat_difference_si": 0.0,
+    "max_abs_support_x_n": 0.09688517162595128,
+    "max_abs_support_z_n": 0.0,
+    "max_abs_support_y_nm": 0.01314073023977675,
+    "max_other_ground_contacts": 0,
+    "abs_next_ankle_velocity_difference_rad_s": 0.018277130042660274,
+    "abs_next_ankle_angle_difference_rad": 4.56928251066506e-05,
+    "max_airborne_ground_force_n": 0.0
+  }
+}

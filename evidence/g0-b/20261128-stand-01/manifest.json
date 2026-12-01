@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "template_only": false,
+  "run_id": "20261128-stand-01",
+  "git_sha": "0d0042765fee81254e9bcce6a2c8b1ff483d7010",
+  "recorded_at_utc": "2026-11-28T12:44:42.591655+00:00",
+  "test_ids": [
+    "T02",
+    "T03 (plant only)"
+  ],
+  "scenario_id": "G0-B-stance-causality",
+  "controller": "fixed posture driver and explicit probe input",
+  "profile": {
+    "id": null,
+    "sha256": null,
+    "synthetic": true
+  },
+  "seed": null,
+  "model": {
+    "id": "dm_control-walker-1.0.34",
+    "sha256": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "license": "Apache-2.0",
+    "support_constraints": "Planar root, horizontal and pitch spring-dampers",
+    "physics_step_s": 0.0025
+  },
+  "environment": {
+    "host_os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "ram_bytes": null,
+    "python": "3.12.9",
+    "mujoco": "3.3.7",
+    "qnx_version": null,
+    "qemu_version": null,
+    "compiler": null,
+    "target_build_id": null,
+    "numpy": "2.5.5"
+  },
+  "execution": {
+    "mode": "LOCKSTEP",
+    "target_native": false,
+    "control_period_ns": null,
+    "guest_clock": null,
+    "host_clock": "time.monotonic_ns (observation token only)",
+    "attempted_cycles": null,
+    "accepted_cycles": null,
+    "missed_deadlines": null,
+    "telemetry_drops": null,
+    "source_mode": "HOST-ONLY",
+    "supervisor_mode": "absent in isolated plant probe",
+    "effective_priorities": null,
+    "trace_available": null,
+    "terminal_outcome": "PASS"
+  },
+  "outcome": {
+    "status": "PASS",
+    "reason": "See individually evaluated checks in result.json"
+  },
+  "artifacts": [
+    "stance.csv",
+    "command-pair.json",
+    "result.json"
+  ],
+  "limitations": [
+    "Standing only",
+    "Model-specific, planar",
+    "Native approval and T15 untested"
+  ],
+  "experiment": {
+    "stage": "G0-B stance and one-step response",
+    "protocol_sha256": "c88f44cac3757ea6489a039e2d01fbaad387de4078512b1dffb715ca137514ce",
+    "force_definition": "World floor-on-foot vector sum in N, upward Z normal, Euclidean resultant",
+    "transition_window": null,
+    "authority_threshold": null,
+    "comparison_group": null,
+    "biological_driver_sha256": "7d06c30ac20d2ae869b19b8efa01ab8657fd8185018d0d525a38c159e75d7868",
+    "external_support_description": "Root horizontal force and pitch moment, zero vertical support",
+    "config_frozen_at": null,
+    "ablation_features": []
+  }
+}
