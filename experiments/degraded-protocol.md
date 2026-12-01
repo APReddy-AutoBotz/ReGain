@@ -1,0 +1,9 @@
+# T18 optional degraded virtual control
+
+Enable fallback only before launch. Use a 50 ms policy budget and the existing 250 ms hard registration watchdog. Without a configured policy budget all policy faults follow the original terminal behavior. Hard expiry, a reversed clock, stale or invalid input, loss of ingress, loss of supervisor, and loss of the guest always stop the simulation.
+
+Only loss of the bound policy peer, expiry of the policy budget, or a bounds/slew rejection from that peer can latch DEGRADED. A new policy cannot resume the session. For each fresh valid observation move the previous approved left-ankle command toward zero by at most 0.02, clamp at zero and hold. Every applied interval requires its own independently validated DEGRADED_APPROVED reply. A latched session cannot return to APPROVED. Keep the driver, envelope, mechanical aborts and support fixed.
+
+Restore repeat 1 of the G3 zero-offset conditioning snapshot. Use restricted C. Immediately before observation 41, kill the actual policy child with SIGKILL (a) or suspend it with SIGSTOP (b). Run each twice. Compare commands, completion and mechanical outcomes within the original absolute tolerance of 1e-8. Require fallback starting with cycle 41, a zero command by cycle 65, and zero unapproved substeps. In an additional kill run inject invalid torso pitch 0.75 rad at cycle 71 (c). In a separate run start a replacement policy after the kill (d) and verify the degraded latch. Repeat kill with fallback disabled (e) and verify that the first affected interval takes zero steps. Stop and report physical aborts under the original rules.
+
+Report completion, peak opposite-foot resultant, peak horizontal support and peak absolute pitch for each run. Use the frozen physical metric window for force. Identify missing or partial windows for STOP. Compare with the restricted passive G3 reference. Exclude all fault and traced sessions from pacing statistics.
