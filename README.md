@@ -12,7 +12,7 @@ G3 completed 120 matched native transfers. Under the restricted envelope, C redu
 
 ## Launch the workbench
 
-From the prepared Windows installation, run one command.
+For a fresh checkout, install the pinned environment and provision the guest using the [clean-clone guide](docs/g5-reproduction.md). From the prepared Windows installation, run one command.
 
 ```powershell
 F:\ReGain\regain.cmd
@@ -45,17 +45,17 @@ Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis 
 
 ## QNX evidence map
 
-| Capability | Planned code location | Verification |
+| Capability | Implementation | Verification |
 |---|---|---|
 | Native message passing and bounded timeouts | [IPC probe](controller/qnx/ipc-smoke.md) and [replay](controller/qnx/replay.md) | T01, T07, T16 · [native execution](evidence/g2/20261129-close/report.md) |
 | Event-driven independent supervisor and timer pulses | [Supervisor service](controller/qnx/supervisor_service.md) | T07, T08, T16 · [host STOP](evidence/g2/20261129-close/pending/report.md) and [native races](evidence/g2/20261129-close/races/report.md) |
 | Scheduling and effective priorities | [Native controller](controller/qnx/native_loop.cpp) | [T16 scheduling](evidence/g2/20261129-close/scheduling/report.md) · [T09 paced timing](evidence/g3/20261129-native/paced/report.md) |
-| Causal virtual physics loop, bilateral policy | sim/, controller/core/, controller/qnx/ | T02, T03, T05, T15, T17 |
-| Kernel trace (competitive target) | evidence/ | T14 |
-| Read-only native diagnostics (optional) | controller/qnx/ | T19 |
-| One-command launch after prerequisites | scripts/ | T20, T12 |
+| Causal virtual physics loop and bilateral policy | [Live step gate](studio/live.py), [control law](controller/core/policy.cpp) and [QNX ingress](controller/qnx/native_loop.cpp) | [Native live readback](evidence/g5/20261129-release/readback.json) and [matched G3 readback](evidence/g5/20261129-release/g3-readback.json) |
+| Kernel trace capability | Stock guest denied the capture privilege | [T14 probe](evidence/g0-a/20261129-native/target-probes.md) |
+| Optional read-only diagnostics | Deferred | T19 NOT RUN |
+| One-command launch after prerequisites | [Windows launcher](regain.cmd) and [local server](studio/server.py) | [G4 launch tests](evidence/g4/20261129-workbench/launcher-test.json) and [G5 release review](evidence/g5/20261129-release/report.md) |
 
-Replace planned locations with exact implemented file/function links and measured evidence before submission. Host-only/replay tests never stand in for native integrated execution.
+The QNX ingress sends typed requests to `serve_supervisor`, which receives observations, guard proposals and kernel pulses. Only a matching approval releases the next four MuJoCo steps. [Native event loop](controller/qnx/supervisor_service.cpp) · [Host approval gate](protocol/host_gate.py)
 
 ## Engineering documentation
 - [Requirements](docs/01-product-requirements.md), [research](docs/02-research-and-prior-art.md), [architecture](docs/03-system-architecture.md), [simulation and authority](docs/04-simulation-design.md).

@@ -1,0 +1,185 @@
+{
+  "status": "PASS",
+  "completed_utc": "2026-11-29T15:37:51.410596+00:00",
+  "scope": "Offline clean Windows checkout evidence audit and MuJoCo reintegration using previously recorded live QNX decisions.",
+  "remote_revision": "bc74f5df0721acc37793c53a18b4251cbbc28d66",
+  "clone_branch": "codex/g4-workbench",
+  "measurement_revision": "3052f67b32bbcea60a1c24a1dfe699a529c991f4",
+  "published_source": "evidence/g3/20261129-native",
+  "clone_tracked_and_untracked_status_clean": true,
+  "environment": {
+    "python": "3.12.9",
+    "mujoco": "3.3.7",
+    "numpy": "2.5.5",
+    "system": "Windows",
+    "machine": "AMD64",
+    "interpreter": "clean checkout .venv/Scripts/python.exe"
+  },
+  "input_preparation": {
+    "destination": "ignored runs/g5-readback-20261129",
+    "matched_files": [
+      "manifest.json",
+      "states.jsonl.gz",
+      "physics.csv.gz",
+      "requests.jsonl.gz",
+      "results.json"
+    ],
+    "paced_files": [
+      "manifest.json",
+      "summary.json",
+      "trial-01 through trial-06, complete directories"
+    ],
+    "originals": "Copied into fresh scratch folders. Audit outputs were created by the listed commands."
+  },
+  "commands": [
+    {
+      "command": "python -B evidence/g3/20261129-native/audit_paced.py runs/g5-readback-20261129/paced",
+      "exit": 0
+    },
+    {
+      "command": "python -B -m experiments.audit_matched_native runs/g5-readback-20261129/matched",
+      "exit": 0
+    },
+    {
+      "command": "python -B -m experiments.readback_matched_native runs/g5-readback-20261129/matched",
+      "exit": 0
+    },
+    {
+      "command": "python -B <receipt-directory>/g3-readback-quantiles.py runs/g5-readback-20261129/paced",
+      "exit": 0
+    }
+  ],
+  "original_output_verification": {
+    "matched/audit.json": {
+      "byte_identical": true,
+      "sha256": "e40313309437095ffead19613b28353bbcbffd5c2dba33744b856162f6ecea1b",
+      "bytes": 19664
+    },
+    "matched/physics-readback.json": {
+      "byte_identical": true,
+      "sha256": "2311faec578c7774c054f06f6947f578d24678d6bfa411f753d1caf977888652",
+      "bytes": 283
+    },
+    "paced/audit.json": {
+      "byte_identical": true,
+      "sha256": "84e46af31beeaae868306205b6efc936f02d689fcf714185cd1c9671cf033c96",
+      "bytes": 500
+    }
+  },
+  "source_verification": {
+    "frozen_matched_source_digests_verified": 26,
+    "frozen_raw_matched_artifacts_verified": 4,
+    "frozen_auditor_sha256": "f0c30ddb47d7cbf0ad2f6a4af1fdc451567749a7f3ced9dc387d8a9d3c30b8dd",
+    "corrected_auditor_sha256": "0116d47abf408a9b43199874ce92b63a401e5f5f8a5d271363cfeed64b2d85e4",
+    "audit_history": "The matched auditor verified the original reader from the measurement Git commit and recorded the corrected reader independently."
+  },
+  "matched": {
+    "reconciled": {
+      "conditioning": {
+        "sessions": 10,
+        "physics_steps": 16000,
+        "approved": 4000,
+        "attempted": 4000
+      },
+      "scored": {
+        "sessions": 120,
+        "physics_steps": 124800,
+        "approved": 31200,
+        "attempted": 31200
+      },
+      "stopped_requests": 0
+    },
+    "reintegrated": {
+      "observations": 35200,
+      "native_approvals": 35200,
+      "substeps": 140800,
+      "final_states": 130,
+      "conditioning_snapshots": 10,
+      "stopped_requests": 0
+    },
+    "trajectory_terminations": {
+      "completed": 120
+    },
+    "identical_physics_repeat_pairs": 60,
+    "identical_command_repeat_pairs": 60,
+    "all_rules": {
+      "nominal/A": [
+        0,
+        10
+      ],
+      "nominal/B": [
+        10,
+        10
+      ],
+      "nominal/C-ablation": [
+        0,
+        10
+      ],
+      "nominal/phase": [
+        10,
+        10
+      ],
+      "restricted/A": [
+        0,
+        10
+      ],
+      "restricted/B": [
+        10,
+        10
+      ],
+      "restricted/C-ablation": [
+        0,
+        10
+      ],
+      "restricted/phase": [
+        10,
+        10
+      ]
+    }
+  },
+  "paced": {
+    "counts": {
+      "idle": {
+        "scheduled": 780,
+        "attempted": 749,
+        "soft_misses": 25,
+        "on_time": 724,
+        "approval_misses": 6,
+        "physics_steps": 2996,
+        "skipped": 31
+      },
+      "loaded": {
+        "scheduled": 780,
+        "attempted": 645,
+        "soft_misses": 120,
+        "on_time": 525,
+        "approval_misses": 14,
+        "physics_steps": 2580,
+        "skipped": 135
+      }
+    },
+    "quantiles": {
+      "groups": {
+        "trial-01": 11,
+        "trial-02": 11,
+        "trial-03": 11,
+        "trial-04": 11,
+        "trial-05": 11,
+        "trial-06": 11,
+        "idle": 11,
+        "loaded": 11
+      },
+      "distributions": 88,
+      "rank_statistics_per_distribution": [
+        "n",
+        "p50",
+        "p95",
+        "p99",
+        "maximum"
+      ]
+    },
+    "quantile_verifier_sha256": "c7a94d160d6978a49bbfa9d65b0463df2718e90fe66633ccdb8eb27c54efcee7",
+    "recorded_all_scheduled_deadlines_met": "FAIL"
+  },
+  "limitations": "The original G3 result covers a supported planar maneuver and two synthetic loading envelopes. This run independently checks its recorded data on Windows x86-64. The original paced run missed 10 ms slots on its VM."
+}

@@ -1,0 +1,117 @@
+{
+  "checkpoint": "G5 clean native controller rebuild",
+  "status": "PASS",
+  "recorded_utc": "2026-11-29T15:40:14.2352084Z",
+  "clone_revision": "bc74f5df0721acc37793c53a18b4251cbbc28d66",
+  "clone_branch": "codex/g4-workbench",
+  "tracked_changes": [],
+  "build_inputs": [
+    "scripts/build-qnx.sh",
+    "scripts/build-qnx-paced.sh",
+    "experiments/g3-runtime-v1.json"
+  ],
+  "host": "Windows with existing WSL2 Ubuntu SDK",
+  "compiler_version_observed_this_attempt": {
+    "query": "qcc -V",
+    "exit": 0,
+    "target_version": "12.2.0",
+    "c_variant": "gcc_ntox86_64",
+    "cpp_variant": "gcc_ntox86_64_cxx"
+  },
+  "historical_toolchain": {
+    "gcc": "12.2.0",
+    "source": "evidence/g0-a/20261128-wsl-qemu/cross-build.txt"
+  },
+  "flags": {
+    "c": "qcc -Vgcc_ntox86_64 -std=c11 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror",
+    "cpp": "q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror",
+    "paced_instrumentation": "Five call-site/preprocessor substitutions are specified in scripts/build-qnx-paced.sh, unchanged in clone."
+  },
+  "commands": [
+    {
+      "argv": "wsl.exe -d Ubuntu --cd /mnt/f/ReGain-G5-clean --exec bash -lc '. ~/qnx800/qnxsdp-env.sh >/dev/null && export PYTHONDONTWRITEBYTECODE=1 && sh scripts/build-qnx.sh'",
+      "exit": 1,
+      "compiler_invoked": false,
+      "output": "The distribution failed to start. Error code: 6, failure step: 2. Error code: Wsl/Service/CreateInstance/E_FAIL"
+    },
+    {
+      "argv": "wsl.exe -d Ubuntu --exec /bin/true",
+      "exit": 1,
+      "output": "The distribution failed to start. Error code: 6, failure step: 2. Error code: Wsl/Service/CreateInstance/E_FAIL"
+    },
+    {
+      "argv": "wsl.exe --list --verbose",
+      "exit": 0,
+      "output": "Ubuntu: Stopped (WSL 2); docker-desktop: Running (WSL 2)"
+    },
+    {
+      "argv": "wsl.exe --system --exec sh -c [bounded read of kernel error messages]",
+      "exit": 1,
+      "output": "WSL CreateInstance/E_FAIL; no kernel messages obtained"
+    },
+    {
+      "argv": "source the QNX SDP environment, then sh scripts/build-qnx-paced.sh",
+      "exit": null,
+      "state": "NOT RUN: installed SDK distribution unavailable"
+    },
+    {
+      "argv": "wsl.exe -d Ubuntu --cd /mnt/f/ReGain-G5-clean --exec bash -lc '. ~/qnx800/qnxsdp-env.sh >/dev/null && qcc -V 2>&1 && q++ -Vgcc_ntox86_64_cxx --version'",
+      "exit": 0,
+      "selected_installed_targets": [
+        "12.2.0,gcc_ntox86_64 (default)",
+        "12.2.0,gcc_ntox86_64_cxx"
+      ]
+    },
+    {
+      "argv": "wsl.exe -d Ubuntu --cd /mnt/f/ReGain-G5-clean --exec bash -lc '. ~/qnx800/qnxsdp-env.sh >/dev/null && export PYTHONDONTWRITEBYTECODE=1 && sh scripts/build-qnx.sh && sh scripts/build-qnx-paced.sh && sha256sum build/qnx/regain-loop build/qnx/regain-loop-paced && wc -c build/qnx/regain-loop build/qnx/regain-loop-paced && file build/qnx/regain-loop build/qnx/regain-loop-paced'",
+      "exit": 0,
+      "production_script_exit": 0,
+      "paced_script_exit": 0
+    }
+  ],
+  "probes": {
+    "ubuntu_virtual_disk_present": true,
+    "wsl_service": "Running",
+    "hyperv_host_compute": "Running"
+  },
+  "binaries": [
+    {
+      "name": "regain-loop",
+      "present": true,
+      "sha256": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365",
+      "expected_sha256": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365",
+      "compared": true,
+      "bytes": 47488,
+      "matches_freeze": true,
+      "build_id": "49300d1e97ee0314e516454d797133da",
+      "format": "ELF 64-bit LSB PIE executable, x86-64 (SYSV), dynamically linked",
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "ignored_by_git": true
+    },
+    {
+      "name": "regain-loop-paced",
+      "present": true,
+      "sha256": "893e097d9eebc868b5b5e50e953d9461503a2a7bcca080f6c8769cb2123eb887",
+      "expected_sha256": "893e097d9eebc868b5b5e50e953d9461503a2a7bcca080f6c8769cb2123eb887",
+      "compared": true,
+      "bytes": 52232,
+      "matches_freeze": true,
+      "build_id": "438a4b5515f5f379ee476fbd9cf2bb65",
+      "format": "ELF 64-bit LSB PIE executable, x86-64 (SYSV), dynamically linked",
+      "interpreter": "/usr/lib/ldqnx-64.so.2",
+      "ignored_by_git": true
+    }
+  ],
+  "requirements": [
+    "Working Ubuntu WSL2 environment with the owner-licensed QNX SDP 8.0 x86_64 C/C++ toolchain; use the clean checkout as the working directory.",
+    "Licensed QNX 8 x86_64 guest reachable locally, a signed-in owner shell for initial deployment, and the digest-qualified regain-loop artifact in the guest application directory.",
+    "For paced timing, deploy the separate regain-loop-paced hash too. The workbench uses only the production artifact.",
+    "Owner-private pinned loopback SSH ControlMaster for the existing guest; qnx_ssh_session fails closed if the master is unavailable. The launcher checks uname and SHA-256 and does not install guest binaries.",
+    "The guest application directory is below /tmp. On a cold or rebuilt guest, check the full digest and redeploy via the documented scoped uploader when absent."
+  ],
+  "source_edits": [],
+  "deployment_performed": false,
+  "guest_execution_performed": false,
+  "initial_attempt_utc": "2026-11-29T15:28:03.5844162Z",
+  "recovery": "Owner-approved WSL restart restored the existing Ubuntu distribution. Both repository build scripts then ran from the clean clone."
+}

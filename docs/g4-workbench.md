@@ -8,6 +8,8 @@ F:\ReGain\regain.cmd
 
 The workbench opens at [127.0.0.1:8765](http://127.0.0.1:8765/). A second launch opens the running instance. To shut down from another terminal, run `F:\ReGain\regain.cmd --stop`. Ctrl+C also closes a foreground launch and stops its active session. The guest and the owner's temporary sign-in session have independent lifetimes.
 
+The [G5 clean-clone guide](g5-reproduction.md) covers dependency installation, rebuilding and provisioning the guest controller, and building the DLLs used by the host regression suite.
+
 ## Before the first native run
 
 The tested installation has Windows CPython 3.12.9 in `.venv`, MuJoCo 3.3.7, NumPy 2.5.5 and the prepared Ubuntu WSL2 QEMU/KVM guest running QNX 8.0.0. The private G3 runtime contains the verified host-key pin and deployed production executable. The launcher checks the guest OS and the full executable digest. The local Windows browser accesses the UI over loopback. No online service is required. [Environment and QNX setup](11-environment-setup.md) · [Frozen runtime](../experiments/g3-runtime-v1.json)

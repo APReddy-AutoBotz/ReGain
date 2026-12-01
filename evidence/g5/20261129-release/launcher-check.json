@@ -1,0 +1,21 @@
+[
+  {
+    "launch": 1,
+    "guest": "QNX 8.0.0",
+    "digest": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365",
+    "duplicate_exit": 0,
+    "running_session": "studio-e85dd2bf96b946acb15313ecc95fb72e",
+    "observed_steps_before_shutdown": 12,
+    "shutdown": "Workbench stopped.",
+    "server_exit": 0
+  },
+  {
+    "launch": 2,
+    "guest": "QNX 8.0.0",
+    "digest": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365",
+    "duplicate_exit": 0,
+    "restarted_state": "idle",
+    "shutdown": "Workbench stopped.",
+    "server_exit": 0
+  }
+]
