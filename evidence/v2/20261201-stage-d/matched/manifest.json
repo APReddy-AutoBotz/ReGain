@@ -1,0 +1,23 @@
+{
+  "mode": "NATIVE-QNX",
+  "setup": "HOST-ONLY",
+  "host_conditions": {
+    "owner_report": "Owner confirmed heavy applications closed; project validation is sequential.",
+    "recorded_at_utc": "2026-12-01T15:08:13.977052+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_processors": 16,
+    "python": "3.12.9",
+    "other_project_measurements": "none scheduled concurrently"
+  },
+  "git_head": "d47fe92c889d20a85154700c72b9548adea7522f",
+  "mujoco": "3.3.7",
+  "input_sha256": {
+    "two_matched.py": "e1fd0b06b7573a3a325cf5850fcbf2a777cc11a6b5b35673b68e1ec9b8035ed2",
+    "authority_v2.py": "48bbbf185b3fbb7abd134afa0466289bfed4e4d5bed938733524727fc7bb4b08",
+    "two_portable.py": "c33a937acd4be75ae5b9df53a0da6cdecb0a2ce5e091a01898d1303d7c3503d9",
+    "matched-host-v1.json": "b9b3e637e92a52a1b6399607e3251e2a7198fd55a0003736afb3d870034f084d",
+    "v2-matched-protocol.md": "e4d70555f8a743d96e22e804328f16b852391d80da3dd0a4b8bd6b70552ac50f",
+    "v2-runtime-v1.json": "ff93cf5d18658188abefb905d0144778f09040fbfea9d75ddc97bae550e4cca5",
+    "two-native-v1.json": "2edb00798a424ee105dca7cdede4a692a8c2add7783184da50e77eebde68e1d2"
+  }
+}

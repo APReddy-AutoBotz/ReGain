@@ -1,0 +1,227 @@
+{
+  "status": "PASS",
+  "trials": [
+    {
+      "session": "two-f-wrong-joint-1",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-wrong-joint-2",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-duplicate-1",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-duplicate-2",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-missing-1",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-missing-2",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-kill-left-1",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "1c906d81fe817a4d80b1ec3ae47908200ebe61dcc8824fbc2d3e1cb6d57d6fb9"
+    },
+    {
+      "session": "two-f-kill-left-2",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "1c906d81fe817a4d80b1ec3ae47908200ebe61dcc8824fbc2d3e1cb6d57d6fb9"
+    },
+    {
+      "session": "two-f-kill-right-1",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "3cb78e5dd232011757ed18b5ae4dc6cbf5974acbda935b694294ae3c51181390"
+    },
+    {
+      "session": "two-f-kill-right-2",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "3cb78e5dd232011757ed18b5ae4dc6cbf5974acbda935b694294ae3c51181390"
+    },
+    {
+      "session": "two-f-kill-both-1",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "a61c05a23e70d5a21a5075395b8cc0959e73448a525a88d2ce2ad12f98a9ed0f"
+    },
+    {
+      "session": "two-f-kill-both-2",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "a61c05a23e70d5a21a5075395b8cc0959e73448a525a88d2ce2ad12f98a9ed0f"
+    },
+    {
+      "session": "two-f-hang-left-1",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "1c906d81fe817a4d80b1ec3ae47908200ebe61dcc8824fbc2d3e1cb6d57d6fb9"
+    },
+    {
+      "session": "two-f-hang-left-2",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "1c906d81fe817a4d80b1ec3ae47908200ebe61dcc8824fbc2d3e1cb6d57d6fb9"
+    },
+    {
+      "session": "two-f-hang-right-1",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "3cb78e5dd232011757ed18b5ae4dc6cbf5974acbda935b694294ae3c51181390"
+    },
+    {
+      "session": "two-f-hang-right-2",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "3cb78e5dd232011757ed18b5ae4dc6cbf5974acbda935b694294ae3c51181390"
+    },
+    {
+      "session": "two-f-hang-both-1",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "a61c05a23e70d5a21a5075395b8cc0959e73448a525a88d2ce2ad12f98a9ed0f"
+    },
+    {
+      "session": "two-f-hang-both-2",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "a61c05a23e70d5a21a5075395b8cc0959e73448a525a88d2ce2ad12f98a9ed0f"
+    },
+    {
+      "session": "two-f-invalid-degraded-1",
+      "checked_pairs": 70,
+      "verified_substeps": 280,
+      "injected": [
+        {
+          "seq": 71,
+          "original_pitch": -0.004255369545968952,
+          "injected_pitch": 0.75
+        }
+      ],
+      "final_state_sha256": "77f21022c32281bf6ceedeedcb9c9494ed114bf5ae7fe87ef8657719c21ed8cd"
+    },
+    {
+      "session": "two-f-invalid-degraded-2",
+      "checked_pairs": 70,
+      "verified_substeps": 280,
+      "injected": [
+        {
+          "seq": 71,
+          "original_pitch": -0.004255369545968952,
+          "injected_pitch": 0.75
+        }
+      ],
+      "final_state_sha256": "77f21022c32281bf6ceedeedcb9c9494ed114bf5ae7fe87ef8657719c21ed8cd"
+    },
+    {
+      "session": "two-f-restart-degraded-1",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "1c906d81fe817a4d80b1ec3ae47908200ebe61dcc8824fbc2d3e1cb6d57d6fb9"
+    },
+    {
+      "session": "two-f-restart-degraded-2",
+      "checked_pairs": 260,
+      "verified_substeps": 1040,
+      "injected": [],
+      "final_state_sha256": "1c906d81fe817a4d80b1ec3ae47908200ebe61dcc8824fbc2d3e1cb6d57d6fb9"
+    },
+    {
+      "session": "two-f-default-off-1",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-default-off-2",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-loss-ingress-1",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-loss-ingress-2",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-loss-supervisor-1",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-loss-supervisor-2",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-loss-channel-1",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    },
+    {
+      "session": "two-f-loss-channel-2",
+      "checked_pairs": 40,
+      "verified_substeps": 160,
+      "injected": [],
+      "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2"
+    }
+  ]
+}

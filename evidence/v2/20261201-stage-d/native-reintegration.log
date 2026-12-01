@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ReGain\v2-worktree\experiments\two_readback.py", line 109, in <module>
+    audit(a.directory,a.compare_host)
+  File "D:\ReGain\v2-worktree\experiments\two_readback.py", line 95, in audit
+    require(summaries[key]==host_hashes[key],key+" differs from host reference")
+  File "D:\ReGain\v2-worktree\experiments\two_readback.py", line 27, in require
+    raise ValueError(message)
+ValueError: right-to-left/-0.025/1/L2 differs from host reference
