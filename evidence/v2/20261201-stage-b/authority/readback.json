@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "mode": "independent readback of original HOST-ONLY solver CSV",
+  "conditioning_traces": 20,
+  "trial_traces": 160,
+  "transfer_substeps_checked": 166400,
+  "paired_contrasts_checked": 40,
+  "substeps_sha256": "944521a92c0a3606de6a74a64ddd882c5f8b26343ef110fb923f0a858bdc908a",
+  "trial_completions": {
+    "right-to-left / reference": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "right-to-left / passive": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "right-to-left / left-low": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "right-to-left / left-nominal": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "right-to-left / left-high": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "right-to-left / right-low": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "right-to-left / right-nominal": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "right-to-left / right-high": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "left-to-right / reference": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "left-to-right / passive": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "left-to-right / left-low": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "left-to-right / left-nominal": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "left-to-right / left-high": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "left-to-right / right-low": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "left-to-right / right-nominal": {
+      "completed": 10,
+      "incomplete": 0
+    },
+    "left-to-right / right-high": {
+      "completed": 10,
+      "incomplete": 0
+    }
+  }
+}
