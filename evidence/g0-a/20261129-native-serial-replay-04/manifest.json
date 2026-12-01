@@ -1,0 +1,27 @@
+{
+  "mode": "replay",
+  "transport": "private owner-authenticated QEMU UART, printable staged native stdio",
+  "git_branch": "codex/g2-integration",
+  "git_head": "76215d2c9c8a1e8b93cdb03ad6f838333b87a5c9",
+  "working_tree_sha256": {
+    "protocol/replay.py": "24f6162466a50540c9a1010c6bafbd17ce800da3698125d896c56ec23abf533d",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "protocol/fixtures/observation-v1.json": "c294017f8e3110c4b94ebb7b2bc6c053199f34ad305d30f034377d8a46140a32",
+    "scripts/guest-serial-stream.py": "2d5dd1d3885925476ae52178c04153002899858d0fedaaabe3182bde77084081",
+    "scripts/deploy-qnx-serial.py": "ac5a8471245f4083959e3756374c76eca7e2193375780cd77f1bde53bad410e8",
+    "build/qnx/regain-replay": "2fe1c912f381c1a96b61f6c0a493a220324f16bf318bfea0fed8a5b9e86abddc"
+  },
+  "command": [
+    ".venv/Scripts/python.exe",
+    "-m",
+    "protocol.replay",
+    "serial",
+    "--runtime",
+    "<WSL_HOME>/.local/state/regain/qsti-20261128-a",
+    "--timeout-s",
+    "30"
+  ],
+  "started_utc": "2026-11-28T19:01:03.747866+00:00",
+  "ended_utc": "2026-11-28T19:01:09.072973+00:00",
+  "exit_code": 0
+}

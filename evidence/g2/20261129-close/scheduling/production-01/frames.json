@@ -1,0 +1,23 @@
+[
+  {
+    "type": "READY",
+    "version": 1,
+    "session_id": "synthetic-g0-replay",
+    "generation": 1,
+    "arm": "A"
+  },
+  {
+    "type": "DECISION",
+    "version": 1,
+    "generation": 1,
+    "session_id": "synthetic-g0-replay",
+    "seq": 1,
+    "host_sent_monotonic_ns": "9007199254740993",
+    "status": "APPROVED",
+    "ankle_ctrl": -0.02,
+    "phase": "UNREPORTED",
+    "reason": "OK",
+    "received_ns": "14348981975591",
+    "decided_ns": "14348982922383"
+  }
+]

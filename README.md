@@ -4,7 +4,9 @@
 
 ReGain Research Studio is a proposed QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
 
-**SIMULATION ONLY · Engineering checkpoint, 2026-11-28.** A virtual left-ankle input changed peak right-foot force during a completed, supported MuJoCo transfer. The free-pitch model passed the predeclared authority test. The original pitch-supported model failed because the lower-load condition required more external pitch support. Native QNX work is blocked on licensed target setup. [Gate status and evidence](docs/13-decisions-and-status.md)
+**SIMULATION ONLY · November 29, 2026.** A native QNX 8.0.0 controller and independent supervisor changed the next state of a MuJoCo virtual ankle. In identical starting states, the local active and passive commands produced a 0.0043902 rad/s difference in ankle velocity after 10 ms of simulated time. Native feasibility passed. The original failed pitch-supported experiment and successful free-pitch experiment remain available. [Native checkpoint](evidence/g0-a/20261129-native/checkpoint.md) · [T15 reports](docs/experiment-protocol.md)
+
+G2 passed all six native integration tests. The final scheduling matrix passed 48/48 trials, including 24 with measured CPU load. Eight fault races passed twice. The full matched native comparison and paced timing are next in G3. [G2 results](evidence/g2/20261129-close/report.md)
 
 ## Reproduce the host feasibility check on Windows
 
@@ -21,19 +23,21 @@ Use a fresh output directory for each run. The probe writes both feet's measured
 
 To reproduce the G1 transfer in the same environment, run `.\.venv\Scripts\python.exe -m experiments.authority --free-pitch runs/my-first-transfer`. Omit `--free-pitch` and choose another fresh directory to reproduce the original failed support check (exit 1). Each run writes every trial's raw measurements and scoring decisions. [T15 comparison and raw evidence](docs/experiment-protocol.md)
 
+The six-arm HOST-ONLY controller study completed 120 matched transfers. Under the restricted loading envelope the bilateral controller lowered peak opposite-foot force and exposure compared with local active control, while requiring more horizontal support and command movement. It failed the frozen combined criterion against local active control and its own ablation. [Full results and reproduction](evidence/g2/runner/20261128-matched-v1/report.md)
+
 ## Start here
 Open the local repo in Codex. Read [AGENTS.md](AGENTS.md), [START-HERE.md](START-HERE.md), [kickoff prompt](docs/12-codex-kickoff.md), [parallel plan](docs/08-delivery-plan.md) and [review decisions](docs/15-review-disposition.md). v0.2 supersedes v0.1.
 
 ## Intended product workflow
 Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis command loop, compare A/B/C policies against identical physics and biological driver, examine actual force/transfer/support outcomes and fault handling, export evidence. First prove that the virtual prosthetic actuator has meaningful influence on the opposite limb's measured force. Passive reference and C-ablation support scientific comparison. One coherent workbench; no cloud, hardware, or LLM control.
 
-## QNX evidence map (planned, NOT implemented)
+## QNX evidence map
 
 | Capability | Planned code location | Verification |
 |---|---|---|
-| Native message passing and bounded timeouts | controller/qnx/ | T01, T07, T16 |
-| Event-driven independent supervisor and timer pulses | controller/qnx/ | T07, T08, T16 |
-| Scheduling and effective priorities | controller/qnx/ | T09, T16 |
+| Native message passing and bounded timeouts | [IPC probe](controller/qnx/ipc-smoke.md) and [replay](controller/qnx/replay.md) | T01, T07, T16 · [native execution](evidence/g2/20261129-close/report.md) |
+| Event-driven independent supervisor and timer pulses | [Supervisor service](controller/qnx/supervisor_service.md) | T07, T08, T16 · [host STOP](evidence/g2/20261129-close/pending/report.md) and [native races](evidence/g2/20261129-close/races/report.md) |
+| Scheduling and effective priorities | [Native controller](controller/qnx/native_loop.cpp) | [T16 loaded results](evidence/g2/20261129-close/scheduling/report.md) · T09 paced timing pending |
 | Causal virtual physics loop, bilateral policy | sim/, controller/core/, controller/qnx/ | T02, T03, T05, T15, T17 |
 | Kernel trace (competitive target) | evidence/ | T14 |
 | Read-only native diagnostics (optional) | controller/qnx/ | T19 |

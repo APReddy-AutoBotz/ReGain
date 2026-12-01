@@ -1,0 +1,35 @@
+HOST-ONLY regression record 2026-11-28T18:55:14.961030+00:00
+scripts/guest-serial-stream.py 2d5dd1d3885925476ae52178c04153002899858d0fedaaabe3182bde77084081
+scripts/test_guest_serial_stream.py e885e4635c7b6867e8b096138fbb4c160ac5029dc347cd2b8e812e963e0b8797
+scripts/deploy-qnx-serial.py ac5a8471245f4083959e3756374c76eca7e2193375780cd77f1bde53bad410e8
+protocol/replay.py 24f6162466a50540c9a1010c6bafbd17ce800da3698125d896c56ec23abf533d
+protocol/native_loop.py 23624edd751a14443c096abd6178e8f37d2116cfdd47ccd9de660dd1ba91041f
+experiments/native_authority.py 30baa722d7d7a0b8434f9f531bd4a601c1ce84cec2284ff84c092e9c4b3c1b58
+wsl.exe -d Ubuntu --exec python3 /mnt/f/ReGain/scripts/test_guest_serial_stream.py -v
+test_frozen_replay (__main__.SerialStreamTests.test_frozen_replay) ... ok
+test_incomplete_and_unbounded_output_is_refused (__main__.SerialStreamTests.test_incomplete_and_unbounded_output_is_refused) ... ok
+test_loop_exposes_process_ready_and_verifies_final_status (__main__.SerialStreamTests.test_loop_exposes_process_ready_and_verifies_final_status) ... ok
+test_private_runtime (__main__.SerialStreamTests.test_private_runtime) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.760s
+
+OK
+exit 0
+.\.venv\Scripts\python.exe -m unittest -v protocol.test_native_loop protocol.test_replay
+test_closed_decision_shape_and_clock_domains (protocol.test_native_loop.FramedNativeAdapterTests.test_closed_decision_shape_and_clock_domains) ... ok
+test_failed_decision_latches_stop (protocol.test_native_loop.FramedNativeAdapterTests.test_failed_decision_latches_stop) ... ok
+test_host_only_peer_drives_matched_one_interval_probe (protocol.test_native_loop.FramedNativeAdapterTests.test_host_only_peer_drives_matched_one_interval_probe) ... ok
+test_two_fragmented_approvals_consumed_once (protocol.test_native_loop.FramedNativeAdapterTests.test_two_fragmented_approvals_consumed_once) ... ok
+test_wrong_startup_and_startup_timeout (protocol.test_native_loop.FramedNativeAdapterTests.test_wrong_startup_and_startup_timeout) ... ok
+test_deadline_and_oversized_or_truncated_peer_output (protocol.test_replay.ReplayChecks.test_deadline_and_oversized_or_truncated_peer_output) ... ok
+test_frozen_header_exactly_matches_encoded_observation (protocol.test_replay.ReplayChecks.test_frozen_header_exactly_matches_encoded_observation) ... ok
+test_no_public_target_shell_options_or_wildcard_host_key (protocol.test_replay.ReplayChecks.test_no_public_target_shell_options_or_wildcard_host_key) ... ok
+test_one_framed_exchange_with_an_explicit_host_test_peer (protocol.test_replay.ReplayChecks.test_one_framed_exchange_with_an_explicit_host_test_peer) ... ok
+test_only_closed_replay_shape_is_accepted (protocol.test_replay.ReplayChecks.test_only_closed_replay_shape_is_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.389s
+
+OK
+exit 0

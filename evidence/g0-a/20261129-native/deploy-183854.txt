@@ -1,0 +1,4 @@
+2026-11-28T18:38:54.229771+00:00 authenticated QNX guest serial upload
+python3 scripts/deploy-qnx-serial.py --state-dir <owner-private-qemu-state> --build-dir build/qnx
+Guest raw transfer stopped for hello at byte 2048 (status 24).
+exit=1

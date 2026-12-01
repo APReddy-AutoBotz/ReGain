@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "version",
+      "passed": true,
+      "reason": "guest stream disconnected",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "session",
+      "passed": true,
+      "reason": "guest stream disconnected",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "skipped",
+      "passed": true,
+      "reason": "guest stream disconnected",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "invalid_flag",
+      "passed": true,
+      "reason": "guest stream disconnected",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "malformed_json",
+      "passed": true,
+      "reason": "guest stream disconnected",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "nan",
+      "passed": true,
+      "reason": "guest stream disconnected",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "negative_normal",
+      "passed": true,
+      "reason": "guest stream disconnected",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "positive_bound",
+      "passed": true,
+      "reason": "BOUNDS",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "negative_bound",
+      "passed": true,
+      "reason": "BOUNDS",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "nonfinite_candidate",
+      "passed": true,
+      "reason": "BOUNDS",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "excess_slew",
+      "passed": true,
+      "reason": "SLEW",
+      "attempts": 2,
+      "physics_steps": 0,
+      "guest_exit": [
+        "1"
+      ]
+    },
+    {
+      "case": "fresh",
+      "passed": true,
+      "reason": null,
+      "attempts": 1,
+      "physics_steps": 4,
+      "guest_exit": [
+        "0"
+      ]
+    }
+  ]
+}

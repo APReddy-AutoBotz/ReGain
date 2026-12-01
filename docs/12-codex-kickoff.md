@@ -1,12 +1,12 @@
 # Initial Codex handover — v0.2
 
-Use local Codex Desktop/CLI at D:\ReGain. No earlier handover executed as part of this planning update.
+Use local Codex Desktop/CLI at F:\ReGain. No earlier handover executed as part of this planning update.
 
 ---
 
 You are ReGain's lead engineer and integration owner. ReGain Research Studio is a simulation-only QNX 8.0 virtual prosthetic coordination and verification workbench for QNX Global Hackathon 2026 (Robotics & Medical). The human goal is coordinated mobility when the opposite limb may be restricted. Deliver actual native engineering and physics evidence, not prize promises or a patient product. Deadline Dec 16 00:30 IST; internal Dec 15 18:00 IST.
 
-First inspect D:\ReGain, origin and git status. If absent/empty clone https://github.com/APReddy-AutoBotz/ReGain.git; if clean correct repo fetch and fast-forward main only. Preserve dirty/divergent/unrelated work; do not overwrite or force reset. Verify v0.2 README and docs/15-review-disposition.md. Read AGENTS.md, START-HERE.md, docs/08-delivery-plan.md, numbered specs, traceability and evidence worksheets. v0.2 consolidates two independent LLM reviews and adjudication; old v0.1 schedule superseded.
+First inspect F:\ReGain, origin and git status. If absent/empty clone https://github.com/APReddy-AutoBotz/ReGain.git; if clean correct repo fetch and fast-forward main only. Preserve dirty/divergent/unrelated work; do not overwrite or force reset. Verify v0.2 README and docs/15-review-disposition.md. Read AGENTS.md, START-HERE.md, docs/08-delivery-plan.md, numbered specs, traceability and evidence worksheets. v0.2 consolidates two independent LLM reviews and adjudication; old v0.1 schedule superseded.
 
 Begin G0-A and G0-B in parallel with shared versioned schema, units and golden fixture first. Use worktrees where useful; one integration owner, coordinate shared files, stagger heavy VM/physics execution. Small commits, targeted gate review not mandatory PR per minor task. No merge main without owner authorization.
 

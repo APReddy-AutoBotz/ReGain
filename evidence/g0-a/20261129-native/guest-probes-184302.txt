@@ -1,0 +1,164 @@
+Host UTC 2026-11-28T18:43:02.853004+00:00; authenticated guest shell
+
+identity | $ uname -srm
+QNX 8.0.0 x86pc
+exit=0
+
+hello | $ /tmp/regain-20261128/hello
+ReGain native hello | QNX 8.0.0 x86pc
+exit=0
+
+ipc_smoke | $ /tmp/regain-20261128/ipc_smoke
+guest=QNX release=8.0.0 machine=x86pc clock=CLOCK_MONOTONIC
+server_before_receive policy=2 base=10 effective=10
+client_fifo_probe requested_priority=9 result=accepted
+client_before_send policy=1 base=9 effective=9
+server_after_receive policy=2 base=9 effective=9
+server sender_priority=9
+client sequence=1 status=0 errno=0 budget_ns=2000000000 elapsed_ns=28759687 reply_value=43
+server received sequence=2 withholding_reply=1
+client sequence=2 status=-1 errno=260 budget_ns=250000000 elapsed_ns=250989366 reply_value=0
+client sequence=3 status=-1 errno=260 budget_ns=250000000 elapsed_ns=250615977 reply_value=0
+empty_receive errno=260 budget_ns=250000000 elapsed_ns=251137143
+ipc_smoke=PASS
+exit=0
+
+supervisor approve | $ /tmp/regain-20261128/supervisor_probe approve
+case=approve ifnigxreeds_sp rpiiodr=i9355293t ys=e0q =s1u preergviisstoerr_epdi_db=e9355291f oirneg_rdeisspsa_tpcihd==19355293
+ ppoolliiccyy _ppiidd==93552949355294  sbeuqd=g1e tw_intsh=h500000000o
+lding_proposal=0
+pionlgirceys_sa_ctke rsmtiantauls =s0e qc=t1r ls=t0.a000000000t uesr=r2n roe=a0s
+on=0 ctrl=0.010000000 received_ns=1982904971965 decided_ns=1982951425608 assigned=10 effective=10 register_error=0 dispatch_error=0
+supervisor pid=c9355291h isledr vpiicde=_9355293e rwraniot_=s0t aetxupse=c0t
+ecdh_iledr rpniod==0
+9355294 wait_status=0
+child pid=9355291 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor hang | $ /tmp/regain-20261128/supervisor_probe hang
+case=hang finigxreesds _ppirdi=o9375773r itsye=q0= 1s urpeegrivsitesroerd__bpeifdo=r9375771e _idnigsrpeastsc_hp=i1d
+=p9375773o lpioclyi pciyd_=p9375774i ds=e9375774q =1b uwdigtehth_onlsd=i500000000n
+g_proposal=1
+suipnegrrveissso_tre rmpiinda=l9375771  sseerqvi=c1e _esrtrantou=s=2604 e xrpeeacstoend=_1e rcrtnrol==2600.
+000000000 receivcehdi_lnds =p1983232049820i dd=e9375771c iwdaedi_tn_ss=t1983732464245a tausssi=g0n
+ed=10 effective=10 register_error=0 dispatch_error=0
+child pid=9375773 wait_status=0
+child pid=9375774 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor stale | $ /tmp/regain-20261128/supervisor_probe stale
+case=stale fiixnejed_cptriioonr=iwrong-rolet ys=e0q =s1u pgeervniesrorat_iponi=d1 =9396251e irnrgnroe=s1s _epxipde=c9396253t epdo_leircryn_op=i1d
+i=n9396254g rbuedsgse tp_inds==9396253500000000 
+seq=1 registered_before_dispatch=1
+policy pid=9396254 seq=1 withholding_proposal=0
+injection=skipped-sequence seq=2 generation=1 errno=122 expected_errno=122
+injection=old-generation seq=1 generation=0 errno=122 expected_errno=122
+ipnoglriecsys__atcekr msitnaatlu ss=e0q =c1t rsl=t0.a000000000t uesr=r2n or=e0a
+sionnj=e0c tcitornl==duplicate-settled-proposal0. 01s0000000e qr=ec1e igveende_nrsa=t1983995063907i odn=e1c iederdrn_on=s122= 1984091319709e xaspseicgnteedd=_10e rerfnfoe=c122t
+ive=10 register_error=0 dispatch_error=0
+supervisor pid=9396251 service_ercrhniol=d0  piedx=p9396253e cwtaeidt__esrtrantou=s0=
+0
+child pid=9396254 wait_status=0
+child pid=9396251 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor cancel | $ /tmp/regain-20261128/supervisor_probe cancel
+case=cancel fiixendg_rpersiso rpiitdy==94167330  sseuqp=e1r vriesgoirs_tpeirde=d9416731_ bienfgorree_sdsi_sppiadt=c9416733h p=1o
+lpsciouaclpnyiec_rcepvylii _dpsa=ioc9416734drk =  b9416734psu iedsdqge==eq94167311t=  _1ssn etswrai=vtt500000000uih
+sch=e4_o elerdrrirnnnogo=_=47p0 r
+eoixpnpogesrcaetlse=sd1__
+teerrrmnion=47al
+ seq=1 status=4 rcehaislodn =pi7d =c9416731t rwla=i0.t000000000_ srteacteuisv=e0d
+_ns=1984428091894 decided_ns=1984464456507 assigned=10 effective=10 register_error=0 dispatch_error=0
+child pid=9416733 wait_status=0
+child pid=9416734 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor disconnect | $ /tmp/regain-20261128/supervisor_probe disconnect
+case=disconnect ifnigxreedss_ ppriido=r9437213i tsye=q0= 1 sruegpiesrtveirseodr__bpeifdor=e9437211_ diinsgpraetscsh=_1p
+ipdo=l9437213i cpyo lpiicdy_=p9437214i ds=eq9437214= 1b udwgietth_hnosl=d500000000i
+ng_proposal=1
+isuinpnjegerrcvetiissoosnr_= tppeoirldmi=ic9437211ny a-slde irssveciqoc=ne1n_ eesctrtar tnsuoes=q=257=4 1  rerexcap=se0co
+tned_=e8r rcntor=l257=
+0.000000000 received_ns=c1984808904342h idledc ipdiedd=_9437211n swa=i1984858023297t _assstiagtnuesd==010
+ effective=10 register_error=0 dispatch_error=0
+child pid=9437213 wait_status=0
+child pid=9437214 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor unblock | $ /tmp/regain-20261128/supervisor_probe unblock
+case=iunblock nfgirxeesds _ppirdi=o9457693r isteyq==01  sruepgeisrtveirseodr__pbiedf=o9457691r ei_ndgirsepsast_cphid==19457693
+ ppoolliiccyy _pipdi=d9457694= 9457694s ebqu=d1g ewitt_hnhs=o500000000l
+ding_proposal=1
+suipngerrevsiss_otre rpmiidn=a9457691l  sseervqi=c0e _setrartnuos==470  erxepaescotne=0d c_terrlr=n0.o000000000= 47r
+eceived_ns=0 decided_nsc=h0i lads spiigd=n9457691e dw=a0i te_fsftaetctusi=v0e
+=0 register_error=47 dispatch_error=0
+child pid=9457693 wait_status=0
+child pid=9457694 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+supervisor priority | $ /tmp/regain-20261128/supervisor_probe priority
+priority_role=supervisor scheduler=2 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+case=priority pfpixed_rprioritiy=0 sourpeirvtiysor_p_ird=o9478171 liengress_pi=d=9478173 ingresspol icys_cpidh=r9478174 ebiudgdeut_ns=500000000
+ler=2 requesteod=9 raistsyigned_=9r eoffective=9 selt_eerror=0 get_error==0
+policy scheduler=2 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+priority_stage=dispatch-check fixed=0 sender=9 server_assigned=9 server_effective=9 expected_effective=9
+suipenrvigsorre psid=9478171 sesrvice_errno=260 expecte_d_etrrneo=0
+rminal seq=1 status=4 crhiled piad=9478171 waist_sotatus=256
+native_supervisor_probe=FAIL
+exit=1
+
+supervisor priority fixed | $ /tmp/regain-20261128/supervisor_probe priority fixed
+priority_role=supervisor scheduler=2 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+pcarsei=opriority rfpixed_priiotriyty_=r1 suopleervisor_pid==ingress9498651  isncghresesr_pid=9498653 dpoliucly_epid=9498654 rbu=dg2e ti_rns=e500000000
+quoerstiedt=y9_ assirgned=o9 eflfecetiv=epolicy= 9 sset_cerhreor=0 getd_eurrlor=0
+er=2 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+priority_stage=dispatch-check fixed=1 sender=9 server_assigned=10 server_effective=10 expected_effective=10
+ingress pid=9498653 seq=1 registered_before_dispatch=1
+policy pid=9498654 seq=1 withholding_proposal=0
+pionglresisc_yte_ramcinal ks eq=1 statuss=t2 areasotn=0 ctruls=0.=001 0000000 crecteirveld=_0.ns000000000=1986598663700  deercridneod_=ns0=
+1986655860665 parssignedi=10 efofecrtiive=10 regtiyster__errsor=t0 adispatgche_err=orproposal-ack= 0
+pfriiorxitey_dst=a1ge=retained-ingress  fixesd=1 seendenrd=8e serrve=r8_as signesd=e10 srerver_effectivve=10 expeected_efrfec_taivses=10i
+supervisor gpidn=e9498651 cdsheirlv=di10 cpei d_=e9498653r srwenaori=t0_vs teaxtpeuesc=t0e
+d_errrn_o=e0
+ffective=10 expected_effchiled pcitd=9498651 iwaivt_es=tatu10s
+=0
+child pid=9498654 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+trace utility | $ command -v tracelogger
+/usr/bin/tracelogger
+exit=0
+
+trace parser | $ command -v traceprinter
+
+exit=1
+
+guest uid | $ id -u
+1000
+exit=0
+
+short trace | $ umask 077; mkdir /tmp/regain-20261128/.trace-925d68c40f75 || exit 1; tracelogger -s 2 -S 1M -f /tmp/regain-20261128/.trace-925d68c40f75/probe.kev & rg_tracer=$!; sleep 1; /tmp/regain-20261128/ipc_smoke; rg_ipc_rc=$?; wait "$rg_tracer"; rg_trace_rc=$?; printf "\ntrace_exit=%d ipc_exit=%d\n" "$rg_trace_rc" "$rg_ipc_rc"; if [ -s /tmp/regain-20261128/.trace-925d68c40f75/probe.kev ]; then wc -c < /tmp/regain-20261128/.trace-925d68c40f75/probe.kev; openssl dgst -sha256 /tmp/regain-20261128/.trace-925d68c40f75/probe.kev; fi; exit "$rg_trace_rc"
+tracelogger: tracelog_start: Operation not permitted
+guest=QNX release=8.0.0 machine=x86pc clock=CLOCK_MONOTONIC
+server_before_receive policy=2 base=10 effective=10
+client_fifo_probe requested_priority=9 result=accepted
+client_before_send policy=1 base=9 effective=9
+server_after_receive policy=2 base=9 effective=9
+server sender_priority=9
+client sequence=1 status=0 errno=0 budget_ns=2000000000 elapsed_ns=19167978 reply_value=43
+server received sequence=2 withholding_reply=1
+client sequence=2 status=-1 errno=260 budget_ns=250000000 elapsed_ns=251037886 reply_value=0
+client sequence=3 status=-1 errno=260 budget_ns=250000000 elapsed_ns=250861656 reply_value=0
+empty_receive errno=260 budget_ns=250000000 elapsed_ns=271273982
+ipc_smoke=PASS
+
+trace_exit=255 ipc_exit=0
+exit=255

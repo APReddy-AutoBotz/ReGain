@@ -1,0 +1,1 @@
+serial adapter stopped: Timed out waiting for the guest serial shell.

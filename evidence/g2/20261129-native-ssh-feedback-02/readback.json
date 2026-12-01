@@ -1,0 +1,24 @@
+{
+  "mode": "HOST-REPLAY OF RECORDED QNX APPROVALS",
+  "arms": {
+    "C": {
+      "native_approvals_and_observation_pairs_checked": 120,
+      "independently_integrated_recorded_command_substeps": 480,
+      "max_post_right_resultant_n_across_120_control_endpoints": 273.7068745867624,
+      "command_cycle_11": -0.07397695748455534,
+      "post_right_resultant_n_cycle_11": 262.6579298248014,
+      "command_cycle_50": -0.3224557762367847,
+      "post_right_resultant_n_cycle_50": 226.28115357501292
+    },
+    "C-ablation": {
+      "native_approvals_and_observation_pairs_checked": 120,
+      "independently_integrated_recorded_command_substeps": 480,
+      "max_post_right_resultant_n_across_120_control_endpoints": 273.7068745867624,
+      "command_cycle_11": -0.05453503221054581,
+      "post_right_resultant_n_cycle_11": 264.91966335331153,
+      "command_cycle_50": -0.11637602412839744,
+      "post_right_resultant_n_cycle_50": 253.7177592201888
+    }
+  },
+  "identical_signed_physics_observations": true
+}

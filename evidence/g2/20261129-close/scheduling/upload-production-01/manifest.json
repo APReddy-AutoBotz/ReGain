@@ -1,0 +1,34 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/qnx-guest-probe.py",
+    "--runtime",
+    "qsti-20261128-a",
+    "--seconds",
+    "90",
+    "upload",
+    "build/qnx/regain-loop-scheduled"
+  ],
+  "branch": "codex/g2-integration",
+  "head": "39e93022349234a84391865c1a9049ff85f5f06c",
+  "sha256": {
+    "build/qnx/regain-loop-scheduled": "c0a5088076e39a016bdadc2d85f288b972ef19015367a20748d030421c3353c3",
+    "controller/qnx/supervisor_service.cpp": "cfabc672f77e545b990c78a8db8b1b3647395a0a5ce6ba326278e19a4e342aeb",
+    "controller/qnx/supervisor_service.h": "08f072b02730a3bc3b9f78e80e185e95654d31bcc017ec2ceef24aae79968229",
+    "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
+    "controller/supervision/guard.h": "be1b67095e1f1da0306764bc08c52efddc670c0ed8826a2121d7a2bb1979dedf",
+    "scripts/qnx-guest-probe.py": "7be1437fcc93a803a461f3fae20ec986769a4fb40df98f67028e9e30c9d08e65",
+    "scripts/deploy-qnx-serial.py": "57720d8fd53a6901a06b5052fd1e754d60ea025bb950dc01fd66872c4583739e",
+    "experiments/native_scheduling.py": "a0941cd289d4aff0b1dc33fa8d1b782c810a5ec88e7474e157706cc3509aef8b",
+    "evidence/g2/20261129-close/scheduling/predeclared.md": "b4c4da98a289166dabf5669b1890a4a0264819ac92f8f774b79616a32ec3ec6c",
+    "controller/qnx/native_loop.cpp": "eb3403296d8348c09bd2a985d46fb338604ccf624cfc7ccf70dde53a14a190e8",
+    "controller/qnx/observation_reader.cpp": "d11952d97d60c3d2b06bb4b119458963da9207417c28fe98f2fde392ef6573e4",
+    "controller/core/policy.cpp": "7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b",
+    "scripts/guest-serial-stream.py": "a568a596de67e080121510d02bd9ece5555746fe0bc68de3119c8474941e51c9",
+    "protocol/fixtures/observation-v1.json": "c294017f8e3110c4b94ebb7b2bc6c053199f34ad305d30f034377d8a46140a32"
+  },
+  "started_utc": "2026-11-28T22:23:11.709057+00:00",
+  "exit_code": 0,
+  "ended_utc": "2026-11-28T22:24:51.106393+00:00"
+}

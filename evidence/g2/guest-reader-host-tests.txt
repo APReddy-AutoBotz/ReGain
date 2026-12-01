@@ -1,0 +1,14 @@
+HOST-ONLY | Ubuntu ELF build of guest reader | 2026-11-28
+Command: python3 -m controller.tests.check_observation_reader build/observation_reader_test.so -v
+Exit: 0
+
+test_body_bound_nullable_forces_and_order (__main__.ReaderTests.test_body_bound_nullable_forces_and_order) ... ok
+test_duplicate_missing_unknown_fields_and_vectors (__main__.ReaderTests.test_duplicate_missing_unknown_fields_and_vectors) ... ok
+test_golden_and_measured_fields_match_original_observations (__main__.ReaderTests.test_golden_and_measured_fields_match_original_observations) ... ok
+test_identity_and_integer_lexemes (__main__.ReaderTests.test_identity_and_integer_lexemes) ... ok
+test_nonfinite_malformed_and_invalid_utf8 (__main__.ReaderTests.test_nonfinite_malformed_and_invalid_utf8) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.143s
+
+OK

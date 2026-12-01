@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "F:\ReGain\evidence\g2\20261129-close\policy\audit_wire.py", line 59, in <module>
+    main()
+  File "F:\ReGain\evidence\g2\20261129-close\policy\audit_wire.py", line 34, in main
+    assert set(cases) == set(frames) == set(matrix)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

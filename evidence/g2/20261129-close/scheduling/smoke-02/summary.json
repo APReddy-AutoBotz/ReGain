@@ -1,0 +1,24 @@
+{
+  "rows": 1,
+  "passed": 1,
+  "cell_columns": [
+    "load",
+    "fixed",
+    "higher_senders",
+    "withheld"
+  ],
+  "all_16_cells_have_3_repeats": false,
+  "per_cell_samples": {
+    "0,0,0,0": {
+      "service_ns": [
+        32481185
+      ],
+      "load_thread_cpu_fraction": [
+        0.0
+      ],
+      "passes": [
+        1
+      ]
+    }
+  }
+}

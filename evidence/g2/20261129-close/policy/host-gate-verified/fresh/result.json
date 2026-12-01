@@ -1,0 +1,152 @@
+{
+  "test": "T07",
+  "case": "fresh",
+  "status": "PASS",
+  "session": "t07-338bbb6fc7de4558a2a8d24818988da7",
+  "guest_argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--cd",
+    "/mnt/f/ReGain",
+    "--exec",
+    "python3",
+    "-B",
+    "scripts/qnx-guest-probe.py",
+    "--runtime",
+    "qsti-20261128-a",
+    "--seconds",
+    "65",
+    "stdio",
+    "build/qnx/regain-loop-scheduled",
+    "t07-338bbb6fc7de4558a2a8d24818988da7",
+    "A",
+    "279.98055941166155",
+    "0.8"
+  ],
+  "native_elf_sha256": "c0a5088076e39a016bdadc2d85f288b972ef19015367a20748d030421c3353c3",
+  "host_sha": "39e93022349234a84391865c1a9049ff85f5f06c",
+  "recorded_at_utc": "2026-11-28T22:32:12.576670+00:00",
+  "model_version": "3.3.7",
+  "before_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+  "before_sim_s": 3.999999999999926,
+  "host_watchdog_ms": 25000,
+  "guest_watchdog_ms": 250,
+  "ready": true,
+  "episodes": [
+    {
+      "initial_state_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+      "before": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t07-338bbb6fc7de4558a2a8d24818988da7",
+        "seq": 1,
+        "sim_time_s": 3.999999999999926,
+        "host_sent_monotonic_ns": "1259191362569000",
+        "valid": true,
+        "torso_pitch_rad": 0.011687729582438994,
+        "pitch_rate_rad_s": 0.0003520005008578351,
+        "com_xz_m": [
+          0.0275679239569928,
+          0.7778182532388799
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0001932515101501243,
+          -6.011289014407335e-06
+        ],
+        "left": {
+          "normal_force_n": 6.217453409911377,
+          "resultant_force_n": 6.738917083029757,
+          "ground_force_vector_n": [
+            2.599283852820173,
+            0.0,
+            6.217453409911377
+          ],
+          "contact": true,
+          "position_rad": 0.04831991112884686,
+          "velocity_rad_s": 0.0005678112222662985
+        },
+        "right": {
+          "normal_force_n": 273.7632722133665,
+          "resultant_force_n": 273.76436501785605,
+          "ground_force_vector_n": [
+            0.7735248283785913,
+            0.0,
+            273.7632722133665
+          ],
+          "contact": true,
+          "position_rad": 0.005802970950344696,
+          "velocity_rad_s": -7.370756999380363e-05
+        }
+      },
+      "physics_steps": 4,
+      "host_to_approval_ns": 2592569000,
+      "applied_command": -0.02,
+      "status": "APPROVED",
+      "decision": {
+        "version": 1,
+        "generation": 1,
+        "session_id": "t07-338bbb6fc7de4558a2a8d24818988da7",
+        "seq": 1,
+        "host_token": "1259191362569000",
+        "status": "APPROVED",
+        "command": -0.02,
+        "phase": "UNREPORTED",
+        "reason": "OK",
+        "received_ns": 14587662163216,
+        "decided_ns": 14587662347532
+      },
+      "guest_service_ns": 184316,
+      "after": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t07-338bbb6fc7de4558a2a8d24818988da7",
+        "seq": 2,
+        "sim_time_s": 4.009999999999927,
+        "host_sent_monotonic_ns": "1259193957931000",
+        "valid": true,
+        "torso_pitch_rad": 0.0116990716859462,
+        "pitch_rate_rad_s": 0.001293519457902265,
+        "com_xz_m": [
+          0.027566075659785198,
+          0.7778193176972839
+        ],
+        "com_velocity_xz_m_s": [
+          -0.00019025423359694444,
+          0.0001519152625030837
+        ],
+        "left": {
+          "normal_force_n": 8.831522989172345,
+          "resultant_force_n": 9.17856268687367,
+          "ground_force_vector_n": [
+            2.5000429373492707,
+            0.0,
+            8.831522989172345
+          ],
+          "contact": true,
+          "position_rad": 0.04829487809337212,
+          "velocity_rad_s": -0.003706699811524279
+        },
+        "right": {
+          "normal_force_n": 271.39956302692576,
+          "resultant_force_n": 271.40066348891816,
+          "ground_force_vector_n": [
+            0.7728719290735757,
+            0.0,
+            271.39956302692576
+          ],
+          "contact": true,
+          "position_rad": 0.005800064594489973,
+          "velocity_rad_s": -0.00040549925408448227
+        }
+      }
+    }
+  ],
+  "physics_steps": 4,
+  "next_seq": 2,
+  "stop": null,
+  "pending": false,
+  "channel_exit": 0,
+  "after_sha256": "361057febe8e37c2581cfded6a5d4de14f8b8a9859719bc945ff057006f827ab",
+  "after_sim_s": 4.009999999999927
+}

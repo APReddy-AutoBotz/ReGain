@@ -1,7 +1,14 @@
 *.sh text eol=lf
 *.ps1 text eol=lf
 *.py text eol=lf
+*.cpp text eol=lf
+*.c text eol=lf
+*.h text eol=lf
 *.json text eol=lf
 *.jsonl text eol=lf
 *.csv text eol=lf
 experiments/*.md text eol=lf
+
+# Retain the exact recorded bytes of the G2 transcripts across checkout platforms.
+evidence/g2/20261129-close/**/*.txt -text
+evidence/g2/20261129-close/*.txt -text

@@ -1,0 +1,121 @@
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+guest_exit=0 stdout_bytes=11252 stdout_sha256=d981c9008c59a9a24358b7eb53acf2b2e732aba1712b46c4881b65e07c2f2091
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+frame version {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=version bytes_sent=491 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame session {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=session bytes_sent=486 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame skipped {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=skipped bytes_sent=491 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame invalid_flag {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=invalid_flag bytes_sent=492 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame malformed_json {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=malformed_json bytes_sent=5 bounded_exit=1 child_exit=1 frames=1 expected_exitrole=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+service_decision seq=1 channel=fixed assigned=10 effective=10
+supervisor errno=257
+=1 expected_frames=1 status=PASS
+frame nan {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=nan bytes_sent=493 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame negative_normal {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=negative_normal bytes_sent=491 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame empty {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=empty bytes_sent=4 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame oversize {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=oversize bytes_sent=4 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame duplicate {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+frame duplicate {"type":"DECISION","version":1,"generation":1,"session_id":"wire-fixture","seq":1,"host_sent_monotonic_ns":"31","status":"APPROVED","ankle_ctrl":0,"phase":"UNREPORTED","reason":"OK","received_ns":"14025993944066","decided_ns":"14025994197946"}role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+supervisor errno=257
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+service_decision seq=1 channel=fixed assigned=10 effective=10
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+service_decision seq=1 channel=fixed assigned=10 effective=10
+supervisor errno=33
+
+case=duplicate bytes_sent=982 bounded_exit=1 child_exit=1 frames=2 expected_exit=1 expected_frames=2 status=PASS
+frame short_header {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=short_header bytes_sent=2 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame short_body {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+case=short_body bytes_sent=5 bounded_exit=1 child_exit=1 frames=1 expected_exit=1 expected_frames=1 status=PASS
+frame fresh_valid {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+frame fresh_valid {"type":"DECISION","version":1,"generation":1,"session_id":"wire-fixture","seq":1,"host_sent_monotonic_ns":"31","status":"APPROVED","ankle_ctrl":0,"phase":"UNREPORTED","reason":"OK","received_ns":"14026087830307","decided_ns":"14026088092299"}
+case=fresh_valid bytes_sent=491 bounded_exit=1 child_exit=0 frames=2 expected_exit=0 expected_frames=2 status=PASS
+frame positive_boundrole=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+service_decision seq=1 channel=fixed assigned=10 effective=10
+supervisor errno=33
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+service_decision seq=1 channel=fixed assigned=10 effective=10
+supervisor errno=33
+ {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"A"}
+frame positive_bound {"type":"DECISION","version":1,"generation":1,"session_id":"wire-fixture","seq":1,"host_sent_monotonic_ns":"31","status":"REJECTED","ankle_ctrl":null,"phase":"UNREPORTED","reason":"BOUNDS","received_ns":"14026129938812","decided_ns":"14026130230795"}
+case=positive_bound bytes_sent=491 bounded_exit=1 child_exit=1 frames=2 expected_exit=1 expected_frames=2 status=PASS
+frame negative_bound {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"B"}
+frame negative_bound {"type":"DECISION","version":1,"generation":1,"session_id":"wire-fixture","seq":1,"host_sent_monotonic_ns":"31","status":"REJECTED","ankle_ctrl":null,"phase":"UNREPORTED","reason":"BOUNDS","received_ns":"14026162048913","decided_ns":"14026162519465"}
+case=negative_bound bytes_sent=491 bounded_exit=1 child_exit=1 frames=2 expected_exit=1 expected_frames=2 status=PASS
+frame nonfinite_candidate {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"C"}role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+service_decision seq=1 channel=fixed assigned=10 effective=10
+supervisor errno=33
+
+frame nonfinite_candidate {"type":"DECISION","version":1,"generation":1,"session_id":"wire-fixture","seq":1,"host_sent_monotonic_ns":"31","status":"REJECTED","ankle_ctrl":null,"phase":"UNREPORTED","reason":"BOUNDS","received_ns":"14026196622133","decided_ns":"14026196757028"}
+case=nonfinite_candidate bytes_sent=491 bounded_exit=1 child_exit=1 frames=2 expected_exit=1 expected_frames=2 status=PASS
+frame excess_slew {"type":"READY","version":1,"session_id":"wire-fixture","generation":1,"arm":"C-ablation"}
+frame excess_slew {"type":"DECISION","version":1,"generation":1,"session_id":"wire-fixture","seq":1,"host_sent_monotonic_ns":"31","status":"REJECTED","ankle_ctrl":null,"phase":"UNREPORTED","reason":"SLEW","received_ns":"14026231623137","decided_ns":"14026232217682"}
+case=excess_slew bytes_sent=491 bounded_exit=1 child_exit=1 frames=2 expected_exit=1 expected_frames=2 status=PASS
+wire_native_matrix=PASS

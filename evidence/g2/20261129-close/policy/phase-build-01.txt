@@ -1,0 +1,10 @@
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror controller/qnx/policy_acceptance.cpp controller/core/policy.cpp controller/qnx/observation_reader.cpp -o build/qnx/phase-acceptance
++ file build/qnx/phase-acceptance
+build/qnx/phase-acceptance: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=99a3b07293e1c681ec3b6f65499b3b8d, with debug_info, not stripped
++ sha256sum build/qnx/phase-acceptance controller/qnx/policy_acceptance.cpp controller/core/policy.cpp controller/qnx/observation_reader.cpp
+a287683df6a27dee175e56e32291906de1557a9fdd678abb7a49d28ac02f4ce1  build/qnx/phase-acceptance
+f2d964b64407587c40d3d0dc18ef705a35ab158d22d794081658c5c24134dd72  controller/qnx/policy_acceptance.cpp
+7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b  controller/core/policy.cpp
+d11952d97d60c3d2b06bb4b119458963da9207417c28fe98f2fde392ef6573e4  controller/qnx/observation_reader.cpp
++ $'\r'
+bash: line 8: $'\r': command not found

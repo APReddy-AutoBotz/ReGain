@@ -1,0 +1,14 @@
+{
+  "recorded_utc": "2026-11-28T18:55:30.4423681Z",
+  "command": "python -B -m protocol.replay ssh-session --runtime <private-runtime> --timeout-s 25",
+  "exit_code": 0,
+  "head": "9dd9cbd0fb94deb61824498f301daf747e7d3992",
+  "transport": "QEMU loopback OpenSSH owner-authenticated multiplexed session, WSL2",
+  "files": {
+    "protocol/fixtures/observation-v1.json": "c294017f8e3110c4b94ebb7b2bc6c053199f34ad305d30f034377d8a46140a32",
+    "build/qnx/regain-replay": "2fe1c912f381c1a96b61f6c0a493a220324f16bf318bfea0fed8a5b9e86abddc",
+    "protocol/replay.py": "24f6162466a50540c9a1010c6bafbd17ce800da3698125d896c56ec23abf533d",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "protocol/qnx_ssh_session.py": "bf0b304b15e7353017414b08968074790aaa3f6cf56a6076b5ce3d28aa47c322"
+  }
+}

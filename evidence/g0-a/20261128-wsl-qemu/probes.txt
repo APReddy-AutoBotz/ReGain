@@ -1,0 +1,18 @@
+HOST-ONLY. Fresh regular Ubuntu process after the approved group update.
+wsl -d Ubuntu --exec python3 /mnt/d/ReGain/scripts/probe-wsl-kvm.py
+context=normal user
+guest_visible_cpu_flags {'vmx': True, 'svm': False, 'hypervisor': True}
+module_nested_setting kvm_intel Y
+WSLg_display_configured True
+device_mode crw-rw---- device_group kvm
+effective_device_group True
+KVM_GET_API_VERSION 12
+KVM_CREATE_VM succeeded; empty VM closed
+exit=0
+wsl -d Ubuntu --exec python3 /mnt/d/ReGain/scripts/probe-qemu.py
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+kvm process_exit 0 query-kvm {'enabled': True, 'present': True} query-status {'status': 'running', 'singlestep': False, 'running': True}
+qemu-system-x86_64: warning: host doesn't support requested feature: CPUID.80000001H:ECX.svm [bit 2]
+tcg process_exit 0 query-kvm {'enabled': False, 'present': True} query-status {'status': 'running', 'singlestep': False, 'running': True}
+exit=0

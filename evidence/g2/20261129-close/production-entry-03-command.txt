@@ -1,0 +1,3 @@
+python -B -m experiments.native_authority evidence/g2/20261129-close/production-entry-03 --serial-runtime <absolute-WSL-runtime> --startup-timeout-s 50 --cycle-timeout-ms 10000 --run-timeout-s 120
+T03 paired guest measurement: PASS
+exit=0

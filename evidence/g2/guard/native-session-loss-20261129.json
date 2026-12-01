@@ -1,0 +1,33 @@
+{
+  "test": "T08 disposable native process loss between READY and first observation",
+  "recorded_utc": "2026-11-28T18:58:36.669146+00:00",
+  "session": "loss-ffc7905839f94c1aaba43cf2c763aaa1",
+  "checkout": "76215d2c9c8a1e8b93cdb03ad6f838333b87a5c9",
+  "mujoco": "3.3.7",
+  "host_timeout_ns": 1000000000,
+  "guest_process_lifetime_s": 45,
+  "ready_validated": true,
+  "status": "PASS",
+  "before_state_sha256": "e6ff459ebc86a128b3e37b46d41efd52eedbe5c955acf3d20dfbf99a33fb2557",
+  "before_time_s": 0.0,
+  "transport_exit_after_ready": 1,
+  "ready_to_exit_host_ns": 49125000000,
+  "attempts": [
+    {
+      "status": "STOP",
+      "reason": "[Errno 22] Invalid argument",
+      "physics_steps": 0
+    },
+    {
+      "status": "STOP",
+      "reason": "[Errno 22] Invalid argument",
+      "physics_steps": 0
+    }
+  ],
+  "step_calls": 0,
+  "stopped_reason": "[Errno 22] Invalid argument",
+  "next_seq": 1,
+  "pending": false,
+  "after_state_sha256": "e6ff459ebc86a128b3e37b46d41efd52eedbe5c955acf3d20dfbf99a33fb2557",
+  "after_time_s": 0.0
+}

@@ -1,0 +1,60 @@
+{
+  "series": "02",
+  "pass": true,
+  "checks": {
+    "policy-exit": {
+      "native_ready_and_exit": true,
+      "host_result": true,
+      "native_registered_fault": true,
+      "both_attempts_stopped": true,
+      "latched": true,
+      "unchanged": true
+    },
+    "supervisor-exit": {
+      "native_ready_and_exit": true,
+      "host_result": true,
+      "native_registered_fault": true,
+      "both_attempts_stopped": true,
+      "latched": true,
+      "unchanged": true
+    },
+    "policy-hang": {
+      "native_ready_and_exit": true,
+      "host_result": true,
+      "native_registered_fault": true,
+      "both_attempts_stopped": true,
+      "latched": true,
+      "unchanged": true
+    },
+    "reset-active": {
+      "native_ready_and_exit": true,
+      "host_result": true,
+      "fresh_approved": true,
+      "four_physics_steps": true
+    },
+    "reset-passive": {
+      "native_ready_and_exit": true,
+      "host_result": true,
+      "fresh_approved": true,
+      "four_physics_steps": true
+    },
+    "pair": {
+      "equal_initial_integration_state": true,
+      "same_production_elf": true,
+      "same_fault_elf": true,
+      "separate_fault_and_production_elf": true,
+      "different_native_controls": true,
+      "different_subsequent_ankle_state": true
+    }
+  },
+  "elf_sha256": {
+    "policy-exit": "41f72371779f56cae2c5f4777a6ccc2db9b4afe46e6e0206ba24a3331e11de94",
+    "supervisor-exit": "41f72371779f56cae2c5f4777a6ccc2db9b4afe46e6e0206ba24a3331e11de94",
+    "policy-hang": "41f72371779f56cae2c5f4777a6ccc2db9b4afe46e6e0206ba24a3331e11de94",
+    "reset-active": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365",
+    "reset-passive": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365"
+  },
+  "initial_state_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+  "ankle_angle_difference_rad": 3.119492377259142e-05,
+  "ankle_velocity_difference_rad_s": 0.004390193089104357
+}

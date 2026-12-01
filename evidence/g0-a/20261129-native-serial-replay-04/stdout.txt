@@ -1,0 +1,18 @@
+{
+  "mode": "HOST-REPLAY",
+  "request_body_sha256": "749142f5a89eec81de393f597040e85c1dd083e8c5b180df7f74ae0af20f1241",
+  "reply": {
+    "version": 1,
+    "type": "REPLAY_RESULT",
+    "mode": "HOST-REPLAY",
+    "platform": "QNX",
+    "session_id": "synthetic-g0-replay",
+    "seq": 1,
+    "host_sent_monotonic_ns": "9007199254740993",
+    "body_bytes": 556,
+    "crc32": "3fb6774c",
+    "peer_compute_ns": "15685"
+  },
+  "host_round_trip_including_wsl_serial_ns": 5110000000,
+  "transport": "PRIVATE-QEMU-SERIAL"
+}

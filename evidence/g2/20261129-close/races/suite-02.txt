@@ -1,0 +1,112 @@
+case=deadline-before fixed_priority=0 supervisor_pid=31461407 ingress_pid=31461408 policy_pid=31461409 budget_ns=500000000
+ingress pid=31461408 seq=1 registered_before_dispatch=1
+policy_work generation=1 seq=1 pid=31461409
+supervisor pid=31461407 service_errno=47 expected_errno=47
+cancel target_ns=14261967540928 sent_ns=14261968861262 deadline_ns=14262067540928 errno=0 ack_status=4
+ingress_result generation=1 seq=1 errno=0 status=4 reason=7 command=0.000 received_ns=14261567540928 decided_ns=14261968897374 deadline_ns=14262067540928
+child pid=31461407 wait_status=0
+child pid=31461408 wait_status=0
+child pid=31461409 wait_status=0
+terminal_audit seq=1 decisions=1 delivery_attempts=1 reply_errno=0 logical_status=4 logical_reason=7 register_tid=2
+terminal_audit seq=2 decisions=0 delivery_attempts=0 reply_errno=0 logical_status=0 logical_reason=0 register_tid=0
+native_supervisor_probe=PASS
+race_case=deadline-before exit=0
+case=deadline-at fixed_priority=0 supervisor_pid=31481887 ingress_pid=31481888 policy_pid=31481889 budget_ns=500000000
+ingress pid=31481888 seq=1 registered_before_dispatch=1
+policy_work generation=1 seq=1 pid=31481889
+supervisor pid=31481887 service_errno=260 expected_errno=260
+cancel target_ns=14262496615455 sent_ns=14262498747405 deadline_ns=14262496615455 errno=9 ack_status=0
+ingress_result generation=1 seq=1 errno=0 status=4 reason=1 command=0.000 received_ns=14261996615455 decided_ns=14262497596226 deadline_ns=14262496615455
+child pid=31481887 wait_status=0
+child pid=31481888 wait_status=0
+child pid=31481889 wait_status=0
+terminal_audit seq=1 decisions=1 delivery_attempts=1 reply_errno=0 logical_status=4 logical_reason=1 register_tid=2
+terminal_audit seq=2 decisions=0 delivery_attempts=0 reply_errno=0 logical_status=0 logical_reason=0 register_tid=0
+native_supervisor_probe=PASS
+race_case=deadline-at exit=0
+case=late-proposal fixed_priority=0 supervisor_pid=31502367 ingress_pid=31502368 policy_pid=31502369 budget_ns=500000000
+ingress pid=31502368 seq=1 registered_before_dispatch=1
+policy_work generation=1 seq=1 pid=31502369
+supervisor pid=31502367 service_errno=260 expected_errno=260
+ingress_result generation=1 seq=1 errno=0 status=4 reason=1 command=0.000 received_ns=14262525779123 decided_ns=14263027543166 deadline_ns=14263025779123
+child pid=31502367 wait_status=0
+child pid=31502368 wait_status=0
+policy_submission seq=1 sent_ns=14263076797452 errno=9 reply_version=0 ack_status=0
+child pid=31502369 wait_status=0
+terminal_audit seq=1 decisions=1 delivery_attempts=1 reply_errno=0 logical_status=4 logical_reason=1 register_tid=2
+terminal_audit seq=2 decisions=0 delivery_attempts=0 reply_errno=0 logical_status=0 logical_reason=0 register_tid=0
+native_supervisor_probe=PASS
+race_case=late-proposal exit=0
+case=policy-crash fixed_priority=0 supervisor_pid=31522847 ingress_pid=31522848 policy_pid=31522849 budget_ns=500000000
+ingress pid=31522848 seq=1 registered_before_dispatch=1
+policy_work generation=1 seq=1 pid=31522849
+supervisor pid=31522847 service_errno=257 expected_errno=257
+ingress_result generation=1 seq=1 errno=0 status=4 reason=8 command=0.000 received_ns=14263100581387 decided_ns=14263102225217 deadline_ns=14263600581387
+child pid=31522847 wait_status=0
+child pid=31522848 wait_status=0
+child pid=31522849 wait_status=10752
+terminal_audit seq=1 decisions=1 delivery_attempts=1 reply_errno=0 logical_status=4 logical_reason=8 register_tid=2
+terminal_audit seq=2 decisions=0 delivery_attempts=0 reply_errno=0 logical_status=0 logical_reason=0 register_tid=0
+native_supervisor_probe=PASS
+race_case=policy-crash exit=0
+case=race-hang fixed_priority=0 supervisor_pid=31543327 ingress_pid=31543328 policy_pid=31543329 budget_ns=500000000
+ingress pid=31543328 seq=1 registered_before_dispatch=1
+policy_work generation=1 seq=1 pid=31543329
+supervisor pid=31543327 service_errno=260 expected_errno=260
+ingress_result generation=1 seq=1 errno=0 status=4 reason=1 command=0.000 received_ns=14263124683881 decided_ns=14263625617584 deadline_ns=14263624683881
+child pid=31543327 wait_status=0
+child pid=31543329 wait_status=0
+child pid=31543328 wait_status=0
+terminal_audit seq=1 decisions=1 delivery_attempts=1 reply_errno=0 logical_status=4 logical_reason=1 register_tid=2
+terminal_audit seq=2 decisions=0 delivery_attempts=0 reply_errno=0 logical_status=0 logical_reason=0 register_tid=0
+native_supervisor_probe=PASS
+race_case=race-hang exit=0
+case=stale-timer fixed_priority=0 supervisor_pid=31563807 ingress_pid=31563808 policy_pid=31563809 budget_ns=500000000
+ingress pid=31563808 seq=1 registered_before_dispatch=1
+policy_work generation=1 seq=1 pid=31563809
+policy_submission seq=1 sent_ns=14263651875768 errno=0 reply_version=1 ack_status=0
+old_timer_expiry previous_deadline_ns=14264149994037 new_registration_hook_ns=14263950624157 rearm_ns=14264160695270 new_deadline_ns=14264450622585
+timer_pulse pending_seq=2 observed_ns=14264160825473 old_deadline_ns=14264149994037 current_deadline_ns=14264450622585
+ingress pid=31563808 seq=2 registered_before_dispatch=1
+policy_work generation=1 seq=2 pid=31563809
+policy_submission seq=2 sent_ns=14264160894370 errno=0 reply_version=1 ack_status=0
+ingress_result generation=1 seq=1 errno=0 status=2 reason=0 command=0.010 received_ns=14263649994037 decided_ns=14263651882215 deadline_ns=14264149994037
+ingress_result generation=1 seq=2 errno=0 status=2 reason=0 command=0.010 received_ns=14263950622585 decided_ns=14264160898003 deadline_ns=14264450622585
+supervisor pid=31563807 service_errno=0 expected_errno=0
+child pid=31563807 wait_status=0
+child pid=31563808 wait_status=0
+child pid=31563809 wait_status=0
+terminal_audit seq=1 decisions=1 delivery_attempts=1 reply_errno=0 logical_status=2 logical_reason=0 register_tid=2
+terminal_audit seq=2 decisions=1 delivery_attempts=1 reply_errno=0 logical_status=2 logical_reason=0 register_tid=2
+native_supervisor_probe=PASS
+race_case=stale-timer exit=0
+case=failed-delivery fixed_priority=0 supervisor_pid=31584287 ingress_pid=31584288 policy_pid=31584289 budget_ns=500000000
+ingress pid=31584288 seq=1 registered_before_dispatch=1
+policy_work generation=1 seq=1 pid=31584289
+supervisor_channel_closed after_guard_decision=1 before_terminal_reply=1 rc=0
+policy_submission seq=1 sent_ns=14264183812009 errno=3 reply_version=0 ack_status=0
+supervisor pid=31584287 service_errno=3 expected_errno=3
+old_channel_retry seq=2 errno=9 reply_version=0
+ingress_delivery_lost errno=3 reply_version=0
+child pid=31584287 wait_status=0
+child pid=31584288 wait_status=0
+child pid=31584289 wait_status=0
+terminal_audit seq=1 decisions=1 delivery_attempts=1 reply_errno=3 logical_status=2 logical_reason=0 register_tid=2
+terminal_audit seq=2 decisions=0 delivery_attempts=0 reply_errno=0 logical_status=0 logical_reason=0 register_tid=0
+native_supervisor_probe=PASS
+race_case=failed-delivery exit=0
+case=fresh-reuse fixed_priority=0 supervisor_pid=31604767 ingress_pid=31604768 policy_pid=31604769 budget_ns=500000000
+ingress pid=31604768 seq=1 registered_before_dispatch=1
+policy_work generation=2 seq=1 pid=31604769
+injection=prior-session-proposal seq=1 generation=1 errno=122 expected_errno=122
+policy_submission seq=1 sent_ns=14264204811379 errno=0 reply_version=1 ack_status=0
+ingress_result generation=2 seq=1 errno=0 status=2 reason=0 command=0.010 received_ns=14264204461386 decided_ns=14264204814185 deadline_ns=14264704461386
+supervisor pid=31604767 service_errno=0 expected_errno=0
+child pid=31604767 wait_status=0
+child pid=31604768 wait_status=0
+child pid=31604769 wait_status=0
+terminal_audit seq=1 decisions=1 delivery_attempts=1 reply_errno=0 logical_status=2 logical_reason=0 register_tid=2
+terminal_audit seq=2 decisions=0 delivery_attempts=0 reply_errno=0 logical_status=0 logical_reason=0 register_tid=0
+native_supervisor_probe=PASS
+race_case=fresh-reuse exit=0
+native_t16_suite=PASS

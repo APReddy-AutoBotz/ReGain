@@ -1,0 +1,4 @@
+python -B -m experiments.native_authority evidence/g2/20261129-close/production-entry-02 --serial-runtime '~/.local/state/regain/qsti-20261128-a' --startup-timeout-s 50 --cycle-timeout-ms 10000 --run-timeout-s 120
+serial adapter stopped: expected a direct, nonsymlink runtime beneath ~/.local/state/regain
+T03 paired guest measurement: FAIL
+exit=1

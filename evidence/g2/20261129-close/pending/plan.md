@@ -1,0 +1,5 @@
+The guest supervisor has a 250 ms observation watchdog. This functional test gives the Windows caller 25 s after READY for the printable serial transfer. The following cases are fixed before execution.
+
+* Policy exit, supervisor exit, and a policy hold of 750 ms each trigger inside the test-only policy after the production ingress confirms the pending registration. Each known trigger must appear in native stderr. The real host gate must STOP, retain its original reason on a second attempt, clear pending work and advance zero MuJoCo steps. Both full state hashes and simulation times must match. Each case uses its own guest processes and session ID.
+* Fresh production A and passive sessions must approve four 2.5 ms steps from identical conditioned states, with distinct approved commands and distinct next ankle velocity and angle. These verify explicit restart. A failed session cannot restart implicitly.
+* Host runs without an authenticated READY, the exact native trigger, or a documented native exit are inconclusive even if no physics steps advance.

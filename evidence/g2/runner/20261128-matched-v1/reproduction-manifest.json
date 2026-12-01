@@ -1,0 +1,131 @@
+{
+  "schema_version": 2,
+  "template_only": false,
+  "run_id": "repro",
+  "git_sha": "4d3c2ebd500f1f2dfebc7cb78e17f72bcfb07731",
+  "recorded_at_utc": "2026-11-28T17:25:02.433684+00:00",
+  "test_ids": [
+    "T06",
+    "T10",
+    "T17"
+  ],
+  "scenario_id": "walker-free-pitch-host-matched-v1",
+  "controller": [
+    "A",
+    "B",
+    "C",
+    "C-ablation",
+    "phase",
+    "passive"
+  ],
+  "profile": {
+    "id": [
+      "nominal",
+      "restricted"
+    ],
+    "sha256": "b9b3e637e92a52a1b6399607e3251e2a7198fd55a0003736afb3d870034f084d",
+    "synthetic": true
+  },
+  "seed": null,
+  "model": {
+    "id": "dm_control-walker-1.0.34",
+    "sha256": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "license": "Apache-2.0",
+    "support_constraints": "Sagittal plane and horizontal root spring-damper",
+    "physics_step_s": 0.0025
+  },
+  "environment": {
+    "host_os": "Windows-11-10.0.26300-SP0",
+    "cpu": null,
+    "ram_bytes": null,
+    "python": "3.12.9",
+    "mujoco": "3.3.7",
+    "qnx_version": null,
+    "qemu_version": null,
+    "compiler": null,
+    "target_build_id": null,
+    "numpy": "2.5.5"
+  },
+  "execution": {
+    "mode": "LOCKSTEP",
+    "target_native": false,
+    "control_period_ns": 10000000,
+    "guest_clock": null,
+    "host_clock": "time.monotonic_ns",
+    "attempted_cycles": 31200,
+    "accepted_cycles": 31200,
+    "missed_deadlines": null,
+    "telemetry_drops": null,
+    "source_mode": "HOST-ONLY",
+    "supervisor_mode": "portable supervisor and independent host gate",
+    "effective_priorities": null,
+    "trace_available": null,
+    "terminal_outcome": "PASS"
+  },
+  "outcome": {
+    "status": "PASS",
+    "reason": "Matrix integrity, completion and repeatability; paired research outcomes in results.json"
+  },
+  "artifacts": [
+    "conditioning.jsonl.gz",
+    "physics.csv.gz",
+    "requests.jsonl.gz",
+    "results.json"
+  ],
+  "limitations": [
+    "Single free-pitch Walker maneuver on this host",
+    "Envelope-only variation; biological motor capabilities fixed",
+    "Host-only lockstep supervision; native QNX timing and adaptive efficacy unverified"
+  ],
+  "experiment": {
+    "stage": "G2 portable comparison",
+    "protocol_sha256": "b8ac793a31e3a04131da2503125e40ec1dfb1d6791e629430eed70a132c6b39e",
+    "force_definition": "world-frame right-foot resultant (N)",
+    "transition_window": "steps 160\u00e2\u20ac\u201c480 inclusive",
+    "authority_threshold": null,
+    "comparison_group": "walker-free-pitch-host-matched-v1",
+    "biological_driver_sha256": "cd1dad1b4b7da9f08918a52c655c75494688ccbdbe2e3a14950d90ed29351e3c",
+    "external_support_description": null,
+    "config_frozen_at": null,
+    "ablation_features": [
+      "continuous right normal and resultant load with exposure memory"
+    ]
+  },
+  "source_sha256": {
+    "experiments/matched-host-v1.json": "b9b3e637e92a52a1b6399607e3251e2a7198fd55a0003736afb3d870034f084d",
+    "experiments/matched_host.py": "dc4f7cddfa8d35e4d52f77ea3fed6a25af4a24fafa439837a68482f24a94a3a2",
+    "experiments/matched-host-protocol.md": "b8ac793a31e3a04131da2503125e40ec1dfb1d6791e629430eed70a132c6b39e",
+    "experiments/authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "experiments/free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "experiments/authority.py": "24111c577b4fb774ccd1079a1f37d9fe89afec72f441f0846e2701018e5da2be",
+    "experiments/transfer.py": "cd1dad1b4b7da9f08918a52c655c75494688ccbdbe2e3a14950d90ed29351e3c",
+    "sim/walker.py": "2c049add27930782ce7fe09b84b81020a4990d2df6a9afa4ce79dc52ce44f625",
+    "sim/g0_probe.py": "32b29bf8089dfd8a36bcc04d347efaff191ad34a15e138c048aeca539621fc2d",
+    "sim/requirements-win-py312.txt": "d3a1cefc4dd0d3267c962528c88c168d321fdb1bf59787cc3dd1ba7c7631085d",
+    "sim/third_party/dm_control/walker.xml": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "protocol/host_gate.py": "c61c6a7f9b0ace2aefd460edc0147de3a37a3049e6bd6b39a8aafc2a968329d5",
+    "controller/__init__.py": "471dfb712c70a14949b50b3418c21fc53ffa5fc14622a07f864c63d199a5e198",
+    "controller/core/__init__.py": "8be9e3ebc00a6ea14dc01e1030d62087dab6011c3746db435f21c3858f59b907",
+    "controller/core/build_policy.py": "6c65edd5d374ee78f6f64b4d579c1c920b14cfc151f9ec7514cdb6b6baa09ad2",
+    "controller/core/policy.cpp": "7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b",
+    "controller/core/policy.h": "800ba455031b85af38537647021b2527803b477e177a85a8f8bef93cc809806d",
+    "controller/core/policy.py": "3597cb7ae828a4129d8e8be93792104a91fd10de7f8b1aadd24a40020008078b",
+    "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
+    "controller/supervision/guard.h": "be1b67095e1f1da0306764bc08c52efddc670c0ed8826a2121d7a2bb1979dedf",
+    "controller/supervision/portable.py": "fab065a55f9370fbb4cf1b46f5d6d43a9c435f01d43a0933f1a11579b8fc0d96",
+    "controller/tests/__init__.py": "6a58e7a611d991785da8ae72d77b2c63bb11d5fbf566f3cbcc3e74f4a24067b2",
+    "controller/tests/test_policy.py": "7864664ef9951dd8d437e28be4d2e03bfb50f37dc513b8e47b9b8b5ae64d0fda",
+    "sim/third_party/dm_control/common/materials.xml": "83ee4f7d3f0c9b3003ad121c2c35169a32a922c437321278f27db60d577ccfac",
+    "sim/third_party/dm_control/common/skybox.xml": "71db77c7c88dd4e1b54eb394deecfba673bbf539d110de68aa229dee00abf107",
+    "sim/third_party/dm_control/common/visual.xml": "1e338ca511de35b902c4ca944d857c23fe4e7a5aea46a475cdc317dd454245b0"
+  },
+  "host_library_sha256": {
+    "policy": "ef087a1ee9cb2411986895ab52d53f7b607282090aa6672b51dab9536496c9c2",
+    "guard": "8877c6280ec5ac9a4633e7a62087e3fc59135abd3f7f909abd5abe0e89659b57"
+  },
+  "host_library_build": [
+    "python -m controller.core.build_policy policy",
+    "python -m controller.core.build_policy guard"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "wire_cases": 17,
+  "rejected_wire_without_decision": [
+    "version",
+    "session",
+    "skipped",
+    "invalid_flag",
+    "malformed_json",
+    "nan",
+    "negative_normal",
+    "empty",
+    "oversize",
+    "short_header",
+    "short_body"
+  ],
+  "duplicate_approvals": 1,
+  "duplicate_additional_approvals": 0,
+  "rejected_candidates": {
+    "positive_bound": "BOUNDS",
+    "negative_bound": "BOUNDS",
+    "nonfinite_candidate": "BOUNDS",
+    "excess_slew": "SLEW"
+  },
+  "fresh_approvals": 1
+}

@@ -1,0 +1,7 @@
++ compile controller/qnx/wire_acceptance.cpp -o build/qnx/wire-acceptance
++ q++ -Vgcc_ntox86_64_cxx -std=c++17 -D_QNX_SOURCE -O2 -Wall -Wextra -Werror controller/qnx/wire_acceptance.cpp -o build/qnx/wire-acceptance
++ file build/qnx/wire-acceptance
+build/qnx/wire-acceptance: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=b009ba30d5e8b660b9fc48b1d957c39a, with debug_info, not stripped
++ sha256sum build/qnx/wire-acceptance controller/qnx/wire_acceptance.cpp
+1aa572907bbd6aa629873758c698f2c8bca7b312e10976e28b10b2e61d8b9973  build/qnx/wire-acceptance
+561073ce04741e549824d06188b7749270ff8d21db564dbd0e9f4e1502ce5aa5  controller/qnx/wire_acceptance.cpp

@@ -1,0 +1,13 @@
+temporary QNX connection unavailable (FileNotFoundError)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "F:\ReGain\protocol\replay.py", line 188, in <module>
+    result = exchange(guest_command(args.runtime, ["regain-replay"]), timeout_s=args.timeout_s)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\ReGain\protocol\replay.py", line 139, in exchange
+    length = body_length(header)
+             ^^^^^^^^^^^^^^^^^^^
+  File "F:\ReGain\protocol\observation.py", line 87, in body_length
+    raise ObservationError("incomplete length prefix")
+protocol.observation.ObservationError: incomplete length prefix

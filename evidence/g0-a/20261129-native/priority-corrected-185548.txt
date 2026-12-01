@@ -1,0 +1,72 @@
+host_utc=2026-11-28T18:55:48.688289+00:00 transport=existing owner-authenticated loopback SSH ControlMaster
+binary=supervisor_probe_priority_log source_sha256=f19a9c40e15f87ff2941c3d46421838bec6d9ee9d6ae2804c3c5b75d029d6715
+
+system identity
+$ uname -a
+QNX [guest-nodename-withheld] 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+exit=0
+
+deployment
+$ set -f
+umask 077
+[ -d /tmp/regain-20261128 ] && [ ! -L /tmp/regain-20261128 ] || exit 2
+set -- $(LC_ALL=C ls -ldn /tmp/regain-20261128)
+[ "$3" = "$(id -u)" ] || exit 3
+case "$1" in ?????w*|????????w*) exit 4;; esac
+mkdir /tmp/regain-20261128/.priority-c3a8d3792018607b || exit 5
+cat > /tmp/regain-20261128/.priority-c3a8d3792018607b/payload || exit 6
+rg_size=$(wc -c < /tmp/regain-20261128/.priority-c3a8d3792018607b/payload) && rg_hash=$(openssl dgst -sha256 /tmp/regain-20261128/.priority-c3a8d3792018607b/payload) || exit 7
+rg_hash=${rg_hash##* }
+[ "$rg_size" -eq 32832 ] && [ "$rg_hash" = a5afaa539652b4d7ad118c8dc7b3f4c8c928849603e38691cbc0f3d92741a6a2 ] || exit 8
+[ ! -L /tmp/regain-20261128/supervisor_probe_priority_log ] || exit 9
+if [ -e /tmp/regain-20261128/supervisor_probe_priority_log ]; then
+[ -f /tmp/regain-20261128/supervisor_probe_priority_log ] && [ -x /tmp/regain-20261128/supervisor_probe_priority_log ] || exit 10
+rg_old=$(openssl dgst -sha256 /tmp/regain-20261128/supervisor_probe_priority_log) || exit 11
+[ "${rg_old##* }" = a5afaa539652b4d7ad118c8dc7b3f4c8c928849603e38691cbc0f3d92741a6a2 ] || exit 12
+rm -f /tmp/regain-20261128/.priority-c3a8d3792018607b/payload || exit 13
+else
+chmod 700 /tmp/regain-20261128/.priority-c3a8d3792018607b/payload && mv /tmp/regain-20261128/.priority-c3a8d3792018607b/payload /tmp/regain-20261128/supervisor_probe_priority_log || exit 14
+fi
+printf "verified_native_bytes=%d verified_native_sha256=%s\n" "$rg_size" "$rg_hash"
+verified_native_bytes=32832 verified_native_sha256=a5afaa539652b4d7ad118c8dc7b3f4c8c928849603e38691cbc0f3d92741a6a2
+exit=0
+
+priority inherit
+$ /tmp/regain-20261128/supervisor_probe_priority_log priority  > /tmp/regain-20261128/.priority-c3a8d3792018607b/trial-inherit.txt 2>&1; rg_rc=$?; cat /tmp/regain-20261128/.priority-c3a8d3792018607b/trial-inherit.txt; exit "$rg_rc"
+priority_role=supervisor scheduler=2 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+case=priority fixed_priority=0 supervisor_pid=10252322 ingress_pid=10252323 policy_pid=10252324 budget_ns=500000000
+priority_role=ingress scheduler=2 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+priority_role=policy scheduler=2 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+priority_stage=dispatch-check fixed=0 sender=9 server_assigned=9 server_effective=9 expected_effective=9
+ingress pid=10252323 seq=1 registered_before_dispatch=1
+policy pid=10252324 seq=1 withholding_proposal=0
+policy_ack status=0 ctrl=0.000000000 errno=0
+priority_stage=proposal-ack fixed=0 sender=8 server_assigned=8 server_effective=8 expected_effective=8
+ingress_terminal seq=1 status=2 reason=0 ctrl=0.010000000 received_ns=2684919661993 decided_ns=2684922068281 assigned=8 effective=8 register_error=0 dispatch_error=0
+priority_stage=retained-ingress fixed=0 sender=8 server_assigned=8 server_effective=8 expected_effective=8
+supervisor pid=10252322 service_errno=0 expected_errno=0
+child pid=10252322 wait_status=0
+child pid=10252323 wait_status=0
+child pid=10252324 wait_status=0
+native_supervisor_probe=PASS
+exit=0
+
+priority fixed
+$ /tmp/regain-20261128/supervisor_probe_priority_log priority fixed > /tmp/regain-20261128/.priority-c3a8d3792018607b/trial-fixed.txt 2>&1; rg_rc=$?; cat /tmp/regain-20261128/.priority-c3a8d3792018607b/trial-fixed.txt; exit "$rg_rc"
+priority_role=supervisor scheduler=2 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+priority_role=ingress scheduler=2 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+priority_role=policy scheduler=2 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+case=priority fixed_priority=1 supervisor_pid=10293282 ingress_pid=10293283 policy_pid=10293284 budget_ns=500000000
+priority_stage=dispatch-check fixed=1 sender=9 server_assigned=10 server_effective=10 expected_effective=10
+ingress pid=10293283 seq=1 registered_before_dispatch=1
+policy pid=10293284 seq=1 withholding_proposal=0
+policy_ack status=0 ctrl=0.000000000 errno=0
+priority_stage=proposal-ack fixed=1 sender=8 server_assigned=10 server_effective=10 expected_effective=10
+ingress_terminal seq=1 status=2 reason=0 ctrl=0.010000000 received_ns=2685061819177 decided_ns=2685063923382 assigned=10 effective=10 register_error=0 dispatch_error=0
+priority_stage=retained-ingress fixed=1 sender=8 server_assigned=10 server_effective=10 expected_effective=10
+supervisor pid=10293282 service_errno=0 expected_errno=0
+child pid=10293282 wait_status=0
+child pid=10293283 wait_status=0
+child pid=10293284 wait_status=0
+native_supervisor_probe=PASS
+exit=0

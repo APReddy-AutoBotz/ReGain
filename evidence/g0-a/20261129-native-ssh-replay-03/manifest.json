@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-28T18:58:01.2325843Z",
+  "command": "python -B -m protocol.replay ssh-session --runtime qsti-20261128-a --timeout-s 25",
+  "transport": "temporary OpenSSH multiplexed loopback QNX guest session via WSL2",
+  "head": "76215d2c9c8a1e8b93cdb03ad6f838333b87a5c9",
+  "exit_code": 0,
+  "guest_binary_sha256": "2fe1c912f381c1a96b61f6c0a493a220324f16bf318bfea0fed8a5b9e86abddc"
+}

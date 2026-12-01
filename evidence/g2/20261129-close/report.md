@@ -1,0 +1,24 @@
+# G2 native integration results
+
+**PASS on November 29, 2026 IST.** All six G2 functional tests passed on the licensed QNX 8.0.0 x86_64 QEMU/KVM guest with the Windows MuJoCo 3.3.7 plant where physics was required. The branch is `codex/g2-integration`. The tested source is recorded through `a0d20b0d8ab8dbfbe2ce06f53112917be52a10d2`. Runs made while changes were uncommitted retain their base revision and build digests. The build manifests identify the workspace byte representation before Git line-ending normalization. [Acceptance criteria](../../../docs/07-verification-and-evidence.md) · [Licensed target identity](../../g0-a/20261129-native/checkpoint.md)
+
+| Gate test | Result | Measured evidence |
+|---|---|---|
+| T03 · Native command changes physics | PASS | Matched active and passive sessions approved −0.02 and 0. Each took four physics steps. Next ankle velocity differed by 0.0043901931 rad/s. The standard guest launch reproduced the pair. [Standard launch](production-entry-03/result.json) |
+| T04 · Stance estimator | PASS | Both starting sides, ambiguous and absent contact, noisy transitions, invalid input and recovery produced the expected phase and debounce behavior. [Native assertions](policy/phase-native-01.txt) |
+| T05 · Constraint-aware policy | PASS | Under identical synthetic mechanics, changing the envelope or opposite-foot resultant changed the candidate as specified. Continuous opposite-load differences vanished in the ablation. T04 and T05 together passed 59 checks. [Policy measurements](policy/report.md) |
+| T07 · Refusal before actuation | PASS | 17 native wire cases passed. In 11 invalid end-to-end sessions, the first request and retry took zero physics steps. A fresh session advanced four. [Native and host audits](policy/report.md) |
+| T08 · Host STOP and explicit restart | PASS | After native registration, policy exit, policy hold and supervisor exit each latched STOP and preserved the full MuJoCo integration state. Two five-run series included independent fresh active and passive sessions. [Raw records and audits](pending/report.md) |
+| T16 · Independent supervision, races and scheduling | PASS | The final 48 scheduling trials passed. Two complete runs of the corrected eight-case race suite passed. Each run recorded one terminal decision and one reply attempt per registered observation, including one intentionally undeliverable reply. [Scheduling measurements](scheduling/report.md) · [Race results and prior failed attempt](races/report.md) |
+
+## Scheduling under load
+
+The added worker consumed 48.52–56.10% of one guest vCPU over the loaded request windows. All test roles shared that vCPU. Twelve delayed proposals were approved in 32.34–34.94 ms and twelve withheld proposals reached zero-command STOP in 250.34–253.81 ms with a 250 ms guest watchdog. The approval fixture deliberately held policy for 30 ms. The production roles separately read back FIFO priorities 10 for the supervisor, 9 for ingress and dispatch, and 8 for policy. The fixed channel retained effective priority 10 at decision time. [Per-trial records](scheduling/matrix-02/stdout.txt) · [Production role readback](scheduling/production-01/stderr.txt)
+
+## Reproduction and deployment
+
+The standard SDK build used `sh scripts/build-qnx.sh` and exited 0. The resulting production controller SHA-256 was `cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365`. The guest's normal controller and diagnostic paths now select the verified production executables. The prior copies are preserved in the guest project directory. The first two normal-entry checks supplied unsupported runtime path forms and stopped before READY. Passing the absolute WSL runtime directory produced two approvals and exit 0. [Build](pending/final-build.txt) · [Before and after deployment digests](guest-defaults.txt) · [First attempt](production-entry-command.txt) · [Second attempt](production-entry-02-command.txt) · [Passing command](production-entry-03-command.txt)
+
+The Windows command `python -B -m unittest discover -v` passed 47 tests. The Ubuntu serial and deployment suites passed nine tests. Each returned exit 0. The scheduling, race, policy and pending-request reports above give the fixture commands, exit records, build identities and raw measurements. [Windows results](host-regression.txt) · [Ubuntu results](serial-regression.txt)
+
+G3's paced 100 Hz timing experiment and full matched native comparison are **NOT RUN**. The loaded measurements describe this guest, load and sample window. Guest service and host approval use separate clocks. Ordinary-user kernel trace capture remains **BLOCKED** by guest permissions. The next engineering gate is the G3 native protocol freeze and matched evaluation. [Earlier native feedback trajectory](../20261129-native-ssh-feedback-02/report.md) · [Trace probe](../../g0-a/20261129-native/checkpoint.md)

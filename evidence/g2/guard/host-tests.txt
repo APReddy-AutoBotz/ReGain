@@ -1,0 +1,40 @@
+Mode: HOST-ONLY
+Date: 2026-11-28
+Branch: codex/g2-portable
+Checkout at capture: c3325227880ded09f87a1aef8a27c51a1b9544b1
+Input SHA-256 of working files at execution
+be1b67095e1f1da0306764bc08c52efddc670c0ed8826a2121d7a2bb1979dedf  controller/supervision/guard.h
+47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca  controller/supervision/guard.cpp
+fab065a55f9370fbb4cf1b46f5d6d43a9c435f01d43a0933f1a11579b8fc0d96  controller/supervision/portable.py
+6c65edd5d374ee78f6f64b4d579c1c920b14cfc151f9ec7514cdb6b6baa09ad2  controller/core/build_policy.py
+c61c6a7f9b0ace2aefd460edc0147de3a37a3049e6bd6b39a8aafc2a968329d5  protocol/host_gate.py
+db62bd95db6523aafc232e93f37d78995293d69b49d8850795c77f12f776f162  protocol/test_host_gate.py
+Compiler: installed Clang targeting x86_64-pc-windows-msvc, C++17 -O2 -ffreestanding -fno-exceptions -fno-rtti -Wall -Wextra -Werror.
+Builder: .\.venv\Scripts\python.exe -m controller.core.build_policy guard (exit 0).
+llvm-readobj --coff-imports build/guard.dll (exit 0): COFF-x86-64, 64-bit, no imports listed.
+Command: .\.venv\Scripts\python.exe -m unittest -v protocol.test_host_gate protocol.test_observation
+test_bad_policy_and_failed_plant_stop_session_without_retry (protocol.test_host_gate.HostGateTests.test_bad_policy_and_failed_plant_stop_session_without_retry) ... ok
+test_cross_session_sequence_provenance_bounds_and_degraded_never_step (protocol.test_host_gate.HostGateTests.test_cross_session_sequence_provenance_bounds_and_degraded_never_step) ... ok
+test_held_policy_cannot_block_host_watchdog_or_advance (protocol.test_host_gate.HostGateTests.test_held_policy_cannot_block_host_watchdog_or_advance) ... ok
+test_host_consumes_one_supervisor_approval_and_compares_only_local_time (protocol.test_host_gate.HostGateTests.test_host_consumes_one_supervisor_approval_and_compares_only_local_time) ... ok
+test_host_deadline_stop_and_explicit_reset (protocol.test_host_gate.HostGateTests.test_host_deadline_stop_and_explicit_reset) ... ok
+test_invalid_observation_and_stale_response_after_disconnect (protocol.test_host_gate.HostGateTests.test_invalid_observation_and_stale_response_after_disconnect) ... ok
+test_independently_registered_observation_limits (protocol.test_host_gate.SupervisorEventTests.test_independently_registered_observation_limits) ... ok
+test_overlap_wrong_sequence_sender_and_command (protocol.test_host_gate.SupervisorEventTests.test_overlap_wrong_sequence_sender_and_command) ... ok
+test_predeadline_race_one_terminal (protocol.test_host_gate.SupervisorEventTests.test_predeadline_race_one_terminal) ... ok
+test_registration_before_dispatch_and_exactly_one_approval (protocol.test_host_gate.SupervisorEventTests.test_registration_before_dispatch_and_exactly_one_approval) ... ok
+test_stale_generation_and_pulse_after_reset (protocol.test_host_gate.SupervisorEventTests.test_stale_generation_and_pulse_after_reset) ... ok
+test_timestamp_boundary_independent_of_delivery_order (protocol.test_host_gate.SupervisorEventTests.test_timestamp_boundary_independent_of_delivery_order) ... ok
+test_golden_roundtrip (protocol.test_observation.ObservationTests.test_golden_roundtrip) ... ok
+test_incomplete_extra_malformed_or_ambiguous_body (protocol.test_observation.ObservationTests.test_incomplete_extra_malformed_or_ambiguous_body) ... ok
+test_invalid_fields_types_units_and_bounds (protocol.test_observation.ObservationTests.test_invalid_fields_types_units_and_bounds) ... ok
+test_length_prefix_before_body (protocol.test_observation.ObservationTests.test_length_prefix_before_body) ... ok
+test_nonfinite_rejected_on_wire (protocol.test_observation.ObservationTests.test_nonfinite_rejected_on_wire) ... ok
+test_stale_skipped_and_cross_session_rejected (protocol.test_observation.ObservationTests.test_stale_skipped_and_cross_session_rejected) ... ok
+test_unavailable_force_is_preserved (protocol.test_observation.ObservationTests.test_unavailable_force_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.126s
+
+OK
+Exit code: 0
