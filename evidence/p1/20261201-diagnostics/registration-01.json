@@ -1,0 +1,8 @@
+{
+  "command": "regain-diag-cac47e301e0e7310 --probe",
+  "guest_user": "qnxuser",
+  "sha256": "cac47e301e0e7310e401a3efb805f4de2a7e1a51f0f366fd97a17dda2ce95761",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "resmgr_attach /dev/regain/status: Operation not permitted\n"
+}

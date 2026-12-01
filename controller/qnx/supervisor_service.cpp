@@ -3,6 +3,7 @@
 #error "Build the native supervisor only with the installed QNX target SDK."
 #endif
 #include "supervisor_service.h"
+#include "diag_snapshot.h"
 #ifdef REGAIN_T16_PROBE
 #include "supervisor_race_hooks.h"
 #endif
@@ -42,6 +43,7 @@ struct Server {
     int self_connection = -1;
     timer_t timer{};
     bool has_timer = false;
+    SnapshotWriter diagnostics{};
 
     ~Server() {
         // An exceptional exit destroys the channel, waking blocked senders.
@@ -95,7 +97,12 @@ struct Server {
         reply.ankle_ctrl = d.command;
         reply.assigned_priority = scheduling.sched_priority;
         reply.effective_priority = scheduling.sched_curpriority;
-        return MsgReply(id, 0, &reply, sizeof(reply)) == -1 ? errno : 0;
+        if (MsgReply(id, 0, &reply, sizeof(reply)) == -1) return errno;
+        if (session.diagnostic_session && d.decided_ns) {
+            diagnostics.publish(d.generation, d.seq, d.status, d.reason, reply.assigned_priority,
+                                reply.effective_priority, d.decided_ns);
+        }
+        return 0;
     }
 
     int settle(const rg_decision& outcome, uint32_t phase = no_policy_phase) {
@@ -245,6 +252,7 @@ int serve_supervisor(int chid, const Session& cfg, bool* degraded) {
         !rg_guard_reset(&s.guard, cfg.generation, cfg.timeout_ns, s.ingress.token, s.policy.token, cfg.max_step))
         return EINVAL;
     if (cfg.policy_budget_ns && !rg_guard_set_policy_budget(&s.guard, cfg.policy_budget_ns)) return EINVAL;
+    if (cfg.diagnostic_session && !s.diagnostics.open(cfg.diagnostic_session)) return errno ? errno : EIO;
     s.self_connection = ConnectAttach(0, 0, chid, _NTO_SIDE_CHANNEL, 0);
     if (s.self_connection == -1) return errno;
     sched_param priority{};

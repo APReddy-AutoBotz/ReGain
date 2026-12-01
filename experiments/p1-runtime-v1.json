@@ -1,24 +1,28 @@
 {
   "baseline": "experiments/g3-runtime-v1.json",
   "guest_elf_sha256": {
-    "regain-loop": "8276318bb1d225b70f79b1ec031e25915659772e6d371fd35617719c75f29b90",
-    "regain-loop-paced": "a405df95a92116c2649c4c2b28dcf0a15cbb5e45cb2adbdf803a5ab83df02e49"
+    "regain-loop": "07c136002c6a189b9b740c26097e3e30d0a98a8f21c1fe10d06335fbaaf8d550",
+    "regain-loop-paced": "ce82d958f76884c28408bd06deebdddf10ae61b02c82f90923ccaaad5411a014",
+    "regain-diag": "80c2bcecf361a6b2db0c506876e2664b2d25e4f58bbd5fc3206f31de95ac1d5b"
   },
   "input_sha256": {
-    "controller/qnx/native_loop.cpp": "7f21c787c66437cd02d76b03db5f15aefbe1d27bfd606fcde36adac099010892",
-    "controller/qnx/supervisor_service.cpp": "7ed9dc87fba33f39242ca6be121b137d5f43ac28726837238c15af41ed1f287e",
-    "controller/qnx/supervisor_service.h": "3365c4c161ce668ccd483d15dd15b76afaecc80ff377173c990c570812f090a1",
+    "controller/qnx/native_loop.cpp": "7de38961a52e3c600909021195e79a4423cb1d3aee343e57fb16235663bfba95",
+    "controller/qnx/supervisor_service.cpp": "92aa6cef9199134ae177e13e5eb8babb50b201a76c73046e0e71485f1f6c279f",
+    "controller/qnx/supervisor_service.h": "f4e691dbbc810eeb25f1607d5ea31ed9a322de274c57fc59d7b669e97f743d2c",
     "controller/qnx/paced_instrumentation.cpp": "82052f5febadaa276d2e5e965d0605890156c84e7a7b6a41e500ec5d34900dce",
     "controller/qnx/tcp_ingress.cpp": "6a136890a53782ebef0ba99f82f0c73a3d173623f181751c74956a2f8b3bddb5",
+    "controller/qnx/diag_snapshot.h": "d3d1f5313a4cda677786681f0b46315a9ac04cc51a4b1cc47114df09fefc6648",
+    "controller/qnx/diag_snapshot.cpp": "6c27bacf0ee95825e3ca236ffc6fc8c29d8ba171dcc096c87770301db68d6d54",
+    "controller/qnx/regain_diag.cpp": "3f81eaf9220173ab34b942fbef7cc6311e5a9a6cfac0bfb2216a7e9fd6c797d4",
     "controller/supervision/guard.cpp": "a6324b8bf362133b0da17a27318850602c1ccda7a56bddfae3b2847e8d74a777",
     "controller/supervision/guard.h": "49b606a9b47c3424fe47d137f4ba5c174460c9dce8d1d4e7e894bf6fd391977f",
-    "experiments/g3_transport.py": "44ed119e0628f578cfd4a0e9e82589e41413288c35bd277e50afead3f3ca63a5",
+    "experiments/g3_transport.py": "978fd2c4eb4bc5709b61df672d6e557713d03f96b93daecc90de1d1e109d589c",
     "experiments/matched_native.py": "515b33c7b7eabe5eef6913289a36c21647a2e7e6f4abda755d65ccd6593afb91",
     "experiments/release_equivalence.py": "73d9789eb61dd2b9548b5209c11522d3829c7f5e838d74eb3867d2876927f643",
     "protocol/qnx_ssh_session.py": "5dd8d1c5f3517436c433eebc16540a501248370c6f6c369cc7685cf2b4c7f9f1",
     "protocol/native_loop.py": "85104937dd4b08c07930554846f56b72c6a7c6f9e24d9a827926a3ee01eb0a58",
     "protocol/host_gate.py": "acbe7d0ffa269f398d49d8ef1bede52dac5ac259763d140f65a0ac05a49f5a8f",
-    "scripts/build-qnx.sh": "b011c21758b8f7df5b2176706010c0b4bc0c264c0234e058db0dc1b91e6e10dd",
-    "scripts/build-qnx-paced.sh": "455f2498a32b61ce94c801c7c1f5b0082c45fce67d000ac0571de5e86e92a486"
+    "scripts/build-qnx.sh": "c52ce8dfb51bfc894485eba32a08cbbbd71c88183bcdbc744562d6c39cb1c08f",
+    "scripts/build-qnx-paced.sh": "7df2e6b7b8eab0cc188838b8a4529c0d2f8783db1d4325b22a5137a093bc9cba"
   }
 }

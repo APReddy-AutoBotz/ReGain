@@ -22,7 +22,7 @@ def artifact(paced, *, p1=False):
 
 
 def native_command(session, arm, weight, envelope, *, load=False, paced=False, p1=False, transport="stdio",
-                   policy_budget_ms=None, fault_panel=False):
+                   policy_budget_ms=None, fault_panel=False, diagnostics=False):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", session) or arm not in ARMS:
         raise ValueError("Invalid G3 session or policy")
     if not math.isfinite(weight) or weight <= 0 or not 0 < envelope <= 2:
@@ -47,4 +47,8 @@ def native_command(session, arm, weight, envelope, *, load=False, paced=False, p
             args.append(f"budget={policy_budget_ms}")
         if fault_panel:
             args.append("fault-panel")
+    if diagnostics:
+        if paced or not p1:
+            raise ValueError("diagnostics require the P1 production executable")
+        args.append("diag")
     return guest_command("qsti-20261128-a", args)

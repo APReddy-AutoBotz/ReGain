@@ -41,6 +41,7 @@ struct Session {
     uint64_t generation, timeout_ns;
     double max_step;
     uint64_t policy_budget_ns = 0;
+    const char* diagnostic_session = nullptr;
 };
 
 int create_supervisor_channel(bool fixed_priority);
