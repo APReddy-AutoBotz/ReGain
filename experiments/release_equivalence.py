@@ -7,7 +7,7 @@ from pathlib import Path
 import struct
 
 from experiments import matched_native, readback_matched_native
-from experiments.g3_transport import P1_FREEZE
+from experiments.g3_transport import P1_FREEZE, V2_FREEZE
 
 G3 = matched_native.ROOT / "evidence/g3/20261129-native/matched"
 
@@ -55,9 +55,10 @@ def commands(folder):
 
 def verify(candidate):
     manifest = json.loads((candidate / "manifest.json").read_bytes())
-    pin = json.loads(P1_FREEZE.read_bytes())["guest_elf_sha256"]["regain-loop"]
-    if (manifest["native_elf_sha256"] != pin or manifest["test_ids"] != ["T22"] or
-            manifest["input_sha256"].get(P1_FREEZE.relative_to(matched_native.ROOT).as_posix()) != matched_native.source_hash(P1_FREEZE)):
+    freeze = V2_FREEZE if manifest["test_ids"] == ["T26"] else P1_FREEZE
+    pin = json.loads(freeze.read_bytes())["guest_elf_sha256"]["regain-loop"]
+    if (manifest["native_elf_sha256"] != pin or manifest["test_ids"] not in (["T22"], ["T26"]) or
+            manifest["input_sha256"].get(freeze.relative_to(matched_native.ROOT).as_posix()) != matched_native.source_hash(freeze)):
         raise ValueError("candidate was not recorded with the current P1 freeze")
     expected, reference_ids = commands(G3)
     actual, candidate_ids = commands(candidate)

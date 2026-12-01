@@ -47,6 +47,9 @@ def _library():
     lib.regain_propose.argtypes = [POINTER(_State), POINTER(_Sensors), c_int, c_double,
                                    c_double, c_double, POINTER(_Result)]
     lib.regain_propose.restype = c_int
+    lib.regain_propose_side.argtypes = [POINTER(_State), POINTER(_Sensors), c_int, c_double, c_int,
+                                        c_double, c_double, c_double, POINTER(_Result)]
+    lib.regain_propose_side.restype = c_int
     lib.regain_update_phase.argtypes = [POINTER(_PhaseState), POINTER(_Sensors), c_double]
     lib.regain_update_phase.restype = c_int
     return lib
@@ -74,11 +77,15 @@ class Proposal:
 @dataclass(frozen=True, init=False)
 class Policy:
     arm: str
+    side: str
     weight_n: float
     envelope_fraction: float
     period_s: float
 
-    def __init__(self, arm, *, weight_n, envelope_fraction, period_s=0.01):
+    def __init__(self, arm, *, weight_n, envelope_fraction, period_s=0.01, side="left"):
+        if side not in ("left", "right"):
+            raise ValueError("unknown commanded ankle")
+        object.__setattr__(self, "side", side)
         if arm not in ARMS:
             raise ValueError("unknown policy arm")
         for name, value in (("weight_n", weight_n), ("envelope_fraction", envelope_fraction),
@@ -96,8 +103,11 @@ class Policy:
     def propose(self, observation):
         sensors = _sensors(observation)
         result = _Result()
-        ok = _library().regain_propose(byref(self._state), byref(sensors), ARMS.index(self.arm),
-                                       self.weight_n, self.envelope_fraction, self.period_s, byref(result))
+        left = observation["left"]
+        opposite_resultant = left["resultant_force_n"] if left["resultant_force_n"] is not None else left["normal_force_n"]
+        ok = _library().regain_propose_side(byref(self._state), byref(sensors), int(self.side == "right"),
+                                            opposite_resultant, ARMS.index(self.arm), self.weight_n,
+                                            self.envelope_fraction, self.period_s, byref(result))
         if not ok:
             raise ValueError("portable worker rejected input")
         return Proposal(result.command, PHASES[result.phase], REASONS[result.reason])

@@ -234,7 +234,7 @@ class LiveRuns:
                 self._state.update(weight_n=float(plant.weight_n), envelope_n=float(plant.weight_n * envelope))
                 self._state["manifest"] = {
                     **receipt, "g3_baseline_revision": runtime["production_revision"],
-                    "production_freeze": "experiments/p1-1-runtime-v1.json", "transport": self._transport,
+                    "production_freeze": "experiments/v2-runtime-v1.json", "transport": self._transport,
                     "production_elf_sha256": runtime["guest_elf_sha256"]["regain-loop"], "mujoco": mujoco.mj_versionString(),
                     "scenario": SCENARIO["id"], "seed": None, "deterministic_driver": True, "steps_per_interval": GROUP,
                     "physics_timestep_s": float(plant.model.opt.timestep), "requested_intervals": INTERVALS,

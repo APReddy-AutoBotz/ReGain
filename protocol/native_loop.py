@@ -10,7 +10,8 @@ import socket
 import threading
 import time
 
-from .host_gate import Decision, GateStopped, HostStepGate
+from .host_gate import Decision, GateStopped, HostStepGate, JointDecision, JointFrame
+from .roles import LimbRoles
 from .observation import body_length
 from .replay import ssh_command
 
@@ -49,29 +50,63 @@ def _object(body):
     return obj
 
 
-def _decision(body, *, allow_degraded=False):
-    obj = _object(body)
-    if "phase_source" in obj and (obj["phase_source"] not in ("policy", "none") or
-                                  obj.get("phase") not in ("unknown", "right-support", "double-support", "left-support")):
-        raise GateStopped("invalid phase telemetry")
-    if (obj.keys() not in (_DECISION_FIELDS, _DECISION_FIELDS | {"phase_source"}) or obj["type"] != "DECISION" or
-            type(obj["version"]) is not int or obj["version"] != 1 or
-            type(obj["generation"]) is not int or obj["generation"] != 1 or
-            type(obj["seq"]) is not int or not 1 <= obj["seq"] < 2**31 or
-            not all(_label(obj[key]) for key in ("session_id", "phase", "reason"))):
-        raise GateStopped("invalid decision schema")
-    status, ctrl = obj["status"], obj["ankle_ctrl"]
+def _validate_control(status, ctrl, allow_degraded):
     if status == "APPROVED" or (allow_degraded and status == "DEGRADED_APPROVED"):
         if type(ctrl) not in (int, float) or not -0.5 <= ctrl <= 0.5:
             raise GateStopped("invalid approved virtual command")
     elif status not in ("STOP", "REJECTED") or ctrl is not None:
         raise GateStopped("invalid terminal decision")
-    _uint64(obj["host_sent_monotonic_ns"])
-    received, decided = _uint64(obj["received_ns"]), _uint64(obj["decided_ns"])
+
+
+def _decision(body, *, allow_degraded=False, roles=LimbRoles.ONE):
+    roles = LimbRoles(roles)
+    obj = _object(body)
+    if (obj.get("type") != "DECISION" or type(obj.get("version")) is not int
+            or obj["version"] != roles.decision_version or type(obj.get("generation")) is not int
+            or obj["generation"] != 1 or type(obj.get("seq")) is not int or not 1 <= obj["seq"] < 2**31
+            or not _label(obj.get("session_id"))):
+        raise GateStopped("invalid decision schema")
+    _uint64(obj.get("host_sent_monotonic_ns"))
+    received, decided = _uint64(obj.get("received_ns")), _uint64(obj.get("decided_ns"))
     if received > decided:
         raise GateStopped("guest clock reversed")
-    return Decision(1, 1, obj["session_id"], obj["seq"], obj["host_sent_monotonic_ns"],
-                    status, ctrl, obj["phase"], obj["reason"], received, decided)
+    identity = (obj["version"], 1, obj["session_id"], obj["seq"], obj["host_sent_monotonic_ns"])
+    if roles is LimbRoles.TWO:
+        keys = (_DECISION_FIELDS - {"status", "ankle_ctrl", "phase", "reason"}) | {"joints"}
+        joints = obj.get("joints")
+        if obj.keys() != keys or type(joints) is not dict or set(joints) != set(roles.joints):
+            raise GateStopped("invalid joint decision schema")
+        controls = []
+        for joint in roles.joints:
+            d = joints[joint]
+            if type(d) is not dict or d.keys() != {"status", "command", "reason"} or not _label(d["reason"]):
+                raise GateStopped("invalid per-joint decision")
+            _validate_control(d["status"], d["command"], allow_degraded)
+            controls.append(JointDecision(joint, d["status"], d["command"], d["reason"]))
+        return JointFrame(*identity, tuple(controls), received, decided)
+    if "phase_source" in obj and (obj["phase_source"] not in ("policy", "none") or
+                                  obj.get("phase") not in ("unknown", "right-support", "double-support", "left-support")):
+        raise GateStopped("invalid phase telemetry")
+    if (obj.keys() not in (_DECISION_FIELDS, _DECISION_FIELDS | {"phase_source"})
+            or not all(_label(obj[k]) for k in ("phase","reason"))):
+        raise GateStopped("invalid decision schema")
+    _validate_control(obj["status"], obj["ankle_ctrl"], allow_degraded)
+    return Decision(*identity, obj["status"], obj["ankle_ctrl"], obj["phase"], obj["reason"], received, decided)
+
+
+def encode_joint_decision(frame):
+    """Serialize a per-joint supervisor result with the normal bounded length prefix."""
+    if type(frame) is not JointFrame or tuple(j.joint for j in frame.joints) != LimbRoles.TWO.joints:
+        raise ValueError("expected one ordered decision for each commanded ankle")
+    packet = {"type":"DECISION", "version":frame.version, "generation":frame.generation,
+              "session_id":frame.session_id, "seq":frame.seq, "host_sent_monotonic_ns":frame.host_token,
+              "received_ns":str(frame.received_ns), "decided_ns":str(frame.decided_ns),
+              "joints":{j.joint:{"status":j.status,"command":j.command,"reason":j.reason} for j in frame.joints}}
+    body = json.dumps(packet, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    if len(body) > MAX_RESPONSE:
+        raise ValueError("joint decision exceeds the native response bound")
+    _decision(body, allow_degraded=True, roles=LimbRoles.TWO)
+    return len(body).to_bytes(4, "big") + body
 
 
 def native_ssh_command(address, port, user, pin_file, session, arm, weight_n, envelope_fraction, identity_file=None):
@@ -105,12 +140,12 @@ class NativeSession:
     """One pending request on one private session. Every error latches STOP."""
 
     def __init__(self, command, session, arm, *, startup_timeout_s=15, timeout_ns=1_000_000_000,
-                 stderr=None, transport="stdio", allow_degraded=False):
+                 stderr=None, transport="stdio", allow_degraded=False, roles=LimbRoles.ONE):
         if not _label(session) or arm not in ARMS or not 0 < startup_timeout_s <= 60:
             raise ValueError("invalid native session configuration")
         self._authority = object()
         self.host = HostStepGate(session, self._authority, control_period_s=0.01, timeout_ns=timeout_ns,
-                                 allow_degraded=allow_degraded)
+                                 allow_degraded=allow_degraded, roles=roles)
         self._requests = queue.Queue(maxsize=1)
         self._replies = queue.Queue(maxsize=1)
         self._closed = False
@@ -125,6 +160,8 @@ class NativeSession:
         try:
             obj = _object(self._receive(start + startup_timeout_s - time.monotonic()))
             expected = {"type": "READY", "version": 1, "generation": 1, "session_id": session, "arm": arm}
+            if self.host.roles is LimbRoles.TWO:
+                expected.update(version=2, roles=self.host.roles.value)
             if obj != expected or any(type(obj[k]) is not type(v) for k, v in expected.items()):
                 raise GateStopped("wrong guest startup identity")
             if time.monotonic() >= start + startup_timeout_s:
@@ -199,7 +236,8 @@ class NativeSession:
         try:
             frame = self.host.begin(observation)
             self._requests.put_nowait(frame)
-            reply = _decision(self._receive(self.host.remaining_ns() / 1e9), allow_degraded=self.host.allow_degraded)
+            reply = _decision(self._receive(self.host.remaining_ns() / 1e9), allow_degraded=self.host.allow_degraded,
+                              roles=self.host.roles)
             return self.host.accept(reply, source=self._authority, advance=advance)
         except BaseException as error:
             self._abort(str(error) if isinstance(error, GateStopped) else "native control interval failed")

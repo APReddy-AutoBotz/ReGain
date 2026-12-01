@@ -22,3 +22,6 @@ evidence/p1/**/*.txt -text whitespace=trailing-space,cr-at-eol
 evidence/p1-1/**/*.json -text whitespace=trailing-space,cr-at-eol
 evidence/p1-1/**/*.jsonl -text whitespace=trailing-space,cr-at-eol
 evidence/p1-1/**/*.txt -text whitespace=trailing-space,cr-at-eol
+evidence/v2/**/*.json -text whitespace=trailing-space,cr-at-eol
+evidence/v2/**/*.jsonl -text whitespace=trailing-space,cr-at-eol
+evidence/v2/**/*.txt -text whitespace=trailing-space,cr-at-eol

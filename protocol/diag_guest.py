@@ -15,7 +15,7 @@ def main():
     parser.add_argument("action", choices=("read", "access", "loop", "terminate"))
     parser.add_argument("--pid", type=int)
     args = parser.parse_args()
-    digest = json.loads(Path("experiments/p1-1-runtime-v1.json").read_bytes())["guest_elf_sha256"]["regain-diag"]
+    digest = json.loads(Path("experiments/v2-runtime-v1.json").read_bytes())["guest_elf_sha256"]["regain-diag"]
     if not re.fullmatch("[0-9a-f]{64}", digest):
         raise ValueError("invalid diagnostic pin")
     read = "cat " + PATH

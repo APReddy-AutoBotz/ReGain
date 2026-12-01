@@ -96,7 +96,7 @@ _DIAGNOSTIC = re.compile(r"(?:role=(?:supervisor|policy|ingress|dispatch) fifo=\
                          r"service_decision seq=\d+ channel=fixed assigned=\d+ effective=\d+|supervisor errno=\d+)")
 
 
-def run_session(plant, identity, config, matrix, streams, failure=None, *, p1=False, transport="stdio"):
+def run_session(plant, identity, config, matrix, streams, failure=None, *, p1=False, transport="stdio", log_directory=None):
     """One fresh control process tree, a single sequential send per attempted interval."""
     from experiments.g3_transport import native_command
 
@@ -122,7 +122,7 @@ def run_session(plant, identity, config, matrix, streams, failure=None, *, p1=Fa
     diagnostics = []
     other_diagnostics = []
     if not failure:
-        stderr = tempfile.TemporaryFile()
+        stderr = ((log_directory / (session + ".stderr.txt")).open("w+b") if log_directory else tempfile.TemporaryFile())
         try:
             cmd = native_command(session, identity["arm"], float(plant.weight_n), envelope, p1=p1, transport=transport)
             with RecordingSession(cmd, session, identity["arm"], startup_timeout_s=20,
@@ -203,7 +203,7 @@ def run_session(plant, identity, config, matrix, streams, failure=None, *, p1=Fa
 def frozen_runtime(p1=False):
     runtime = json.loads((ROOT / "experiments/g3-runtime-v1.json").read_bytes())
     if p1:
-        candidate = json.loads((ROOT / "experiments/p1-1-runtime-v1.json").read_bytes())
+        candidate = json.loads((ROOT / "experiments/v2-runtime-v1.json").read_bytes())
         runtime["input_sha256"].update(candidate["input_sha256"])
         runtime["guest_elf_sha256"] = candidate["guest_elf_sha256"]
     for name, expected in runtime["input_sha256"].items():
@@ -220,11 +220,11 @@ def source_hash(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def run(destination, freeze, transport="stdio"):
-    from experiments.g3_transport import P1_FREEZE
-    if freeze.name == 'p1-runtime-v1.json':
+def run(destination, freeze, transport="stdio", host_conditions=None):
+    from experiments.g3_transport import V2_FREEZE
+    if freeze.name in ("p1-runtime-v1.json", "p1-1-runtime-v1.json"):
         raise ValueError('Use the retained P1 checkout to run the original P1 host freeze')
-    p1 = freeze == P1_FREEZE
+    p1 = freeze == V2_FREEZE
     runtime = frozen_runtime(p1)
     matrix = json.loads(matched_host.MATRIX.read_bytes())
     config = matched_host.shape_config(matrix)
@@ -248,9 +248,24 @@ def run(destination, freeze, transport="stdio"):
         "ordering": "offset, independent repeat, envelope, controller arm",
     }
     if p1:
-        manifest.update(study="P1 release equivalence to G3", test_ids=["T22"], transport=transport)
+        manifest.update(study="One-prosthesis role equivalence to G3", test_ids=["T26"], transport=transport,
+                        roles="one-prosthesis", host_conditions=host_conditions)
     dump(destination / "manifest.json", manifest)
     trials, setups = [], []
+    log_directory = destination / "native" if p1 else None
+    if log_directory:
+        log_directory.mkdir()
+
+    def capture(*args, **kwargs):
+        result = run_session(*args, **kwargs, log_directory=log_directory)
+        if p1:
+            with (destination / "sessions.jsonl").open("a", encoding="utf-8") as stream:
+                stream.write(json.dumps(result, allow_nan=False, default=numpy_scalar) + "\n")
+            if result["ready"] is None or result["failure"] == "host deadline":
+                dump(destination / "interruption.json", result)
+                raise RuntimeError(f"Stage interrupted in {result['session_id']}: {result['failure']}")
+        return result
+
     run_tag = uuid4().hex[:12]
     identity_keys = ["stage", "offset_m_s", "repeat", "profile", "arm", "session_id", "conditioning_id"]
     with (gzip.open(destination / "physics.csv.gz", "wt", newline="", encoding="utf-8", compresslevel=2) as physics_stream,
@@ -264,7 +279,7 @@ def run(destination, freeze, transport="stdio"):
                 setup_id = f"g3-{run_tag}-setup-{index}-{repeat}"
                 common = {"offset_m_s": offset, "repeat": repeat, "conditioning_id": setup_id}
                 ident = {**common, "stage":"conditioning", "profile":"setup", "arm":"passive", "session_id":setup_id}
-                setup = run_session(setup_plant, ident, config, matrix, (writer, requests), p1=p1, transport=transport)
+                setup = capture(setup_plant, ident, config, matrix, (writer, requests), p1=p1, transport=transport)
                 if setup["completed"]:
                     setup_plant.data.joint("rootx").qvel[0] += offset
                     mujoco.mj_forward(setup_plant.model, setup_plant.data)
@@ -283,7 +298,7 @@ def run(destination, freeze, transport="stdio"):
                         name = f"g3-{run_tag}-{index}-{repeat}-{profile}-{arm}"
                         ident = {**common, "stage":"scored", "profile":profile, "arm":arm, "session_id":name}
                         failure = None if setup["completed"] else "conditioning failed: " + str(setup["failure"])
-                        summary = run_session(plant, ident, cfg, matrix, (writer, requests), failure,
+                        summary = capture(plant, ident, cfg, matrix, (writer, requests), failure,
                                               p1=p1, transport=transport)
                         trials.append(summary)
                         print(f"{len(trials)}/120 {name} {summary['termination']} steps={summary['physics_steps']}", flush=True)

@@ -8,6 +8,7 @@ import threading
 import time
 
 from controller.supervision.portable import Event, Kind, PortableSupervisor, Reason, Status
+from protocol.roles import LimbRoles
 from protocol.observation import ObservationError, decode_observation, encode_observation
 
 
@@ -30,13 +31,34 @@ class Decision:
     decided_ns: int
 
 
+@dataclass(frozen=True)
+class JointDecision:
+    joint: str
+    status: str
+    command: float | None
+    reason: str
+
+
+@dataclass(frozen=True)
+class JointFrame:
+    version: int
+    generation: int
+    session_id: str
+    seq: int
+    host_token: str
+    joints: tuple[JointDecision, ...]
+    received_ns: int
+    decided_ns: int
+
+
 class HostStepGate:
     """One accepted response invokes one control interval. Single event owner."""
 
     def __init__(self, session_id, authority, *, control_period_s=0.01, timeout_ns=10_000_000,
-                 clock=time.monotonic_ns, allow_degraded=False):
+                 clock=time.monotonic_ns, allow_degraded=False, roles=LimbRoles.ONE):
         if type(allow_degraded) is not bool:
             raise ValueError("degraded mode requires a boolean pre-run setting")
+        self._roles = LimbRoles(roles)
         self.allow_degraded = allow_degraded
         if type(timeout_ns) is not int or not 0 < timeout_ns < 2**63:
             raise ValueError("invalid host deadline")
@@ -51,6 +73,10 @@ class HostStepGate:
         self.pending = None
         self.reset(session_id)
 
+    @property
+    def roles(self):
+        return self._roles
+
     def reset(self, session_id):
         if (not isinstance(session_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", session_id)
                 or self.session_id == session_id or self.pending is not None):
@@ -58,10 +84,10 @@ class HostStepGate:
         self.generation += 1
         self.session_id = session_id
         self.seq = 1
-        self.last_command = 0.0
+        self._last = {joint: 0.0 for joint in self.roles.joints}
         self.last_sim_time = -1.0
         self.stopped_reason = None
-        self.degraded = False
+        self._degraded = set()
 
     def stop(self, reason):
         self.stopped_reason = self.stopped_reason or reason
@@ -95,34 +121,49 @@ class HostStepGate:
             self._fail("host deadline")
         return self.timeout_ns - elapsed
 
+    def _validate_joint(self, joint, status, command, reason):
+        fallback = status == "DEGRADED_APPROVED" and self.allow_degraded
+        if (status != "APPROVED" or joint in self._degraded) and not fallback:
+            self._fail(reason if status in ("STOP", "REJECTED") else "unsupported status")
+        if type(command) not in (int, float) or not -0.5 <= command <= 0.5:
+            self._fail("invalid virtual command")
+        previous = self._last[joint]
+        if abs(command - previous) > self.max_step + 1e-12:
+            self._fail("invalid virtual command slew")
+        if fallback:
+            expected = math.copysign(max(0, abs(previous) - self.max_step), previous)
+            if abs(command - expected) > 1e-12:
+                self._fail("invalid degraded ramp")
+
     def accept(self, response, *, source, advance):
         self.remaining_ns()
-        if source is not self._authority or type(response) is not Decision:
+        single = self.roles is LimbRoles.ONE
+        if source is not self._authority or type(response) is not (Decision if single else JointFrame):
             self._fail("untrusted supervisor response")
-        expected = (1, self.generation, self.session_id, self.seq, self.pending[1])
+        expected = (self.roles.decision_version, self.generation, self.session_id, self.seq, self.pending[1])
         if ((response.version, response.generation, response.session_id, response.seq, response.host_token) != expected
                 or any(type(value) is not int for value in (response.version, response.generation, response.seq))):
             self._fail("response identity")
-        fallback = response.status == "DEGRADED_APPROVED" and self.allow_degraded
-        if (response.status != "APPROVED" or self.degraded) and not fallback:
-            self._fail(response.reason if response.status in ("STOP", "REJECTED") else "unsupported status")
         if (type(response.received_ns) is not int or type(response.decided_ns) is not int
                 or not 0 <= response.received_ns <= response.decided_ns < 2**64):
             self._fail("invalid supervisor timestamps")
-        command = response.command
-        if type(command) not in (int, float) or not -0.5 <= command <= 0.5:
-            self._fail("invalid virtual command")
-        if abs(command - self.last_command) > self.max_step + 1e-12:
-            self._fail("invalid virtual command slew")
-        if fallback:
-            expected = math.copysign(max(0, abs(self.last_command) - self.max_step), self.last_command)
-            if abs(command - expected) > 1e-12:
-                self._fail("invalid degraded ramp")
-            self.degraded = True
+        if single:
+            controls = (JointDecision("left_ankle", response.status, response.command, response.reason),)
+        else:
+            controls = response.joints
+            if (type(controls) is not tuple or any(type(c) is not JointDecision for c in controls)
+                    or tuple(c.joint for c in controls) != self.roles.joints):
+                self._fail("unexpected commanded joints")
+        for item in controls:
+            self._validate_joint(item.joint, item.status, item.command, item.reason)
         self.remaining_ns()
         self.pending = None
         self.seq += 1
-        self.last_command = command
+        for item in controls:
+            self._last[item.joint] = item.command
+            if item.status == "DEGRADED_APPROVED":
+                self._degraded.add(item.joint)
+        command = response.command if single else tuple(c.command for c in controls)
         try:
             advance(command)
         except BaseException:

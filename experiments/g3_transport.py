@@ -11,10 +11,11 @@ from protocol.qnx_ssh_session import guest_command
 FREEZE = Path(__file__).with_name("g3-runtime-v1.json")
 ORIGINAL_P1 = FREEZE.with_name("p1-runtime-v1.json")
 P1_FREEZE = FREEZE.with_name("p1-1-runtime-v1.json")
+V2_FREEZE = FREEZE.with_name("v2-runtime-v1.json")
 
 
-def artifact(paced, *, p1=False, original_p1=False):
-    freeze = ORIGINAL_P1 if original_p1 else (P1_FREEZE if p1 else FREEZE)
+def artifact(paced, *, p1=False, original_p1=False, followup=False):
+    freeze = ORIGINAL_P1 if original_p1 else (P1_FREEZE if followup else (V2_FREEZE if p1 else FREEZE))
     builds = json.loads(freeze.read_bytes())["guest_elf_sha256"]
     name = "regain-loop-paced" if paced else "regain-loop"
     digest = builds[name]
@@ -34,7 +35,7 @@ def native_command(session, arm, weight, envelope, *, load=False, paced=False, p
         raise ValueError("Only the paced fixture has a bounded load worker")
     if burner_priority is not None and (not p1 or original_p1 or not paced or not load or burner_priority not in (7, 8)):
         raise ValueError("burner priority requires the P1.1 loaded timing fixture at priority 7 or 8")
-    study = ("p1" if original_p1 else "p1-1") if p1 else "g3"
+    study = ("p1" if original_p1 else "v2") if p1 else "g3"
     args = [study + ("-paced" if paced else "-matched"), session, arm,
             format(weight, ".17g"), format(envelope, ".17g")]
     if paced:
