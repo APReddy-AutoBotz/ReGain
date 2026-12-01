@@ -1,0 +1,110 @@
+test_bounds_rate_rejection_and_reset_reproduce (controller.tests.test_policy.PolicyChecks.test_bounds_rate_rejection_and_reset_reproduce) ... ok
+test_contact_hysteresis_debounce_and_invalid_reset (controller.tests.test_policy.PolicyChecks.test_contact_hysteresis_debounce_and_invalid_reset) ... ok
+test_input_availability_and_ablation (controller.tests.test_policy.PolicyChecks.test_input_availability_and_ablation) ... ok
+test_phase_from_both_initial_stances_and_double_support (controller.tests.test_policy.PolicyChecks.test_phase_from_both_initial_stances_and_double_support) ... ok
+test_profiles_right_measurement_and_exposure_history_change_candidate (controller.tests.test_policy.PolicyChecks.test_profiles_right_measurement_and_exposure_history_change_candidate) ... ok
+test_right_resultant_and_body_motion_are_observed (controller.tests.test_policy.PolicyChecks.test_right_resultant_and_body_motion_are_observed) ... ok
+test_command_window_and_reference_endpoints (experiments.test_authority.TestAuthority.test_command_window_and_reference_endpoints) ... ok
+test_free_pitch_changes_only_external_pitch_moment (experiments.test_authority.TestAuthority.test_free_pitch_changes_only_external_pitch_moment) ... ok
+test_scorer_rejects_relief_from_higher_support_or_aborts (experiments.test_authority.TestAuthority.test_scorer_rejects_relief_from_higher_support_or_aborts) ... ok
+test_abort_or_unmatched_state_cannot_score_a_benefit (experiments.test_matched_host.MatchedStudyTests.test_abort_or_unmatched_state_cannot_score_a_benefit) ... ok
+test_gated_conditioning_and_single_development_passive (experiments.test_matched_host.MatchedStudyTests.test_gated_conditioning_and_single_development_passive) ... ok
+test_missing_or_duplicate_trial_is_detected (experiments.test_matched_host.MatchedStudyTests.test_missing_or_duplicate_trial_is_detected) ... ok
+test_peak_relief_cannot_override_longer_exposure_or_higher_support (experiments.test_matched_host.MatchedStudyTests.test_peak_relief_cannot_override_longer_exposure_or_higher_support) ... ok
+test_changed_effective_role_invalidates_readback (experiments.test_paced_native.TelemetryTests.test_changed_effective_role_invalidates_readback) ... ok
+test_correlates_single_sequence_and_roles (experiments.test_paced_native.TelemetryTests.test_correlates_single_sequence_and_roles) ... ok
+test_duplicate_truncated_wrong_session_and_missing_priorities (experiments.test_paced_native.TelemetryTests.test_duplicate_truncated_wrong_session_and_missing_priorities) ... ok
+test_exact_deadline_is_miss_next_release_is_available (experiments.test_paced_native.TimelineTests.test_exact_deadline_is_miss_next_release_is_available) ... ok
+test_hard_stop_retains_future_horizon (experiments.test_paced_native.TimelineTests.test_hard_stop_retains_future_horizon) ... ok
+test_nearest_rank_quantiles (experiments.test_paced_native.TimelineTests.test_nearest_rank_quantiles) ... ok
+test_on_time_absolute_schedule (experiments.test_paced_native.TimelineTests.test_on_time_absolute_schedule) ... ok
+test_stage_completeness_counts_rows_only_once (experiments.test_paced_native.TimelineTests.test_stage_completeness_counts_rows_only_once) ... ok
+test_startup_failure_preserves_all_slots (experiments.test_paced_native.TimelineTests.test_startup_failure_preserves_all_slots) ... ok
+test_whole_period_wake_delay_skips_due_releases (experiments.test_paced_native.TimelineTests.test_whole_period_wake_delay_skips_due_releases) ... ok
+test_work_spanning_release_cannot_trigger_catchup (experiments.test_paced_native.TimelineTests.test_work_spanning_release_cannot_trigger_catchup) ... ok
+test_bad_policy_and_failed_plant_stop_session_without_retry (protocol.test_host_gate.HostGateTests.test_bad_policy_and_failed_plant_stop_session_without_retry) ... ok
+test_cross_session_sequence_provenance_bounds_and_degraded_never_step (protocol.test_host_gate.HostGateTests.test_cross_session_sequence_provenance_bounds_and_degraded_never_step) ... ok
+test_held_policy_cannot_block_host_watchdog_or_advance (protocol.test_host_gate.HostGateTests.test_held_policy_cannot_block_host_watchdog_or_advance) ... ok
+test_host_consumes_one_supervisor_approval_and_compares_only_local_time (protocol.test_host_gate.HostGateTests.test_host_consumes_one_supervisor_approval_and_compares_only_local_time) ... ok
+test_host_deadline_stop_and_explicit_reset (protocol.test_host_gate.HostGateTests.test_host_deadline_stop_and_explicit_reset) ... ok
+test_invalid_observation_and_stale_response_after_disconnect (protocol.test_host_gate.HostGateTests.test_invalid_observation_and_stale_response_after_disconnect) ... ok
+test_independently_registered_observation_limits (protocol.test_host_gate.SupervisorEventTests.test_independently_registered_observation_limits) ... ok
+test_overlap_wrong_sequence_sender_and_command (protocol.test_host_gate.SupervisorEventTests.test_overlap_wrong_sequence_sender_and_command) ... ok
+test_predeadline_race_one_terminal (protocol.test_host_gate.SupervisorEventTests.test_predeadline_race_one_terminal) ... ok
+test_registration_before_dispatch_and_exactly_one_approval (protocol.test_host_gate.SupervisorEventTests.test_registration_before_dispatch_and_exactly_one_approval) ... ok
+test_stale_generation_and_pulse_after_reset (protocol.test_host_gate.SupervisorEventTests.test_stale_generation_and_pulse_after_reset) ... ok
+test_timestamp_boundary_independent_of_delivery_order (protocol.test_host_gate.SupervisorEventTests.test_timestamp_boundary_independent_of_delivery_order) ... ok
+test_closed_decision_shape_and_clock_domains (protocol.test_native_loop.FramedNativeAdapterTests.test_closed_decision_shape_and_clock_domains) ... ok
+test_driver_progresses_across_approved_intervals (protocol.test_native_loop.FramedNativeAdapterTests.test_driver_progresses_across_approved_intervals) ... ok
+test_failed_decision_latches_stop (protocol.test_native_loop.FramedNativeAdapterTests.test_failed_decision_latches_stop) ... ok
+test_host_only_peer_drives_matched_one_interval_probe (protocol.test_native_loop.FramedNativeAdapterTests.test_host_only_peer_drives_matched_one_interval_probe) ... ok
+test_two_fragmented_approvals_consumed_once (protocol.test_native_loop.FramedNativeAdapterTests.test_two_fragmented_approvals_consumed_once) ... ok
+test_wrong_startup_and_startup_timeout (protocol.test_native_loop.FramedNativeAdapterTests.test_wrong_startup_and_startup_timeout) ... ok
+test_golden_roundtrip (protocol.test_observation.ObservationTests.test_golden_roundtrip) ... ok
+test_incomplete_extra_malformed_or_ambiguous_body (protocol.test_observation.ObservationTests.test_incomplete_extra_malformed_or_ambiguous_body) ... ok
+test_invalid_fields_types_units_and_bounds (protocol.test_observation.ObservationTests.test_invalid_fields_types_units_and_bounds) ... ok
+test_length_prefix_before_body (protocol.test_observation.ObservationTests.test_length_prefix_before_body) ... ok
+test_nonfinite_rejected_on_wire (protocol.test_observation.ObservationTests.test_nonfinite_rejected_on_wire) ... ok
+test_stale_skipped_and_cross_session_rejected (protocol.test_observation.ObservationTests.test_stale_skipped_and_cross_session_rejected) ... ok
+test_unavailable_force_is_preserved (protocol.test_observation.ObservationTests.test_unavailable_force_is_preserved) ... ok
+test_deadline_and_oversized_or_truncated_peer_output (protocol.test_replay.ReplayChecks.test_deadline_and_oversized_or_truncated_peer_output) ... ok
+test_frozen_header_exactly_matches_encoded_observation (protocol.test_replay.ReplayChecks.test_frozen_header_exactly_matches_encoded_observation) ... ok
+test_no_public_target_shell_options_or_wildcard_host_key (protocol.test_replay.ReplayChecks.test_no_public_target_shell_options_or_wildcard_host_key) ... ok
+test_one_framed_exchange_with_an_explicit_host_test_peer (protocol.test_replay.ReplayChecks.test_one_framed_exchange_with_an_explicit_host_test_peer) ... ok
+test_only_closed_replay_shape_is_accepted (protocol.test_replay.ReplayChecks.test_only_closed_replay_shape_is_accepted) ... ok
+test_separate_control_ownership_and_atomic_range_rejection (sim.test_walker.WalkerChecks.test_separate_control_ownership_and_atomic_range_rejection) ... ok
+test_solver_observation_passes_host_codec (sim.test_walker.WalkerChecks.test_solver_observation_passes_host_codec) ... ok
+test_vendored_files_match_upstream_hashes (sim.test_walker.WalkerChecks.test_vendored_files_match_upstream_hashes) ... ok
+test_world_force_matches_independent_body_force_with_shear (sim.test_walker.WalkerChecks.test_world_force_matches_independent_body_force_with_shear) ... ok
+test_all_selectors_export_the_scored_grid (studio.test_comparison.RecordedComparisonTest.test_all_selectors_export_the_scored_grid) ... ok
+test_frozen_scientific_outcomes_and_timing_denominators (studio.test_comparison.RecordedComparisonTest.test_frozen_scientific_outcomes_and_timing_denominators) ... ok
+test_schema_rejects_outside_grid_and_detects_integrity_failure (studio.test_comparison.RecordedComparisonTest.test_schema_rejects_outside_grid_and_detects_integrity_failure) ... ok
+test_actual_recorded_preview_in_world_metres (studio.test_live.WorkbenchTests.test_actual_recorded_preview_in_world_metres) ... ok
+test_config_only_accepts_frozen_values (studio.test_live.WorkbenchTests.test_config_only_accepts_frozen_values) ... ok
+test_fault_reply_absent_preserves_host_stop_attribution (studio.test_live.WorkbenchTests.test_fault_reply_absent_preserves_host_stop_attribution) ... ERROR
+test_locked_configuration_and_faults_with_zero_unauthorized_steps (studio.test_live.WorkbenchTests.test_locked_configuration_and_faults_with_zero_unauthorized_steps) ... FAIL
+test_shortened_local_fixture_completes_only_after_gate (studio.test_live.WorkbenchTests.test_shortened_local_fixture_completes_only_after_gate) ... FAIL
+test_stop_serializes_with_inflight_step_and_remains_latched (studio.test_live.WorkbenchTests.test_stop_serializes_with_inflight_step_and_remains_latched) ... FAIL
+
+======================================================================
+ERROR: test_fault_reply_absent_preserves_host_stop_attribution (studio.test_live.WorkbenchTests.test_fault_reply_absent_preserves_host_stop_attribution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ReGain\p1-item1\studio\test_live.py", line 106, in test_fault_reply_absent_preserves_host_stop_attribution
+    self.assertEqual(end["samples"][-1]["decision"],"HOST_STOP")
+                     ~~~~~~~~~~~~~~^^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_locked_configuration_and_faults_with_zero_unauthorized_steps (studio.test_live.WorkbenchTests.test_locked_configuration_and_faults_with_zero_unauthorized_steps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ReGain\p1-item1\studio\test_live.py", line 80, in test_locked_configuration_and_faults_with_zero_unauthorized_steps
+    wait_for(lambda:self.runs.snapshot()["samples"])
+  File "D:\ReGain\p1-item1\studio\test_live.py", line 56, in wait_for
+    raise AssertionError("Timed out waiting for local test state")
+AssertionError: Timed out waiting for local test state
+
+======================================================================
+FAIL: test_shortened_local_fixture_completes_only_after_gate (studio.test_live.WorkbenchTests.test_shortened_local_fixture_completes_only_after_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ReGain\p1-item1\studio\test_live.py", line 129, in test_shortened_local_fixture_completes_only_after_gate
+    end = wait_for(lambda:self.runs.snapshot()["status"]=="completed" and self.runs.export())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ReGain\p1-item1\studio\test_live.py", line 56, in wait_for
+    raise AssertionError("Timed out waiting for local test state")
+AssertionError: Timed out waiting for local test state
+
+======================================================================
+FAIL: test_stop_serializes_with_inflight_step_and_remains_latched (studio.test_live.WorkbenchTests.test_stop_serializes_with_inflight_step_and_remains_latched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\ReGain\p1-item1\studio\test_live.py", line 113, in test_stop_serializes_with_inflight_step_and_remains_latched
+    self.assertTrue(begin.wait(8))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 67 tests in 107.422s
+
+FAILED (failures=3, errors=1)

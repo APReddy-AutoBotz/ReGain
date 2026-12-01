@@ -14,3 +14,7 @@ T09 measurement coverage **PASS**. NFR-02 **FAIL** on both transports. The v2 ru
 | Idle | TCP | 762 | 1.5695 | 2.8509 | 3.8095 | 4.3384 | 754 / 780 |
 | Loaded | SSH stdio | 645 | 4.9155 | 8.4410 | 9.9902 | 13.1170 | 525 / 780 |
 | Loaded | TCP | 645 | 2.2407 | 5.7606 | 6.6426 | 7.9872 | 527 / 780 |
+
+T22 TCP command comparison and independent physics readback **PASS**. The first attempt had an unavailable guest and zero native approvals. The second ran on retained revision `7f37399` with `scripts/run-p1-checkpoint.py DESTINATION --transport tcp` and exited 0. All 35,200 command bit patterns matched across ten conditioning and 120 scored sessions. Independent replay verified every observation, 140,800 substeps and 130 final states. [Failed attempt](matched-01/partial-inventory.json) · [Complete comparison and readback](matched-02/equivalence.json)
+
+The **whole T22 gate at this historical revision is FAIL**. With both Windows test DLLs rebuilt, `python -B -m unittest discover -v` exited 1. Four workbench tests failed because its startup still selected the original G3 source freeze after the native ingress changed. A host-only workbench probe returned `QNX startup failed before READY. frozen source digest changed: controller/qnx/native_loop.cpp`. The later P1 workbench selects its separate freeze. It passed the full 71-test suite and clean-clone native browser transfers. [Historical host regression](host-regression.txt) · [Later clean-clone results](../20261201-closeout/report.md)

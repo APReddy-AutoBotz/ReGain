@@ -1,0 +1,6 @@
+{
+  "script_sha256": "9980cd18cc2202b33e72ba62489a6e4f53ec93d89a013399177e66ed7301a255",
+  "transport": "tcp",
+  "matrix_passed": true,
+  "serialization": "NumPy scalars converted to Python scalars only at JSON output"
+}
