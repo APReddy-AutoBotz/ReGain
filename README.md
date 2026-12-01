@@ -63,6 +63,10 @@ Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis 
 
 The QNX ingress sends typed requests to `serve_supervisor`, which receives observations, guard proposals and kernel pulses. Only a matching approval releases the next four MuJoCo steps. [Native event loop](controller/qnx/supervisor_service.cpp) · [Host approval gate](protocol/host_gate.py)
 
+## v2 preview
+
+Choose **Two prostheses (preview)** to run both virtual ankles under separate QNX policies. All 80 native matched transfers completed. X2 lowered the initially loaded foot’s peak force by 23.5–23.9 N against both baselines. RMS horizontal support rose, so all 40 comparisons failed the combined criterion. In the fault study, a single-policy kill or hang latched that ankle while the other retained policy approval. [Preview results, trade-offs and launch instructions](docs/19-two-prosthesis-preview.md)
+
 ## Engineering documentation
 - [Requirements](docs/01-product-requirements.md), [research](docs/02-research-and-prior-art.md), [architecture](docs/03-system-architecture.md), [simulation and authority](docs/04-simulation-design.md).
 - [Protocol](docs/05-interface-contract.md), [safety](docs/06-safety-and-risk.md), [verification](docs/07-verification-and-evidence.md), [parallel plan](docs/08-delivery-plan.md).

@@ -13,3 +13,5 @@ An invalid observation during left-leg degradation stopped both joints before cy
 The matched and fault studies used branch `codex/v2-two-prosthesis`, revision `d47fe92c889d20a85154700c72b9548adea7522f`, on the prepared Windows host and QNX 8 virtual guest. These were lockstep simulations. [Commands and exit codes](commands.jsonl) · [Native manifest](matched/manifest.json) · [Fault manifest](faults/manifest.json)
 
 The read-only diagnostic manager built and was provisioned. The ordinary guest account received EPERM when attaching `/dev/regain/status`. Device-path read verification requires the owner’s root registration. [Compiler output](build-01.log) · [Deployment](deploy.log) · [Unprivileged probe](unprivileged-diag-probe.log)
+
+**T26 PASS on the Stage D branch.** Each transport reproduced the 35,200 G3 commands, 140,800 substeps and 130 final one-ankle states. All 76 host regression tests passed at this checkpoint. The workbench integration and clean-clone review follow. [SSH](t26-stdio/equivalence.json) / [TCP](t26-tcp/equivalence.json) / [Host regression](host-regression.log)

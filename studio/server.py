@@ -36,8 +36,8 @@ class Workbench(ThreadingHTTPServer):
 
     def __init__(self, port):
         super().__init__(("127.0.0.1", port), Handler)
-        from studio.live import LiveRuns
-        self.live = LiveRuns()
+        from studio.two_live import WorkbenchRuns
+        self.live = WorkbenchRuns()
         self.url = f"http://127.0.0.1:{self.server_port}"
         self.health = {"online": False, "checking": True, "detail": "Checking the local QNX target."}
         self.health_lock = threading.Lock()
@@ -142,8 +142,12 @@ class Handler(BaseHTTPRequestHandler):
                     result = {**result, "samples": [s for s in result["samples"] if s["seq"] > after]}
                 return self.reply(result)
             if path == "/api/preview":
+                offset = float(query.get("offset", ["0"])[0])
+                if query.get("roles") == ["two-prosthesis"]:
+                    from studio.two_live import preview
+                    return self.reply(preview(query.get("direction", ["right-to-left"])[0], offset))
                 from studio.live import preview
-                return self.reply(preview(float(query.get("offset", ["0"])[0])))
+                return self.reply(preview(offset))
             if path in ("/api/comparison", "/export/comparison.json"):
                 from studio.comparison import comparison
                 data = encode(comparison(query.get("profile", ["restricted"])[0],
@@ -185,6 +189,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(self.server.live.start(data))
             actions = {"/api/stop": self.server.live.stop, "/api/fault": self.server.live.fault,
                        "/api/stop-policy": lambda: self.server.live.fault("policy"),
+                       "/api/stop-left": lambda: self.server.live.fault("left"),
+                       "/api/stop-right": lambda: self.server.live.fault("right"),
                        "/api/reset": self.server.live.reset, "/api/check": self.server.check_target,
                        "/api/login": self.server.login}
             if path in actions and not data:

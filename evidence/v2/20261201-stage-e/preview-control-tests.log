@@ -1,0 +1,8 @@
+test_configuration_stays_fixed_until_reset (studio.test_two_preview.PreviewTests.test_configuration_stays_fixed_until_reset) ... ok
+test_manual_stop_withholds_pair_even_after_guest_reply (studio.test_two_preview.PreviewTests.test_manual_stop_withholds_pair_even_after_guest_reply) ... ok
+test_preview_uses_each_measured_starting_pose (studio.test_two_preview.PreviewTests.test_preview_uses_each_measured_starting_pose) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.275s
+
+OK
