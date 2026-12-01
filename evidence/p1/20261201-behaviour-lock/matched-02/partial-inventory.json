@@ -1,0 +1,32 @@
+{
+  "test": "T22 partial evidence inventory",
+  "status": "FAIL",
+  "study": "behaviour-lock",
+  "attempt": 2,
+  "native_approvals": 33872,
+  "bit_mismatches": 0,
+  "full_command_sequences": {
+    "conditioning": 10,
+    "scored": 114
+  },
+  "terminal_requests": [
+    [
+      [
+        "scored",
+        0.025,
+        2,
+        "restricted",
+        "phase"
+      ],
+      233,
+      "host deadline"
+    ]
+  ],
+  "stream_errors": [],
+  "first_mismatches": [],
+  "raw_sha256": {
+    "physics.csv.gz": "1f93791b7399845b107cbb74c13fc05027efc0640b0c84ade9b746ac6c526140",
+    "requests.jsonl.gz": "1339b119a104c4ae4c433acdc9b6add1c7f2be0656b40474f75e75c76b8db9c7",
+    "states.jsonl.gz": "14dda11d150e4afdcf26e1f2b99ee2039508e91af29044b8df6da0bab9747088"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "test": "T22 partial evidence inventory",
+  "status": "FAIL",
+  "study": "phase",
+  "attempt": 1,
+  "native_approvals": 12778,
+  "bit_mismatches": 0,
+  "full_command_sequences": {
+    "conditioning": 4,
+    "scored": 42
+  },
+  "terminal_requests": [],
+  "stream_errors": [
+    "physics: EOFError",
+    "requests: EOFError"
+  ],
+  "first_mismatches": [],
+  "raw_sha256": {
+    "physics.csv.gz": "50c3f4bbea4b17e5e05ce85c149f211bffeb3c6fa56ecbc83a4fe77099d0a708",
+    "requests.jsonl.gz": "78b22e25bbd2967a8b6a739481107487522d4b146662e1fe6e7303abff9de60a",
+    "states.jsonl.gz": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
