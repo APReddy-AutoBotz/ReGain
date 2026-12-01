@@ -1,7 +1,8 @@
-"""Provision rebuilt, hash-pinned G3 controllers via the existing local guest sign-in.
+"""Provision hash-pinned ReGain binaries via the existing local guest sign-in.
 
-Run under Ubuntu from the repository root after the QNX build. Only the two
-ReGain executables named by the G3 freeze are eligible for transmission.
+Run under Ubuntu from the repository root after the QNX build. The default
+freeze is G3. Select P1 to provision its controllers and optional diagnostic
+manager alongside G3 under distinct digest names.
 """
 import argparse
 import hashlib

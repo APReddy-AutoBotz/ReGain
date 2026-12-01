@@ -16,3 +16,17 @@ The clean-clone source was `codex/p1-hardening` at `7e3f5dbbe4050fa3cef6658e64f1
 Each final matrix shared the simulation guest with a separately identified historical matrix. The studies used isolated native session processes. These lockstep runs test release equivalence. The six T09 timing sessions were measured separately. [Timing study](../20261201-tcp/report.md)
 
 The unchanged G5 file inventory exited 1 when it reached the interrupted phase-study gzip streams. The P1 inventory scanned every recoverable byte in those two digest-identified streams and applied the G5 checks to the candidate. Its public-source run exited 0 after the commit became available on GitHub. It inspected 619 tracked files, 664 objects including archive contents and 428 relative links. The selected restricted-path, binary-signature and token checks reported zero findings. The nine pinned wheels and public model sources were verified. The interrupted study retains its failed verdict. [Inventory](inventory.json) · [Interrupted streams](p1-partial-archives.json) · [Public comparison](public.json) · [Wheel provenance](wheels.json)
+
+## T22 by revision
+
+Each complete native matrix below has its own ten conditioning sessions, 120 transfers and independent replay. The recorder preserves failed attempts separately. The historical TCP revision failed four workbench startup tests. The final revision passed the same workbench flow, both complete transport matrices and the full host suite.
+
+| Checkpoint | Source | Native commands and physics | Host regression | T22 |
+|---|---|---|---|---|
+| Baseline, default SSH | `6fb6119` | [PASS on attempt 3](../20261201-behaviour-lock/report.md) | 67 passed | PASS |
+| TCP introduction | `7f37399` | [PASS on attempt 2](../20261201-tcp/report.md) | 4 of 67 failed | FAIL |
+| Native phase, default SSH | `9ddf080` | [PASS on attempt 2](../20261201-phase/report.md) | 67 passed | PASS |
+| Degraded mode off, default SSH | `7bf0fbb` | [PASS](../20261201-degraded/report.md) | 71 passed | PASS |
+| Diagnostics off, default SSH | `acbe3c5` | [PASS](../20261201-diagnostics/report.md) | 71 passed | PASS |
+| Final clean freeze, default SSH | `7e3f5db` | [PASS](matched-01/equivalence.json) | 71 passed | PASS |
+| Final clean freeze, TCP | `7e3f5db` | [PASS](matched-tcp-01/equivalence.json) | 71 passed | PASS |
