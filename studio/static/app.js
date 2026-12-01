@@ -195,7 +195,7 @@ function render() {
     txt("host-time", fmt(row?.host_rtt_ms, 3, " ms"));
     txt("frame-id", s.id || "Side view");
     txt("session", s.id || "—");
-    txt("guest-phase", row?.guest_phase || "—");
+    txt("guest-phase", row?.guest_phase_source === "policy" ? row.guest_phase + " (policy)" : row?.guest_phase || "—");
     txt("envelope", fmt(s.envelope_n, 2, " N"));
     charts();
 }

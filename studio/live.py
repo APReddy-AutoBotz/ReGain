@@ -217,7 +217,7 @@ class LiveRuns:
 
     def _run(self, session, config):
         try:
-            runtime = frozen_runtime()
+            runtime = frozen_runtime(p1=True)
             plant, receipt = _restore(config["offset"])
             envelope = MATRIX["right_normal_envelope_fraction"][config["profile"]]
             with self._lock:
@@ -225,7 +225,8 @@ class LiveRuns:
                     return
                 self._state.update(weight_n=float(plant.weight_n), envelope_n=float(plant.weight_n * envelope))
                 self._state["manifest"] = {
-                    **receipt, "production_revision": runtime["production_revision"],
+                    **receipt, "g3_baseline_revision": runtime["production_revision"],
+                    "production_freeze": "experiments/p1-runtime-v1.json",
                     "production_elf_sha256": runtime["guest_elf_sha256"]["regain-loop"], "mujoco": mujoco.mj_versionString(),
                     "scenario": SCENARIO["id"], "seed": None, "deterministic_driver": True, "steps_per_interval": GROUP,
                     "physics_timestep_s": float(plant.model.opt.timestep), "requested_intervals": INTERVALS,
@@ -234,7 +235,7 @@ class LiveRuns:
                     "guest_watchdog_ns": 250000000, "right_normal_envelope_fraction": envelope,
                 }
 
-            command = native_command(session, config["arm"], float(plant.weight_n), envelope)
+            command = native_command(session, config["arm"], float(plant.weight_n), envelope, p1=True)
             with RecordingSession(command, session, config["arm"], startup_timeout_s=STARTUP_S,
                                   timeout_ns=MATRIX["host_watchdog_ns"], stderr=subprocess.DEVNULL) as peer:
                 with self._lock:
@@ -310,6 +311,7 @@ class LiveRuns:
                 guest_phase = packet.get("phase") if isinstance(packet, dict) else None
                 after = plant.observation(session, seq, time.monotonic_ns())
                 sample = _sample(plant, after, origin, applied, decision, guest_phase)
+                sample["guest_phase_source"] = packet.get("phase_source") if isinstance(packet, dict) else None
                 service_ms = None
                 if reply:
                     service_ms = (reply.decided_ns - reply.received_ns) / 1e6

@@ -75,7 +75,7 @@ struct Server {
         return nullptr;
     }
 
-    int send_reply(rcvid_t id, const rg_decision& d) {
+    int send_reply(rcvid_t id, const rg_decision& d, uint32_t phase = no_policy_phase) {
         sched_param scheduling{};
         if (SchedGet(0, 0, &scheduling) == -1) {
             int failure = errno;
@@ -83,7 +83,8 @@ struct Server {
             return failure;
         }
         Reply reply{};
-        reply.version = 1;
+        reply.version = local_abi_version;
+        reply.phase = phase;
         reply.bytes = sizeof(reply);
         reply.status = d.status;
         reply.generation = d.generation;
@@ -97,14 +98,14 @@ struct Server {
         return MsgReply(id, 0, &reply, sizeof(reply)) == -1 ? errno : 0;
     }
 
-    int settle(const rg_decision& outcome) {
+    int settle(const rg_decision& outcome, uint32_t phase = no_policy_phase) {
         if (!held.id || outcome.status == RG_IGNORED || outcome.status == RG_REGISTERED) return 0;
         rcvid_t id = held.id;
         held = {}; // Consume this receive ID before the sole terminal delivery attempt.
 #ifdef REGAIN_T16_PROBE
         race::before_terminal(chid, outcome.seq, outcome.status, outcome.reason);
 #endif
-        const int result = send_reply(id, outcome);
+        const int result = send_reply(id, outcome, phase);
 #ifdef REGAIN_T16_PROBE
         race::after_terminal(outcome.seq, result);
 #endif
@@ -151,7 +152,7 @@ struct Server {
             return 0;
         }
         if (info.srcmsglen != sizeof(Request) || info.msglen != sizeof(Request) ||
-            info.dstmsglen != sizeof(Reply) || m.version != 1 || m.bytes != sizeof(Request) || m.reserved) {
+            info.dstmsglen != sizeof(Reply) || m.version != local_abi_version || m.bytes != sizeof(Request) || m.reserved) {
             MsgError(id, EPROTO);
             return EPROTO;
         }
@@ -205,7 +206,7 @@ struct Server {
         if (m.operation == Operation::propose && peer == &policy && held.released) {
             if (info.flags & _NTO_MI_UNBLOCK_REQ) { MsgError(id, ECANCELED); return ECANCELED; }
             const auto d = event(RG_PROPOSE, policy.token, now, &m);
-            const int err = settle(d);
+            const int err = settle(d, m.phase);
             if (err) { MsgError(id, err); return err; }
             // A proposal sender never receives an apply-capable result.
             const int acknowledged = ack(id, m.seq, RG_IGNORED);

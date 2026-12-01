@@ -1,13 +1,13 @@
 {
   "baseline": "experiments/g3-runtime-v1.json",
   "guest_elf_sha256": {
-    "regain-loop": "b0d9e0e66ed6b01ec462672504e81141084894d50a270de9607c47ae03f70ed4",
-    "regain-loop-paced": "ee4eef08f8350d8c6497e96ba5fb3611d0f9319d5ee5cd4eb9f0e0e5c9455347"
+    "regain-loop": "c4a15048189a040c982452e037b8ae253d7a2a5e006931a5ff362bf9a2883228",
+    "regain-loop-paced": "15604a99aa52877c4c30acb5384c3d61834996595f02f4791dabb5d74e06e005"
   },
   "input_sha256": {
-    "controller/qnx/native_loop.cpp": "c73d9a0592553d5b4a3afb3cd2451a3d67ce808f11c4d87905299858d9e5e281",
-    "controller/qnx/supervisor_service.cpp": "cfabc672f77e545b990c78a8db8b1b3647395a0a5ce6ba326278e19a4e342aeb",
-    "controller/qnx/supervisor_service.h": "08f072b02730a3bc3b9f78e80e185e95654d31bcc017ec2ceef24aae79968229",
+    "controller/qnx/native_loop.cpp": "b8f220a644be5d6905afbcb861515fad439763ea6fc52f34e52374956dd9d24c",
+    "controller/qnx/supervisor_service.cpp": "5053a19c41574e29d4863a454503a5f239e490a5ac8488a5312283135e31fa0e",
+    "controller/qnx/supervisor_service.h": "2767e564e1e3ee474ece586adbff78c633cc03d78b91550319070ee759ece026",
     "controller/qnx/paced_instrumentation.cpp": "82052f5febadaa276d2e5e965d0605890156c84e7a7b6a41e500ec5d34900dce",
     "controller/qnx/tcp_ingress.cpp": "6a136890a53782ebef0ba99f82f0c73a3d173623f181751c74956a2f8b3bddb5",
     "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
@@ -16,7 +16,7 @@
     "experiments/matched_native.py": "97a7436ea1ddd19f4eba155cf1ab5b380fc13d7c93553d0b8d86123d578a1bd5",
     "experiments/release_equivalence.py": "73d9789eb61dd2b9548b5209c11522d3829c7f5e838d74eb3867d2876927f643",
     "protocol/qnx_ssh_session.py": "5dd8d1c5f3517436c433eebc16540a501248370c6f6c369cc7685cf2b4c7f9f1",
-    "protocol/native_loop.py": "0261ee2064945785576a7f33bb6d1684a0a4865e52532952fc2a6d09cad31cce",
+    "protocol/native_loop.py": "c061dec9ace0ef5bcae9ec0269df4957586affd3a68d3fec6ae51b4e266058a9",
     "protocol/host_gate.py": "c61c6a7f9b0ace2aefd460edc0147de3a37a3049e6bd6b39a8aafc2a968329d5",
     "scripts/build-qnx.sh": "b011c21758b8f7df5b2176706010c0b4bc0c264c0234e058db0dc1b91e6e10dd",
     "scripts/build-qnx-paced.sh": "455f2498a32b61ce94c801c7c1f5b0082c45fce67d000ac0571de5e86e92a486"

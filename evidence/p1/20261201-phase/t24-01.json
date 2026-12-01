@@ -1,0 +1,1569 @@
+{
+  "test": "T24",
+  "mode": "native QNX observation replay / host portable policy",
+  "physics_steps": 0,
+  "g3_session": "g3-6e607a2de7c9-2-1-restricted-C",
+  "status": "PASS",
+  "cycles": [
+    {
+      "seq": 1,
+      "native_phase": "unknown",
+      "portable_phase": "unknown",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 2,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 3,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 4,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 5,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 6,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 7,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 8,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 9,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 10,
+      "native_phase": "right-support",
+      "portable_phase": "right-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 11,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 12,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 13,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 14,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 15,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 16,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 17,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 18,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 19,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 20,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 21,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 22,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 23,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 24,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 25,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 26,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 27,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 28,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 29,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 30,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 31,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 32,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 33,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 34,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 35,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 36,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 37,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 38,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 39,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 40,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 41,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 42,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 43,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 44,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 45,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 46,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 47,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 48,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 49,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 50,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 51,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 52,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 53,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 54,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 55,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 56,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 57,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 58,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 59,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 60,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 61,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 62,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 63,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 64,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 65,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 66,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 67,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 68,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 69,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 70,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 71,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 72,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 73,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 74,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 75,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 76,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 77,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 78,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 79,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 80,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 81,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 82,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 83,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 84,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 85,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 86,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 87,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 88,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 89,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 90,
+      "native_phase": "double-support",
+      "portable_phase": "double-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 91,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 92,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 93,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 94,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 95,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 96,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 97,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 98,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 99,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 100,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 101,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 102,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 103,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 104,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 105,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 106,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 107,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 108,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 109,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 110,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 111,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 112,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 113,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 114,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 115,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 116,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 117,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 118,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 119,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 120,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 121,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 122,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 123,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 124,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 125,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 126,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 127,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 128,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 129,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 130,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 131,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 132,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 133,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 134,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 135,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 136,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 137,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 138,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 139,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 140,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 141,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 142,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 143,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 144,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 145,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 146,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 147,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 148,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 149,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 150,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 151,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 152,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 153,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 154,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 155,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 156,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 157,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 158,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 159,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 160,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 161,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 162,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 163,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 164,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 165,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 166,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 167,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 168,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 169,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 170,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 171,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 172,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 173,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 174,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 175,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 176,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 177,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 178,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 179,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 180,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 181,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 182,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 183,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 184,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 185,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 186,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 187,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 188,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 189,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 190,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 191,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 192,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 193,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 194,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 195,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 196,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 197,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 198,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 199,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 200,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 201,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 202,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 203,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 204,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 205,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 206,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 207,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 208,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 209,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 210,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 211,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 212,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 213,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 214,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 215,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 216,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 217,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 218,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 219,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 220,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 221,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 222,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 223,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 224,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 225,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 226,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 227,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 228,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 229,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 230,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 231,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 232,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 233,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 234,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 235,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 236,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 237,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 238,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 239,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 240,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 241,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 242,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 243,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 244,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 245,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 246,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 247,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 248,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 249,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 250,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 251,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 252,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 253,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 254,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 255,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 256,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 257,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 258,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 259,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    },
+    {
+      "seq": 260,
+      "native_phase": "left-support",
+      "portable_phase": "left-support",
+      "phase_source": "policy"
+    }
+  ]
+}

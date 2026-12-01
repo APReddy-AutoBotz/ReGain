@@ -51,7 +51,10 @@ def _object(body):
 
 def _decision(body):
     obj = _object(body)
-    if (obj.keys() != _DECISION_FIELDS or obj["type"] != "DECISION" or
+    if "phase_source" in obj and (obj["phase_source"] not in ("policy", "none") or
+                                  obj.get("phase") not in ("unknown", "right-support", "double-support", "left-support")):
+        raise GateStopped("invalid phase telemetry")
+    if (obj.keys() not in (_DECISION_FIELDS, _DECISION_FIELDS | {"phase_source"}) or obj["type"] != "DECISION" or
             type(obj["version"]) is not int or obj["version"] != 1 or
             type(obj["generation"]) is not int or obj["generation"] != 1 or
             type(obj["seq"]) is not int or not 1 <= obj["seq"] < 2**31 or

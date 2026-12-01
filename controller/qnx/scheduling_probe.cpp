@@ -74,14 +74,14 @@ bool take(int fd, char expected) {
 struct Pipes { int policy_ready[2], dispatch[2], finished[2]; };
 Request message(Operation operation, uint32_t seq) {
     Request req{};
-    req.version = 1; req.bytes = sizeof(req); req.generation = 1;
+    req.version = regain::qnx::local_abi_version; req.bytes = sizeof(req); req.generation = 1;
     req.operation = operation; req.seq = seq;
     return req;
 }
 int send(int coid, const Request& req, Reply& r) {
     if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY, nullptr, &client_limit, nullptr) < 0 ||
         MsgSend(coid, &req, sizeof(req), &r, sizeof(r)) < 0) return errno;
-    return r.version == 1 && r.bytes == sizeof(r) && r.generation == 1 && r.seq == req.seq ? 0 : EPROTO;
+    return r.version == regain::qnx::local_abi_version && r.bytes == sizeof(r) && r.generation == 1 && r.seq == req.seq ? 0 : EPROTO;
 }
 int bind_to(pid_t pid, int chid) {
     const int coid = ConnectAttach(0, pid, chid, _NTO_SIDE_CHANNEL, 0);

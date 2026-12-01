@@ -103,7 +103,7 @@ bool output_frame(const char* body, int length, size_t capacity) {
 
 Request message(Operation op, uint32_t seq = 0) {
     Request m{};
-    m.version = 1;
+    m.version = local_abi_version;
     m.bytes = sizeof(m);
     m.operation = op;
     m.generation = generation;
@@ -115,7 +115,7 @@ int send_request(int coid, const Request& m, Reply& r) {
     if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY,
                      nullptr, &ipc_budget_ns, nullptr) == -1) return errno;
     if (MsgSend(coid, &m, sizeof(m), &r, sizeof(r)) == -1) return errno;
-    return r.version == 1 && r.bytes == sizeof(r) && r.seq == m.seq &&
+    return r.version == local_abi_version && r.bytes == sizeof(r) && r.seq == m.seq &&
         r.generation == m.generation ? 0 : EPROTO;
 }
 
@@ -144,6 +144,7 @@ int policy(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
             return 1;
         auto m = message(Operation::propose, work.seq);
         m.ankle_ctrl = proposal.command;
+        m.phase = static_cast<uint32_t>(proposal.phase);
         Reply ack{};
         if (send_request(coid, m, ack) || ack.status != RG_IGNORED) return 1;
     }
@@ -178,12 +179,15 @@ bool emit_decision(const Config& cfg, const GuestObservation& sample, const Repl
         std::snprintf(command, sizeof(command), "%.17g", r.ankle_ctrl);
     }
     char body[768];
+    constexpr const char* phases[] = {"unknown", "right-support", "double-support", "left-support"};
+    const bool from_policy = r.phase != no_policy_phase;
+    const char* phase = from_policy && r.phase <= LeftSupport ? phases[r.phase] : "unknown";
     const int n = std::snprintf(body, sizeof(body),
         "{\"type\":\"DECISION\",\"version\":1,\"generation\":1,\"session_id\":\"%s\","
         "\"seq\":%" PRIu32 ",\"host_sent_monotonic_ns\":\"%s\",\"status\":\"%s\","
-        "\"ankle_ctrl\":%s,\"phase\":\"UNREPORTED\",\"reason\":\"%s\","
+        "\"ankle_ctrl\":%s,\"phase\":\"%s\",\"phase_source\":\"%s\",\"reason\":\"%s\","
         "\"received_ns\":\"%" PRIu64 "\",\"decided_ns\":\"%" PRIu64 "\"}",
-        cfg.session, sample.seq, sample.host_token, status, command, reasons[r.reason],
+        cfg.session, sample.seq, sample.host_token, status, command, phase, from_policy ? "policy" : "none", reasons[r.reason],
         r.received_ns, r.decided_ns);
     return output_frame(body, n, sizeof(body));
 }
