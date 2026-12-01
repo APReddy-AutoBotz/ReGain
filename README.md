@@ -55,7 +55,7 @@ Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis 
 | Read-only QNX diagnostics | Session-bound snapshots at `/dev/regain/status` | [T19 live readback, permissions and manager loss](evidence/p1/20261201-diagnostics/report.md) |
 | Authenticated loopback TCP | SSH launches the native ingress and supplies the one-time session token | [T23 and side-by-side T09 timing](evidence/p1/20261201-tcp/report.md) |
 | Policy phase and optional degraded operation | Native decisions identify the phase source. On a configured policy fault the guard can ramp virtual input to zero. | [T24 phase replay](evidence/p1/20261201-phase/report.md) · [T18 fault transfers](evidence/p1/20261201-degraded/report.md) |
-| P1 release equivalence | Compare each command with G3 and independently reintegrate a complete candidate study | [T22 baseline attempts](evidence/p1/20261201-behaviour-lock/report.md) |
+| P1 release equivalence | Both transports reproduced 35,200 G3 command bit patterns and 140,800 physics substeps on the final freeze | [T22 and clean-clone checks](evidence/p1/20261201-closeout/report.md) · [Earlier baseline attempts](evidence/p1/20261201-behaviour-lock/report.md) |
 | One-command launch after prerequisites | [Windows launcher](regain.cmd) and [local server](studio/server.py) | [G4 launch tests](evidence/g4/20261129-workbench/launcher-test.json) and [G5 release review](evidence/g5/20261129-release/report.md) |
 
 The QNX ingress sends typed requests to `serve_supervisor`, which receives observations, guard proposals and kernel pulses. Only a matching approval releases the next four MuJoCo steps. [Native event loop](controller/qnx/supervisor_service.cpp) · [Host approval gate](protocol/host_gate.py)
