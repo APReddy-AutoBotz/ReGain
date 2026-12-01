@@ -9,11 +9,13 @@ from protocol.qnx_ssh_session import guest_command
 
 
 FREEZE = Path(__file__).with_name("g3-runtime-v1.json")
-P1_FREEZE = FREEZE.with_name("p1-runtime-v1.json")
+ORIGINAL_P1 = FREEZE.with_name("p1-runtime-v1.json")
+P1_FREEZE = FREEZE.with_name("p1-1-runtime-v1.json")
 
 
-def artifact(paced, *, p1=False):
-    builds = json.loads((P1_FREEZE if p1 else FREEZE).read_bytes())["guest_elf_sha256"]
+def artifact(paced, *, p1=False, original_p1=False):
+    freeze = ORIGINAL_P1 if original_p1 else (P1_FREEZE if p1 else FREEZE)
+    builds = json.loads(freeze.read_bytes())["guest_elf_sha256"]
     name = "regain-loop-paced" if paced else "regain-loop"
     digest = builds[name]
     if not re.fullmatch("[0-9a-f]{64}", digest):
@@ -22,18 +24,21 @@ def artifact(paced, *, p1=False):
 
 
 def native_command(session, arm, weight, envelope, *, load=False, paced=False, p1=False, transport="stdio",
-                   policy_budget_ms=None, fault_panel=False, diagnostics=False, trace=False):
+                   policy_budget_ms=None, fault_panel=False, diagnostics=False, trace=False,
+                   burner_priority=None, original_p1=False):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", session) or arm not in ARMS:
         raise ValueError("Invalid G3 session or policy")
     if not math.isfinite(weight) or weight <= 0 or not 0 < envelope <= 2:
         raise ValueError("Invalid model weight or envelope")
     if load and not paced:
         raise ValueError("Only the paced fixture has a bounded load worker")
-    study = "p1" if p1 else "g3"
+    if burner_priority is not None and (not p1 or original_p1 or not paced or not load or burner_priority not in (7, 8)):
+        raise ValueError("burner priority requires the P1.1 loaded timing fixture at priority 7 or 8")
+    study = ("p1" if original_p1 else "p1-1") if p1 else "g3"
     args = [study + ("-paced" if paced else "-matched"), session, arm,
             format(weight, ".17g"), format(envelope, ".17g")]
     if paced:
-        args.append("load" if load else "idle")
+        args.append(f"load={burner_priority}" if burner_priority is not None else ("load" if load else "idle"))
     if transport == "tcp" and p1:
         args.append("tcp")
     elif transport != "stdio":

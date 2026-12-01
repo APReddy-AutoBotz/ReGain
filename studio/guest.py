@@ -48,7 +48,7 @@ def run(action):
     if result.returncode:
         raise RuntimeError("QNX session unavailable. Open guest sign-in and check that the local VM is running.")
     lines = result.stdout.strip().splitlines()
-    expected = json.loads((ROOT / "experiments/p1-runtime-v1.json").read_bytes())["guest_elf_sha256"]["regain-loop"]
+    expected = json.loads((ROOT / "experiments/p1-1-runtime-v1.json").read_bytes())["guest_elf_sha256"]["regain-loop"]
     if len(lines) != 3 or lines[0] != "QNX" or not lines[1].startswith("8.") or lines[2].split()[-1:] != [expected]:
         raise RuntimeError("Guest identity or production controller digest did not match the P1 freeze.")
     print(json.dumps({"online": True, "os": lines[0], "version": lines[1], "digest": expected}))

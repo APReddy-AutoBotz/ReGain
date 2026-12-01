@@ -24,7 +24,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runtime", type=Path)
     parser.add_argument("program", choices=("regain-replay", "regain-loop", "g3-paced", "g3-matched",
-                                            "p1-paced", "p1-matched"))
+                                            "p1-paced", "p1-matched", "p1-1-paced", "p1-1-matched"))
     parser.add_argument("arguments", nargs="*")
     args = parser.parse_args()
     candidate = args.runtime.expanduser()
@@ -43,7 +43,8 @@ def main():
     executable = args.program
     if args.program.startswith(("g3-", "p1-")):
         from experiments.g3_transport import artifact
-        executable = artifact(args.program.endswith("-paced"), p1=args.program.startswith("p1-"))
+        executable = artifact(args.program.endswith("-paced"), p1=args.program.startswith("p1-"),
+                              original_p1=args.program in ("p1-paced", "p1-matched"))
     remote = shlex.join(["/tmp/regain-20261128/" + executable, *args.arguments])
     # A missing master must not trigger a second connection or credential prompt.
     os.execvp("ssh", ["ssh", "-F", "/dev/null", "-T", "-S", str(master),

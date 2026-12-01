@@ -64,18 +64,18 @@ Row* slot(uint32_t seq) {
     capture->overflow.fetch_add(1, std::memory_order_relaxed);
     return nullptr;
 }
-int burn() {
+int burn(int priority) {
     close(STDIN_FILENO); close(STDOUT_FILENO); close(STDERR_FILENO);
     alarm(13);
     sched_param p{};
-    p.sched_priority = 8;
+    p.sched_priority = priority;
     if (pthread_setschedparam(pthread_self(), SCHED_RR, &p) != 0 ||
         pthread_getschedparam(pthread_self(), &capture->load_policy, &p) != 0) return 1;
     capture->load_mask = current_mask();
     capture->load_priority = p.sched_priority;
     capture->load_effective = p.sched_curpriority;
     if (capture->load_mask != 1 || capture->load_policy != SCHED_RR ||
-        capture->load_priority != 8 || capture->load_effective != 8) return 1;
+        capture->load_priority != priority || capture->load_effective != priority) return 1;
     const uint64_t start = now(), initial = now(CLOCK_THREAD_CPUTIME_ID);
     if (!start || !initial) return 1;
     uint32_t accumulator = 1;
@@ -179,17 +179,20 @@ extern "C" long paced_send(int coid, const void* data, size_t bytes, void* out, 
 }
 
 int main(int argc, char** argv) {
-    if ((argc != 6 && argc != 7) || (std::strcmp(argv[5], "load") && std::strcmp(argv[5], "idle")) ||
-        (argc == 7 && std::strcmp(argv[6], "tcp"))) return 2;
+    if ((argc != 6 && argc != 7) || (argc == 7 && std::strcmp(argv[6], "tcp"))) return 2;
+    int priority = 0;
+    if (!std::strcmp(argv[5], "load=7")) priority = 7;
+    else if (!std::strcmp(argv[5], "load=8") || !std::strcmp(argv[5], "load")) priority = 8;
+    else if (std::strcmp(argv[5], "idle")) return 2;
     if (!pin_descendants()) { std::perror("paced affinity"); return 1; }
     void* mem = mmap(nullptr, sizeof(Capture), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANON, -1, 0);
     if (mem == MAP_FAILED) return 1;
     capture = new(mem) Capture{};
-    const bool loaded = !std::strcmp(argv[5], "load");
+    const bool loaded = priority != 0;
     pid_t worker = -1;
     if (loaded) {
         worker = fork();
-        if (worker == 0) _exit(burn());
+        if (worker == 0) _exit(burn(priority));
         if (worker == -1) return 1;
         for (int i = 0; i < 250 && !capture->load_cpu.load(std::memory_order_acquire); ++i) usleep(4000);
     }

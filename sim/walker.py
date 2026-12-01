@@ -10,6 +10,14 @@ MODEL_XML = Path(__file__).parent / "third_party" / "dm_control" / "walker.xml"
 DRIVEN_JOINTS = ("right_hip", "right_knee", "right_ankle", "left_hip", "left_knee")
 
 
+def _bounded(value, limit):
+    if value < -limit:
+        return -limit
+    if value > limit:
+        return limit
+    return value
+
+
 class Walker:
     def __init__(self):
         self.model = mujoco.MjModel.from_xml_path(str(MODEL_XML))
@@ -18,27 +26,29 @@ class Walker:
         self.floor = self.model.geom("floor").id
         self.feet = {self.model.geom(side + "_foot").id: side for side in ("left", "right")}
         self.weight_n = mujoco.mj_getTotalmass(self.model) * -self.model.opt.gravity[2]
+        # These arrays are live views into this plant's model and data.
+        self._posture_axes = []
+        for name in DRIVEN_JOINTS:
+            joint = self.data.joint(name)
+            self._posture_axes.append((name, joint.qpos, joint.qvel, self.model.actuator(name).gear,
+                                       self.data.actuator(name).ctrl))
+        self._ankle_input = self.data.actuator("left_ankle").ctrl
+        self._supports = [(self.data.joint("rootx"), 350, 65, 45), (self.data.joint("rooty"), 180, 30, 30)]
 
     def drive(self, ankle_ctrl, posture=None):
         """Apply the fixed virtual posture driver and the separate left ankle input."""
         if not np.isfinite(ankle_ctrl) or not -1 <= ankle_ctrl <= 1:
             raise ValueError("left ankle ctrl must be finite and in [-1, 1]")
-        for name in DRIVEN_JOINTS:
-            joint = self.data.joint(name)
-            gear = self.model.actuator(name).gear[0]
+        for name, qpos, qvel, gear, ctrl in self._posture_axes:
             reference = 0.0 if posture is None else posture[name]
-            torque = 220 * (reference - joint.qpos[0]) - 12 * joint.qvel[0]
-            self.data.actuator(name).ctrl[0] = np.clip(torque / gear, -1, 1)
-        self.data.actuator("left_ankle").ctrl[0] = ankle_ctrl
+            torque = 220 * (reference - qpos[0]) - 12 * qvel[0]
+            ctrl[0] = _bounded(torque / gear[0], 1)
+        self._ankle_input[0] = ankle_ctrl
 
         # Generalized horizontal force and pitch moment; the root Z DOF is free.
-        for name, stiffness, damping, bound in (
-            ("rootx", 350, 65, 45),
-            ("rooty", 180, 30, 30),
-        ):
-            joint = self.data.joint(name)
+        for joint, stiffness, damping, bound in self._supports:
             force = -stiffness * joint.qpos[0] - damping * joint.qvel[0]
-            joint.qfrc_applied[0] = np.clip(force, -bound, bound)
+            joint.qfrc_applied[0] = _bounded(force, bound)
 
     def step(self, ankle_ctrl, posture=None):
         self.drive(ankle_ctrl, posture)
