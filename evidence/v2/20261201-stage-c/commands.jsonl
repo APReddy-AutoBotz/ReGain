@@ -1,0 +1,4 @@
+{"command": ["python", "-B", "-m", "experiments.two_matched", "evidence/v2/20261201-stage-c/matched", "--owner-condition", "Owner confirmed heavy applications closed; project validation is sequential."], "exit": 0, "started_utc": "2026-12-01T14:43:15.673791+00:00", "ended_utc": "2026-12-01T14:44:35.043101+00:00"}
+{"command": ["python", "-B", "-m", "experiments.two_readback", "evidence/v2/20261201-stage-c/matched"], "exit": 1, "started_utc": "2026-12-01T14:44:35.043101+00:00", "ended_utc": "2026-12-01T14:44:36.235812+00:00"}
+{"command": ["python", "-B", "-m", "experiments.two_readback", "evidence/v2/20261201-stage-c/matched"], "exit": 0, "started_utc": "2026-12-01T14:45:26.317106+00:00", "ended_utc": "2026-12-01T14:46:04.782376+00:00"}
+{"command": ["python", "-B", "scripts/freeze-two-native.py", "host"], "exit": 0, "started_utc": "2026-12-01T14:46:04.782376+00:00", "ended_utc": "2026-12-01T14:46:05.090427+00:00"}

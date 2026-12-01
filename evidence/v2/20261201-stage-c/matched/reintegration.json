@@ -1,0 +1,570 @@
+{
+  "status": "PASS",
+  "mode": "OFFLINE REINTEGRATION",
+  "cycles": 20800,
+  "substeps": 83200,
+  "final_states": 80,
+  "host_reference_matches": 0,
+  "trials": {
+    "right-to-left/-0.025/1/L2": {
+      "commands_sha256": "60aca8fa5519a39d03ec6a6de192132ef22e0529ceab0ac580358cdf91db4a34",
+      "initial_state": "c932c2ca5ddc6403c621a98630dd933c16016fc718c8c7b95f9951424c4f8836",
+      "final_state": "51720afc341fc5b5eb910b1667fcd505c508763fe79c5b61abe4b62e53f32a5e",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.025/1/X2": {
+      "commands_sha256": "a1fb83266621d4379195547fbde17c4f61c020494e481da2a4ca364b84e5ff79",
+      "initial_state": "c932c2ca5ddc6403c621a98630dd933c16016fc718c8c7b95f9951424c4f8836",
+      "final_state": "68763bc97a95f52b5d0f0bdafbdb136a1e4304c9c5857ea6f2a30d0f594e559b",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.025/1/X2-ablation": {
+      "commands_sha256": "209acc2a8334e79f3686720e62cf8ee02327d974618cd271591160c9c40c1201",
+      "initial_state": "c932c2ca5ddc6403c621a98630dd933c16016fc718c8c7b95f9951424c4f8836",
+      "final_state": "55837e2111850b894c3963068b17f421ee0fcdeb0f806d72e3569f3865c279e8",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.025/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "c932c2ca5ddc6403c621a98630dd933c16016fc718c8c7b95f9951424c4f8836",
+      "final_state": "cb3356e56d3031197c60adb362689ddc3eea604b8ca83dc58ce612ef01ecd3b1",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.025/2/L2": {
+      "commands_sha256": "60aca8fa5519a39d03ec6a6de192132ef22e0529ceab0ac580358cdf91db4a34",
+      "initial_state": "c932c2ca5ddc6403c621a98630dd933c16016fc718c8c7b95f9951424c4f8836",
+      "final_state": "51720afc341fc5b5eb910b1667fcd505c508763fe79c5b61abe4b62e53f32a5e",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.025/2/X2": {
+      "commands_sha256": "a1fb83266621d4379195547fbde17c4f61c020494e481da2a4ca364b84e5ff79",
+      "initial_state": "c932c2ca5ddc6403c621a98630dd933c16016fc718c8c7b95f9951424c4f8836",
+      "final_state": "68763bc97a95f52b5d0f0bdafbdb136a1e4304c9c5857ea6f2a30d0f594e559b",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.025/2/X2-ablation": {
+      "commands_sha256": "209acc2a8334e79f3686720e62cf8ee02327d974618cd271591160c9c40c1201",
+      "initial_state": "c932c2ca5ddc6403c621a98630dd933c16016fc718c8c7b95f9951424c4f8836",
+      "final_state": "55837e2111850b894c3963068b17f421ee0fcdeb0f806d72e3569f3865c279e8",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.025/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "c932c2ca5ddc6403c621a98630dd933c16016fc718c8c7b95f9951424c4f8836",
+      "final_state": "cb3356e56d3031197c60adb362689ddc3eea604b8ca83dc58ce612ef01ecd3b1",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.0125/1/L2": {
+      "commands_sha256": "4dd3776f4030b467245987166731ea55124a75ff8fe6205b8123b07f4fbc4569",
+      "initial_state": "3054d3bffe35f71a98b11097b1d78a26ce8f777c8d27acf3b398f2d9ec10ae96",
+      "final_state": "28f970d51fad3c253ba69e9951d28a4db8bea69e138f0683e19791c0c59b663c",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.0125/1/X2": {
+      "commands_sha256": "21f7f2b59af98b0dcd988f528ded623180ff528b23c5eb6b40474305bf5c458e",
+      "initial_state": "3054d3bffe35f71a98b11097b1d78a26ce8f777c8d27acf3b398f2d9ec10ae96",
+      "final_state": "0fe3e2df614a9d198b133c10afc0d587dd9d8c667cf4b4aee0506f7b3a04597e",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.0125/1/X2-ablation": {
+      "commands_sha256": "9901d9f0f61accaf89ff8b86e76aa42c25d1ff4f8863be2c2e7c5dbb7458047c",
+      "initial_state": "3054d3bffe35f71a98b11097b1d78a26ce8f777c8d27acf3b398f2d9ec10ae96",
+      "final_state": "5c583f972cdc8b0d4ea205898858c7c91607cf8d1d6f0c1f727bd2bdaf3c17d1",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.0125/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "3054d3bffe35f71a98b11097b1d78a26ce8f777c8d27acf3b398f2d9ec10ae96",
+      "final_state": "c328cd49b3d4d62440befc952f9e33c4c51920e34c196a74b57e3be1f2f41d71",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.0125/2/L2": {
+      "commands_sha256": "4dd3776f4030b467245987166731ea55124a75ff8fe6205b8123b07f4fbc4569",
+      "initial_state": "3054d3bffe35f71a98b11097b1d78a26ce8f777c8d27acf3b398f2d9ec10ae96",
+      "final_state": "28f970d51fad3c253ba69e9951d28a4db8bea69e138f0683e19791c0c59b663c",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.0125/2/X2": {
+      "commands_sha256": "21f7f2b59af98b0dcd988f528ded623180ff528b23c5eb6b40474305bf5c458e",
+      "initial_state": "3054d3bffe35f71a98b11097b1d78a26ce8f777c8d27acf3b398f2d9ec10ae96",
+      "final_state": "0fe3e2df614a9d198b133c10afc0d587dd9d8c667cf4b4aee0506f7b3a04597e",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.0125/2/X2-ablation": {
+      "commands_sha256": "9901d9f0f61accaf89ff8b86e76aa42c25d1ff4f8863be2c2e7c5dbb7458047c",
+      "initial_state": "3054d3bffe35f71a98b11097b1d78a26ce8f777c8d27acf3b398f2d9ec10ae96",
+      "final_state": "5c583f972cdc8b0d4ea205898858c7c91607cf8d1d6f0c1f727bd2bdaf3c17d1",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/-0.0125/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "3054d3bffe35f71a98b11097b1d78a26ce8f777c8d27acf3b398f2d9ec10ae96",
+      "final_state": "c328cd49b3d4d62440befc952f9e33c4c51920e34c196a74b57e3be1f2f41d71",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0/1/L2": {
+      "commands_sha256": "9131a637eb09b0c82cc0b68156ce8411f8a0811b91a41b4778b69893cbfa1b97",
+      "initial_state": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state": "afb61db2f5983e3428c24c23995ae5a12cd21d8e59ed66caa118d79595124539",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0/1/X2": {
+      "commands_sha256": "14faf565f068d65dc85225cb882804e9ec1b851399975a2ce078f81f86f707ad",
+      "initial_state": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state": "9248ef005dbd6c91859609d14bb3d1bb68f344b3ac08bddc0734551d99f73b43",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0/1/X2-ablation": {
+      "commands_sha256": "c6f9519e9dd8961c13aefee4037d9c28c76a4d4e217e85ee8c0ed433bf0240ad",
+      "initial_state": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state": "36860eef4c0b82ace0151f2f285c7a5f9a1bc35fe72cd6be16f1e4b5c05d8111",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state": "ab5d9473d56eddc0b86fc0443fa6f6a921a133f2a9aa2c65ae0d312c4b0943ab",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0/2/L2": {
+      "commands_sha256": "9131a637eb09b0c82cc0b68156ce8411f8a0811b91a41b4778b69893cbfa1b97",
+      "initial_state": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state": "afb61db2f5983e3428c24c23995ae5a12cd21d8e59ed66caa118d79595124539",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0/2/X2": {
+      "commands_sha256": "14faf565f068d65dc85225cb882804e9ec1b851399975a2ce078f81f86f707ad",
+      "initial_state": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state": "9248ef005dbd6c91859609d14bb3d1bb68f344b3ac08bddc0734551d99f73b43",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0/2/X2-ablation": {
+      "commands_sha256": "c6f9519e9dd8961c13aefee4037d9c28c76a4d4e217e85ee8c0ed433bf0240ad",
+      "initial_state": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state": "36860eef4c0b82ace0151f2f285c7a5f9a1bc35fe72cd6be16f1e4b5c05d8111",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state": "ab5d9473d56eddc0b86fc0443fa6f6a921a133f2a9aa2c65ae0d312c4b0943ab",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0125/1/L2": {
+      "commands_sha256": "ecfe91ab281a98abbdde13ac923920b25ed22ab4392762c46767db23c3949e40",
+      "initial_state": "5530e3d5bb232b1d161e7acb4e47cee2c95e087fa4fbc97ade76f5cb77005601",
+      "final_state": "c1485d490ece83303c71befeaff2d2eb25f0399bdd5cf69c18d2b30e19328e04",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0125/1/X2": {
+      "commands_sha256": "2a63aaaa12a11c763ff21a5496cdb07cf45c49117599380f3dc72565fd520e1c",
+      "initial_state": "5530e3d5bb232b1d161e7acb4e47cee2c95e087fa4fbc97ade76f5cb77005601",
+      "final_state": "db4c149f34dcde713dd1eef07ea0d383fdf556926a0c433fe6fe5b71c5d8f1ad",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0125/1/X2-ablation": {
+      "commands_sha256": "8d4e0cda0a06136232054fcc6050e57da20eacf30ff44049adf97007b372c35c",
+      "initial_state": "5530e3d5bb232b1d161e7acb4e47cee2c95e087fa4fbc97ade76f5cb77005601",
+      "final_state": "6f16b749c06b8f6bce6e003d17cceffe2d075e72881c3e2a8cf62ee9b38df38e",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0125/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "5530e3d5bb232b1d161e7acb4e47cee2c95e087fa4fbc97ade76f5cb77005601",
+      "final_state": "005f771678ceed3d4879e95d83bb6fbd05b6dd6c6d012061686bc8b87dbaed09",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0125/2/L2": {
+      "commands_sha256": "ecfe91ab281a98abbdde13ac923920b25ed22ab4392762c46767db23c3949e40",
+      "initial_state": "5530e3d5bb232b1d161e7acb4e47cee2c95e087fa4fbc97ade76f5cb77005601",
+      "final_state": "c1485d490ece83303c71befeaff2d2eb25f0399bdd5cf69c18d2b30e19328e04",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0125/2/X2": {
+      "commands_sha256": "2a63aaaa12a11c763ff21a5496cdb07cf45c49117599380f3dc72565fd520e1c",
+      "initial_state": "5530e3d5bb232b1d161e7acb4e47cee2c95e087fa4fbc97ade76f5cb77005601",
+      "final_state": "db4c149f34dcde713dd1eef07ea0d383fdf556926a0c433fe6fe5b71c5d8f1ad",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0125/2/X2-ablation": {
+      "commands_sha256": "8d4e0cda0a06136232054fcc6050e57da20eacf30ff44049adf97007b372c35c",
+      "initial_state": "5530e3d5bb232b1d161e7acb4e47cee2c95e087fa4fbc97ade76f5cb77005601",
+      "final_state": "6f16b749c06b8f6bce6e003d17cceffe2d075e72881c3e2a8cf62ee9b38df38e",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.0125/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "5530e3d5bb232b1d161e7acb4e47cee2c95e087fa4fbc97ade76f5cb77005601",
+      "final_state": "005f771678ceed3d4879e95d83bb6fbd05b6dd6c6d012061686bc8b87dbaed09",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.025/1/L2": {
+      "commands_sha256": "52c3ed6248c64a2d0e69331ab99ff64cc48174239acc0b25e6061092c97fe0fa",
+      "initial_state": "32448c7d3edb08e93e052f4bcf1a30c983530d47da484ec4f0e9563c47b07076",
+      "final_state": "4e4aa5fae0d92fb121ff5492fa1972c6e68957c259bedb8c5b2eea2ae8c228b1",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.025/1/X2": {
+      "commands_sha256": "17257fafefa26d4924651c15d0593886838617193c24cf41083e461312709b3b",
+      "initial_state": "32448c7d3edb08e93e052f4bcf1a30c983530d47da484ec4f0e9563c47b07076",
+      "final_state": "116b369b797bdee10042ed7a791664580cf5d66d23b963e024f32928068c987d",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.025/1/X2-ablation": {
+      "commands_sha256": "5b092bc44185891280c7beb46f9126aaffe64c5bd6b4c1cc0a82cd8a999a7778",
+      "initial_state": "32448c7d3edb08e93e052f4bcf1a30c983530d47da484ec4f0e9563c47b07076",
+      "final_state": "e271e841a11556ce39c435f9207c9f6348d92cc63679b64783b2dbe383eab661",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.025/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "32448c7d3edb08e93e052f4bcf1a30c983530d47da484ec4f0e9563c47b07076",
+      "final_state": "04969d8c8cd1e916501feed0decada86a4d2784cc9efd0898cbc5147049513b7",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.025/2/L2": {
+      "commands_sha256": "52c3ed6248c64a2d0e69331ab99ff64cc48174239acc0b25e6061092c97fe0fa",
+      "initial_state": "32448c7d3edb08e93e052f4bcf1a30c983530d47da484ec4f0e9563c47b07076",
+      "final_state": "4e4aa5fae0d92fb121ff5492fa1972c6e68957c259bedb8c5b2eea2ae8c228b1",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.025/2/X2": {
+      "commands_sha256": "17257fafefa26d4924651c15d0593886838617193c24cf41083e461312709b3b",
+      "initial_state": "32448c7d3edb08e93e052f4bcf1a30c983530d47da484ec4f0e9563c47b07076",
+      "final_state": "116b369b797bdee10042ed7a791664580cf5d66d23b963e024f32928068c987d",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.025/2/X2-ablation": {
+      "commands_sha256": "5b092bc44185891280c7beb46f9126aaffe64c5bd6b4c1cc0a82cd8a999a7778",
+      "initial_state": "32448c7d3edb08e93e052f4bcf1a30c983530d47da484ec4f0e9563c47b07076",
+      "final_state": "e271e841a11556ce39c435f9207c9f6348d92cc63679b64783b2dbe383eab661",
+      "approved": 260,
+      "steps": 1040
+    },
+    "right-to-left/0.025/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "32448c7d3edb08e93e052f4bcf1a30c983530d47da484ec4f0e9563c47b07076",
+      "final_state": "04969d8c8cd1e916501feed0decada86a4d2784cc9efd0898cbc5147049513b7",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.025/1/L2": {
+      "commands_sha256": "052e40663cca6fd296ff87542db57f350d726bfd0630e5947a6b9b1860a4b27c",
+      "initial_state": "7ada359ee3fe23fef94630d11b365abec8a8cd9af12f111fb2508bbdfe279ec1",
+      "final_state": "2cca11e3ee75b4b1935b729c6d6c470627d9ba088f7194f330a1c76d7f54a351",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.025/1/X2": {
+      "commands_sha256": "7539e93025a55b2fb765da45d374d5b4e73628c1de2fe75c1797e47dc4c6180c",
+      "initial_state": "7ada359ee3fe23fef94630d11b365abec8a8cd9af12f111fb2508bbdfe279ec1",
+      "final_state": "ca9b2b7b775b49ffa62f74ff51972d6ad930b6fbc2e6eb5c63067a56d15f782e",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.025/1/X2-ablation": {
+      "commands_sha256": "77f9c96a911559fa62c12ff69b6765184838d859e004787b09daddb35b5edd9a",
+      "initial_state": "7ada359ee3fe23fef94630d11b365abec8a8cd9af12f111fb2508bbdfe279ec1",
+      "final_state": "8983804ed88dd745309c25b03e83293a00f7ee09df376c2e506a8bc1ac76e020",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.025/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "7ada359ee3fe23fef94630d11b365abec8a8cd9af12f111fb2508bbdfe279ec1",
+      "final_state": "a0ad1349455c8880cc752a237cd038e5eb1b24a5505e4be7fbda71f8c4441fba",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.025/2/L2": {
+      "commands_sha256": "052e40663cca6fd296ff87542db57f350d726bfd0630e5947a6b9b1860a4b27c",
+      "initial_state": "7ada359ee3fe23fef94630d11b365abec8a8cd9af12f111fb2508bbdfe279ec1",
+      "final_state": "2cca11e3ee75b4b1935b729c6d6c470627d9ba088f7194f330a1c76d7f54a351",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.025/2/X2": {
+      "commands_sha256": "7539e93025a55b2fb765da45d374d5b4e73628c1de2fe75c1797e47dc4c6180c",
+      "initial_state": "7ada359ee3fe23fef94630d11b365abec8a8cd9af12f111fb2508bbdfe279ec1",
+      "final_state": "ca9b2b7b775b49ffa62f74ff51972d6ad930b6fbc2e6eb5c63067a56d15f782e",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.025/2/X2-ablation": {
+      "commands_sha256": "77f9c96a911559fa62c12ff69b6765184838d859e004787b09daddb35b5edd9a",
+      "initial_state": "7ada359ee3fe23fef94630d11b365abec8a8cd9af12f111fb2508bbdfe279ec1",
+      "final_state": "8983804ed88dd745309c25b03e83293a00f7ee09df376c2e506a8bc1ac76e020",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.025/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "7ada359ee3fe23fef94630d11b365abec8a8cd9af12f111fb2508bbdfe279ec1",
+      "final_state": "a0ad1349455c8880cc752a237cd038e5eb1b24a5505e4be7fbda71f8c4441fba",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.0125/1/L2": {
+      "commands_sha256": "ff235af7d9e3f632c9b537f3de6f32a6b76619da0f05a8645635a1b5d2e48e43",
+      "initial_state": "409ada8171eb39dd0ca4e1be19f7f16bfe67f41dbde565c1de89879355f0434c",
+      "final_state": "ac1d7897ff55fea973ac3dd16e1a13a663b851869e11db521e80fbf1daebcac7",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.0125/1/X2": {
+      "commands_sha256": "1b99f3187fb0090c91e5ea0d5f9ed2482c08c54eb525683f19ff364e98f446c1",
+      "initial_state": "409ada8171eb39dd0ca4e1be19f7f16bfe67f41dbde565c1de89879355f0434c",
+      "final_state": "12b12ac8cde3a055c51656a35f51de52d2ce56b5b97be22f3779f39c3c8395bb",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.0125/1/X2-ablation": {
+      "commands_sha256": "fe21d55c7b800d661c46ca1f72051934dacce5015fb5791dbfa3706cd78ce56d",
+      "initial_state": "409ada8171eb39dd0ca4e1be19f7f16bfe67f41dbde565c1de89879355f0434c",
+      "final_state": "7f2fac1d8236cdf2fc2ccabdf36b95c94799b67d74b2a2def01028746171e1b5",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.0125/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "409ada8171eb39dd0ca4e1be19f7f16bfe67f41dbde565c1de89879355f0434c",
+      "final_state": "76398e2546f7038d7f24b48958d7372456b41ef3f05b846ec3966064f93fd361",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.0125/2/L2": {
+      "commands_sha256": "ff235af7d9e3f632c9b537f3de6f32a6b76619da0f05a8645635a1b5d2e48e43",
+      "initial_state": "409ada8171eb39dd0ca4e1be19f7f16bfe67f41dbde565c1de89879355f0434c",
+      "final_state": "ac1d7897ff55fea973ac3dd16e1a13a663b851869e11db521e80fbf1daebcac7",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.0125/2/X2": {
+      "commands_sha256": "1b99f3187fb0090c91e5ea0d5f9ed2482c08c54eb525683f19ff364e98f446c1",
+      "initial_state": "409ada8171eb39dd0ca4e1be19f7f16bfe67f41dbde565c1de89879355f0434c",
+      "final_state": "12b12ac8cde3a055c51656a35f51de52d2ce56b5b97be22f3779f39c3c8395bb",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.0125/2/X2-ablation": {
+      "commands_sha256": "fe21d55c7b800d661c46ca1f72051934dacce5015fb5791dbfa3706cd78ce56d",
+      "initial_state": "409ada8171eb39dd0ca4e1be19f7f16bfe67f41dbde565c1de89879355f0434c",
+      "final_state": "7f2fac1d8236cdf2fc2ccabdf36b95c94799b67d74b2a2def01028746171e1b5",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/-0.0125/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "409ada8171eb39dd0ca4e1be19f7f16bfe67f41dbde565c1de89879355f0434c",
+      "final_state": "76398e2546f7038d7f24b48958d7372456b41ef3f05b846ec3966064f93fd361",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0/1/L2": {
+      "commands_sha256": "90d68c91538abd14d2524d11dd7cea6a2b32ad6bf8e03b32551604fdd66ebbd7",
+      "initial_state": "e90522327b2f441a5deeb4ffb2a5e3ea8996974efeb24e5c781c4166293b495a",
+      "final_state": "cd56a6c6388d2882398392e6587cf169dfa764ac436846ddd322cb6fa8aff3b6",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0/1/X2": {
+      "commands_sha256": "bb456a27f6addf0cd088fc599e39660ddecd5ec305312f70ed502d41162ad734",
+      "initial_state": "e90522327b2f441a5deeb4ffb2a5e3ea8996974efeb24e5c781c4166293b495a",
+      "final_state": "659ce4ae1969b260b549ec8f1069411e1fd86fdebdaf23cd4c44a23fb095322a",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0/1/X2-ablation": {
+      "commands_sha256": "af8100c2022b7fe6bf535fb1ffb94e6e583e0e3c209c3c6c2e53db86b3051ba0",
+      "initial_state": "e90522327b2f441a5deeb4ffb2a5e3ea8996974efeb24e5c781c4166293b495a",
+      "final_state": "529a4b1a145b26728cb9bef6766041420ad80f7cb943326c39261ca98f7e1e43",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "e90522327b2f441a5deeb4ffb2a5e3ea8996974efeb24e5c781c4166293b495a",
+      "final_state": "d8d5c60b1a31b73012d535c89516e8ea01f065ad1b6df5e978a14a91efb23c45",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0/2/L2": {
+      "commands_sha256": "90d68c91538abd14d2524d11dd7cea6a2b32ad6bf8e03b32551604fdd66ebbd7",
+      "initial_state": "e90522327b2f441a5deeb4ffb2a5e3ea8996974efeb24e5c781c4166293b495a",
+      "final_state": "cd56a6c6388d2882398392e6587cf169dfa764ac436846ddd322cb6fa8aff3b6",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0/2/X2": {
+      "commands_sha256": "bb456a27f6addf0cd088fc599e39660ddecd5ec305312f70ed502d41162ad734",
+      "initial_state": "e90522327b2f441a5deeb4ffb2a5e3ea8996974efeb24e5c781c4166293b495a",
+      "final_state": "659ce4ae1969b260b549ec8f1069411e1fd86fdebdaf23cd4c44a23fb095322a",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0/2/X2-ablation": {
+      "commands_sha256": "af8100c2022b7fe6bf535fb1ffb94e6e583e0e3c209c3c6c2e53db86b3051ba0",
+      "initial_state": "e90522327b2f441a5deeb4ffb2a5e3ea8996974efeb24e5c781c4166293b495a",
+      "final_state": "529a4b1a145b26728cb9bef6766041420ad80f7cb943326c39261ca98f7e1e43",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "e90522327b2f441a5deeb4ffb2a5e3ea8996974efeb24e5c781c4166293b495a",
+      "final_state": "d8d5c60b1a31b73012d535c89516e8ea01f065ad1b6df5e978a14a91efb23c45",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0125/1/L2": {
+      "commands_sha256": "c2989bbce63a4fa7c54b7f4b2b966a7041e0c6b520defd4ee9d46600f22f1b19",
+      "initial_state": "914532be82d8876b3969e1f14546118deda88678ff767c5ee087998f787ac061",
+      "final_state": "b93d29bc9c4c2ac0b55a1e8936e5d7f98f192706de7c090dff142b57d419d535",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0125/1/X2": {
+      "commands_sha256": "cb6621386759443a3a294b8fea942375f6ffbdb4ef9588709a418c260e98e928",
+      "initial_state": "914532be82d8876b3969e1f14546118deda88678ff767c5ee087998f787ac061",
+      "final_state": "0edd997cd5c15290640428f39832ddc2877643a33e4c2ac5144f95ad2bbc9f18",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0125/1/X2-ablation": {
+      "commands_sha256": "d1d59e45ad87b0d670cb5641935d67fe746140d3f660e726bc6a4b3906dacc72",
+      "initial_state": "914532be82d8876b3969e1f14546118deda88678ff767c5ee087998f787ac061",
+      "final_state": "fa0f5d4df1fb884ddef27ec5e4d7c9eca7c38f608831286cd54427cfaf65b151",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0125/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "914532be82d8876b3969e1f14546118deda88678ff767c5ee087998f787ac061",
+      "final_state": "e3cd51dfc6367ea1120444d12c30c5d922a2e2ea2a14e355a20ce4073ea49064",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0125/2/L2": {
+      "commands_sha256": "c2989bbce63a4fa7c54b7f4b2b966a7041e0c6b520defd4ee9d46600f22f1b19",
+      "initial_state": "914532be82d8876b3969e1f14546118deda88678ff767c5ee087998f787ac061",
+      "final_state": "b93d29bc9c4c2ac0b55a1e8936e5d7f98f192706de7c090dff142b57d419d535",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0125/2/X2": {
+      "commands_sha256": "cb6621386759443a3a294b8fea942375f6ffbdb4ef9588709a418c260e98e928",
+      "initial_state": "914532be82d8876b3969e1f14546118deda88678ff767c5ee087998f787ac061",
+      "final_state": "0edd997cd5c15290640428f39832ddc2877643a33e4c2ac5144f95ad2bbc9f18",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0125/2/X2-ablation": {
+      "commands_sha256": "d1d59e45ad87b0d670cb5641935d67fe746140d3f660e726bc6a4b3906dacc72",
+      "initial_state": "914532be82d8876b3969e1f14546118deda88678ff767c5ee087998f787ac061",
+      "final_state": "fa0f5d4df1fb884ddef27ec5e4d7c9eca7c38f608831286cd54427cfaf65b151",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.0125/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "914532be82d8876b3969e1f14546118deda88678ff767c5ee087998f787ac061",
+      "final_state": "e3cd51dfc6367ea1120444d12c30c5d922a2e2ea2a14e355a20ce4073ea49064",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.025/1/L2": {
+      "commands_sha256": "d12e823971f352727b1d75c0ce7bed3fc7358fb117d69c15704e1756773f1eea",
+      "initial_state": "c51114a30c404cf26f73e825e58757e66921013ea89675f9f6e2fffcb73976cd",
+      "final_state": "893672c7d49976a09d7b78190ceadaf7b1e30c23c3be0a7ae852400c30ed7e69",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.025/1/X2": {
+      "commands_sha256": "dc47c80f7ea329db1706281c046fcd221503787a97216d962344cf41e0a0ce8f",
+      "initial_state": "c51114a30c404cf26f73e825e58757e66921013ea89675f9f6e2fffcb73976cd",
+      "final_state": "6b82036c5d3f25cb10e00fb792b731fbaecfd595562f3a497312e861480762e9",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.025/1/X2-ablation": {
+      "commands_sha256": "c489b8f9c433d53a8ef9bf38d065448db9b4f9cceba34dede85f0b289e69292f",
+      "initial_state": "c51114a30c404cf26f73e825e58757e66921013ea89675f9f6e2fffcb73976cd",
+      "final_state": "df94781dd03c9cc09a2e63ee297a6d74d822a5bab68880616537075612e26d51",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.025/1/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "c51114a30c404cf26f73e825e58757e66921013ea89675f9f6e2fffcb73976cd",
+      "final_state": "242d3aeb2d09eb1ff91af49730227798e28f8fb05a84c47146f0cd9a5124602c",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.025/2/L2": {
+      "commands_sha256": "d12e823971f352727b1d75c0ce7bed3fc7358fb117d69c15704e1756773f1eea",
+      "initial_state": "c51114a30c404cf26f73e825e58757e66921013ea89675f9f6e2fffcb73976cd",
+      "final_state": "893672c7d49976a09d7b78190ceadaf7b1e30c23c3be0a7ae852400c30ed7e69",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.025/2/X2": {
+      "commands_sha256": "dc47c80f7ea329db1706281c046fcd221503787a97216d962344cf41e0a0ce8f",
+      "initial_state": "c51114a30c404cf26f73e825e58757e66921013ea89675f9f6e2fffcb73976cd",
+      "final_state": "6b82036c5d3f25cb10e00fb792b731fbaecfd595562f3a497312e861480762e9",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.025/2/X2-ablation": {
+      "commands_sha256": "c489b8f9c433d53a8ef9bf38d065448db9b4f9cceba34dede85f0b289e69292f",
+      "initial_state": "c51114a30c404cf26f73e825e58757e66921013ea89675f9f6e2fffcb73976cd",
+      "final_state": "df94781dd03c9cc09a2e63ee297a6d74d822a5bab68880616537075612e26d51",
+      "approved": 260,
+      "steps": 1040
+    },
+    "left-to-right/0.025/2/Passive": {
+      "commands_sha256": "b7de02dad947996e55b72749abf9a096d96e824ad109f9cc0d77d801a175b4ba",
+      "initial_state": "c51114a30c404cf26f73e825e58757e66921013ea89675f9f6e2fffcb73976cd",
+      "final_state": "242d3aeb2d09eb1ff91af49730227798e28f8fb05a84c47146f0cd9a5124602c",
+      "approved": 260,
+      "steps": 1040
+    }
+  }
+}

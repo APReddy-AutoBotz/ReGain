@@ -1,0 +1,38 @@
+{
+  "artifact_sha256": {
+    "evidence/v2/20261201-stage-c/matched/cycles.jsonl.gz": "1bef872645758a24c4370a77f81803b7eea35856253fc2abc31387323e9974c3",
+    "evidence/v2/20261201-stage-c/matched/manifest.json": "60a0b24772c9f460e36a91410f61953db5cf6e22113f19c3d93ba1fc113a642c",
+    "evidence/v2/20261201-stage-c/matched/reintegration.json": "8aa6e3967dd5c8959189313139dc3eca69fec5b1e680a17b5a284bfc7418ed83",
+    "evidence/v2/20261201-stage-c/matched/results.json": "bb24e95476b57dfcc92cad655add902d37f1281f119c17de514cd91c4a8939e7",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-0-1.npy": "7e1166246c21abfbd45a3d05d3d3337d93db0f967b74797e3252dc4111c2b2ac",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-0-2.npy": "7e1166246c21abfbd45a3d05d3d3337d93db0f967b74797e3252dc4111c2b2ac",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-1-1.npy": "33b5f1fc856606eb85bfc97231c70c502e9c5e5a414fe0adf073997b7d9a28a3",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-1-2.npy": "33b5f1fc856606eb85bfc97231c70c502e9c5e5a414fe0adf073997b7d9a28a3",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-2-1.npy": "e103f509cd13a23e7992b140146243b5290a8ad56e12cb604deb7c3fdc6f8e07",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-2-2.npy": "e103f509cd13a23e7992b140146243b5290a8ad56e12cb604deb7c3fdc6f8e07",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-3-1.npy": "97f367690fdb0eab2166c250ab662c51746514a44da01abc5c0b84c78b211205",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-3-2.npy": "97f367690fdb0eab2166c250ab662c51746514a44da01abc5c0b84c78b211205",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-4-1.npy": "4db7e276762959e8651dcc24a78d7331bb1ce9a817ed8868a7f72db03ae10fec",
+    "evidence/v2/20261201-stage-c/matched/states/left-to-right-4-2.npy": "4db7e276762959e8651dcc24a78d7331bb1ce9a817ed8868a7f72db03ae10fec",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-0-1.npy": "ca0d4a615f4b4558f28813871b2ddbd31bbf4f12b4353196aff29c8f9822c753",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-0-2.npy": "ca0d4a615f4b4558f28813871b2ddbd31bbf4f12b4353196aff29c8f9822c753",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-1-1.npy": "446eed01673c67c9f2e39359fa9e81baf01ec2823feae0c1d8b00207011d4022",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-1-2.npy": "446eed01673c67c9f2e39359fa9e81baf01ec2823feae0c1d8b00207011d4022",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-2-1.npy": "480db681f2783bee1c735bf445305c5d28cdc53b668376a7028b3e3e8feaede3",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-2-2.npy": "480db681f2783bee1c735bf445305c5d28cdc53b668376a7028b3e3e8feaede3",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-3-1.npy": "e35820ae70fd3ee60c2679f90f7fa04b5538adc8120e84da0699c0d93c6fd8f9",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-3-2.npy": "e35820ae70fd3ee60c2679f90f7fa04b5538adc8120e84da0699c0d93c6fd8f9",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-4-1.npy": "257e4a804f63b5e1aaa4ca2a0922330df85c5dec2bf97ff6be6be4f4a1a07f6e",
+    "evidence/v2/20261201-stage-c/matched/states/right-to-left-4-2.npy": "257e4a804f63b5e1aaa4ca2a0922330df85c5dec2bf97ff6be6be4f4a1a07f6e",
+    "evidence/v2/20261201-stage-c/matched/substeps.csv.gz": "846b4131ef5e0737bff5d934252e1d186e84bd258397bae93544fb38e86397e6"
+  },
+  "input_sha256": {
+    "controller/supervision/two_portable.py": "c33a937acd4be75ae5b9df53a0da6cdecb0a2ce5e091a01898d1303d7c3503d9",
+    "experiments/authority_v2.py": "48bbbf185b3fbb7abd134afa0466289bfed4e4d5bed938733524727fc7bb4b08",
+    "experiments/two_matched.py": "e1fd0b06b7573a3a325cf5850fcbf2a777cc11a6b5b35673b68e1ec9b8035ed2",
+    "experiments/two_readback.py": "37e9dba6abf1ad595c9c8007bca43b74cd1749774d06f910e8bdc5169fbf080b",
+    "experiments/v2-matched-protocol.md": "e4d70555f8a743d96e22e804328f16b852391d80da3dd0a4b8bd6b70552ac50f",
+    "experiments/v2-runtime-v1.json": "ff93cf5d18658188abefb905d0144778f09040fbfea9d75ddc97bae550e4cca5"
+  },
+  "mode": "HOST-ONLY"
+}
