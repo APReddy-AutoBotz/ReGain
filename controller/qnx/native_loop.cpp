@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <array>
 #include <cerrno>
+#include <charconv>
 #include <cmath>
 #include <csignal>
 #include <cstdint>
@@ -35,7 +36,15 @@ constexpr double period_s = 0.01;
 constexpr unsigned session_seconds = 45; // Disposable lockstep process lifetime.
 constexpr const char* arms[] = {"A", "B", "C", "C-ablation", "phase", "passive"};
 
-struct Config { const char* session; int arm; double weight, envelope; bool once; int supervisor_priority; bool tcp; };
+struct Config {
+    const char* session;
+    int arm;
+    double weight, envelope;
+    bool once = false;
+    int supervisor_priority = 0;
+    bool tcp = false, fault_panel = false;
+    uint64_t policy_budget_ns = 0;
+};
 struct Work { uint32_t seq; WalkerSensors sensors; };
 
 // No role requests a priority above the launcher's assigned level or 10.
@@ -123,8 +132,10 @@ int bind_peer(pid_t server, int chid) {
     const int coid = ConnectAttach(0, server, chid, _NTO_SIDE_CHANNEL, 0);
     if (coid == -1) return -1;
     Reply reply{};
-    if (!send_request(coid, message(Operation::bind), reply) && reply.status == RG_IGNORED) return coid;
+    const int err = send_request(coid, message(Operation::bind), reply);
+    if (!err && reply.status == RG_IGNORED) return coid;
     ConnectDetach(coid);
+    errno = err ? err : EPROTO;
     return -1;
 }
 
@@ -169,12 +180,13 @@ void dispatch(int coid, int jobs, const Work& work, int priority) {
 
 bool emit_decision(const Config& cfg, const GuestObservation& sample, const Reply& r) {
     const char* status = r.status == RG_APPROVED ? "APPROVED" : r.status == RG_STOP ? "STOP" :
-                         r.status == RG_REJECTED ? "REJECTED" : nullptr;
-    if (!status || r.reason > RG_CLOCK || r.decided_ns < r.received_ns) return false;
+                         r.status == RG_REJECTED ? "REJECTED" :
+                         r.status == RG_DEGRADED_APPROVED ? "DEGRADED_APPROVED" : nullptr;
+    if (!status || r.reason > RG_POLICY_BUDGET || r.decided_ns < r.received_ns) return false;
     const char* reasons[] = {"OK","TIMEOUT","IDENTITY","INVALID_OBS","BOUNDS","SLEW",
-                             "UNAUTHORIZED","CANCELED","DISCONNECTED","OVERLAP","CLOCK"};
+                             "UNAUTHORIZED","CANCELED","DISCONNECTED","OVERLAP","CLOCK","POLICY_BUDGET"};
     char command[64] = "null";
-    if (r.status == RG_APPROVED) {
+    if (r.status == RG_APPROVED || r.status == RG_DEGRADED_APPROVED) {
         if (!std::isfinite(r.ankle_ctrl)) return false;
         std::snprintf(command, sizeof(command), "%.17g", r.ankle_ctrl);
     }
@@ -192,7 +204,29 @@ bool emit_decision(const Config& cfg, const GuestObservation& sample, const Repl
     return output_frame(body, n, sizeof(body));
 }
 
-int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
+bool child_ok(pid_t pid);
+
+bool fault_action(std::string_view frame, pid_t worker, pid_t parent, int chid, const Config& cfg, bool degraded) {
+    const char* action = nullptr;
+    if (frame == R"({"type":"FAULT","action":"kill"})" && kill(worker, SIGKILL) == 0) action = "kill";
+    if (frame == R"({"type":"FAULT","action":"hang"})" && kill(worker, SIGSTOP) == 0) action = "hang";
+    if (frame == R"({"type":"FAULT","action":"restart"})" && degraded) {
+        const pid_t replacement = fork();
+        if (replacement == 0) {
+            // Start a new policy process. Its new PID must be refused at bind.
+            close(STDIN_FILENO); close(STDOUT_FILENO);
+            _exit(policy(parent, chid, cfg, -1, -1) == 1 && errno == EPERM ? 0 : 1);
+        }
+        if (replacement > 0 && child_ok(replacement)) action = "restart";
+    }
+    if (!action) return false;
+    char receipt[192];
+    const int n = std::snprintf(receipt, sizeof(receipt),
+        R"({"type":"FAULT_ACK","action":"%s","session_id":"%s"})", action, cfg.session);
+    return output_frame(receipt, n, sizeof(receipt));
+}
+
+int ingress(pid_t parent, pid_t worker, int chid, const Config& cfg, int jobs, int ready) {
     if (!configure_role("ingress", cfg.supervisor_priority - 1)) return 1;
     char mark = 0;
     const int coid = bind_peer(parent, chid);
@@ -205,7 +239,8 @@ int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
         cfg.session, arms[cfg.arm]);
     if (!output_frame(notice, n, sizeof(notice))) return 1;
     std::array<char, 16384> body;
-    for (uint32_t seq = 1; seq <= INT32_MAX; ++seq) {
+    bool degraded = false;
+    for (uint32_t seq = 1; seq <= INT32_MAX;) {
         unsigned char prefix[4];
         const Read got = read_exact(STDIN_FILENO, prefix, sizeof(prefix));
         if (got == Read::eof) {
@@ -219,6 +254,11 @@ int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
             std::fputs("invalid observation frame length or truncated body\n", stderr);
             return 1;
         }
+        std::string_view frame(body.data(), bytes);
+        if (cfg.fault_panel && frame.find(R"({"type":"FAULT",)") == 0) {
+            if (!fault_action(frame, worker, parent, chid, cfg, degraded)) return 1;
+            continue;
+        }
         GuestObservation sample{};
         if (!read_observation_body(body.data(), bytes, cfg.session, seq, sample)) return 1;
         auto m = message(Operation::register_observation, seq);
@@ -228,18 +268,22 @@ int ingress(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
         m.com_z_m = sample.com_z_m;
         const Work work{seq, sample.sensors};
         Reply decision{};
-        std::thread other(dispatch, coid, jobs, std::cref(work), cfg.supervisor_priority - 1);
+        std::thread other;
+        if (!degraded) other = std::thread(dispatch, coid, jobs, std::cref(work), cfg.supervisor_priority - 1);
         const int err = send_request(coid, m, decision);
-        other.join();
+        if (other.joinable()) other.join();
         if (!err && seq == 1) {
             std::fprintf(stderr, "service_decision seq=1 channel=fixed assigned=%d effective=%d\n",
                          decision.assigned_priority, decision.effective_priority);
         }
-        if (err || !emit_decision(cfg, sample, decision) || decision.status != RG_APPROVED) return 1;
+        if (err || !emit_decision(cfg, sample, decision)) return 1;
+        degraded = decision.status == RG_DEGRADED_APPROVED;
+        if (!degraded && decision.status != RG_APPROVED) return 1;
         if (cfg.once) {
             Reply done{};
             return send_request(coid, message(Operation::stop, seq + 1), done) || done.status != RG_STOP;
         }
+        ++seq;
     }
     return 1;
 }
@@ -253,11 +297,21 @@ bool child_ok(pid_t pid) {
 } // namespace
 
 int main(int argc, char** argv) {
-    if ((argc != 5 && argc != 6) || !valid_session(argv[1])) return 2;
-    const bool once = argc == 6 && std::strcmp(argv[5], "once") == 0;
-    const bool tcp = argc == 6 && std::strcmp(argv[5], "tcp") == 0;
-    if (argc == 6 && !once && !tcp) return 2;
-    Config cfg{argv[1], -1, 0, 0, once, 0, tcp};
+    if (argc < 5 || argc > 9 || !valid_session(argv[1])) return 2;
+    Config cfg{argv[1], -1, 0, 0};
+    for (int i = 5; i < argc; ++i) {
+        const std::string_view opt(argv[i]);
+        if (opt == "once" && !cfg.once) cfg.once = true;
+        else if (opt == "tcp" && !cfg.tcp) cfg.tcp = true;
+        else if (opt == "fault-panel" && !cfg.fault_panel) cfg.fault_panel = true;
+        else if (opt.substr(0, 7) == "budget=" && !cfg.policy_budget_ns) {
+            unsigned ms = 0;
+            const auto end = opt.data() + opt.size();
+            auto parsed = std::from_chars(opt.data() + 7, end, ms);
+            if (parsed.ec != std::errc{} || parsed.ptr != end || !ms || ms >= 250) return 2;
+            cfg.policy_budget_ns = uint64_t(ms) * 1000000;
+        } else return 2;
+    }
     for (int i = Local; i <= Passive; ++i) if (std::strcmp(arms[i], argv[2]) == 0) cfg.arm = i;
     if (cfg.arm < 0 || !number(argv[3], cfg.weight) || !number(argv[4], cfg.envelope) || cfg.envelope > 2)
         return 2;
@@ -290,14 +344,16 @@ int main(int argc, char** argv) {
     if (input == 0) {
         alarm(session_seconds);
         close(jobs[0]); close(ready[1]);
-        _exit(ingress(parent, chid, cfg, jobs[1], ready[0]));
+        _exit(ingress(parent, worker, chid, cfg, jobs[1], ready[0]));
     }
     close(STDIN_FILENO); close(STDOUT_FILENO);
     close(jobs[0]); close(jobs[1]); close(ready[0]); close(ready[1]);
-    const Session session{input, worker, generation, watchdog_ns, 2.0 * period_s};
-    const int error = serve_supervisor(chid, session);
+    const Session session{input, worker, generation, watchdog_ns, 2.0 * period_s, cfg.policy_budget_ns};
+    bool degraded = false;
+    const int error = serve_supervisor(chid, session, &degraded);
     const bool ingress_ok = child_ok(input);
+    if (degraded || (cfg.fault_panel && !ingress_ok)) kill(worker, SIGKILL); // Our unreaped child, including SIGSTOP.
     const bool worker_ok = child_ok(worker);
     if (error) std::fprintf(stderr, "supervisor errno=%d\n", error);
-    return error || !ingress_ok || !worker_ok;
+    return error || !ingress_ok || (!worker_ok && !degraded);
 }

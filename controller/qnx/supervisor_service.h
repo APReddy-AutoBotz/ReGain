@@ -40,9 +40,10 @@ struct Session {
     pid_t ingress_pid, policy_pid;
     uint64_t generation, timeout_ns;
     double max_step;
+    uint64_t policy_budget_ns = 0;
 };
 
 int create_supervisor_channel(bool fixed_priority);
 // Takes ownership of chid. Returns zero on requested STOP or an errno value.
-int serve_supervisor(int chid, const Session& session);
+int serve_supervisor(int chid, const Session& session, bool* degraded = nullptr);
 }

@@ -1,0 +1,2658 @@
+{
+  "case": "disabled",
+  "status": "PASS",
+  "session": "t18-804e52694972430c868042f37e37ce19",
+  "initial": {
+    "conditioning_id": "g3-6e607a2de7c9-setup-2-1",
+    "state_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+    "conditioning_revision": "3052f67b32bbcea60a1c24a1dfe699a529c991f4",
+    "conditioning_source": "G3 native passive, repeat 1"
+  },
+  "channel_exit": 1,
+  "policy_budget_ms": null,
+  "signals": [
+    {
+      "before_seq": 41,
+      "action": "kill",
+      "receipt": {
+        "type": "FAULT_ACK",
+        "action": "kill",
+        "session_id": "t18-804e52694972430c868042f37e37ce19"
+      }
+    }
+  ],
+  "actual_steps": 160,
+  "metrics": {
+    "completed": false,
+    "termination": "guest stream disconnected",
+    "samples": 161,
+    "window_samples": 1,
+    "weight_n": 279.98055941166155,
+    "right_peak_resultant_n": 231.10038511347145,
+    "right_peak_normal_n": 231.07917232492235,
+    "peak_abs_pitch_rad": 0.011738500476317061,
+    "min_com_z_m": 0.7761208011478687,
+    "saturated_samples": 0,
+    "normal_excess_peak_n": 7.094724795593095,
+    "normal_excess_duration_s": 0.0025,
+    "normal_excess_integral_n_s": 0.017736811988982738,
+    "peak_abs_support_x_n": 3.3740706993528717,
+    "rms_support_x_n": 2.212943032068648,
+    "peak_abs_support_y_nm": 0.0,
+    "rms_support_y_nm": 0.0,
+    "peak_abs_support_z_n": 0.0,
+    "rms_support_z_n": 0.0
+  },
+  "cycles": [
+    {
+      "seq": 1,
+      "status": "APPROVED",
+      "command": 0,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 1,
+        "sim_time_s": 3.999999999999926,
+        "host_sent_monotonic_ns": "59011609000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011687729582438994,
+        "pitch_rate_rad_s": 0.0003520005008578351,
+        "com_xz_m": [
+          0.0275679239569928,
+          0.7778182532388799
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0001932515101501243,
+          -6.011289014407335e-06
+        ],
+        "left": {
+          "normal_force_n": 6.217453409911377,
+          "resultant_force_n": 6.738917083029757,
+          "ground_force_vector_n": [
+            2.599283852820173,
+            0.0,
+            6.217453409911377
+          ],
+          "contact": true,
+          "position_rad": 0.04831991112884686,
+          "velocity_rad_s": 0.0005678112222662985
+        },
+        "right": {
+          "normal_force_n": 273.7632722133665,
+          "resultant_force_n": 273.76436501785605,
+          "ground_force_vector_n": [
+            0.7735248283785913,
+            0.0,
+            273.7632722133665
+          ],
+          "contact": true,
+          "position_rad": 0.005802970950344696,
+          "velocity_rad_s": -7.370756999380363e-05
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 1,
+        "host_sent_monotonic_ns": "59011609000000",
+        "status": "APPROVED",
+        "ankle_ctrl": 0,
+        "phase": "unknown",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626750476163",
+        "decided_ns": "4626750978216"
+      }
+    },
+    {
+      "seq": 2,
+      "status": "APPROVED",
+      "command": -0.02,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 2,
+        "sim_time_s": 4.009999999999927,
+        "host_sent_monotonic_ns": "59011625000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011691248279194807,
+        "pitch_rate_rad_s": 0.0003510093378688441,
+        "com_xz_m": [
+          0.027565991407269792,
+          0.7778181659034225
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0001931755739755363,
+          -1.2431033375485745e-05
+        ],
+        "left": {
+          "normal_force_n": 6.236685471474238,
+          "resultant_force_n": 6.744935239451213,
+          "ground_force_vector_n": [
+            2.5686388835904825,
+            0.0,
+            6.236685471474238
+          ],
+          "contact": true,
+          "position_rad": 0.04832607301714471,
+          "velocity_rad_s": 0.0006834932775800778
+        },
+        "right": {
+          "normal_force_n": 273.7056978287833,
+          "resultant_force_n": 273.7068745867624,
+          "ground_force_vector_n": [
+            0.8026033344393088,
+            0.0,
+            273.7056978287833
+          ],
+          "contact": true,
+          "position_rad": 0.005803134542403266,
+          "velocity_rad_s": 0.0001338236932820648
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 2,
+        "host_sent_monotonic_ns": "59011625000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.02,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626762293904",
+        "decided_ns": "4626762495435"
+      }
+    },
+    {
+      "seq": 3,
+      "status": "APPROVED",
+      "command": -0.04,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 3,
+        "sim_time_s": 4.0199999999999285,
+        "host_sent_monotonic_ns": "59011640000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011702436980093926,
+        "pitch_rate_rad_s": 0.0012646620438654399,
+        "com_xz_m": [
+          0.027564119356233777,
+          0.7778190299661354
+        ],
+        "com_velocity_xz_m_s": [
+          -0.00019490892090337313,
+          0.0001217428936002338
+        ],
+        "left": {
+          "normal_force_n": 8.880223630405663,
+          "resultant_force_n": 9.204954862903334,
+          "ground_force_vector_n": [
+            2.4233906622896324,
+            0.0,
+            8.880223630405663
+          ],
+          "contact": true,
+          "position_rad": 0.048305310286445496,
+          "velocity_rad_s": -0.003051179618440851
+        },
+        "right": {
+          "normal_force_n": 271.2657875518342,
+          "resultant_force_n": 271.2670390371195,
+          "ground_force_vector_n": [
+            0.8239974813443294,
+            0.0,
+            271.2657875518342
+          ],
+          "contact": true,
+          "position_rad": 0.005806195022505641,
+          "velocity_rad_s": 0.00045277245408782154
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 3,
+        "host_sent_monotonic_ns": "59011640000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.04,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626768543825",
+        "decided_ns": "4626768681540"
+      }
+    },
+    {
+      "seq": 4,
+      "status": "APPROVED",
+      "command": -0.052646817993233695,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 4,
+        "sim_time_s": 4.02999999999993,
+        "host_sent_monotonic_ns": "59011640000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011720368715330201,
+        "pitch_rate_rad_s": 0.0017228500431323772,
+        "com_xz_m": [
+          0.027561793829631285,
+          0.7778214648184902
+        ],
+        "com_velocity_xz_m_s": [
+          -0.000269269261291716,
+          0.0002815139431083172
+        ],
+        "left": {
+          "normal_force_n": 11.638615920103089,
+          "resultant_force_n": 11.828168383806773,
+          "ground_force_vector_n": [
+            2.109072492829267,
+            0.0,
+            11.638615920103089
+          ],
+          "contact": true,
+          "position_rad": 0.04824434237381303,
+          "velocity_rad_s": -0.007032643632677387
+        },
+        "right": {
+          "normal_force_n": 268.47740580834557,
+          "resultant_force_n": 268.47882439859313,
+          "ground_force_vector_n": [
+            0.8727662181479969,
+            0.0,
+            268.47740580834557
+          ],
+          "contact": true,
+          "position_rad": 0.005814309486886425,
+          "velocity_rad_s": 0.0011171903696225874
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 4,
+        "host_sent_monotonic_ns": "59011640000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.052646817993233695,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626773234383",
+        "decided_ns": "4626773423759"
+      }
+    },
+    {
+      "seq": 5,
+      "status": "APPROVED",
+      "command": -0.052452739331804235,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 5,
+        "sim_time_s": 4.039999999999932,
+        "host_sent_monotonic_ns": "59011640000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011735685800482034,
+        "pitch_rate_rad_s": 0.0011451246690007283,
+        "com_xz_m": [
+          0.027558181965389044,
+          0.7778248824759036
+        ],
+        "com_velocity_xz_m_s": [
+          -0.00042871967630915596,
+          0.0003467536674442793
+        ],
+        "left": {
+          "normal_force_n": 13.477293647982249,
+          "resultant_force_n": 13.592803042502142,
+          "ground_force_vector_n": [
+            1.7682902698122889,
+            0.0,
+            13.477293647982249
+          ],
+          "contact": true,
+          "position_rad": 0.048158870679826556,
+          "velocity_rad_s": -0.008700306933416488
+        },
+        "right": {
+          "normal_force_n": 266.40357495930107,
+          "resultant_force_n": 266.40523134286906,
+          "ground_force_vector_n": [
+            0.9394337398953592,
+            0.0,
+            266.40357495930107
+          ],
+          "contact": true,
+          "position_rad": 0.005833967097714054,
+          "velocity_rad_s": 0.002602850021266971
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 5,
+        "host_sent_monotonic_ns": "59011640000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.052452739331804235,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626778029239",
+        "decided_ns": "4626778134267"
+      }
+    },
+    {
+      "seq": 6,
+      "status": "APPROVED",
+      "command": -0.05252356157246808,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 6,
+        "sim_time_s": 4.049999999999933,
+        "host_sent_monotonic_ns": "59011656000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011737169979611129,
+        "pitch_rate_rad_s": -0.0004744500607833589,
+        "com_xz_m": [
+          0.027552494401161396,
+          0.7778277254333318
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0006590327130897253,
+          0.0002319078387640249
+        ],
+        "left": {
+          "normal_force_n": 13.627956528136396,
+          "resultant_force_n": 13.710476562586459,
+          "ground_force_vector_n": [
+            1.5019881625556177,
+            0.0,
+            13.627956528136396
+          ],
+          "contact": true,
+          "position_rad": 0.04808558236244486,
+          "velocity_rad_s": -0.006176317103687841
+        },
+        "right": {
+          "normal_force_n": 265.8885784023417,
+          "resultant_force_n": 265.8905084156247,
+          "ground_force_vector_n": [
+            1.013084745314281,
+            0.0,
+            265.8885784023417
+          ],
+          "contact": true,
+          "position_rad": 0.005875804771415219,
+          "velocity_rad_s": 0.005276226961139981
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 6,
+        "host_sent_monotonic_ns": "59011656000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.05252356157246808,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626782450138",
+        "decided_ns": "4626782603580"
+      }
+    },
+    {
+      "seq": 7,
+      "status": "APPROVED",
+      "command": -0.052746976068082894,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 7,
+        "sim_time_s": 4.059999999999935,
+        "host_sent_monotonic_ns": "59011656000000",
+        "valid": true,
+        "torso_pitch_rad": 0.01172280360178771,
+        "pitch_rate_rad_s": -0.001960346377267262,
+        "com_xz_m": [
+          0.02754424474405194,
+          0.7778288337322495
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0009271228482452833,
+          3.0921980727152976e-05
+        ],
+        "left": {
+          "normal_force_n": 13.749483668236035,
+          "resultant_force_n": 13.81311410599693,
+          "ground_force_vector_n": [
+            1.32431875400218,
+            0.0,
+            13.749483668236035
+          ],
+          "contact": true,
+          "position_rad": 0.04805021278652366,
+          "velocity_rad_s": -0.0018042999515522837
+        },
+        "right": {
+          "normal_force_n": 265.6014210702944,
+          "resultant_force_n": 265.6037523211932,
+          "ground_force_vector_n": [
+            1.11282188058562,
+            0.0,
+            265.6014210702944
+          ],
+          "contact": true,
+          "position_rad": 0.005950892432115913,
+          "velocity_rad_s": 0.008998959164860366
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 7,
+        "host_sent_monotonic_ns": "59011656000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.052746976068082894,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626786757773",
+        "decided_ns": "4626786929766"
+      }
+    },
+    {
+      "seq": 8,
+      "status": "APPROVED",
+      "command": -0.053071734842525836,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 8,
+        "sim_time_s": 4.069999999999936,
+        "host_sent_monotonic_ns": "59011656000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011696677646186794,
+        "pitch_rate_rad_s": -0.002971026857982653,
+        "com_xz_m": [
+          0.027533280002384353,
+          0.7778276625786676
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0011986429235453075,
+          -0.00021010545560879443
+        ],
+        "left": {
+          "normal_force_n": 13.85905857883359,
+          "resultant_force_n": 13.91046593467765,
+          "ground_force_vector_n": [
+            1.1948045146744175,
+            0.0,
+            13.85905857883359
+          ],
+          "contact": true,
+          "position_rad": 0.048063865254357865,
+          "velocity_rad_s": 0.0033580510455363533
+        },
+        "right": {
+          "normal_force_n": 265.403703886121,
+          "resultant_force_n": 265.4064658715938,
+          "ground_force_vector_n": [
+            1.210822025606661,
+            0.0,
+            265.403703886121
+          ],
+          "contact": true,
+          "position_rad": 0.0060723250771579544,
+          "velocity_rad_s": 0.014153625012751872
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 8,
+        "host_sent_monotonic_ns": "59011656000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.053071734842525836,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626793436385",
+        "decided_ns": "4626793518144"
+      }
+    },
+    {
+      "seq": 9,
+      "status": "APPROVED",
+      "command": -0.05348614280173559,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 9,
+        "sim_time_s": 4.079999999999938,
+        "host_sent_monotonic_ns": "59011671000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011661969340930379,
+        "pitch_rate_rad_s": -0.003750751735205098,
+        "com_xz_m": [
+          0.027519562696598422,
+          0.7778239255635626
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0014765214305871035,
+          -0.0004742977582730981
+        ],
+        "left": {
+          "normal_force_n": 13.959101855859055,
+          "resultant_force_n": 14.002530727641153,
+          "ground_force_vector_n": [
+            1.101971939881842,
+            0.0,
+            13.959101855859055
+          ],
+          "contact": true,
+          "position_rad": 0.04813240395178314,
+          "velocity_rad_s": 0.009008307579568808
+        },
+        "right": {
+          "normal_force_n": 265.2521728080359,
+          "resultant_force_n": 265.25514097315624,
+          "ground_force_vector_n": [
+            1.2548439364560227,
+            0.0,
+            265.2521728080359
+          ],
+          "contact": true,
+          "position_rad": 0.006249632345831159,
+          "velocity_rad_s": 0.019919955700030054
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 9,
+        "host_sent_monotonic_ns": "59011671000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.05348614280173559,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626800017212",
+        "decided_ns": "4626800100416"
+      }
+    },
+    {
+      "seq": 10,
+      "status": "APPROVED",
+      "command": -0.05397695748455533,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 10,
+        "sim_time_s": 4.0899999999999395,
+        "host_sent_monotonic_ns": "59011671000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011620771402997861,
+        "pitch_rate_rad_s": -0.004322243015870049,
+        "com_xz_m": [
+          0.027503032847309306,
+          0.7778174678907358
+        ],
+        "com_velocity_xz_m_s": [
+          -0.001759374791265002,
+          -0.0007499574072748267
+        ],
+        "left": {
+          "normal_force_n": 14.055081773290734,
+          "resultant_force_n": 14.09306088002151,
+          "ground_force_vector_n": [
+            1.0339445411158488,
+            0.0,
+            14.055081773290734
+          ],
+          "contact": true,
+          "position_rad": 0.04825891647741692,
+          "velocity_rad_s": 0.014869155989945147
+        },
+        "right": {
+          "normal_force_n": 265.1312611466867,
+          "resultant_force_n": 265.1343741757595,
+          "ground_force_vector_n": [
+            1.2848082888347512,
+            0.0,
+            265.1312611466867
+          ],
+          "contact": true,
+          "position_rad": 0.006486245605945159,
+          "velocity_rad_s": 0.02592480917210077
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 10,
+        "host_sent_monotonic_ns": "59011671000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.05397695748455533,
+        "phase": "right-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626804164123",
+        "decided_ns": "4626804246776"
+      }
+    },
+    {
+      "seq": 11,
+      "status": "APPROVED",
+      "command": -0.07397695748455534,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 11,
+        "sim_time_s": 4.099999999999941,
+        "host_sent_monotonic_ns": "59011671000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011575120800385207,
+        "pitch_rate_rad_s": -0.004695949667409974,
+        "com_xz_m": [
+          0.02748366473170065,
+          0.7778082171702045
+        ],
+        "com_velocity_xz_m_s": [
+          -0.002043343452718071,
+          -0.0010308166989140047
+        ],
+        "left": {
+          "normal_force_n": 14.151643647056154,
+          "resultant_force_n": 14.185585954511236,
+          "ground_force_vector_n": [
+            0.9807298096630124,
+            0.0,
+            14.151643647056154
+          ],
+          "contact": true,
+          "position_rad": 0.04844436561759664,
+          "velocity_rad_s": 0.02077050051982497
+        },
+        "right": {
+          "normal_force_n": 265.02278008537843,
+          "resultant_force_n": 265.026026761231,
+          "ground_force_vector_n": [
+            1.311829509456572,
+            0.0,
+            265.02278008537843
+          ],
+          "contact": true,
+          "position_rad": 0.006783650826053192,
+          "velocity_rad_s": 0.032038286778714856
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 11,
+        "host_sent_monotonic_ns": "59011671000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.07397695748455534,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626808479463",
+        "decided_ns": "4626808586468"
+      }
+    },
+    {
+      "seq": 12,
+      "status": "APPROVED",
+      "command": -0.09397695748455534,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 12,
+        "sim_time_s": 4.109999999999943,
+        "host_sent_monotonic_ns": "59011687000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011534425000317162,
+        "pitch_rate_rad_s": -0.004007841672378544,
+        "com_xz_m": [
+          0.02746147036839458,
+          0.7777973013272309
+        ],
+        "com_velocity_xz_m_s": [
+          -0.002335003673644191,
+          -0.0011497631856411147
+        ],
+        "left": {
+          "normal_force_n": 16.788604273257477,
+          "resultant_force_n": 16.80985362914017,
+          "ground_force_vector_n": [
+            0.8449530099820656,
+            0.0,
+            16.788604273257477
+          ],
+          "contact": true,
+          "position_rad": 0.04866035337619215,
+          "velocity_rad_s": 0.0226726651440714
+        },
+        "right": {
+          "normal_force_n": 262.65468175279585,
+          "resultant_force_n": 262.6579298248014,
+          "ground_force_vector_n": [
+            1.3062362679923352,
+            0.0,
+            262.65468175279585
+          ],
+          "contact": true,
+          "position_rad": 0.007140245681669478,
+          "velocity_rad_s": 0.03772691675629627
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 12,
+        "host_sent_monotonic_ns": "59011687000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.09397695748455534,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626814089703",
+        "decided_ns": "4626814225347"
+      }
+    },
+    {
+      "seq": 13,
+      "status": "APPROVED",
+      "command": -0.11397695748455534,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 13,
+        "sim_time_s": 4.119999999999944,
+        "host_sent_monotonic_ns": "59011687000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011499157154479954,
+        "pitch_rate_rad_s": -0.003619195876256045,
+        "com_xz_m": [
+          0.027436063395087484,
+          0.7777855488920281
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0026763746919088284,
+          -0.0012207011948010766
+        ],
+        "left": {
+          "normal_force_n": 19.502091882016057,
+          "resultant_force_n": 19.511252881624095,
+          "ground_force_vector_n": [
+            0.597830440917833,
+            0.0,
+            19.502091882016057
+          ],
+          "contact": true,
+          "position_rad": 0.04888667383599172,
+          "velocity_rad_s": 0.023383999673236438
+        },
+        "right": {
+          "normal_force_n": 259.9963117959404,
+          "resultant_force_n": 259.9997220541307,
+          "ground_force_vector_n": [
+            1.3316608927784617,
+            0.0,
+            259.9963117959404
+          ],
+          "contact": true,
+          "position_rad": 0.007550820176334224,
+          "velocity_rad_s": 0.04300711976934617
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 13,
+        "host_sent_monotonic_ns": "59011687000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.11397695748455534,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626819494153",
+        "decided_ns": "4626819670262"
+      }
+    },
+    {
+      "seq": 14,
+      "status": "APPROVED",
+      "command": -0.13397695748455535,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 14,
+        "sim_time_s": 4.129999999999946,
+        "host_sent_monotonic_ns": "59011703000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011464219705638538,
+        "pitch_rate_rad_s": -0.0038100716650502795,
+        "com_xz_m": [
+          0.02740685500613164,
+          0.7777731029855297
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0030808400221454175,
+          -0.0012925406713409126
+        ],
+        "left": {
+          "normal_force_n": 22.254506329284183,
+          "resultant_force_n": 22.25639822651804,
+          "ground_force_vector_n": [
+            0.2901896917632947,
+            0.0,
+            22.254506329284183
+          ],
+          "contact": true,
+          "position_rad": 0.04911894081817493,
+          "velocity_rad_s": 0.023988715961679067
+        },
+        "right": {
+          "normal_force_n": 257.206769629817,
+          "resultant_force_n": 257.2104428948684,
+          "ground_force_vector_n": [
+            1.3746238644046156,
+            0.0,
+            257.206769629817
+          ],
+          "contact": true,
+          "position_rad": 0.008013659362211734,
+          "velocity_rad_s": 0.048234543209059566
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 14,
+        "host_sent_monotonic_ns": "59011703000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.13397695748455535,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626825117502",
+        "decided_ns": "4626825217578"
+      }
+    },
+    {
+      "seq": 15,
+      "status": "APPROVED",
+      "command": -0.15397695748455534,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 15,
+        "sim_time_s": 4.139999999999947,
+        "host_sent_monotonic_ns": "59011703000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011423656467865577,
+        "pitch_rate_rad_s": -0.004587674757438023,
+        "com_xz_m": [
+          0.02737316654654278,
+          0.7777598103373203
+        ],
+        "com_velocity_xz_m_s": [
+          -0.003555559005427812,
+          -0.0013859450448523675
+        ],
+        "left": {
+          "normal_force_n": 25.027263479246116,
+          "resultant_force_n": 25.027317048615885,
+          "ground_force_vector_n": [
+            -0.05178216230368155,
+            0.0,
+            25.027263479246116
+          ],
+          "contact": true,
+          "position_rad": 0.049359124903345,
+          "velocity_rad_s": 0.024920344355387043
+        },
+        "right": {
+          "normal_force_n": 254.36035087689336,
+          "resultant_force_n": 254.36431937296732,
+          "ground_force_vector_n": [
+            1.420870105467388,
+            0.0,
+            254.36035087689336
+          ],
+          "contact": true,
+          "position_rad": 0.008529317654799943,
+          "velocity_rad_s": 0.05355997896442164
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 15,
+        "host_sent_monotonic_ns": "59011703000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.15397695748455534,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626830198790",
+        "decided_ns": "4626830383087"
+      }
+    },
+    {
+      "seq": 16,
+      "status": "APPROVED",
+      "command": -0.17397695748455533,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 16,
+        "sim_time_s": 4.149999999999949,
+        "host_sent_monotonic_ns": "59011703000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011372100629744713,
+        "pitch_rate_rad_s": -0.005865424309409761,
+        "com_xz_m": [
+          0.027334267267512244,
+          0.7777454029970747
+        ],
+        "com_velocity_xz_m_s": [
+          -0.0041047385418653565,
+          -0.001508114350091182
+        ],
+        "left": {
+          "normal_force_n": 27.81039341012982,
+          "resultant_force_n": 27.813468734778226,
+          "ground_force_vector_n": [
+            -0.4135957377607236,
+            0.0,
+            27.81039341012982
+          ],
+          "contact": true,
+          "position_rad": 0.04961152557546952,
+          "velocity_rad_s": 0.0263196183266239
+        },
+        "right": {
+          "normal_force_n": 251.49299120765554,
+          "resultant_force_n": 251.49724907737027,
+          "ground_force_vector_n": [
+            1.4634435113539408,
+            0.0,
+            251.49299120765554
+          ],
+          "contact": true,
+          "position_rad": 0.009098950990627696,
+          "velocity_rad_s": 0.05900068067875478
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 16,
+        "host_sent_monotonic_ns": "59011703000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.17397695748455533,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626835152448",
+        "decided_ns": "4626835274635"
+      }
+    },
+    {
+      "seq": 17,
+      "status": "APPROVED",
+      "command": -0.19397695748455532,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 17,
+        "sim_time_s": 4.15999999999995,
+        "host_sent_monotonic_ns": "59011718000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011305260101331585,
+        "pitch_rate_rad_s": -0.007528548886712528,
+        "com_xz_m": [
+          0.02728939785153257,
+          0.777729582919388
+        ],
+        "com_velocity_xz_m_s": [
+          -0.004730494335571912,
+          -0.0016601792104698199
+        ],
+        "left": {
+          "normal_force_n": 30.59840659102133,
+          "resultant_force_n": 30.608528378985003,
+          "ground_force_vector_n": [
+            -0.7870982261907186,
+            0.0,
+            30.59840659102133
+          ],
+          "contact": true,
+          "position_rad": 0.04988094294333889,
+          "velocity_rad_s": 0.028195776822881085
+        },
+        "right": {
+          "normal_force_n": 248.62124695627935,
+          "resultant_force_n": 248.6257726241678,
+          "ground_force_vector_n": [
+            1.5001249511798485,
+            0.0,
+            248.62124695627935
+          ],
+          "contact": true,
+          "position_rad": 0.009723473007287667,
+          "velocity_rad_s": 0.06451446663390181
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 17,
+        "host_sent_monotonic_ns": "59011718000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.19397695748455532,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626838452170",
+        "decided_ns": "4626838494331"
+      }
+    },
+    {
+      "seq": 18,
+      "status": "APPROVED",
+      "command": -0.2139769574845553,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 18,
+        "sim_time_s": 4.169999999999952,
+        "host_sent_monotonic_ns": "59011718000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011219998129731307,
+        "pitch_rate_rad_s": -0.00946341811143758,
+        "com_xz_m": [
+          0.027237788448828994,
+          0.7777120574824927
+        ],
+        "com_velocity_xz_m_s": [
+          -0.005433285203826435,
+          -0.0018409003654512623
+        ],
+        "left": {
+          "normal_force_n": 33.388205834710405,
+          "resultant_force_n": 33.40861712612528,
+          "ground_force_vector_n": [
+            -1.16765124032879,
+            0.0,
+            33.388205834710405
+          ],
+          "contact": true,
+          "position_rad": 0.05017189521661361,
+          "velocity_rad_s": 0.03050472739491606
+        },
+        "right": {
+          "normal_force_n": 245.75208024775623,
+          "resultant_force_n": 245.7568503630948,
+          "ground_force_vector_n": [
+            1.5311937463795657,
+            0.0,
+            245.75208024775623
+          ],
+          "contact": true,
+          "position_rad": 0.010403236334886769,
+          "velocity_rad_s": 0.07004034448322972
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 18,
+        "host_sent_monotonic_ns": "59011718000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2139769574845553,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626843219270",
+        "decided_ns": "4626843256820"
+      }
+    },
+    {
+      "seq": 19,
+      "status": "APPROVED",
+      "command": -0.22880812614071705,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 19,
+        "sim_time_s": 4.1799999999999535,
+        "host_sent_monotonic_ns": "59011718000000",
+        "valid": true,
+        "torso_pitch_rad": 0.011114233664668337,
+        "pitch_rate_rad_s": -0.011570223996699209,
+        "com_xz_m": [
+          0.027178673315546673,
+          0.777692551359448
+        ],
+        "com_velocity_xz_m_s": [
+          -0.006212210778162273,
+          -0.002048388423697727
+        ],
+        "left": {
+          "normal_force_n": 36.17796759012371,
+          "resultant_force_n": 36.21126618403561,
+          "ground_force_vector_n": [
+            -1.5525655216574166,
+            0.0,
+            36.17796759012371
+          ],
+          "contact": true,
+          "position_rad": 0.05048833951063618,
+          "velocity_rad_s": 0.03318615464823735
+        },
+        "right": {
+          "normal_force_n": 242.88800762461665,
+          "resultant_force_n": 242.89300504933158,
+          "ground_force_vector_n": [
+            1.5580930777035116,
+            0.0,
+            242.88800762461665
+          ],
+          "contact": true,
+          "position_rad": 0.011137977395306572,
+          "velocity_rad_s": 0.07551785708356885
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 19,
+        "host_sent_monotonic_ns": "59011718000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.22880812614071705,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626848165601",
+        "decided_ns": "4626848348186"
+      }
+    },
+    {
+      "seq": 20,
+      "status": "APPROVED",
+      "command": -0.23233774855109954,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 20,
+        "sim_time_s": 4.189999999999955,
+        "host_sent_monotonic_ns": "59011734000000",
+        "valid": true,
+        "torso_pitch_rad": 0.010984782953959356,
+        "pitch_rate_rad_s": -0.014002442040610706,
+        "com_xz_m": [
+          0.027111312052443368,
+          0.7776705066249598
+        ],
+        "com_velocity_xz_m_s": [
+          -0.00706116869341392,
+          -0.0023236069572777776
+        ],
+        "left": {
+          "normal_force_n": 38.2917147917656,
+          "resultant_force_n": 38.33951925116898,
+          "ground_force_vector_n": [
+            -1.9139787660358887,
+            0.0,
+            38.2917147917656
+          ],
+          "contact": true,
+          "position_rad": 0.05084089664632509,
+          "velocity_rad_s": 0.03719943026324923
+        },
+        "right": {
+          "normal_force_n": 240.63192950286117,
+          "resultant_force_n": 240.6372020455603,
+          "ground_force_vector_n": [
+            1.5929570131875659,
+            0.0,
+            240.63192950286117
+          ],
+          "contact": true,
+          "position_rad": 0.011927682957280748,
+          "velocity_rad_s": 0.0810488337682935
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 20,
+        "host_sent_monotonic_ns": "59011734000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.23233774855109954,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626853635650",
+        "decided_ns": "4626853841177"
+      }
+    },
+    {
+      "seq": 21,
+      "status": "APPROVED",
+      "command": -0.2351920668307454,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 21,
+        "sim_time_s": 4.199999999999957,
+        "host_sent_monotonic_ns": "59011734000000",
+        "valid": true,
+        "torso_pitch_rad": 0.010827001630616137,
+        "pitch_rate_rad_s": -0.016871775874070658,
+        "com_xz_m": [
+          0.027035130357137147,
+          0.7776448028943046
+        ],
+        "com_velocity_xz_m_s": [
+          -0.007956170416395267,
+          -0.0027287441814712733
+        ],
+        "left": {
+          "normal_force_n": 38.90713692630477,
+          "resultant_force_n": 38.96862522875568,
+          "ground_force_vector_n": [
+            -2.188252365927031,
+            0.0,
+            38.90713692630477
+          ],
+          "contact": true,
+          "position_rad": 0.051253192933696366,
+          "velocity_rad_s": 0.04397314741544124
+        },
+        "right": {
+          "normal_force_n": 239.7754951142623,
+          "resultant_force_n": 239.7811191926856,
+          "ground_force_vector_n": [
+            1.6422740353768355,
+            0.0,
+            239.7754951142623
+          ],
+          "contact": true,
+          "position_rad": 0.012774565573325205,
+          "velocity_rad_s": 0.0869144122379208
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 21,
+        "host_sent_monotonic_ns": "59011734000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2351920668307454,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626857252760",
+        "decided_ns": "4626857340114"
+      }
+    },
+    {
+      "seq": 22,
+      "status": "APPROVED",
+      "command": -0.23806023622331693,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 22,
+        "sim_time_s": 4.209999999999958,
+        "host_sent_monotonic_ns": "59011734000000",
+        "valid": true,
+        "torso_pitch_rad": 0.010642535433237715,
+        "pitch_rate_rad_s": -0.019367956068117954,
+        "com_xz_m": [
+          0.02694990336949939,
+          0.7776146422057684
+        ],
+        "com_velocity_xz_m_s": [
+          -0.008863711774277692,
+          -0.003190882546402158
+        ],
+        "left": {
+          "normal_force_n": 39.376108569984495,
+          "resultant_force_n": 39.447754668618835,
+          "ground_force_vector_n": [
+            -2.3764305755339157,
+            0.0,
+            39.376108569984495
+          ],
+          "contact": true,
+          "position_rad": 0.051740238918823525,
+          "velocity_rad_s": 0.051705797890388476
+        },
+        "right": {
+          "normal_force_n": 239.2059011505015,
+          "resultant_force_n": 239.2117470190822,
+          "ground_force_vector_n": [
+            1.6723536401990104,
+            0.0,
+            239.2059011505015
+          ],
+          "contact": true,
+          "position_rad": 0.013681397995716662,
+          "velocity_rad_s": 0.09294413981161113
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 22,
+        "host_sent_monotonic_ns": "59011734000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.23806023622331693,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626861403071",
+        "decided_ns": "4626861582185"
+      }
+    },
+    {
+      "seq": 23,
+      "status": "APPROVED",
+      "command": -0.2402540440392803,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 23,
+        "sim_time_s": 4.21999999999996,
+        "host_sent_monotonic_ns": "59011734000000",
+        "valid": true,
+        "torso_pitch_rad": 0.01043665159765597,
+        "pitch_rate_rad_s": -0.021291227372971136,
+        "com_xz_m": [
+          0.0268556176852568,
+          0.7775797203493088
+        ],
+        "com_velocity_xz_m_s": [
+          -0.00976697266968267,
+          -0.0036713034690266334
+        ],
+        "left": {
+          "normal_force_n": 39.812802127922424,
+          "resultant_force_n": 39.89219558777953,
+          "ground_force_vector_n": [
+            -2.5155626679835112,
+            0.0,
+            39.812802127922424
+          ],
+          "contact": true,
+          "position_rad": 0.052305541779761294,
+          "velocity_rad_s": 0.059519273097908235
+        },
+        "right": {
+          "normal_force_n": 238.74181955396097,
+          "resultant_force_n": 238.74783312041598,
+          "ground_force_vector_n": [
+            1.694525230835927,
+            0.0,
+            238.74181955396097
+          ],
+          "contact": true,
+          "position_rad": 0.014647889676492817,
+          "velocity_rad_s": 0.09884621543546923
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 23,
+        "host_sent_monotonic_ns": "59011734000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2402540440392803,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626865976892",
+        "decided_ns": "4626866079278"
+      }
+    },
+    {
+      "seq": 24,
+      "status": "APPROVED",
+      "command": -0.24316938879176989,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 24,
+        "sim_time_s": 4.229999999999961,
+        "host_sent_monotonic_ns": "59011750000000",
+        "valid": true,
+        "torso_pitch_rad": 0.010214791234881643,
+        "pitch_rate_rad_s": -0.02269122603324939,
+        "com_xz_m": [
+          0.026752393007326715,
+          0.7775399291602413
+        ],
+        "com_velocity_xz_m_s": [
+          -0.01065371331574526,
+          -0.004159164696541465
+        ],
+        "left": {
+          "normal_force_n": 40.14237486842991,
+          "resultant_force_n": 40.228024363498314,
+          "ground_force_vector_n": [
+            -2.6236775931239076,
+            0.0,
+            40.14237486842991
+          ],
+          "contact": true,
+          "position_rad": 0.05294835007865159,
+          "velocity_rad_s": 0.06718683876994126
+        },
+        "right": {
+          "normal_force_n": 238.40439932468118,
+          "resultant_force_n": 238.4106185689515,
+          "ground_force_vector_n": [
+            1.7220421214452624,
+            0.0,
+            238.40439932468118
+          ],
+          "contact": true,
+          "position_rad": 0.01567195550703163,
+          "velocity_rad_s": 0.10451257799503312
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 24,
+        "host_sent_monotonic_ns": "59011750000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.24316938879176989,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626869590414",
+        "decided_ns": "4626869730244"
+      }
+    },
+    {
+      "seq": 25,
+      "status": "APPROVED",
+      "command": -0.24593363691353692,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 25,
+        "sim_time_s": 4.239999999999963,
+        "host_sent_monotonic_ns": "59011750000000",
+        "valid": true,
+        "torso_pitch_rad": 0.009982246921126271,
+        "pitch_rate_rad_s": -0.023582774306461038,
+        "com_xz_m": [
+          0.026640460758968927,
+          0.7774953024243072
+        ],
+        "com_velocity_xz_m_s": [
+          -0.011514204304519469,
+          -0.004639101700360719
+        ],
+        "left": {
+          "normal_force_n": 40.55260917461089,
+          "resultant_force_n": 40.6435034806089,
+          "ground_force_vector_n": [
+            -2.716664187847317,
+            0.0,
+            40.55260917461089
+          ],
+          "contact": true,
+          "position_rad": 0.05366467034289477,
+          "velocity_rad_s": 0.07435319581758984
+        },
+        "right": {
+          "normal_force_n": 238.01172565301914,
+          "resultant_force_n": 238.01820704273686,
+          "ground_force_vector_n": [
+            1.7565123145293722,
+            0.0,
+            238.01172565301914
+          ],
+          "contact": true,
+          "position_rad": 0.016750907857036552,
+          "velocity_rad_s": 0.10989176214552558
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 25,
+        "host_sent_monotonic_ns": "59011750000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.24593363691353692,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626873036613",
+        "decided_ns": "4626873115382"
+      }
+    },
+    {
+      "seq": 26,
+      "status": "APPROVED",
+      "command": -0.2488616380184966,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 26,
+        "sim_time_s": 4.2499999999999645,
+        "host_sent_monotonic_ns": "59011750000000",
+        "valid": true,
+        "torso_pitch_rad": 0.009743086214562576,
+        "pitch_rate_rad_s": -0.0241194650193745,
+        "com_xz_m": [
+          0.02652012205504872,
+          0.7774459021776632
+        ],
+        "com_velocity_xz_m_s": [
+          -0.012342194243883704,
+          -0.00511383906596724
+        ],
+        "left": {
+          "normal_force_n": 40.938240864217576,
+          "resultant_force_n": 41.034082334237326,
+          "ground_force_vector_n": [
+            -2.8029177576721076,
+            0.0,
+            40.938240864217576
+          ],
+          "contact": true,
+          "position_rad": 0.054449984727368166,
+          "velocity_rad_s": 0.08109359695216309
+        },
+        "right": {
+          "normal_force_n": 237.6358469068294,
+          "resultant_force_n": 237.64269002327288,
+          "ground_force_vector_n": [
+            1.8034373765924387,
+            0.0,
+            237.6358469068294
+          ],
+          "contact": true,
+          "position_rad": 0.01788197652997935,
+          "velocity_rad_s": 0.11501067237040792
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 26,
+        "host_sent_monotonic_ns": "59011750000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2488616380184966,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626877722515",
+        "decided_ns": "4626877935991"
+      }
+    },
+    {
+      "seq": 27,
+      "status": "APPROVED",
+      "command": -0.25176135295709096,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 27,
+        "sim_time_s": 4.259999999999966,
+        "host_sent_monotonic_ns": "59011765000000",
+        "valid": true,
+        "torso_pitch_rad": 0.00950025861149439,
+        "pitch_rate_rad_s": -0.024398839090032116,
+        "com_xz_m": [
+          0.026391737314319156,
+          0.7773917811281087
+        ],
+        "com_velocity_xz_m_s": [
+          -0.013132309456318493,
+          -0.005583537318522544
+        ],
+        "left": {
+          "normal_force_n": 41.341739466969535,
+          "resultant_force_n": 41.442399633205106,
+          "ground_force_vector_n": [
+            -2.8867049041237363,
+            0.0,
+            41.341739466969535
+          ],
+          "contact": true,
+          "position_rad": 0.05530000243076915,
+          "velocity_rad_s": 0.08741076049130454
+        },
+        "right": {
+          "normal_force_n": 237.23895951927253,
+          "resultant_force_n": 237.2462622616526,
+          "ground_force_vector_n": [
+            1.861462687732476,
+            0.0,
+            237.23895951927253
+          ],
+          "contact": true,
+          "position_rad": 0.019062863764825157,
+          "velocity_rad_s": 0.11991715401660845
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 27,
+        "host_sent_monotonic_ns": "59011765000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.25176135295709096,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626882068754",
+        "decided_ns": "4626884018954"
+      }
+    },
+    {
+      "seq": 28,
+      "status": "APPROVED",
+      "command": -0.2547019048504388,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 28,
+        "sim_time_s": 4.269999999999968,
+        "host_sent_monotonic_ns": "59011765000000",
+        "valid": true,
+        "torso_pitch_rad": 0.009255661371646951,
+        "pitch_rate_rad_s": -0.024524463394214543,
+        "com_xz_m": [
+          0.02625570940642563,
+          0.777332969043168
+        ],
+        "com_velocity_xz_m_s": [
+          -0.013880786518685673,
+          -0.006051391874469245
+        ],
+        "left": {
+          "normal_force_n": 41.74021257798145,
+          "resultant_force_n": 41.84578296618038,
+          "ground_force_vector_n": [
+            -2.9705565131117933,
+            0.0,
+            41.74021257798145
+          ],
+          "contact": true,
+          "position_rad": 0.056210986033359556,
+          "velocity_rad_s": 0.09338108976748362
+        },
+        "right": {
+          "normal_force_n": 236.83872189042944,
+          "resultant_force_n": 236.84658432030494,
+          "ground_force_vector_n": [
+            1.9298490881779178,
+            0.0,
+            236.83872189042944
+          ],
+          "contact": true,
+          "position_rad": 0.02029177145010467,
+          "velocity_rad_s": 0.12466401742555575
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 28,
+        "host_sent_monotonic_ns": "59011765000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2547019048504388,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626887741609",
+        "decided_ns": "4626887897609"
+      }
+    },
+    {
+      "seq": 29,
+      "status": "APPROVED",
+      "command": -0.25764002369118344,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 29,
+        "sim_time_s": 4.279999999999969,
+        "host_sent_monotonic_ns": "59011765000000",
+        "valid": true,
+        "torso_pitch_rad": 0.00901036654207811,
+        "pitch_rate_rad_s": -0.02456903031232197,
+        "com_xz_m": [
+          0.026112472628054866,
+          0.7772694715579107
+        ],
+        "com_velocity_xz_m_s": [
+          -0.014584922327335255,
+          -0.006519439586888433
+        ],
+        "left": {
+          "normal_force_n": 42.143265587302345,
+          "resultant_force_n": 42.25392773628736,
+          "ground_force_vector_n": [
+            -3.0560717893223384,
+            0.0,
+            42.143265587302345
+          ],
+          "contact": true,
+          "position_rad": 0.05717976379206994,
+          "velocity_rad_s": 0.09905228070813897
+        },
+        "right": {
+          "normal_force_n": 236.42790010994833,
+          "resultant_force_n": 236.43641428376455,
+          "ground_force_vector_n": [
+            2.0065016731199794,
+            0.0,
+            236.42790010994833
+          ],
+          "contact": true,
+          "position_rad": 0.0215673915997544,
+          "velocity_rad_s": 0.12929582504115106
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 29,
+        "host_sent_monotonic_ns": "59011765000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.25764002369118344,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626891792543",
+        "decided_ns": "4626891974207"
+      }
+    },
+    {
+      "seq": 30,
+      "status": "APPROVED",
+      "command": -0.2605903283071598,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 30,
+        "sim_time_s": 4.289999999999971,
+        "host_sent_monotonic_ns": "59011765000000",
+        "valid": true,
+        "torso_pitch_rad": 0.008764800971022047,
+        "pitch_rate_rad_s": -0.024591177748155977,
+        "com_xz_m": [
+          0.02596248112015976,
+          0.7772012719449541
+        ],
+        "com_velocity_xz_m_s": [
+          -0.015243107935125535,
+          -0.006989976211067954
+        ],
+        "left": {
+          "normal_force_n": 42.545968914247986,
+          "resultant_force_n": 42.66200074178094,
+          "ground_force_vector_n": [
+            -3.1443340216270994,
+            0.0,
+            42.545968914247986
+          ],
+          "contact": true,
+          "position_rad": 0.05820369420904987,
+          "velocity_rad_s": 0.10447865039503922
+        },
+        "right": {
+          "normal_force_n": 236.01117471658227,
+          "resultant_force_n": 236.0204263388967,
+          "ground_force_vector_n": [
+            2.089750725189619,
+            0.0,
+            236.01117471658227
+          ],
+          "contact": true,
+          "position_rad": 0.022888803709284925,
+          "velocity_rad_s": 0.13384843165465143
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 30,
+        "host_sent_monotonic_ns": "59011765000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2605903283071598,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626895709361",
+        "decided_ns": "4626895941435"
+      }
+    },
+    {
+      "seq": 31,
+      "status": "APPROVED",
+      "command": -0.263542926397156,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 31,
+        "sim_time_s": 4.299999999999972,
+        "host_sent_monotonic_ns": "59011781000000",
+        "valid": true,
+        "torso_pitch_rad": 0.008518931130233562,
+        "pitch_rate_rad_s": -0.024630326186066285,
+        "com_xz_m": [
+          0.025806199638175785,
+          0.7771283340010245
+        ],
+        "com_velocity_xz_m_s": [
+          -0.015854611204283157,
+          -0.007464773834690676
+        ],
+        "left": {
+          "normal_force_n": 42.950558827617826,
+          "resultant_force_n": 43.072301013986525,
+          "ground_force_vector_n": [
+            -3.2361413805341104,
+            0.0,
+            42.950558827617826
+          ],
+          "contact": true,
+          "position_rad": 0.059280590894034854,
+          "velocity_rad_s": 0.10970133443910005
+        },
+        "right": {
+          "normal_force_n": 235.5874521114956,
+          "resultant_force_n": 235.59751856247442,
+          "ground_force_vector_n": [
+            2.177879796788403,
+            0.0,
+            235.5874521114956
+          ],
+          "contact": true,
+          "position_rad": 0.024255385690131446,
+          "velocity_rad_s": 0.13834784983970969
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 31,
+        "host_sent_monotonic_ns": "59011781000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.263542926397156,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626901560930",
+        "decided_ns": "4626901741465"
+      }
+    },
+    {
+      "seq": 32,
+      "status": "APPROVED",
+      "command": -0.266501285619897,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 32,
+        "sim_time_s": 4.309999999999974,
+        "host_sent_monotonic_ns": "59011781000000",
+        "valid": true,
+        "torso_pitch_rad": 0.008272411424482215,
+        "pitch_rate_rad_s": -0.024712844505699015,
+        "com_xz_m": [
+          0.025644095291347625,
+          0.777050604633429
+        ],
+        "com_velocity_xz_m_s": [
+          -0.016419469668093833,
+          -0.007945467626777203
+        ],
+        "left": {
+          "normal_force_n": 43.356050862828134,
+          "resultant_force_n": 43.483903369259046,
+          "ground_force_vector_n": [
+            -3.332072299173335,
+            0.0,
+            43.356050862828134
+          ],
+          "contact": true,
+          "position_rad": 0.0604086557474511,
+          "velocity_rad_s": 0.1147575545226949
+        },
+        "right": {
+          "normal_force_n": 235.15812645893595,
+          "resultant_force_n": 235.16907778410229,
+          "ground_force_vector_n": [
+            2.269516721293416,
+            0.0,
+            235.15812645893595
+          ],
+          "contact": true,
+          "position_rad": 0.02566672312190878,
+          "velocity_rad_s": 0.14281201261391546
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 32,
+        "host_sent_monotonic_ns": "59011781000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.266501285619897,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626905466325",
+        "decided_ns": "4626905630072"
+      }
+    },
+    {
+      "seq": 33,
+      "status": "APPROVED",
+      "command": -0.26946394731647394,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 33,
+        "sim_time_s": 4.319999999999975,
+        "host_sent_monotonic_ns": "59011796000000",
+        "valid": true,
+        "torso_pitch_rad": 0.008024710287649402,
+        "pitch_rate_rad_s": -0.024853135032847015,
+        "com_xz_m": [
+          0.02547663084857882,
+          0.7769680161301523
+        ],
+        "com_velocity_xz_m_s": [
+          -0.01693834306892811,
+          -0.008433428373723488
+        ],
+        "left": {
+          "normal_force_n": 43.76306767179775,
+          "resultant_force_n": 43.89747719869023,
+          "ground_force_vector_n": [
+            -3.4325518733414304,
+            0.0,
+            43.76306767179775
+          ],
+          "contact": true,
+          "position_rad": 0.06158641637416114,
+          "velocity_rad_s": 0.11967742210888949
+        },
+        "right": {
+          "normal_force_n": 234.72321008172105,
+          "resultant_force_n": 234.73510914735107,
+          "ground_force_vector_n": [
+            2.363496425015542,
+            0.0,
+            234.72321008172105
+          ],
+          "contact": true,
+          "position_rad": 0.027122536326016154,
+          "velocity_rad_s": 0.1472518336172276
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 33,
+        "host_sent_monotonic_ns": "59011796000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.26946394731647394,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626910713088",
+        "decided_ns": "4626910818998"
+      }
+    },
+    {
+      "seq": 34,
+      "status": "APPROVED",
+      "command": -0.27243289657761494,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 34,
+        "sim_time_s": 4.329999999999977,
+        "host_sent_monotonic_ns": "59011796000000",
+        "valid": true,
+        "torso_pitch_rad": 0.007775208169841827,
+        "pitch_rate_rad_s": -0.025056881041306926,
+        "com_xz_m": [
+          0.02530425924133364,
+          0.7768804880762957
+        ],
+        "com_velocity_xz_m_s": [
+          -0.017412392792493864,
+          -0.00892986899706417
+        ],
+        "left": {
+          "normal_force_n": 44.17153323661061,
+          "resultant_force_n": 44.312987185373906,
+          "ground_force_vector_n": [
+            -3.537864443151587,
+            0.0,
+            44.17153323661061
+          ],
+          "contact": true,
+          "position_rad": 0.06281267401729392,
+          "velocity_rad_s": 0.1244867041520962
+        },
+        "right": {
+          "normal_force_n": 234.2832150386748,
+          "resultant_force_n": 234.2961185312889,
+          "ground_force_vector_n": [
+            2.4589245555401913,
+            0.0,
+            234.2832150386748
+          ],
+          "contact": true,
+          "position_rad": 0.028622619462925367,
+          "velocity_rad_s": 0.15167277718379876
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 34,
+        "host_sent_monotonic_ns": "59011796000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.27243289657761494,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626914362221",
+        "decided_ns": "4626914480751"
+      }
+    },
+    {
+      "seq": 35,
+      "status": "APPROVED",
+      "command": -0.27540938996389563,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 35,
+        "sim_time_s": 4.3399999999999785,
+        "host_sent_monotonic_ns": "59011796000000",
+        "valid": true,
+        "torso_pitch_rad": 0.0075232733785839155,
+        "pitch_rate_rad_s": -0.025322908664649917,
+        "com_xz_m": [
+          0.02512741930936804,
+          0.7767879290593444
+        ],
+        "com_velocity_xz_m_s": [
+          -0.017843163859779295,
+          -0.009435826747385996
+        ],
+        "left": {
+          "normal_force_n": 44.58174394200305,
+          "resultant_force_n": 44.730762362590276,
+          "ground_force_vector_n": [
+            -3.6481788097895156,
+            0.0,
+            44.58174394200305
+          ],
+          "contact": true,
+          "position_rad": 0.06408645849665522,
+          "velocity_rad_s": 0.12920665802491316
+        },
+        "right": {
+          "normal_force_n": 233.838316489725,
+          "resultant_force_n": 233.8522757778768,
+          "ground_force_vector_n": [
+            2.555117950965071,
+            0.0,
+            233.838316489725
+          ],
+          "contact": true,
+          "position_rad": 0.030166793664897933,
+          "velocity_rad_s": 0.15607601614884875
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 35,
+        "host_sent_monotonic_ns": "59011796000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.27540938996389563,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626917749585",
+        "decided_ns": "4626917868281"
+      }
+    },
+    {
+      "seq": 36,
+      "status": "APPROVED",
+      "command": -0.27839571625558834,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 36,
+        "sim_time_s": 4.34999999999998,
+        "host_sent_monotonic_ns": "59011796000000",
+        "valid": true,
+        "torso_pitch_rad": 0.0072683172126247865,
+        "pitch_rate_rad_s": -0.025645255761620758,
+        "com_xz_m": [
+          0.02494653261133247,
+          0.7766902382357809
+        ],
+        "com_velocity_xz_m_s": [
+          -0.018232481681809326,
+          -0.009952190962875829
+        ],
+        "left": {
+          "normal_force_n": 44.99384686394014,
+          "resultant_force_n": 45.15097595258605,
+          "ground_force_vector_n": [
+            -3.763558669040181,
+            0.0,
+            44.99384686394014
+          ],
+          "contact": true,
+          "position_rad": 0.06540698977807854,
+          "velocity_rad_s": 0.13385501909676667
+        },
+        "right": {
+          "normal_force_n": 233.38879004054834,
+          "resultant_force_n": 233.4038522910397,
+          "ground_force_vector_n": [
+            2.6515934277943343,
+            0.0,
+            233.38879004054834
+          ],
+          "contact": true,
+          "position_rad": 0.03175487122526035,
+          "velocity_rad_s": 0.16045956640597844
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 36,
+        "host_sent_monotonic_ns": "59011796000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.27839571625558834,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626920924477",
+        "decided_ns": "4626921030215"
+      }
+    },
+    {
+      "seq": 37,
+      "status": "APPROVED",
+      "command": -0.2813941532015598,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 37,
+        "sim_time_s": 4.359999999999982,
+        "host_sent_monotonic_ns": "59011812000000",
+        "valid": true,
+        "torso_pitch_rad": 0.007009832181293987,
+        "pitch_rate_rad_s": -0.026014697270049524,
+        "com_xz_m": [
+          0.02476200120694591,
+          0.7765873068226036
+        ],
+        "com_velocity_xz_m_s": [
+          -0.018582360412093504,
+          -0.010479701381965698
+        ],
+        "left": {
+          "normal_force_n": 45.40807132663136,
+          "resultant_force_n": 45.57387671292602,
+          "ground_force_vector_n": [
+            -3.883979536575927,
+            0.0,
+            45.40807132663136
+          ],
+          "contact": true,
+          "position_rad": 0.06677364433923352,
+          "velocity_rad_s": 0.13844626165576107
+        },
+        "right": {
+          "normal_force_n": 232.9348343342684,
+          "resultant_force_n": 232.95104359455073,
+          "ground_force_vector_n": [
+            2.74802937706355,
+            0.0,
+            232.9348343342684
+          ],
+          "contact": true,
+          "position_rad": 0.03338662976824812,
+          "velocity_rad_s": 0.16481917598593132
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 37,
+        "host_sent_monotonic_ns": "59011812000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2813941532015598,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626924501444",
+        "decided_ns": "4626924642258"
+      }
+    },
+    {
+      "seq": 38,
+      "status": "APPROVED",
+      "command": -0.2844072623931382,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 38,
+        "sim_time_s": 4.369999999999983,
+        "host_sent_monotonic_ns": "59011812000000",
+        "valid": true,
+        "torso_pitch_rad": 0.0067474159082111865,
+        "pitch_rate_rad_s": -0.02642009610753084,
+        "com_xz_m": [
+          0.024574206266751254,
+          0.7764790195378944
+        ],
+        "com_velocity_xz_m_s": [
+          -0.018894924720647386,
+          -0.011018956402012035
+        ],
+        "left": {
+          "normal_force_n": 45.82460463703164,
+          "resultant_force_n": 45.9996653462463,
+          "ground_force_vector_n": [
+            -4.009341819599702,
+            0.0,
+            45.82460463703164
+          ],
+          "contact": true,
+          "position_rad": 0.0681859255896588,
+          "velocity_rad_s": 0.14299205783819116
+        },
+        "right": {
+          "normal_force_n": 232.47667462539084,
+          "resultant_force_n": 232.49407293683385,
+          "ground_force_vector_n": [
+            2.844240826295988,
+            0.0,
+            232.47667462539084
+          ],
+          "contact": true,
+          "position_rad": 0.03506179447748384,
+          "velocity_rad_s": 0.16914909488109575
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 38,
+        "host_sent_monotonic_ns": "59011812000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2844072623931382,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626928160899",
+        "decided_ns": "4626928293936"
+      }
+    },
+    {
+      "seq": 39,
+      "status": "APPROVED",
+      "command": -0.28743756881474414,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 39,
+        "sim_time_s": 4.379999999999985,
+        "host_sent_monotonic_ns": "59011812000000",
+        "valid": true,
+        "torso_pitch_rad": 0.0064807835919529514,
+        "pitch_rate_rad_s": -0.02684943975829025,
+        "com_xz_m": [
+          0.024383507386332784,
+          0.7763652559984703
+        ],
+        "com_velocity_xz_m_s": [
+          -0.01917234435843921,
+          -0.011570415718280758
+        ],
+        "left": {
+          "normal_force_n": 46.24363794377852,
+          "resultant_force_n": 46.428540724286165,
+          "ground_force_vector_n": [
+            -4.1394858994114205,
+            0.0,
+            46.24363794377852
+          ],
+          "contact": true,
+          "position_rad": 0.06964343756335194,
+          "velocity_rad_s": 0.14750154728993334
+        },
+        "right": {
+          "normal_force_n": 232.01452538749842,
+          "resultant_force_n": 232.0331538273626,
+          "ground_force_vector_n": [
+            2.9401503849942756,
+            0.0,
+            232.01452538749842
+          ],
+          "contact": true,
+          "position_rad": 0.03678002702539089,
+          "velocity_rad_s": 0.17344268160788842
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 39,
+        "host_sent_monotonic_ns": "59011812000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.28743756881474414,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626931764000",
+        "decided_ns": "4626932013970"
+      }
+    },
+    {
+      "seq": 40,
+      "status": "APPROVED",
+      "command": -0.2904875571192153,
+      "steps": 4,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 40,
+        "sim_time_s": 4.389999999999986,
+        "host_sent_monotonic_ns": "59011812000000",
+        "valid": true,
+        "torso_pitch_rad": 0.006209771402227919,
+        "pitch_rate_rad_s": -0.027290666649830306,
+        "com_xz_m": [
+          0.024190242476101326,
+          0.7762458920685004
+        ],
+        "com_velocity_xz_m_s": [
+          -0.01941678107230241,
+          -0.012134406431177488
+        ],
+        "left": {
+          "normal_force_n": 46.66533370440846,
+          "resultant_force_n": 46.86066797518369,
+          "ground_force_vector_n": [
+            -4.2742055795908325,
+            0.0,
+            46.66533370440846
+          ],
+          "contact": true,
+          "position_rad": 0.07114586150206341,
+          "velocity_rad_s": 0.15198163271726473
+        },
+        "right": {
+          "normal_force_n": 231.54861413957306,
+          "resultant_force_n": 231.5685137872599,
+          "ground_force_vector_n": [
+            3.0357647608934943,
+            0.0,
+            231.54861413957306
+          ],
+          "contact": true,
+          "position_rad": 0.038540919814032515,
+          "velocity_rad_s": 0.1776928933437893
+        }
+      },
+      "native_reply": {
+        "type": "DECISION",
+        "version": 1,
+        "generation": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 40,
+        "host_sent_monotonic_ns": "59011812000000",
+        "status": "APPROVED",
+        "ankle_ctrl": -0.2904875571192153,
+        "phase": "double-support",
+        "phase_source": "policy",
+        "reason": "OK",
+        "received_ns": "4626935089127",
+        "decided_ns": "4626935215430"
+      }
+    },
+    {
+      "seq": 41,
+      "status": "STOP",
+      "command": null,
+      "steps": 0,
+      "observation": {
+        "type": "OBSERVATION",
+        "version": 1,
+        "session_id": "t18-804e52694972430c868042f37e37ce19",
+        "seq": 41,
+        "sim_time_s": 4.399999999999988,
+        "host_sent_monotonic_ns": "59011828000000",
+        "valid": true,
+        "torso_pitch_rad": 0.0059343330118412875,
+        "pitch_rate_rad_s": -0.027732275293471453,
+        "com_xz_m": [
+          0.023994728109935682,
+          0.7761208011478687
+        ],
+        "com_velocity_xz_m_s": [
+          -0.019630347006461546,
+          -0.012711129184582224
+        ],
+        "left": {
+          "normal_force_n": 47.089832950050855,
+          "resultant_force_n": 47.29618633908023,
+          "ground_force_vector_n": [
+            -4.4132612609389,
+            0.0,
+            47.089832950050855
+          ],
+          "contact": true,
+          "position_rad": 0.07269293503476404,
+          "velocity_rad_s": 0.15643722392863146
+        },
+        "right": {
+          "normal_force_n": 231.07917232492235,
+          "resultant_force_n": 231.10038511347145,
+          "ground_force_vector_n": [
+            3.1311526988728833,
+            0.0,
+            231.07917232492235
+          ],
+          "contact": true,
+          "position_rad": 0.040343994386400926,
+          "velocity_rad_s": 0.1818926598676149
+        }
+      },
+      "native_reply": null
+    }
+  ]
+}

@@ -49,7 +49,7 @@ def _object(body):
     return obj
 
 
-def _decision(body):
+def _decision(body, *, allow_degraded=False):
     obj = _object(body)
     if "phase_source" in obj and (obj["phase_source"] not in ("policy", "none") or
                                   obj.get("phase") not in ("unknown", "right-support", "double-support", "left-support")):
@@ -61,7 +61,7 @@ def _decision(body):
             not all(_label(obj[key]) for key in ("session_id", "phase", "reason"))):
         raise GateStopped("invalid decision schema")
     status, ctrl = obj["status"], obj["ankle_ctrl"]
-    if status == "APPROVED":
+    if status == "APPROVED" or (allow_degraded and status == "DEGRADED_APPROVED"):
         if type(ctrl) not in (int, float) or not -0.5 <= ctrl <= 0.5:
             raise GateStopped("invalid approved virtual command")
     elif status not in ("STOP", "REJECTED") or ctrl is not None:
@@ -105,11 +105,12 @@ class NativeSession:
     """One pending request on one private session. Every error latches STOP."""
 
     def __init__(self, command, session, arm, *, startup_timeout_s=15, timeout_ns=1_000_000_000,
-                 stderr=None, transport="stdio"):
+                 stderr=None, transport="stdio", allow_degraded=False):
         if not _label(session) or arm not in ARMS or not 0 < startup_timeout_s <= 60:
             raise ValueError("invalid native session configuration")
         self._authority = object()
-        self.host = HostStepGate(session, self._authority, control_period_s=0.01, timeout_ns=timeout_ns)
+        self.host = HostStepGate(session, self._authority, control_period_s=0.01, timeout_ns=timeout_ns,
+                                 allow_degraded=allow_degraded)
         self._requests = queue.Queue(maxsize=1)
         self._replies = queue.Queue(maxsize=1)
         self._closed = False
@@ -181,11 +182,24 @@ class NativeSession:
             raise GateStopped("guest session exited")
         return payload
 
+    def fault_policy(self, action):
+        if action not in ("kill", "hang", "restart") or self.host.stopped_reason or self.host.pending:
+            raise GateStopped("fault injection requires an active interval boundary")
+        try:
+            body = json.dumps({"type": "FAULT", "action": action}, separators=(",", ":")).encode("ascii")
+            self._requests.put_nowait(len(body).to_bytes(4, "big") + body)
+            ack = _object(self._receive(self.host.timeout_ns / 1e9))
+            if ack != {"type": "FAULT_ACK", "action": action, "session_id": self.host.session_id}:
+                raise GateStopped("missing native fault acknowledgement")
+        except BaseException:
+            self._abort("policy fault control disconnected")
+            raise
+
     def cycle(self, observation, advance):
         try:
             frame = self.host.begin(observation)
             self._requests.put_nowait(frame)
-            reply = _decision(self._receive(self.host.remaining_ns() / 1e9))
+            reply = _decision(self._receive(self.host.remaining_ns() / 1e9), allow_degraded=self.host.allow_degraded)
             return self.host.accept(reply, source=self._authority, advance=advance)
         except BaseException as error:
             self._abort(str(error) if isinstance(error, GateStopped) else "native control interval failed")

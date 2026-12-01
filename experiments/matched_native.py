@@ -37,8 +37,14 @@ STUDY_INPUTS = (
 )
 
 
+def numpy_scalar(value):
+    if isinstance(value, np.generic):
+        return value.item()
+    raise TypeError(f"unsupported measurement value: {type(value).__name__}")
+
+
 def dump(path, value):
-    path.write_text(json.dumps(value, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, allow_nan=False, indent=2, default=numpy_scalar) + "\n", encoding="utf-8")
 
 
 def line(stream, value):
