@@ -1,14 +1,14 @@
 {
   "baseline": "experiments/g3-runtime-v1.json",
   "guest_elf_sha256": {
-    "regain-loop": "07c136002c6a189b9b740c26097e3e30d0a98a8f21c1fe10d06335fbaaf8d550",
-    "regain-loop-paced": "ce82d958f76884c28408bd06deebdddf10ae61b02c82f90923ccaaad5411a014",
+    "regain-loop": "b89e767dbaeabfc74dd702c64329d3f90f011de9ad89a7ed8b30574ccf9d59e0",
+    "regain-loop-paced": "3face43ef4b987f686324cb0e1730d4d434e8d9544dee59739e80231da46ee48",
     "regain-diag": "80c2bcecf361a6b2db0c506876e2664b2d25e4f58bbd5fc3206f31de95ac1d5b"
   },
   "input_sha256": {
-    "controller/qnx/native_loop.cpp": "7de38961a52e3c600909021195e79a4423cb1d3aee343e57fb16235663bfba95",
-    "controller/qnx/supervisor_service.cpp": "92aa6cef9199134ae177e13e5eb8babb50b201a76c73046e0e71485f1f6c279f",
-    "controller/qnx/supervisor_service.h": "f4e691dbbc810eeb25f1607d5ea31ed9a322de274c57fc59d7b669e97f743d2c",
+    "controller/qnx/native_loop.cpp": "de35bcbec035e5e61887e61a70bace5b670b2afd1a970b1bbcaf1338bea71552",
+    "controller/qnx/supervisor_service.cpp": "71af9058ee2f8511d21ade5cdf3994e34734089c455abfdb42e6e11ef963c826",
+    "controller/qnx/supervisor_service.h": "92a40c160fa0c793caa2d758fa4962462cb30150ce3bf8b171b77dc5fa5ba9e2",
     "controller/qnx/paced_instrumentation.cpp": "82052f5febadaa276d2e5e965d0605890156c84e7a7b6a41e500ec5d34900dce",
     "controller/qnx/tcp_ingress.cpp": "6a136890a53782ebef0ba99f82f0c73a3d173623f181751c74956a2f8b3bddb5",
     "controller/qnx/diag_snapshot.h": "d3d1f5313a4cda677786681f0b46315a9ac04cc51a4b1cc47114df09fefc6648",
@@ -16,7 +16,7 @@
     "controller/qnx/regain_diag.cpp": "3f81eaf9220173ab34b942fbef7cc6311e5a9a6cfac0bfb2216a7e9fd6c797d4",
     "controller/supervision/guard.cpp": "a6324b8bf362133b0da17a27318850602c1ccda7a56bddfae3b2847e8d74a777",
     "controller/supervision/guard.h": "49b606a9b47c3424fe47d137f4ba5c174460c9dce8d1d4e7e894bf6fd391977f",
-    "experiments/g3_transport.py": "978fd2c4eb4bc5709b61df672d6e557713d03f96b93daecc90de1d1e109d589c",
+    "experiments/g3_transport.py": "95f3d5f21542615fd014ac96835f4050b2c3661f665edf7ca4bda5ef7e55b329",
     "experiments/matched_native.py": "515b33c7b7eabe5eef6913289a36c21647a2e7e6f4abda755d65ccd6593afb91",
     "experiments/release_equivalence.py": "73d9789eb61dd2b9548b5209c11522d3829c7f5e838d74eb3867d2876927f643",
     "protocol/qnx_ssh_session.py": "5dd8d1c5f3517436c433eebc16540a501248370c6f6c369cc7685cf2b4c7f9f1",

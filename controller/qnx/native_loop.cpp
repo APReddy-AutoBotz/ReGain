@@ -42,7 +42,7 @@ struct Config {
     double weight, envelope;
     bool once = false;
     int supervisor_priority = 0;
-    bool tcp = false, fault_panel = false, diagnostics = false;
+    bool tcp = false, fault_panel = false, diagnostics = false, trace = false;
     uint64_t policy_budget_ns = 0;
 };
 struct Work { uint32_t seq; WalkerSensors sensors; };
@@ -297,7 +297,7 @@ bool child_ok(pid_t pid) {
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc < 5 || argc > 10 || !valid_session(argv[1])) return 2;
+    if (argc < 5 || argc > 11 || !valid_session(argv[1])) return 2;
     Config cfg{argv[1], -1, 0, 0};
     for (int i = 5; i < argc; ++i) {
         const std::string_view opt(argv[i]);
@@ -305,6 +305,7 @@ int main(int argc, char** argv) {
         else if (opt == "tcp" && !cfg.tcp) cfg.tcp = true;
         else if (opt == "fault-panel" && !cfg.fault_panel) cfg.fault_panel = true;
         else if (opt == "diag" && !cfg.diagnostics) cfg.diagnostics = true;
+        else if (opt == "trace" && !cfg.trace) cfg.trace = true;
         else if (opt.substr(0, 7) == "budget=" && !cfg.policy_budget_ns) {
             unsigned ms = 0;
             const auto end = opt.data() + opt.size();
@@ -350,7 +351,7 @@ int main(int argc, char** argv) {
     close(STDIN_FILENO); close(STDOUT_FILENO);
     close(jobs[0]); close(jobs[1]); close(ready[0]); close(ready[1]);
     const Session session{input, worker, generation, watchdog_ns, 2.0 * period_s, cfg.policy_budget_ns,
-                          cfg.diagnostics ? cfg.session : nullptr};
+                          cfg.diagnostics ? cfg.session : nullptr, cfg.trace};
     bool degraded = false;
     const int error = serve_supervisor(chid, session, &degraded);
     const bool ingress_ok = child_ok(input);

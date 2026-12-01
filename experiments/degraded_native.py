@@ -17,19 +17,21 @@ METRICS = ("right_peak_resultant_n", "peak_abs_support_x_n", "peak_abs_pitch_rad
 CASES = ("kill-1", "kill-2", "hang-1", "hang-2", "invalid", "restart", "disabled")
 
 
-def trial(case):
+def trial(case, *, start_trace=None):
     plant, initial = _restore(0)
     sid = "t18-" + uuid4().hex
     enabled = case != "disabled"
     action = "hang" if case.startswith("hang") else "kill"
     config = {**SCENARIO, "right_normal_capacity_fraction_weight": 0.8}
     cmd = native_command(sid, "C", float(plant.weight_n), 0.8, p1=True,
-                         policy_budget_ms=50 if enabled else None, fault_panel=True)
+                         policy_budget_ms=50 if enabled else None, fault_panel=True, trace=start_trace is not None)
     physics = [physics_row(plant, 0)]
     records, signals = [], []
     reason = None
     with RecordingSession(cmd, sid, "C", startup_timeout_s=20, allow_degraded=enabled) as peer:
         for seq in range(1, 261):
+            if seq == 36 and start_trace is not None:
+                start_trace()
             obs = plant.observation(sid, seq, time.monotonic_ns())
             if case == "invalid" and seq == 71:
                 obs["torso_pitch_rad"] = 0.75

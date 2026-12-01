@@ -15,6 +15,7 @@
 #include <ctime>
 #include <sched.h>
 #include <sys/neutrino.h>
+#include <sys/trace.h>
 #include <unistd.h>
 
 namespace regain::qnx {
@@ -67,7 +68,10 @@ struct Server {
             e.command = msg->ankle_ctrl;
         }
         rg_decision outcome{};
+        const auto previous_reason = guard.degraded_reason;
         rg_guard_dispatch(&guard, &e, &outcome);
+        if (session.trace && !previous_reason && guard.degraded_reason)
+            trace_logf(1, "ReGain entered DEGRADED last_seq=%u reason=%u", guard.seq, guard.degraded_reason);
         return outcome;
     }
 
@@ -98,6 +102,8 @@ struct Server {
         reply.assigned_priority = scheduling.sched_priority;
         reply.effective_priority = scheduling.sched_curpriority;
         if (MsgReply(id, 0, &reply, sizeof(reply)) == -1) return errno;
+        if (session.trace && d.decided_ns && (d.seq == 40 || d.seq == 41))
+            trace_logf(2, "ReGain delivered seq=%u status=%u supervisor=%d", d.seq, d.status, int(getpid()));
         if (session.diagnostic_session && d.decided_ns) {
             diagnostics.publish(d.generation, d.seq, d.status, d.reason, reply.assigned_priority,
                                 reply.effective_priority, d.decided_ns);
@@ -183,6 +189,8 @@ struct Server {
             return ack(id, m.seq, RG_STOP);
         }
         if (m.operation == Operation::register_observation && peer == &ingress) {
+            if (session.trace && m.seq == 40)
+                trace_logf(3, "ReGain register seq=40 ingress=%d supervisor=%d", int(info.pid), int(getpid()));
             if (held.id) { MsgError(id, EBUSY); return EPROTO; }
             const auto d = event(RG_REGISTER, ingress.token, now, &m);
             if (d.status != RG_REGISTERED) {
@@ -215,6 +223,8 @@ struct Server {
             return acknowledged ? acknowledged : ECANCELED;
         }
         if (m.operation == Operation::propose && peer == &policy && held.released) {
+            if (session.trace && m.seq == 40)
+                trace_logf(4, "ReGain propose seq=40 policy=%d supervisor=%d", int(info.pid), int(getpid()));
             if (info.flags & _NTO_MI_UNBLOCK_REQ) { MsgError(id, ECANCELED); return ECANCELED; }
             const auto d = event(RG_PROPOSE, policy.token, now, &m);
             const int err = settle(d, d.status == RG_DEGRADED_APPROVED ? no_policy_phase : m.phase);
@@ -279,6 +289,8 @@ int serve_supervisor(int chid, const Session& cfg, bool* degraded) {
         if (id == 0) {
             _pulse pending{};
             std::memcpy(&pending, buffer, sizeof(pending));
+            if (cfg.trace && pending.code == wake_pulse)
+                trace_logf(5, "ReGain deadline pulse last_seq=%u pending=%d", s.guard.seq, int(s.held.id != 0));
             ingress_ending = pending.code == _PULSE_CODE_DISCONNECT && pending.scoid == s.ingress.scoid;
         } else if (id > 0 && info.pid == s.ingress.pid && info.scoid == s.ingress.scoid) {
             Request next{};

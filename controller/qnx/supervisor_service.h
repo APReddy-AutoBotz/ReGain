@@ -42,6 +42,7 @@ struct Session {
     double max_step;
     uint64_t policy_budget_ns = 0;
     const char* diagnostic_session = nullptr;
+    bool trace = false;
 };
 
 int create_supervisor_channel(bool fixed_priority);
