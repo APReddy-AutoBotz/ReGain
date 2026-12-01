@@ -1,0 +1,12 @@
+{
+  "id": "studio-1221f91d6d45439089d001dcb0e0b393",
+  "utc": "2026-12-01T13:34:53.276831+00:00",
+  "config": {
+    "arm": "C",
+    "profile": "restricted",
+    "offset": 0,
+    "degraded": false,
+    "policy_budget_ms": 50
+  },
+  "transport": "stdio"
+}

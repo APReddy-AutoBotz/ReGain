@@ -133,7 +133,11 @@ def _blank():
 class LiveRuns:
     """A single simulated plant and native session. Mutations return their resulting snapshot."""
 
-    def __init__(self):
+    def __init__(self, *, transport="stdio", native_stderr=subprocess.DEVNULL):
+        if transport not in ("stdio", "tcp"):
+            raise ValueError("Unknown workbench transport")
+        self._transport = transport
+        self._native_stderr = native_stderr
         self._lock = threading.RLock()
         # Injection takes effect at an interval boundary. Manual STOP can also cancel a pending native reply.
         self._interval = threading.Lock()
@@ -230,7 +234,7 @@ class LiveRuns:
                 self._state.update(weight_n=float(plant.weight_n), envelope_n=float(plant.weight_n * envelope))
                 self._state["manifest"] = {
                     **receipt, "g3_baseline_revision": runtime["production_revision"],
-                    "production_freeze": "experiments/p1-runtime-v1.json",
+                    "production_freeze": "experiments/p1-1-runtime-v1.json", "transport": self._transport,
                     "production_elf_sha256": runtime["guest_elf_sha256"]["regain-loop"], "mujoco": mujoco.mj_versionString(),
                     "scenario": SCENARIO["id"], "seed": None, "deterministic_driver": True, "steps_per_interval": GROUP,
                     "physics_timestep_s": float(plant.model.opt.timestep), "requested_intervals": INTERVALS,
@@ -240,9 +244,10 @@ class LiveRuns:
                 }
 
             command = native_command(session, config["arm"], float(plant.weight_n), envelope, p1=True, fault_panel=True,
+                                     transport=self._transport,
                                      policy_budget_ms=config["policy_budget_ms"] if config["degraded"] else None)
             with RecordingSession(command, session, config["arm"], startup_timeout_s=STARTUP_S,
-                                  timeout_ns=MATRIX["host_watchdog_ns"], stderr=subprocess.DEVNULL,
+                                  timeout_ns=MATRIX["host_watchdog_ns"], stderr=self._native_stderr, transport=self._transport,
                                   allow_degraded=config["degraded"]) as peer:
                 with self._lock:
                     if self._state["status"] != "starting":
@@ -308,6 +313,7 @@ class LiveRuns:
                         with self._lock:
                             self._state["fault_pending"] = False
                             self._state["policy_killed"] = True
+                            self._wake.clear()
                             self._event("policy_killed", before_seq=seq, receipt=peer.packet())
                         peer.last_body = None
                     reply = peer.cycle(sent, advance)

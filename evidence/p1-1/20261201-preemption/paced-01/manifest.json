@@ -1,0 +1,89 @@
+{
+  "protocol_id": "p1-1-paced-native-v3",
+  "started_utc": "2026-12-01T13:00:23.035168+00:00",
+  "git_head": "75d6b138df56733869316bf323c9f5e305489afe",
+  "git_branch": "codex/p1-1-followup",
+  "python": "3.12.9",
+  "mujoco": "3.3.7",
+  "host_clock": "QueryPerformanceCounter()",
+  "host_resolution_s": 1e-07,
+  "host_watchdog_clock": "GetTickCount64()",
+  "guest_clock": "CLOCK_MONOTONIC; worker CLOCK_THREAD_CPUTIME_ID",
+  "working_sha256": {
+    "experiments/paced-v3.json": "223e64f62653693dfaca2b9e95e21c77a35682eb6800a2a6000a5d9ba8de4302",
+    "experiments/paced_native.py": "83d9949a0a7fb0d5b6ea2241eb0311e7dbe970c841372a07c15c974f9a6e625f",
+    "experiments/paced-v3-protocol.md": "8c762209f089544c6c30b234ad5156ff5bdf5c9cb5e313267f2be5328c8dd0c8",
+    "experiments/g3_transport.py": "ead13bb81119e6791be32041c0120f6ca486b1f462a92553c7e7db6b24453f07",
+    "scripts/build-qnx-paced.sh": "7df2e6b7b8eab0cc188838b8a4529c0d2f8783db1d4325b22a5137a093bc9cba",
+    "controller/qnx/paced_instrumentation.cpp": "bf3d9f69663d6e61a9149d06191cae7994949ddbfe610fa4d34c91d78fd06ca2",
+    "experiments/p1-1-runtime-v1.json": "ce7bce355a83d9c1d2f21175ef05e104fb18ae2b1b50b999348a6498f6e4cf88",
+    "protocol/native_loop.py": "85104937dd4b08c07930554846f56b72c6a7c6f9e24d9a827926a3ee01eb0a58",
+    "protocol/host_gate.py": "acbe7d0ffa269f398d49d8ef1bede52dac5ac259763d140f65a0ac05a49f5a8f",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "protocol/qnx_ssh_session.py": "c066a8146e24dd84bd617280b49bf7eba0ab04d31517f6b422a8b5f1180249b9",
+    "experiments/authority.py": "24111c577b4fb774ccd1079a1f37d9fe89afec72f441f0846e2701018e5da2be",
+    "experiments/transfer.py": "cd1dad1b4b7da9f08918a52c655c75494688ccbdbe2e3a14950d90ed29351e3c",
+    "sim/walker.py": "d13cf76985fd4db7d6a5f4b38af8d4b76c953adc512e7f2f04a86c189720a96b",
+    "sim/third_party/dm_control/walker.xml": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "experiments/authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "experiments/free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "build/qnx/regain-loop-paced": "931f0922ced0bc8053714405eec7d5a80179bdaa3dce7f1108d963bf9e8db869"
+  },
+  "trials": [
+    {
+      "index": 1,
+      "load": "idle",
+      "exit": 0,
+      "result_sha256": "b54a5e8d4a7490fcbff28d67d4193bca1f8d7c6bc315d40de57cc7faa5fb69fc"
+    },
+    {
+      "index": 2,
+      "load": "below",
+      "exit": 0,
+      "result_sha256": "3ff8353cb55eee8a02fd995c342415f31cc2d6982b331d60a137f02037df3c8a"
+    },
+    {
+      "index": 3,
+      "load": "same",
+      "exit": 0,
+      "result_sha256": "9daf993083f501d000c7889431a5654337abef37f9d346935aea688ed40276ea"
+    },
+    {
+      "index": 4,
+      "load": "same",
+      "exit": 0,
+      "result_sha256": "4263d14c275e70486767f51c87d5a460994dfbf4c0cb342c735ea9f25700df4a"
+    },
+    {
+      "index": 5,
+      "load": "below",
+      "exit": 0,
+      "result_sha256": "343cef1a8085a2627aea074ae25a38c1080bced6bd5b0044069f97463be64850"
+    },
+    {
+      "index": 6,
+      "load": "idle",
+      "exit": 0,
+      "result_sha256": "88caff14747604546320517589aba1adb3fb3fa15e78280cc41e7e871df410f5"
+    },
+    {
+      "index": 7,
+      "load": "below",
+      "exit": 0,
+      "result_sha256": "74b18dfdf9c3c64ea073823a58c27bc25b40c97e86a9e50f4543c18c391c5d5d"
+    },
+    {
+      "index": 8,
+      "load": "same",
+      "exit": 0,
+      "result_sha256": "c7df730520cd86cf3cde02e5da772b985ca3752cbe0d1f4f8ac3ca1b6464b52c"
+    },
+    {
+      "index": 9,
+      "load": "idle",
+      "exit": 0,
+      "result_sha256": "fb11e52afcd54577bee1762d1c096736d2e24de3f8eadfd1219c1d3add653107"
+    }
+  ],
+  "ended_utc": "2026-12-01T13:01:22.113404+00:00"
+}

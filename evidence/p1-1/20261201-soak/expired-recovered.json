@@ -1,0 +1,9 @@
+{
+  "app": "regain-studio-g4",
+  "online": true,
+  "os": "QNX",
+  "version": "8.0.0",
+  "digest": "b89e767dbaeabfc74dd702c64329d3f90f011de9ad89a7ed8b30574ccf9d59e0",
+  "checking": false,
+  "detail": "Guest OS and controller digest verified."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "studio-eada105f8d8f406ba996afe41366d7c5",
+  "utc": "2026-12-01T13:25:46.258115+00:00",
+  "config": {
+    "arm": "C",
+    "profile": "restricted",
+    "offset": 0,
+    "degraded": false,
+    "policy_budget_ms": 50
+  },
+  "transport": "stdio"
+}

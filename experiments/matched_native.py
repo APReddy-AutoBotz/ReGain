@@ -203,7 +203,7 @@ def run_session(plant, identity, config, matrix, streams, failure=None, *, p1=Fa
 def frozen_runtime(p1=False):
     runtime = json.loads((ROOT / "experiments/g3-runtime-v1.json").read_bytes())
     if p1:
-        candidate = json.loads((ROOT / "experiments/p1-runtime-v1.json").read_bytes())
+        candidate = json.loads((ROOT / "experiments/p1-1-runtime-v1.json").read_bytes())
         runtime["input_sha256"].update(candidate["input_sha256"])
         runtime["guest_elf_sha256"] = candidate["guest_elf_sha256"]
     for name, expected in runtime["input_sha256"].items():
@@ -222,6 +222,8 @@ def source_hash(path):
 
 def run(destination, freeze, transport="stdio"):
     from experiments.g3_transport import P1_FREEZE
+    if freeze.name == 'p1-runtime-v1.json':
+        raise ValueError('Use the retained P1 checkout to run the original P1 host freeze')
     p1 = freeze == P1_FREEZE
     runtime = frozen_runtime(p1)
     matrix = json.loads(matched_host.MATRIX.read_bytes())

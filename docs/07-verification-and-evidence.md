@@ -29,6 +29,7 @@ The procedures below define the v0.2 acceptance criteria. The [gate ledger](13-d
 | T22 | R-07/NFR-03 | Require all 35,200 approved command bit patterns from ten conditioning sessions and 120 scored transfers to match G3. Independently reintegrate every candidate observation and substep. Run the host regression suite. |
 | T23 | R-08/NFR-01 | Reject invalid authentication, a second connection, an occupied port, oversize frames and incomplete frames. Verify the host applies zero unapproved steps. |
 | T24 | R-04/R-11 | Compare every native phase against the portable policy on a restricted C session. Verify the live workbench displays the phase and its policy source. |
+| T25 | R-09/R-18 | On TCP, pool three qualified 260-release sessions per condition. Priority-7 load passes if guest service p99 is at most 1 ms and at most three times the idle p99. Report equal-priority load and NFR-02 separately. [Frozen protocol](../experiments/paced-v3-protocol.md) |
 
 ## P1 verification results
 
@@ -37,6 +38,14 @@ The final freeze passed T22 over both SSH stdio and authenticated TCP. Each run 
 T23 passed all six connection and framing cases. T09 accounted for all 1,560 scheduled TCP slots. NFR-02 failed because 26 idle releases and 253 loaded releases missed the 10 ms criterion. [TCP results and original timing comparison](../evidence/p1/20261201-tcp/report.md)
 
 T24 matched all 260 phase values. T18 passed the seven policy-fault trials. T19 matched the restricted C cell after loss of the diagnostic manager. T14 captured the normal cycle, policy-disconnect transition and later deadline pulse on the guest. [Phase](../evidence/p1/20261201-phase/report.md) · [Degraded operation](../evidence/p1/20261201-degraded/report.md) · [Diagnostics](../evidence/p1/20261201-diagnostics/report.md) · [Kernel trace](../evidence/p1/20261201-trace/report.md)
+
+## P1.1 verification results
+
+T22 passed on TCP and SSH stdio. Each transport reproduced all 35,200 G3 command bit patterns and 130 final states. The host regression passed 71 tests. [T22 receipts](../evidence/p1-1/20261201-t22/report.md)
+
+T25 passed in nine qualified sessions. With the burner below policy priority, guest-service p99 was 0.867 ms, 2.31 times the idle p99. With equal-priority load it was 4.660 ms. The 10 ms NFR-02 deadline failed for idle (779/780 on time), below-priority (774/780) and equal-priority (742/780) conditions. [Timing distributions](../evidence/p1-1/20261201-preemption/paced-01/report.md) · [Independent slot readback](../evidence/p1-1/20261201-preemption/readback.json)
+
+The preregistered workbench soak completed 50 ordinary TCP, 50 ordinary SSH and 20 degraded TCP sessions. The latter acknowledged policy loss before cycle 41 and applied 220 fresh degraded approvals each. Sign-in recovery was exercised separately. [Soak receipts](../evidence/p1-1/20261201-soak/report.md)
 
 ## Scenario matrix (synthetic; no patient)
 S01 normal capacity single transfer, start right. S02 restricted biological-side load envelope, start right. S03 reverse initial support. S04 biological capacity shift between runs (not live modification). S05 invalid/stale sensor input. S06 target IPC timeout/supervisor death. S07 CPU/logging stress. S08 optional bounded disturbance. S09 optional speed change. Use at least 5 declared seeds per P0 comparison scenario where meaningful; if fully deterministic, repeat runs for reproducibility and use declared initial-condition/perturbation variation, not artificial noise. Freeze trial count and parameter grid before comparative evaluation.

@@ -176,7 +176,10 @@ def summarize(rows):
 def trial(index, output, settings):
     output.mkdir(exist_ok=False)
     session = f"g3t09-{index}-{uuid.uuid4().hex}"
-    loaded = settings["chronological_load"][index-1]
+    condition = settings["chronological_load"][index-1]
+    v3 = "preemption" in settings
+    priority = settings["burner"]["priority_by_condition"].get(condition) if v3 else (8 if condition else None)
+    loaded = priority is not None
     config = {**json.loads(authority.CONFIG.read_bytes()), **json.loads(authority.FREE_PITCH_CONFIG.read_bytes())}
     initial, failed = authority.condition(config, settings["root_x_velocity_offset_m_s"])
     plant = TransferWalker(free_pitch=True)
@@ -239,6 +242,8 @@ def trial(index, output, settings):
             try:
                 command = native_command(session,settings["arm"],float(plant.weight_n),settings["envelope_fraction"],
                                          load=loaded,paced=True,p1=settings.get("transport") == "tcp",
+                                         burner_priority=priority if v3 else None,
+                                         original_p1=settings["id"] == "p1-paced-native-v2",
                                          transport=settings.get("transport", "stdio"))
                 peer = NativeSession(command,session,settings["arm"],startup_timeout_s=settings["startup_timeout_s"],
                                      timeout_ns=settings["hard_watchdog_ns"],stderr=err,
@@ -282,13 +287,14 @@ def trial(index, output, settings):
     load_qualified = (meta.get("loaded")==int(loaded) and masks and meta.get("worker_ok")==1 and
                       ((not loaded and meta.get("load_mask")==0 and meta.get("load_cpu")==0) or
                        (loaded and meta.get("load_mask")==1 and meta.get("load_policy")==2 and
-                       meta.get("load_assigned")==8 and meta.get("load_effective")==8 and fraction is not None and
+                       meta.get("load_assigned")==priority and meta.get("load_effective")==priority and fraction is not None and
                        fraction>=settings["burner"]["minimum_qualified_cpu_fraction"])))
     report = {**summarize(rows),"trial":index,"loaded":loaded,"session":session,"state_sha256":state_hash,
               "startup_failure":startup_reason,"native_channel_exit":returncode,"close_error":close_error,
               "guest_meta":meta,"role_readbacks":roles,"service_priority":service_priority,"telemetry_problems":problems,"unmatched_host_requests":sorted(actual_seq-set(guest)),
               "missing_stage_values":{k:sum(r.get(k,-1)<0 for r in rows if r.get("seq")) for k in STAGES},
-              "load_fraction_one_cpu":fraction,"condition_qualified":load_qualified}
+              "load_fraction_one_cpu":fraction,"condition_qualified":load_qualified and not problems,
+              "condition":condition, "requested_burner_priority":priority}
     with gzip.open(output/"slots.jsonl.gz","wt",encoding="utf-8") as stream:
         for row in rows: stream.write(json.dumps(row,allow_nan=False,separators=(",",":"))+"\n")
     write_json(output/"result.json",report)
@@ -303,10 +309,12 @@ def read_rows(directory):
 def collect(output, settings):
     output.mkdir(parents=True,exist_ok=False)
     tcp = settings.get("transport") == "tcp"
-    runtime = ROOT/"experiments"/("p1-runtime-v1.json" if tcp else "g3-runtime-v1.json")
+    v3 = "preemption" in settings
+    revision = "paced-v3" if v3 else "paced-v2"
+    runtime = ROOT/"experiments"/("p1-1-runtime-v1.json" if v3 else ("p1-runtime-v1.json" if tcp else "g3-runtime-v1.json"))
     files = [
-        PROTOCOL.with_name("paced-v2.json") if tcp else PROTOCOL, Path(__file__),
-        ROOT/"experiments"/("paced-v2-protocol.md" if tcp else "paced-protocol.md"), ROOT/"experiments/g3_transport.py",
+        PROTOCOL.with_name(revision + ".json") if tcp else PROTOCOL, Path(__file__),
+        ROOT/"experiments"/(revision + "-protocol.md" if tcp else "paced-protocol.md"), ROOT/"experiments/g3_transport.py",
         ROOT/"scripts/build-qnx-paced.sh", ROOT/"controller/qnx/paced_instrumentation.cpp", runtime,
         ROOT/"protocol/native_loop.py", ROOT/"protocol/host_gate.py", ROOT/"protocol/observation.py",
         ROOT/"protocol/qnx_ssh_session.py", ROOT/"experiments/authority.py", ROOT/"experiments/transfer.py",
@@ -328,12 +336,12 @@ def collect(output, settings):
             "working_sha256":{str(p.resolve().relative_to(ROOT).as_posix()):digest(p) for p in files},
             "trials":[]}
     write_json(output/"manifest.json",meta)
-    trials, pools = [], {False:[],True:[]}
+    trials, pools = [], {key: [] for key in settings["chronological_load"]}
     for i, load in enumerate(settings["chronological_load"],1):
         directory = output/f"trial-{i:02}"
         command = [sys.executable,"-m","experiments.paced_native",str(directory),"--trial",str(i)]
         if tcp:
-            command.append("--tcp")
+            command.append("--v3" if v3 else "--tcp")
         try:
             p = subprocess.run(command,cwd=ROOT,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                timeout=settings["outer_trial_timeout_s"])
@@ -349,17 +357,17 @@ def collect(output, settings):
             pools[load].extend(read_rows(directory))
         else:
             # No stage/physics totals can be inferred after loss of the trial recorder.
-            result={"trial":i,"loaded":load,"scheduled":settings["slots_per_trial"],"unobserved":True,
+            result={"trial":i,"condition":load,"loaded":load != "idle" if v3 else load,"scheduled":settings["slots_per_trial"],"unobserved":True,
                     "host_process_exit":code,"reason":"host trial terminated before recording completed"}
             write_json(result_path,result)
         trials.append(result)
         meta["trials"].append({"index":i,"load":load,"exit":code,"result_sha256":digest(result_path)})
         write_json(output/"manifest.json",meta)
-        print(f"trial {i} load={int(load)} attempted={result.get('attempted')} approved={result.get('approved')}"
+        print(f"trial {i} load={load} attempted={result.get('attempted')} approved={result.get('approved')}"
               f" soft_misses={result.get('soft_misses')} skipped={result.get('skipped')} hard={result.get('hard_timeouts')}",flush=True)
     grouped={}
     for load, rows in pools.items():
-        participants=[t for t in trials if t["loaded"]==load]
+        participants=[t for t in trials if t["condition"]==load]
         pool=summarize(rows)
         # Slot numbers restart in each trial. Each result retains its first affected slot.
         for key in [name for name in pool if name.startswith("first_")]: del pool[key]
@@ -371,7 +379,15 @@ def collect(output, settings):
         on_time = len(rows)-pool["slots_without_on_time_completion"]
         pool["on_time_slots_min"] = on_time
         pool["on_time_slots_max"] = on_time+pool["unobserved_slots"]
-        grouped["loaded" if load else "idle"]=pool
+        label = load if v3 else ("loaded" if load else "idle")
+        pool["nfr_02"] = "PASS" if on_time == pool["planned_slots"] else "FAIL"
+        pool["valid_service_measurement"] = all(
+            t.get("condition_qualified") and t.get("native_channel_exit") == 0
+            and t["guest_meta"].get("native_rc") == 0 and t["guest_meta"].get("overflow") == 0
+            and not t["unmatched_host_requests"] and not any(t["missing_stage_values"].values())
+            and not t["close_error"] and t["attempted"] > 0 and t["attempted"] == t["approved"]
+            and t["metrics_ns"]["guest_service_ns"]["n"] == t["approved"] for t in participants)
+        grouped[label]=pool
     known=[t for t in trials if not t.get("unobserved")]
     states={t.get("state_sha256") for t in known}
     complete= len(known)==len(trials) and len(states)==1 and all(
@@ -385,6 +401,16 @@ def collect(output, settings):
     summary={"status":"MEASURED" if complete else "PARTIAL","all_scheduled_deadlines_met":all_deadlines,"per_condition":grouped,
              "matched_initial_state": len(known)==len(trials) and len(states)==1,
              "initial_state_sha256":sorted(states),"trial_results":[f"trial-{i:02}/result.json" for i in range(1,len(trials)+1)]}
+    if v3:
+        idle, below = (grouped[c]["metrics_ns"]["guest_service_ns"]["p99"] for c in ("idle", "below"))
+        eligible = len(states) == 1 and all(grouped[c]["valid_service_measurement"] and
+                                            grouped[c]["qualified_trials"] == 3 for c in ("idle","below"))
+        rules = settings["preemption"]
+        within_ms = below is not None and below <= rules["max_below_p99_ns"]
+        within_ratio = below is not None and idle is not None and below <= rules["max_ratio_to_idle_p99"] * idle
+        summary["T25"] = {"status":("PASS" if within_ms and within_ratio else "FAIL") if eligible else "BLOCKED",
+                          "idle_p99_ns":idle,"below_p99_ns":below,"absolute_limit_met":within_ms,
+                          "relative_limit_met":within_ratio,"qualified_comparison":eligible}
     write_json(output/"summary.json",summary)
     render_report(output, summary, trials)
     meta["ended_utc"]=datetime.now(timezone.utc).isoformat()
@@ -404,12 +430,12 @@ def render_report(output, summary, trials):
     for t in trials:
         first = " / ".join(display(t.get(k)) for k in ("first_soft_miss_slot","first_skipped_slot","first_timeout_slot"))
         fraction = t.get("load_fraction_one_cpu")
-        cells = [t["trial"], "loaded" if t["loaded"] else "idle",
+        cells = [t["trial"], t["condition"] if isinstance(t["condition"],str) else ("loaded" if t["loaded"] else "idle"),
                  *(display(t.get(k)) for k in ("attempted","approved","soft_misses","skipped","unattempted_after_stop","hard_timeouts")),
                  first, f"{fraction:.1%}" if fraction is not None else "—"]
         lines.append("| " + " | ".join(map(str,cells)) + " |")
     for label, pool in summary["per_condition"].items():
-        lines += ["", f"## {label.capitalize()}", "",
+        lines += ["", f"## {label.capitalize()}", "", f"NFR-02 **{pool['nfr_02']}**.", "",
                   f"{pool['attempted']} attempted requests produced {pool['physics_steps']} physics substeps. "
                   f"{pool['complete_stage_rows']} requests have all four guest stage timings. "
                   f"{pool['qualified_trials']} of {pool['planned_trials']} trials met load and affinity checks.", "",
@@ -420,6 +446,16 @@ def render_report(output, summary, trials):
         for name, stat in pool["metrics_ns"].items():
             vals = ["—" if stat[k] is None else f"{stat[k]/1e6:.4f}" for k in ("p50","p95","p99","max")]
             lines.append("| " + " | ".join([name.removesuffix("_ns"),str(stat["n"]),*vals]) + " |")
+    if "T25" in summary:
+        score = summary["T25"]
+        lines += ["", f"## T25 {score['status']}", "",
+                  f"Guest service p99 measured {score['idle_p99_ns']} ns idle and {score['below_p99_ns']} ns below. "
+                  f"The 1 ms limit was met: {score['absolute_limit_met']}. The three-times-idle limit was met: {score['relative_limit_met']}.",
+                  "", "At priority 8 an executing round-robin burner can retain the CPU until it blocks or consumes its timeslice. "
+                  "A FIFO policy thread becoming ready at that same priority can therefore wait, while a ready priority-8 thread "
+                  "can preempt a priority-7 burner on their shared CPU. "
+                  "[QNX SDP 8 scheduling policies](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_SchedulingAlgorithms.html) · "
+                  "[Round-robin scheduling](https://qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.sys_arch/topic/kernel_Round_robin_scheduling.html)"]
     lines += ["", "Quantiles use the nearest rank. Recorded maxima apply to these sessions on this virtual target. "
               "The per-trial JSON records, original guest stderr and compressed slot files retain missing values, STOP reasons and approval decisions.", ""]
     (output/"report.md").write_text("\n".join(lines), encoding="utf-8")
@@ -428,10 +464,15 @@ def render_report(output, summary, trials):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("new_output_directory",type=Path)
-    parser.add_argument("--trial",type=int,choices=range(1,7),help=argparse.SUPPRESS)
-    parser.add_argument("--tcp",action="store_true",help="Run the predeclared P1 loopback TCP study")
+    parser.add_argument("--trial",type=int,choices=range(1,10),help=argparse.SUPPRESS)
+    variants = parser.add_mutually_exclusive_group()
+    variants.add_argument("--v3", action="store_true", help="Run the nine-session T25 comparison")
+    variants.add_argument("--tcp",action="store_true",help="Run the predeclared P1 loopback TCP study")
     args=parser.parse_args()
-    settings=json.loads((PROTOCOL.with_name("paced-v2.json") if args.tcp else PROTOCOL).read_bytes())
+    source = PROTOCOL.with_name("paced-v3.json") if args.v3 else (PROTOCOL.with_name("paced-v2.json") if args.tcp else PROTOCOL)
+    settings=json.loads(source.read_bytes())
+    if args.trial and args.trial > len(settings["chronological_load"]):
+        parser.error("trial is outside the selected study")
     directory=args.new_output_directory.resolve()
     if args.trial is not None:
         trial(args.trial,directory,settings)

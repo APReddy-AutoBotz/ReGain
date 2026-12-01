@@ -1,0 +1,17 @@
+{
+  "A": {
+    "runs": 50,
+    "success": 50,
+    "failures": {}
+  },
+  "B": {
+    "runs": 50,
+    "success": 50,
+    "failures": {}
+  },
+  "C": {
+    "runs": 20,
+    "success": 20,
+    "failures": {}
+  }
+}

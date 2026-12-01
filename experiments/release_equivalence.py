@@ -57,7 +57,7 @@ def verify(candidate):
     manifest = json.loads((candidate / "manifest.json").read_bytes())
     pin = json.loads(P1_FREEZE.read_bytes())["guest_elf_sha256"]["regain-loop"]
     if (manifest["native_elf_sha256"] != pin or manifest["test_ids"] != ["T22"] or
-            manifest["input_sha256"].get("experiments/p1-runtime-v1.json") != matched_native.source_hash(P1_FREEZE)):
+            manifest["input_sha256"].get(P1_FREEZE.relative_to(matched_native.ROOT).as_posix()) != matched_native.source_hash(P1_FREEZE)):
         raise ValueError("candidate was not recorded with the current P1 freeze")
     expected, reference_ids = commands(G3)
     actual, candidate_ids = commands(candidate)

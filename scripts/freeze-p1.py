@@ -1,4 +1,5 @@
 """Pin locally rebuilt P1 ELF files and the sources that can differ from G3."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -16,15 +17,24 @@ SOURCES = (
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--followup", action="store_true")
+    args = parser.parse_args()
     builds = {}
     for name in ("regain-loop", "regain-loop-paced", "regain-diag"):
         data = (ROOT / "build/qnx" / name).read_bytes()
         if not data.startswith(b"\x7fELF\x02\x01"):
             raise ValueError(f"expected a rebuilt 64-bit ELF: {name}")
         builds[name] = hashlib.sha256(data).hexdigest()
-    pins = {p: hashlib.sha256((ROOT / p).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in SOURCES}
+    sources = list(SOURCES)
+    if args.followup:
+        sources.extend(("sim/walker.py", "studio/live.py", "studio/guest.py", "protocol/diag_guest.py",
+                        "experiments/paced_native.py", "experiments/soak_native.py", "experiments/paced-v3.json",
+                        "experiments/paced-v3-protocol.md", "experiments/soak-protocol.md", "scripts/run-p1-checkpoint.py"))
+    pins = {p: hashlib.sha256((ROOT / p).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for p in sources}
     result = {"baseline": "experiments/g3-runtime-v1.json", "guest_elf_sha256": builds, "input_sha256": pins}
-    (ROOT / "experiments/p1-runtime-v1.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    filename = "p1-1-runtime-v1.json" if args.followup else "p1-runtime-v1.json"
+    (ROOT / "experiments" / filename).write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,7 @@
+# Sign-in and earlier interrupted sessions
+
+With the VM running and its private SSH session unavailable, the workbench displayed “Guest unavailable. Check the VM, then open guest sign-in.” The owner signed in from a local terminal. A refresh initially returned the previous unavailable result. The completed check identified QNX 8.0.0 and verified the production executable's SHA-256. The VM continued running throughout. This check took place before the counted workbench transfers. [Before sign-in](expired-before.json) · [First refresh](expired-after.json) · [Recovered](expired-recovered.json)
+
+The P1 report locates the first failure before READY. The retained hang-1 JSON contains only the case name, FAIL and `host deadline`. It has no READY message, request sequence or guest timestamps. [Hang receipt](../../p1/20261201-degraded/trials-02/hang-1.json) · [P1 report](../../p1/20261201-degraded/report.md)
+
+In kill-2, the native controller acknowledged the policy kill before sequence 41. After 896 applied substeps, the host recorded STOP at sequence 225 with zero further steps. The retained reply matches the session, sequence and host token and reports `DEGRADED_APPROVED`, zero command and reason `DISCONNECTED`. The channel exited 1. The P1 report attributes the stop to the host deadline. These records establish that a native decision existed and that the host withheld physics. They do not distinguish late delivery from delayed host processing. [Kill receipt](../../p1/20261201-degraded/trials-02/kill-2.json)
