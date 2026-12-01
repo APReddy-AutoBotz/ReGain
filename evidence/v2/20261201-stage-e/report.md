@@ -1,0 +1,20 @@
+# Stage E workbench and clean reproduction
+
+The clean clone used branch `codex/v2-two-prosthesis` at `04f8b38d6bbb294d251ca3bf433e769e2055d9ab`. Its initial Git status was empty. The owner confirmed heavy applications were closed. The browser transfers and equivalence matrices ran sequentially on the prepared Windows host and local QNX 8 guest.
+
+**Clean build and host regression PASS.** Nine pinned dependency wheels matched their original SHA-256 hashes. The host policy and guard compiled. All five guest executables rebuilt to their frozen digests using the installed licensed SDK. Both controller families deployed successfully. The target reported QNX 8.0.0 and all 79 host tests passed. [Build commands and exits](clean/commands.jsonl) · [Wheel digests](clean/wheels.json) · [Guest executable digests](clean/native-rebuilds.json) · [Host test output](clean/host-regression.log)
+
+**Live workbench PASS.** A clean launch with `regain.cmd --no-browser --port 8786` served the original configuration by default. The browser completed one native C transfer, then two native X2 transfers in opposite directions. Each completed 260 decision cycles and 1,040 solver steps. The run configuration was locked after launch. In the preview, the browser operator stopped one policy and the other received 260 current approvals. The downloaded ZIP files include telemetry and the actual native decision frames. [Export readback](browser/exports-readback.json) · [Default C](browser/one.zip) · [Left policy stopped](browser/left-stop.zip) · [Right policy stopped](browser/right-stop.zip)
+
+| Browser control | Movement | First degraded cycle | First zero command | Other leg |
+|---|---|---:|---:|---|
+| Stop left policy | Right to left | 33 | 46 | Approved throughout |
+| Stop right policy | Left to right | 32 | 45 | Approved throughout |
+
+The first browser assertion compared the title-case preview label with the uppercase text displayed by CSS and exited 1. Reading the visible element’s source text confirmed the label, and the export came from that same completed run. The recorded G3 comparison opened, the preview fit a 390-pixel viewport, and the launcher shut down cleanly. [First assertion](browser/left-stop.log) · [Label and session check](browser/left-export.log) · [Desktop screenshot](browser/left-policy-stopped.png) · [Mobile screenshot](browser/mobile-preview.png) · [Browser commands](browser/commands.jsonl) · [Shutdown](clean-shutdown-command.json)
+
+The private per-leg status publisher passed its independent guest check. At cycle 35 both legs were active. At cycles 41 and 65 the left leg reported a disconnect and the right leg remained active. **Direct `/dev/regain/status` read BLOCKED.** Registration under the ordinary QNX account returned EPERM. The read-only service was built, deployed and verified by digest. Registration with the owner’s guest console is pending. **Optional left-policy kernel trace NOT RUN.** [Status page bytes](status-pages/page-reads.json) · [Ordinary-account registration](../20261201-stage-d/unprivileged-diag-probe.log)
+
+The preview is limited to the two supported transfers. All 80 host and all 80 native matched transfers completed. In all 40 comparisons X2 lowered the initially loaded foot’s peak force and increased RMS horizontal support, failing the preregistered combined criterion. [Science and model limits](../../../docs/19-two-prosthesis-preview.md) · [Stage A](../20261201-stage-a/report.md) · [Stage B](../20261201-stage-b/report.md) · [Stage C](../20261201-stage-c/report.md) · [Stage D](../20261201-stage-d/report.md)
+
+**T26 PASS after Stage E.** From the clean clone, SSH stdio and authenticated loopback TCP each reproduced all 35,200 original G3 commands bit for bit. Independent physics replay on each transport matched 140,800 solver substeps and all 130 final states. The five stage checkpoints each passed both transports. [SSH result](t26-stdio/equivalence.json) · [TCP result](t26-tcp/equivalence.json) · [Timed commands and exits](commands.jsonl)

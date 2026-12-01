@@ -1,0 +1,4 @@
+QNX_HOST=/home/mailtoapreddy/qnx800/host/linux/x86_64
+QNX_TARGET=/home/mailtoapreddy/qnx800/target/qnx
+MAKEFLAGS=-I/home/mailtoapreddy/qnx800/target/qnx/usr/include
+3e907bcf4bfa32d1799b58c94dfdefa8ed96e1cdb83a7f0be2b97dea7735b9fc  build/qnx/regain-loop-paced

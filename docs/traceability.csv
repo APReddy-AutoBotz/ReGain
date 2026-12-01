@@ -39,3 +39,6 @@ R-17,P0,v2,T27,GO / both movements completed all reference trials / two cells pa
 R-19,P0,v2,T06;T10,FAIL combined criterion for all 40 X2 contrasts despite lower loaded-foot peak due to increased RMS horizontal support,evidence/v2/20261201-stage-d/matched-results.md
 R-08,P0,v2,T28,PASS / wrong joint duplicate and missing proposals stopped before any unapproved pair advanced,evidence/v2/20261201-stage-d/faults/results.json
 R-18,P0,v2,T29,PASS / single-leg and both-leg kill and hang latched at 41 / invalid observation STOP / restart denied,evidence/v2/20261201-stage-d/faults/physical-outcomes.md
+R-11,P0,v2,T11,PASS / three live browser exports each retained 260 approved cycles and 1040 solver steps / both per-leg controls exercised,evidence/v2/20261201-stage-e/browser/exports-readback.json
+NFR-03,P0,v2,T12,PASS / nine pinned wheels and five native executable digests reproduced in a fresh checkout / 79 host tests,evidence/v2/20261201-stage-e/report.md
+NFR-03,P0,v2,T26,PASS at each of five stages on both transports / 35200 original G3 commands and 140800 replayed substeps per check,evidence/v2/20261201-stage-e/report.md

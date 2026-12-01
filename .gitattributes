@@ -28,3 +28,6 @@ evidence/v2/**/*.txt -text whitespace=trailing-space,cr-at-eol
 
 # Preserve native preview process output as captured from QNX.
 evidence/v2/**/native-stderr/*.log -text whitespace=trailing-space,cr-at-eol
+
+# Retain Chromium command output as captured, including its final blank line.
+evidence/v2/**/browser/*.log -text whitespace=-blank-at-eof,cr-at-eol

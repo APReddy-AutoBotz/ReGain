@@ -71,6 +71,10 @@ The read-only diagnostic service attaches to `/dev/regain/status` for a specifie
 
 An independent guest read of both private status pages matched the native decisions at cycles 35, 41 and 65. The left leg reported a disconnect at cycle 41 and stayed degraded at cycle 65. The right leg reported active at all three reads. [Captured bytes and decoded states](../evidence/v2/20261201-stage-e/status-pages/page-reads.json)
 
+On the prepared host, `python -B -m experiments.two_diagnostics runs/v2-status --owner-condition $condition` compares the registered device output with the timed run’s decisions. Use a separate output directory and `--pages` to check the two private publications directly.
+
+The clean-clone review exercised a default native C run and both preview policy-stop buttons. Every exported transfer contained 260 native decisions and 1,040 solver steps. [Clean reproduction and browser evidence](../evidence/v2/20261201-stage-e/report.md)
+
 ## Scope of the measurements
 
 The force values are ground-reaction forces in a supported planar simulation. The model uses prescribed hip and knee motion, two mirrored supported transfers and five small velocity offsets. Repeats test determinism. No human or device measurements enter this study. Claims about other movements or independently varied bodies would require new model configurations, prospective authority sweeps and new held-out comparisons. Claims about hardware timing would also require measurements on that hardware.

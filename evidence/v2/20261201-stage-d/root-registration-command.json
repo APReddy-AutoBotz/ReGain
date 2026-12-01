@@ -1,0 +1,17 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--cd",
+    "/mnt/d/ReGain/v2-worktree",
+    "--exec",
+    "python3",
+    "-B",
+    "runs/v2-serial.py",
+    "both"
+  ],
+  "exit": 1,
+  "started_utc": "2026-12-01T16:06:16.960487+00:00",
+  "ended_utc": "2026-12-01T16:06:22.639441+00:00"
+}

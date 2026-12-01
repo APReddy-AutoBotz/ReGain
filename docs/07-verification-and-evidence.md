@@ -69,3 +69,5 @@ P0 functional success: all mandatory guard and causality tests pass; genuine QNX
 
 ## Evidence structure
 Each run: run manifest (git SHA, model/profile hash, mode, seed, hardware/OS/tool versions, scenario, controller, timing budget, support/constraints), raw telemetry, stdout/stderr, result JSON, metrics summary, test ID and reviewer. Publish only reviewed, synthetic artifacts. Preserve both successful and failed evidence. Use evidence/README.md templates. Record host-only tests clearly. Test status PASS/FAIL/BLOCKED/NOT RUN; all start NOT RUN.
+
+The two-prosthesis preview completed T26 on both transports after every stage. Its clean checkout passed 79 host tests and three browser-driven native transfers. T27 reached GO. T28 and T29 passed. All 40 host and native X2 comparisons failed their combined mechanical criterion. [Clean-clone results](../evidence/v2/20261201-stage-e/report.md) · [Native fault results](../evidence/v2/20261201-stage-d/report.md)

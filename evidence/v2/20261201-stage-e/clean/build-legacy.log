@@ -1,0 +1,8 @@
+QNX_HOST=/home/mailtoapreddy/qnx800/host/linux/x86_64
+QNX_TARGET=/home/mailtoapreddy/qnx800/target/qnx
+MAKEFLAGS=-I/home/mailtoapreddy/qnx800/target/qnx/usr/include
+build/qnx/hello:            ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=99bba01089a552e9bbfeed7de3a70f53, with debug_info, not stripped
+build/qnx/ipc_smoke:        ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=24ec3151df423b49ef14f166e7667a52, with debug_info, not stripped
+build/qnx/regain-replay:    ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=d3c1eb30c6e61e3508b9be9b5344fb01, with debug_info, not stripped
+build/qnx/supervisor_probe: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=418f61295afb68b9250625cae8123f61, with debug_info, not stripped
+build/qnx/regain-loop:      ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /usr/lib/ldqnx-64.so.2, BuildID[md5/uuid]=79e4851d5e8b9e763c812d7f123125ab, with debug_info, not stripped
