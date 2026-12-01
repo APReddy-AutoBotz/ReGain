@@ -90,7 +90,7 @@ _DIAGNOSTIC = re.compile(r"(?:role=(?:supervisor|policy|ingress|dispatch) fifo=\
                          r"service_decision seq=\d+ channel=fixed assigned=\d+ effective=\d+|supervisor errno=\d+)")
 
 
-def run_session(plant, identity, config, matrix, streams, failure=None):
+def run_session(plant, identity, config, matrix, streams, failure=None, *, p1=False):
     """One fresh control process tree, a single sequential send per attempted interval."""
     from experiments.g3_transport import native_command
 
@@ -118,7 +118,7 @@ def run_session(plant, identity, config, matrix, streams, failure=None):
     if not failure:
         stderr = tempfile.TemporaryFile()
         try:
-            cmd = native_command(session, identity["arm"], float(plant.weight_n), envelope)
+            cmd = native_command(session, identity["arm"], float(plant.weight_n), envelope, p1=p1)
             with RecordingSession(cmd, session, identity["arm"], startup_timeout_s=20,
                                   timeout_ns=matrix["host_watchdog_ns"], stderr=stderr) as peer:
                 ready = peer.packet()
@@ -194,8 +194,12 @@ def run_session(plant, identity, config, matrix, streams, failure=None):
     return metrics
 
 
-def frozen_runtime():
+def frozen_runtime(p1=False):
     runtime = json.loads((ROOT / "experiments/g3-runtime-v1.json").read_bytes())
+    if p1:
+        candidate = json.loads((ROOT / "experiments/p1-runtime-v1.json").read_bytes())
+        runtime["input_sha256"].update(candidate["input_sha256"])
+        runtime["guest_elf_sha256"] = candidate["guest_elf_sha256"]
     for name, expected in runtime["input_sha256"].items():
         actual = hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if actual != expected:
@@ -211,7 +215,9 @@ def source_hash(path):
 
 
 def run(destination, freeze):
-    runtime = frozen_runtime()
+    from experiments.g3_transport import P1_FREEZE
+    p1 = freeze == P1_FREEZE
+    runtime = frozen_runtime(p1)
     matrix = json.loads(matched_host.MATRIX.read_bytes())
     config = matched_host.shape_config(matrix)
     step_s = float(TransferWalker(free_pitch=True).model.opt.timestep)
@@ -233,6 +239,8 @@ def run(destination, freeze):
         "native_elf_sha256": runtime["guest_elf_sha256"]["regain-loop"],
         "ordering": "offset, independent repeat, envelope, controller arm",
     }
+    if p1:
+        manifest.update(study="P1 release equivalence to G3", test_ids=["T22"])
     dump(destination / "manifest.json", manifest)
     trials, setups = [], []
     run_tag = uuid4().hex[:12]
@@ -248,7 +256,7 @@ def run(destination, freeze):
                 setup_id = f"g3-{run_tag}-setup-{index}-{repeat}"
                 common = {"offset_m_s": offset, "repeat": repeat, "conditioning_id": setup_id}
                 ident = {**common, "stage":"conditioning", "profile":"setup", "arm":"passive", "session_id":setup_id}
-                setup = run_session(setup_plant, ident, config, matrix, (writer, requests))
+                setup = run_session(setup_plant, ident, config, matrix, (writer, requests), p1=p1)
                 if setup["completed"]:
                     setup_plant.data.joint("rootx").qvel[0] += offset
                     mujoco.mj_forward(setup_plant.model, setup_plant.data)
@@ -267,7 +275,7 @@ def run(destination, freeze):
                         name = f"g3-{run_tag}-{index}-{repeat}-{profile}-{arm}"
                         ident = {**common, "stage":"scored", "profile":profile, "arm":arm, "session_id":name}
                         failure = None if setup["completed"] else "conditioning failed: " + str(setup["failure"])
-                        summary = run_session(plant, ident, cfg, matrix, (writer, requests), failure)
+                        summary = run_session(plant, ident, cfg, matrix, (writer, requests), failure, p1=p1)
                         trials.append(summary)
                         print(f"{len(trials)}/120 {name} {summary['termination']} steps={summary['physics_steps']}", flush=True)
                 physics_stream.flush()

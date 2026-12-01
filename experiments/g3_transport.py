@@ -9,10 +9,11 @@ from protocol.qnx_ssh_session import guest_command
 
 
 FREEZE = Path(__file__).with_name("g3-runtime-v1.json")
+P1_FREEZE = FREEZE.with_name("p1-runtime-v1.json")
 
 
-def artifact(paced):
-    builds = json.loads(FREEZE.read_bytes())["guest_elf_sha256"]
+def artifact(paced, *, p1=False):
+    builds = json.loads((P1_FREEZE if p1 else FREEZE).read_bytes())["guest_elf_sha256"]
     name = "regain-loop-paced" if paced else "regain-loop"
     digest = builds[name]
     if not re.fullmatch("[0-9a-f]{64}", digest):
@@ -20,14 +21,15 @@ def artifact(paced):
     return f"{name}-{digest[:16]}"
 
 
-def native_command(session, arm, weight, envelope, *, load=False, paced=False):
+def native_command(session, arm, weight, envelope, *, load=False, paced=False, p1=False):
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", session) or arm not in ARMS:
         raise ValueError("Invalid G3 session or policy")
     if not math.isfinite(weight) or weight <= 0 or not 0 < envelope <= 2:
         raise ValueError("Invalid model weight or envelope")
     if load and not paced:
         raise ValueError("Only the paced fixture has a bounded load worker")
-    args = ["g3-paced" if paced else "g3-matched", session, arm,
+    study = "p1" if p1 else "g3"
+    args = [study + ("-paced" if paced else "-matched"), session, arm,
             format(weight, ".17g"), format(envelope, ".17g")]
     if paced:
         args.append("load" if load else "idle")

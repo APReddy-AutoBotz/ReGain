@@ -54,6 +54,7 @@ printf '%s %s %s\\n' "$action" "$name" "$expected"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paced", action="store_true", help="Also provision the instrumented timing controller.")
+    parser.add_argument("--p1", action="store_true", help="Select the separately frozen P1 executables.")
     args = parser.parse_args()
     runtime = Path.home() / ".local/state/regain/qsti-20261128-a"
     master = runtime / "session-ssh.sock"
@@ -61,7 +62,8 @@ def main():
         info = path.lstat()
         if not kind(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
             raise ValueError("Expected the private, authenticated ReGain runtime and session socket")
-    pins = json.loads(Path("experiments/g3-runtime-v1.json").read_bytes())["guest_elf_sha256"]
+    freeze = "p1-runtime-v1.json" if args.p1 else "g3-runtime-v1.json"
+    pins = json.loads((Path("experiments") / freeze).read_bytes())["guest_elf_sha256"]
     programs = ["regain-loop", "regain-loop-paced"] if args.paced else ["regain-loop"]
     for program in programs:
         payload = (Path("build/qnx") / program).read_bytes()

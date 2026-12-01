@@ -1,0 +1,23 @@
+{
+  "baseline": "experiments/g3-runtime-v1.json",
+  "guest_elf_sha256": {
+    "regain-loop": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365",
+    "regain-loop-paced": "893e097d9eebc868b5b5e50e953d9461503a2a7bcca080f6c8769cb2123eb887"
+  },
+  "input_sha256": {
+    "controller/qnx/native_loop.cpp": "6ecf413de7be3226d781aa2fffefe7fd4088a1de516f0416608f038e0417d3ed",
+    "controller/qnx/supervisor_service.cpp": "cfabc672f77e545b990c78a8db8b1b3647395a0a5ce6ba326278e19a4e342aeb",
+    "controller/qnx/supervisor_service.h": "08f072b02730a3bc3b9f78e80e185e95654d31bcc017ec2ceef24aae79968229",
+    "controller/qnx/paced_instrumentation.cpp": "cbf86f0921f0d18bb457bc4da3c38cf3e934402f051d88bc6e8cdaf361e99b28",
+    "controller/supervision/guard.cpp": "47d1c759ca99005ea683f24b96a9d329889fa3d4df82725af1157536c9a26eca",
+    "controller/supervision/guard.h": "be1b67095e1f1da0306764bc08c52efddc670c0ed8826a2121d7a2bb1979dedf",
+    "experiments/g3_transport.py": "4e584f54437d33584a606a01709b6b37f05885674d2fdd0a784d1f719bfeadba",
+    "experiments/matched_native.py": "c93afb21795b2e1bc90497a95903333beb90c8d42cdfb02a8739df3bb392f76f",
+    "experiments/release_equivalence.py": "73d9789eb61dd2b9548b5209c11522d3829c7f5e838d74eb3867d2876927f643",
+    "protocol/qnx_ssh_session.py": "5dd8d1c5f3517436c433eebc16540a501248370c6f6c369cc7685cf2b4c7f9f1",
+    "protocol/native_loop.py": "4a794c17e0c27ecaa99d59a3b06674a197145a59a48464ea0eb4e35468c6b594",
+    "protocol/host_gate.py": "c61c6a7f9b0ace2aefd460edc0147de3a37a3049e6bd6b39a8aafc2a968329d5",
+    "scripts/build-qnx.sh": "6a9461d63466d8ec1575ed426c2663d9352e054ee1d75693934c9e675ba1fbec",
+    "scripts/build-qnx-paced.sh": "ca9a66e074b8d42e90d1725d14551a3eceeb1369fcde6e12935f92bc3e891d76"
+  }
+}
