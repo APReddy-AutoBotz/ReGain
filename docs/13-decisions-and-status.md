@@ -32,11 +32,12 @@ Active baseline v0.2, 2026-11-28 IST. The baseline incorporates two independent 
 | G1 | Owner accepted · PASS (HOST-ONLY, free pitch) | All 40 transfers completed. Higher left-ankle input increased peak right-foot resultant by 30.888–30.900 N across the five initial velocity variations. The original pitch-supported configuration failed its support guard. [Both protocols and results](experiment-protocol.md) |
 | G2 | PASS · native QNX and MuJoCo | T03, T04, T05, T07, T08 and T16 passed. The 48-trial scheduling matrix included 24 loaded runs. Eight native race cases passed twice. Process-loss and refusal tests counted zero unapproved physics steps. [Gate report and raw results](../evidence/g2/20261129-close/report.md) |
 | G3 | Native comparison and T09 measurement complete · 100 Hz target FAIL | All 120 matched transfers completed and repeated. The frozen composite criterion failed for C versus A and C-ablation in both profiles. On-time completion was 724/780 idle and 525/780 loaded. [G3 results](../evidence/g3/20261129-native/report.md) |
-| G4 | NOT RUN | Workbench/launch not implemented |
-| G5 | NOT RUN | Reproduction and audit not done |
+| G4 | PASS | [Native workbench and launch](../evidence/g4/20261129-workbench/report.md) |
+| G5 | PASS for engineering reproduction | [Clean-clone launch and independent G3 readback](../evidence/g5/20261129-release/report.md) |
+| P1 | In verification | [T22 equivalence](../evidence/p1/20261201-behaviour-lock/report.md), [TCP timing](../evidence/p1/20261201-tcp/report.md), [policy phase](../evidence/p1/20261201-phase/report.md), [degraded transfers](../evidence/p1/20261201-degraded/report.md) and [read-only diagnostics](../evidence/p1/20261201-diagnostics/report.md) |
 | G6 | NOT RUN | Submission not made |
 
-The full native matrix and paced timing data are available for owner review. G4 is the next unexecuted gate.
+The G3 matrix and both paced studies are available for review. The P1 TCP run reduced median round-trip time and reproduced all frozen G3 command bits. NFR-02 failed under both idle and loaded conditions. T14 captured the policy-loss transition, native IPC and deadline pulse. [TCP comparison](../evidence/p1/20261201-tcp/matched-02/equivalence.json) · [QNX kernel trace](../evidence/p1/20261201-trace/report.md)
 
 ## November 28 engineering checkpoint
 

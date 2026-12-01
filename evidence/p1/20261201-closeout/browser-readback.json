@@ -1,0 +1,103 @@
+{
+  "live": {
+    "id": "studio-8ce59fe0ba18442cb8ed75ab8655229c",
+    "status": "completed",
+    "approvals": 260,
+    "steps": 1040,
+    "ended_utc": "2026-12-01T10:20:04.866615+00:00",
+    "simulated_seconds": 2.600000000000406,
+    "guest_channel_exit": 0,
+    "max_absolute_error_vs_G3": {
+      "left": 0.0,
+      "right": 0.0,
+      "command": 0.0,
+      "t": 4.0589753780295723e-13
+    }
+  },
+  "fault": {
+    "id": "studio-8cb453ee3c6a4acfb3bc7d97032c4a80",
+    "decision": {
+      "type": "DECISION",
+      "version": 1,
+      "generation": 1,
+      "session_id": "studio-8cb453ee3c6a4acfb3bc7d97032c4a80",
+      "seq": 9,
+      "host_sent_monotonic_ns": "2586546000000",
+      "status": "STOP",
+      "ankle_ctrl": null,
+      "phase": "unknown",
+      "phase_source": "none",
+      "reason": "INVALID_OBS",
+      "received_ns": "1074425265036",
+      "decided_ns": "1074425265036"
+    },
+    "steps_at_fault": 32,
+    "final_steps": 32
+  },
+  "comparison": {
+    "arms": 6,
+    "samples_per_arm": 1041,
+    "all_rules_met": 40,
+    "total_pairs": 80,
+    "idle_on_time": 724,
+    "loaded_on_time": 525
+  },
+  "policy_stop": {
+    "session": "studio-0f79064056e64730ac7690e098b67578",
+    "status": "completed",
+    "steps": 1040,
+    "active": 9,
+    "degraded": 251,
+    "first_degraded_seq": 10,
+    "last_command": 0,
+    "events": [
+      {
+        "kind": "start_requested",
+        "utc": "2026-12-01T10:20:11.982008+00:00",
+        "host_monotonic_ns": "2587468000000"
+      },
+      {
+        "kind": "native_ready",
+        "utc": "2026-12-01T10:20:15.767081+00:00",
+        "host_monotonic_ns": "2591250000000",
+        "packet": {
+          "type": "READY",
+          "version": 1,
+          "session_id": "studio-0f79064056e64730ac7690e098b67578",
+          "generation": 1,
+          "arm": "C"
+        }
+      },
+      {
+        "kind": "policy_kill_requested",
+        "utc": "2026-12-01T10:20:16.363290+00:00",
+        "host_monotonic_ns": "2591843000000",
+        "physics_steps": 36
+      },
+      {
+        "kind": "policy_killed",
+        "utc": "2026-12-01T10:20:16.384013+00:00",
+        "host_monotonic_ns": "2591859000000",
+        "before_seq": 10,
+        "receipt": {
+          "type": "FAULT_ACK",
+          "action": "kill",
+          "session_id": "studio-0f79064056e64730ac7690e098b67578"
+        }
+      },
+      {
+        "kind": "completed",
+        "utc": "2026-12-01T10:20:23.931524+00:00",
+        "host_monotonic_ns": "2599406000000",
+        "physics_steps": 1040
+      }
+    ]
+  },
+  "native_phases": [
+    "double-support",
+    "left-support",
+    "right-support",
+    "unknown"
+  ],
+  "comparison_download_sha256": "fa0853e20eacd1adcf30d421e158a9aeb03a5aeb88803e703d4fc4580745a19a"
+}

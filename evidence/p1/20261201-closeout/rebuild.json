@@ -1,0 +1,83 @@
+{
+  "revision": "7e3f5dbbe4050fa3cef6658e64f16bd8b6e2794c",
+  "branch": "codex/p1-hardening",
+  "clone": "git clone --no-local --single-branch --branch codex/p1-hardening",
+  "wheels": [
+    {
+      "name": "absl-py",
+      "version": "2.5.1",
+      "wheel": "absl_py-2.5.1-py3-none-any.whl",
+      "sha256": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8"
+    },
+    {
+      "name": "etils",
+      "version": "1.15.0",
+      "wheel": "etils-1.15.0-py3-none-any.whl",
+      "sha256": "b9e7f3d7ab980c564245cd54e2b928e6abcb0521d6042ad3fdb13eea725309f0"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "wheel": "fsspec-2026.9.0-py3-none-any.whl",
+      "sha256": "8dd6e646e99ea382bd85f97a45e6b526a442d79423a7dc673f1e2756d05fcb5f"
+    },
+    {
+      "name": "glfw",
+      "version": "2.11.0",
+      "wheel": "glfw-2.11.0-py2.py3-none-win_amd64.whl",
+      "sha256": "bd39c1adb57b7273813e33b9768bed88d1ea656abfc914b4a6424ec0c5d62674"
+    },
+    {
+      "name": "mujoco",
+      "version": "3.3.7",
+      "wheel": "mujoco-3.3.7-cp312-cp312-win_amd64.whl",
+      "sha256": "b3aadc804eae9a4932c2476883018acab38257df40384d79a90bd95f5e5b04c4"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "wheel": "numpy-2.5.5-cp312-cp312-win_amd64.whl",
+      "sha256": "919eb420662b0b4ba34889df503f3d5329775b0c1d5f7e5f5af4fba8315b1e30"
+    },
+    {
+      "name": "PyOpenGL",
+      "version": "3.1.10",
+      "wheel": "pyopengl-3.1.10-py3-none-any.whl",
+      "sha256": "794a943daced39300879e4e47bd94525280685f42dbb5a998d336cfff151d74f"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "wheel": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "name": "zipp",
+      "version": "4.1.2",
+      "wheel": "zipp-4.1.2-py3-none-any.whl",
+      "sha256": "b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d"
+    }
+  ],
+  "native": [
+    {
+      "program": "regain-loop",
+      "committed": "b89e767dbaeabfc74dd702c64329d3f90f011de9ad89a7ed8b30574ccf9d59e0",
+      "rebuilt": "b89e767dbaeabfc74dd702c64329d3f90f011de9ad89a7ed8b30574ccf9d59e0"
+    },
+    {
+      "program": "regain-loop-paced",
+      "committed": "3face43ef4b987f686324cb0e1730d4d434e8d9544dee59739e80231da46ee48",
+      "rebuilt": "3face43ef4b987f686324cb0e1730d4d434e8d9544dee59739e80231da46ee48"
+    },
+    {
+      "program": "regain-diag",
+      "committed": "80c2bcecf361a6b2db0c506876e2664b2d25e4f58bbd5fc3206f31de95ac1d5b",
+      "rebuilt": "80c2bcecf361a6b2db0c506876e2664b2d25e4f58bbd5fc3206f31de95ac1d5b"
+    }
+  ],
+  "host_regression_tests": 71,
+  "host_regression_exit": 0,
+  "pip_check_exit": 0,
+  "deployment_exit": 0,
+  "guest": "QNX 8.0.0"
+}
