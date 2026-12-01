@@ -1,6 +1,6 @@
 # Reproduce P1 on the local QNX simulation guest
 
-Use the licensed SDK, preconfigured QSTI, pinned Windows Python environment and host library build procedure in [G5 reproduction](g5-reproduction.md). Check out the P1 candidate in an empty directory. The P1 timing configuration also needs the owner-approved loopback forward from host port 45223 to guest port 45223. The existing SSH forward uses port 45222.
+Use the licensed SDK, preconfigured QSTI, pinned Windows Python environment and host library build procedure in [G5 reproduction](g5-reproduction.md). Check out the release to be reproduced in an empty directory. The original P1 studies use revision `b5b2c11`. The P1.1 follow-up uses its separately committed runtime freeze. The P1 timing configuration also needs the owner-approved loopback forward from host port 45223 to guest port 45223. The existing SSH forward uses port 45222.
 
 From Ubuntu in that checkout, build and provision the committed freeze.
 
@@ -9,11 +9,11 @@ From Ubuntu in that checkout, build and provision the committed freeze.
 sh scripts/build-qnx.sh
 sh scripts/build-qnx-paced.sh
 python3 -B -m studio.guest login
-python3 -B scripts/deploy-frozen-controllers.py --p1 --paced --diag
+python3 -B scripts/deploy-frozen-controllers.py --p1-1 --paced --diag
 python3 -B -m studio.guest check
 ```
 
-The deployment command compares each rebuild with its committed SHA-256 digest and verifies the guest copy. The G3 and P1 controllers have distinct digest names. To reprovision G3, use the G5 revision, its own rebuilds and the G5 command. Create a fresh output directory for each study. Run these examples from Windows in the P1 checkout using its project Python.
+For the original P1 revision, select `--p1` in the deployment command. In the P1.1 checkout, use `--p1-1` as shown above. The deployment command compares each rebuild with its committed SHA-256 digest and verifies the guest copy. The G3 and P1 controllers have distinct digest names. To reprovision G3, use the G5 revision, its own rebuilds and the G5 command. Create a fresh output directory for each study. Run these examples from Windows in the P1 checkout using its project Python.
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m unittest discover -v
@@ -23,6 +23,15 @@ The deployment command compares each rebuild with its committed SHA-256 digest a
 ```
 
 T22 requires 130 complete native sessions, 35,200 command-bit comparisons, a host regression pass and an independent physics readback. Open the loopback URL printed by the launcher for the live phase and fault controls. The default pre-run fault action is STOP. Selecting **Ramp to passive under supervision** enables the guard fallback for a policy fault. The interface allows this choice only before starting a session. [T18 protocol](../experiments/degraded-protocol.md) · [T09 protocol](../experiments/paced-v2-protocol.md)
+
+## P1.1 timing and workbench soak
+
+After the host regression and both T22 matrices pass, run the following commands one at a time. Each writes to a new directory. The nine timing sessions and 120 workbench sessions require the local QNX sign-in and the approved TCP forward. [Timing rules](../experiments/paced-v3-protocol.md) · [Soak rules](../experiments/soak-protocol.md)
+
+```powershell
+.\.venv\Scripts\python.exe -B -m experiments.paced_native runs/p1-1-t25 --v3
+.\.venv\Scripts\python.exe -B -m experiments.soak_native runs/p1-1-soak
+```
 
 ## Read-only diagnostics
 

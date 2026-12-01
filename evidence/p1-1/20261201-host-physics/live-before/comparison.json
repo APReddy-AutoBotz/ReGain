@@ -1,0 +1,86 @@
+[
+  {
+    "transport": "stdio",
+    "session": "g3t09-1-8b6793065c5f457981008d67cca521b8",
+    "approved": 196,
+    "startup_failure": null,
+    "qualified": true,
+    "host_physics_ns": {
+      "n": 196,
+      "p50": 2302900,
+      "p95": 4073000,
+      "p99": 4779600,
+      "max": 4890600
+    },
+    "round_trip_ns": {
+      "n": 196,
+      "p50": 5972400,
+      "p95": 8093800,
+      "p99": 9090400,
+      "max": 14041600
+    }
+  },
+  {
+    "transport": "tcp",
+    "session": "g3t09-2-e3e3985660f4465c8bbfa4bd4d67aa0f",
+    "approved": 193,
+    "startup_failure": null,
+    "qualified": true,
+    "host_physics_ns": {
+      "n": 193,
+      "p50": 2605700,
+      "p95": 3688900,
+      "p99": 4373400,
+      "max": 4399800
+    },
+    "round_trip_ns": {
+      "n": 193,
+      "p50": 5061200,
+      "p95": 10626800,
+      "p99": 14489100,
+      "max": 15238800
+    }
+  },
+  {
+    "transport": "tcp",
+    "session": "g3t09-3-4f8c9f7fbc15452ab6aadd7cc06e9b2b",
+    "approved": 191,
+    "startup_failure": null,
+    "qualified": true,
+    "host_physics_ns": {
+      "n": 191,
+      "p50": 3018900,
+      "p95": 4955300,
+      "p99": 5561500,
+      "max": 5681400
+    },
+    "round_trip_ns": {
+      "n": 191,
+      "p50": 4799700,
+      "p95": 7033200,
+      "p99": 9508100,
+      "max": 12464200
+    }
+  },
+  {
+    "transport": "stdio",
+    "session": "g3t09-4-0229a663516d458e979b74449a2f7c0e",
+    "approved": 179,
+    "startup_failure": null,
+    "qualified": true,
+    "host_physics_ns": {
+      "n": 179,
+      "p50": 2613700,
+      "p95": 4983700,
+      "p99": 6838200,
+      "max": 7920300
+    },
+    "round_trip_ns": {
+      "n": 179,
+      "p50": 5983300,
+      "p95": 10350100,
+      "p99": 13872300,
+      "max": 21747800
+    }
+  }
+]

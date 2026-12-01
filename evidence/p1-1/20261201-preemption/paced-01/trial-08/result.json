@@ -1,0 +1,186 @@
+{
+  "complete_stage_rows": 245,
+  "stage_value_count": 980,
+  "scheduled": 260,
+  "attempted": 245,
+  "approved": 245,
+  "counts": {
+    "APPROVED": 245,
+    "SKIPPED_BUSY": 15
+  },
+  "soft_misses": 10,
+  "soft_miss_fraction_attempted": 0.04081632653061224,
+  "approval_misses": 3,
+  "first_soft_miss_slot": 1,
+  "first_approval_miss_slot": 12,
+  "first_skipped_slot": 2,
+  "first_timeout_slot": null,
+  "first_stopped_slot": null,
+  "hard_timeouts": 0,
+  "stop_categories": {},
+  "skipped": 15,
+  "unattempted_after_stop": 0,
+  "slots_without_on_time_completion": 25,
+  "scheduled_miss_fraction": 0.09615384615384616,
+  "physics_steps": 980,
+  "metrics_ns": {
+    "release_lateness_ns": {
+      "n": 245,
+      "p50": 391000,
+      "p95": 646200,
+      "p99": 717300,
+      "max": 3997100
+    },
+    "host_validated_rtt_ns": {
+      "n": 245,
+      "p50": 3554400,
+      "p95": 7325100,
+      "p99": 9294900,
+      "max": 12247400
+    },
+    "host_cycle_from_release_ns": {
+      "n": 245,
+      "p50": 5199300,
+      "p95": 9931400,
+      "p99": 13442300,
+      "max": 14918900
+    },
+    "host_physics_ns": {
+      "n": 245,
+      "p50": 879600,
+      "p95": 2230000,
+      "p99": 3366600,
+      "max": 4363400
+    },
+    "guest_service_ns": {
+      "n": 245,
+      "p50": 542307,
+      "p95": 4359065,
+      "p99": 4944217,
+      "max": 8544129
+    },
+    "inter_attempt_release_ns": {
+      "n": 244,
+      "p50": 10003700,
+      "p95": 19855200,
+      "p99": 20234100,
+      "max": 20395400
+    },
+    "release_spacing_error_ns": {
+      "n": 244,
+      "p50": 163100,
+      "p95": 434000,
+      "p99": 2401300,
+      "max": 3691700
+    },
+    "guest_decode_ns": {
+      "n": 245,
+      "p50": 21296,
+      "p95": 46534,
+      "p99": 161257,
+      "max": 223266
+    },
+    "guest_register_guard_ns": {
+      "n": 245,
+      "p50": 106,
+      "p95": 278,
+      "p99": 339,
+      "max": 417
+    },
+    "guest_policy_ns": {
+      "n": 245,
+      "p50": 733,
+      "p95": 2066,
+      "p99": 3492,
+      "max": 48866
+    },
+    "guest_proposal_guard_ns": {
+      "n": 245,
+      "p50": 99,
+      "p95": 167,
+      "p99": 219,
+      "max": 235
+    }
+  },
+  "trial": 8,
+  "loaded": true,
+  "session": "g3t09-8-42e667e601374e8f8cd1040e26e0cce1",
+  "state_sha256": "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed",
+  "startup_failure": null,
+  "native_channel_exit": 0,
+  "close_error": null,
+  "guest_meta": {
+    "loaded": 1,
+    "native_rc": 0,
+    "worker_ok": 1,
+    "rows": 245,
+    "overflow": 0,
+    "decode_mask": 1,
+    "policy_mask": 1,
+    "supervisor_mask": 1,
+    "dispatch_mask": 1,
+    "load_mask": 1,
+    "load_policy": 2,
+    "load_assigned": 8,
+    "load_effective": 8,
+    "load_cpu": 1110823456,
+    "load_wall": 2448869039,
+    "checksum": 2691736577
+  },
+  "role_readbacks": {
+    "supervisor": {
+      "fifo": 1,
+      "scheduler": 1,
+      "requested": 10,
+      "assigned": 10,
+      "effective": 10,
+      "set_error": 0,
+      "get_error": 0
+    },
+    "ingress": {
+      "fifo": 1,
+      "scheduler": 1,
+      "requested": 9,
+      "assigned": 9,
+      "effective": 9,
+      "set_error": 0,
+      "get_error": 0
+    },
+    "policy": {
+      "fifo": 1,
+      "scheduler": 1,
+      "requested": 8,
+      "assigned": 8,
+      "effective": 8,
+      "set_error": 0,
+      "get_error": 0
+    },
+    "dispatch": {
+      "fifo": 1,
+      "scheduler": 1,
+      "requested": 9,
+      "assigned": 9,
+      "effective": 9,
+      "set_error": 0,
+      "get_error": 0
+    }
+  },
+  "service_priority": [
+    {
+      "assigned": 10,
+      "effective": 10
+    }
+  ],
+  "telemetry_problems": [],
+  "unmatched_host_requests": [],
+  "missing_stage_values": {
+    "guest_decode_ns": 0,
+    "guest_register_guard_ns": 0,
+    "guest_policy_ns": 0,
+    "guest_proposal_guard_ns": 0
+  },
+  "load_fraction_one_cpu": 0.4545065116971228,
+  "condition_qualified": true,
+  "condition": "same",
+  "requested_burner_priority": 8
+}

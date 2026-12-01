@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "trial_order": [
+    "idle",
+    "below",
+    "same",
+    "same",
+    "below",
+    "idle",
+    "below",
+    "same",
+    "idle"
+  ],
+  "result_digests_verified": 9,
+  "conditions": {
+    "idle": {
+      "scheduled": 780,
+      "approved": 779,
+      "on_time": 779,
+      "guest_p99_ns": 375629
+    },
+    "below": {
+      "scheduled": 780,
+      "approved": 777,
+      "on_time": 774,
+      "guest_p99_ns": 867385
+    },
+    "same": {
+      "scheduled": 780,
+      "approved": 757,
+      "on_time": 742,
+      "guest_p99_ns": 4660392
+    }
+  }
+}

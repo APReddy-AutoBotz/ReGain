@@ -1,0 +1,42 @@
+{
+  "named_joint_actuator_views": {
+    "expression": "p.data.joint('right_hip').qpos[0]; p.data.joint('right_hip').qvel[0]; p.model.actuator('right_hip').gear[0]; p.data.actuator('right_hip').ctrl[0]",
+    "ns_per_iteration": [
+      8983.559999978752,
+      9115.630000087549,
+      12419.279999994615,
+      11956.90000004106,
+      11928.120000084164
+    ]
+  },
+  "cached_views": {
+    "expression": "qpos[0]; qvel[0]; gear[0]; ctrl[0]",
+    "ns_per_iteration": [
+      462.86999986477895,
+      435.49000001803506,
+      420.30000004160684,
+      464.23000003414927,
+      413.4400000111782
+    ]
+  },
+  "numpy_scalar_clip": {
+    "expression": "np.clip(v,-1,1)",
+    "ns_per_iteration": [
+      7911.129999956757,
+      8423.389999916253,
+      7155.7399998710025,
+      5529.690000003029,
+      5141.050000020186
+    ]
+  },
+  "comparison_clip": {
+    "expression": "-1 if v < -1 else 1 if v > 1 else v",
+    "ns_per_iteration": [
+      96.64999997767154,
+      103.56000002502697,
+      109.30999997071922,
+      107.14999989431817,
+      99.34000008797739
+    ]
+  }
+}

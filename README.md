@@ -4,15 +4,13 @@
 
 ReGain Research Studio is a QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
 
-**SIMULATION ONLY · November 29, 2026.** A native QNX 8.0.0 controller and independent supervisor changed the next state of a MuJoCo virtual ankle. In identical starting states, the local active and passive commands produced a 0.0043902 rad/s difference in ankle velocity after 10 ms of simulated time. Native feasibility passed. The original failed pitch-supported experiment and successful free-pitch experiment remain available. [Native checkpoint](evidence/g0-a/20261129-native/checkpoint.md) · [T15 reports](docs/experiment-protocol.md)
+**Simulation only · December 1, 2026.** The QNX 8.0.0 controller and independent supervisor approve each command before MuJoCo advances the virtual left ankle. Across 120 matched G3 transfers, controller C reduced peak opposite-foot resultant force relative to A under the restricted envelope and required more horizontal support. C failed the frozen combined criterion against A and C-ablation in both envelopes. [G3 comparison](evidence/g3/20261129-native/matched/report.md)
 
-G2 passed all six native integration tests. The final scheduling matrix passed 48/48 trials, including 24 with measured CPU load. Eight fault races passed twice. The G3 results below extend this evidence. [G2 results](evidence/g2/20261129-close/report.md)
-
-G3 completed 120 matched native transfers. Under the restricted envelope, C reduced peak opposite-foot resultant force relative to A and required more horizontal support. C failed the frozen combined criterion against A and C-ablation in both profiles. The separate 100 Hz trials completed 724/780 scheduled releases on time without added load and 525/780 with added load. [G3 evidence and review](evidence/g3/20261129-native/report.md)
+The P1.1 release reproduced all 35,200 G3 command bit patterns over each of SSH stdio and TCP. Independent replay verified 140,800 solver steps per transport. In the nine-session TCP timing study, guest-service p99 was 0.376 ms idle, 0.867 ms with load below policy priority, and 4.660 ms with equal-priority load. T25 passed. The 10 ms end-to-end requirement (NFR-02) failed in all three conditions, with 779, 774 and 742 of 780 releases on time respectively. [Equivalence](evidence/p1-1/20261201-t22/report.md) · [Timing measurements](evidence/p1-1/20261201-preemption/paced-01/report.md)
 
 ## Launch the workbench
 
-For a fresh checkout, install the pinned environment and provision the guest using the [clean-clone guide](docs/g5-reproduction.md). From the prepared Windows installation, run one command.
+For a fresh checkout, install the pinned environment using the [clean-clone guide](docs/g5-reproduction.md) and provision the guest using the [P1.1 build and deployment commands](docs/p1-reproduction.md). From the prepared Windows installation, run one command.
 
 ```powershell
 F:\ReGain\regain.cmd
@@ -56,6 +54,8 @@ Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis 
 | Authenticated loopback TCP | SSH launches the native ingress and supplies the one-time session token | [T23 and side-by-side T09 timing](evidence/p1/20261201-tcp/report.md) |
 | Policy phase and optional degraded operation | Native decisions identify the phase source. On a configured policy fault the guard can ramp virtual input to zero. | [T24 phase replay](evidence/p1/20261201-phase/report.md) · [T18 fault transfers](evidence/p1/20261201-degraded/report.md) |
 | P1 release equivalence | Both transports reproduced 35,200 G3 command bit patterns and 140,800 physics substeps on the final freeze | [T22 and clean-clone checks](evidence/p1/20261201-closeout/report.md) · [Earlier baseline attempts](evidence/p1/20261201-behaviour-lock/report.md) |
+| P1.1 host physics and release equivalence | Compared the old and revised posture drivers on the same measured inputs. Both transports reproduced the full native G3 command stream. | [Host profile](evidence/p1-1/20261201-host-physics/report.md) · [T22](evidence/p1-1/20261201-t22/report.md) |
+| Scheduler preemption and end-to-end deadlines | Nine TCP sessions compared idle, priority-7 and priority-8 load on one guest CPU. | [T25 and NFR-02](evidence/p1-1/20261201-preemption/paced-01/report.md) |
 | One-command launch after prerequisites | [Windows launcher](regain.cmd) and [local server](studio/server.py) | [G4 launch tests](evidence/g4/20261129-workbench/launcher-test.json) and [G5 release review](evidence/g5/20261129-release/report.md) |
 
 The QNX ingress sends typed requests to `serve_supervisor`, which receives observations, guard proposals and kernel pulses. Only a matching approval releases the next four MuJoCo steps. [Native event loop](controller/qnx/supervisor_service.cpp) · [Host approval gate](protocol/host_gate.py)
