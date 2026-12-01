@@ -1,0 +1,242 @@
+{
+  "status": "MEASURED",
+  "all_scheduled_deadlines_met": "FAIL",
+  "per_condition": {
+    "idle": {
+      "complete_stage_rows": 762,
+      "stage_value_count": 3048,
+      "scheduled": 780,
+      "attempted": 762,
+      "approved": 762,
+      "counts": {
+        "APPROVED": 762,
+        "SKIPPED_BUSY": 18
+      },
+      "soft_misses": 8,
+      "soft_miss_fraction_attempted": 0.010498687664041995,
+      "approval_misses": 0,
+      "hard_timeouts": 0,
+      "stop_categories": {},
+      "skipped": 18,
+      "unattempted_after_stop": 0,
+      "slots_without_on_time_completion": 26,
+      "scheduled_miss_fraction": 0.03333333333333333,
+      "physics_steps": 3048,
+      "metrics_ns": {
+        "release_lateness_ns": {
+          "n": 762,
+          "p50": 512700,
+          "p95": 1702200,
+          "p99": 2329100,
+          "max": 3944000
+        },
+        "host_validated_rtt_ns": {
+          "n": 762,
+          "p50": 1569500,
+          "p95": 2850900,
+          "p99": 3809500,
+          "max": 4338400
+        },
+        "host_cycle_from_release_ns": {
+          "n": 762,
+          "p50": 6104600,
+          "p95": 8971900,
+          "p99": 10181600,
+          "max": 12218000
+        },
+        "host_physics_ns": {
+          "n": 762,
+          "p50": 3299100,
+          "p95": 5361900,
+          "p99": 5835700,
+          "max": 7776800
+        },
+        "guest_service_ns": {
+          "n": 762,
+          "p50": 65520,
+          "p95": 245825,
+          "p99": 356964,
+          "max": 439264
+        },
+        "inter_attempt_release_ns": {
+          "n": 759,
+          "p50": 10048700,
+          "p95": 11290000,
+          "p99": 19708300,
+          "max": 20569200
+        },
+        "release_spacing_error_ns": {
+          "n": 759,
+          "p50": 179700,
+          "p95": 1278300,
+          "p99": 1867900,
+          "max": 2179200
+        },
+        "guest_decode_ns": {
+          "n": 762,
+          "p50": 12700,
+          "p95": 24243,
+          "p99": 66275,
+          "max": 152415
+        },
+        "guest_register_guard_ns": {
+          "n": 762,
+          "p50": 63,
+          "p95": 158,
+          "p99": 232,
+          "max": 380
+        },
+        "guest_policy_ns": {
+          "n": 762,
+          "p50": 476,
+          "p95": 1041,
+          "p99": 1745,
+          "max": 10892
+        },
+        "guest_proposal_guard_ns": {
+          "n": 762,
+          "p50": 61,
+          "p95": 112,
+          "p99": 141,
+          "max": 7434
+        }
+      },
+      "planned_trials": 3,
+      "planned_slots": 780,
+      "unobserved_slots": 0,
+      "qualified_trials": 3,
+      "startup_failures": 0,
+      "per_trial_load_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "on_time_slots_min": 754,
+      "on_time_slots_max": 754
+    },
+    "loaded": {
+      "complete_stage_rows": 645,
+      "stage_value_count": 2580,
+      "scheduled": 780,
+      "attempted": 645,
+      "approved": 645,
+      "counts": {
+        "APPROVED": 645,
+        "SKIPPED_BUSY": 135
+      },
+      "soft_misses": 118,
+      "soft_miss_fraction_attempted": 0.18294573643410852,
+      "approval_misses": 0,
+      "hard_timeouts": 0,
+      "stop_categories": {},
+      "skipped": 135,
+      "unattempted_after_stop": 0,
+      "slots_without_on_time_completion": 253,
+      "scheduled_miss_fraction": 0.3243589743589744,
+      "physics_steps": 2580,
+      "metrics_ns": {
+        "release_lateness_ns": {
+          "n": 645,
+          "p50": 456400,
+          "p95": 1804500,
+          "p99": 2542500,
+          "max": 3795200
+        },
+        "host_validated_rtt_ns": {
+          "n": 645,
+          "p50": 2240700,
+          "p95": 5760600,
+          "p99": 6642600,
+          "max": 7987200
+        },
+        "host_cycle_from_release_ns": {
+          "n": 645,
+          "p50": 6857100,
+          "p95": 11732600,
+          "p99": 14930200,
+          "max": 18797700
+        },
+        "host_physics_ns": {
+          "n": 645,
+          "p50": 3146100,
+          "p95": 7135900,
+          "p99": 8574000,
+          "max": 10977100
+        },
+        "guest_service_ns": {
+          "n": 645,
+          "p50": 198516,
+          "p95": 3654928,
+          "p99": 4471415,
+          "max": 4932724
+        },
+        "inter_attempt_release_ns": {
+          "n": 642,
+          "p50": 10079100,
+          "p95": 20212500,
+          "p99": 21086000,
+          "max": 21955100
+        },
+        "release_spacing_error_ns": {
+          "n": 642,
+          "p50": 175100,
+          "p95": 1392400,
+          "p99": 2104500,
+          "max": 2551100
+        },
+        "guest_decode_ns": {
+          "n": 645,
+          "p50": 12808,
+          "p95": 27019,
+          "p99": 40678,
+          "max": 79681
+        },
+        "guest_register_guard_ns": {
+          "n": 645,
+          "p50": 58,
+          "p95": 191,
+          "p99": 503,
+          "max": 901
+        },
+        "guest_policy_ns": {
+          "n": 645,
+          "p50": 558,
+          "p95": 1275,
+          "p99": 2346,
+          "max": 82168
+        },
+        "guest_proposal_guard_ns": {
+          "n": 645,
+          "p50": 61,
+          "p95": 95,
+          "p99": 191,
+          "max": 626
+        }
+      },
+      "planned_trials": 3,
+      "planned_slots": 780,
+      "unobserved_slots": 0,
+      "qualified_trials": 3,
+      "startup_failures": 0,
+      "per_trial_load_fraction": [
+        0.513323923793892,
+        0.5115556000497337,
+        0.5016471785676733
+      ],
+      "on_time_slots_min": 527,
+      "on_time_slots_max": 527
+    }
+  },
+  "matched_initial_state": true,
+  "initial_state_sha256": [
+    "16fc2990c17d19a8ac4f1fd8062eb519c659bfcc8b49b6155153616637febeed"
+  ],
+  "trial_results": [
+    "trial-01/result.json",
+    "trial-02/result.json",
+    "trial-03/result.json",
+    "trial-04/result.json",
+    "trial-05/result.json",
+    "trial-06/result.json"
+  ]
+}
