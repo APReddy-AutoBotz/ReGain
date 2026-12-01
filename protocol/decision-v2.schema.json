@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Two-prosthesis simulation decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "generation",
+    "session_id",
+    "seq",
+    "host_sent_monotonic_ns",
+    "received_ns",
+    "decided_ns",
+    "joints"
+  ],
+  "properties": {
+    "type": {
+      "const": "DECISION"
+    },
+    "version": {
+      "const": 2
+    },
+    "generation": {
+      "const": 1
+    },
+    "session_id": {
+      "$ref": "#/$defs/label"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "host_sent_monotonic_ns": {
+      "$ref": "#/$defs/clock"
+    },
+    "received_ns": {
+      "$ref": "#/$defs/clock"
+    },
+    "decided_ns": {
+      "$ref": "#/$defs/clock"
+    },
+    "joints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left_ankle",
+        "right_ankle"
+      ],
+      "properties": {
+        "left_ankle": {
+          "$ref": "#/$defs/joint"
+        },
+        "right_ankle": {
+          "$ref": "#/$defs/joint"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "label": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "clock": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Canonical uint64 decimal string. The decoder also checks the uint64 maximum and guest clock ordering."
+    },
+    "joint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "command",
+        "reason"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "APPROVED",
+            "DEGRADED_APPROVED",
+            "STOP",
+            "REJECTED"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/label"
+        },
+        "command": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "APPROVED",
+              "DEGRADED_APPROVED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "command": {
+            "type": "number",
+            "minimum": -0.5,
+            "maximum": 0.5
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "command": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  }
+}
