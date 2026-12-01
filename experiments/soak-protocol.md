@@ -1,0 +1,9 @@
+# P1.1 workbench reliability soak
+
+Run the normal workbench session lifecycle using restricted-envelope C, zero initial velocity offset, the original display pacing and four solver substeps per validated command. Run three consecutive blocks with fresh native session IDs and an independent workbench instance per run. Exclude other native studies. Block A is 50 TCP transfers with degraded mode off. Block B is 50 SSH stdio transfers with degraded mode off. Block C is 20 TCP transfers with degraded mode on and a 50 ms policy budget. Request a real policy kill after the first 160 solver steps and before observation 41 through the workbench fault path. Record the actual injection cycle.
+
+Success requires native READY, 260 approved intervals, 1,040 steps, a completed workbench session and channel exit 0. In C require 40 ordinary approvals followed by 220 DEGRADED_APPROVED decisions, a kill receipt before sequence 41, and zero unapproved steps. Preserve launch stderr and terminal outcomes. Record each run once and continue after failure. A trial has a 90 s outer limit. Classify failures as sign-in unavailable/expired, startup before READY, host deadline, guest-reported error, transport error, physics abort or other. Use recorded evidence for the classification. Report unverified causes separately.
+
+Before testing, the retained hang-1 result has only the error `host deadline` and no READY or cycle receipt. The kill-2 run reached cycle 225 with a native decision present but no applied steps at that cycle. The earlier report describes the second failure as a host deadline. These records alone do not locate the delay within the host, guest or transport.
+
+Verify real expired-sign-in feedback and recovery separately from the counted trials. For two or more failures in one class other than expired sign-in, retain this complete soak, investigate, and start a fresh A/B/C soak only after the fix passes T22. Record all attempts, including failures.

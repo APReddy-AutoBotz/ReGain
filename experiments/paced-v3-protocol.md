@@ -1,0 +1,7 @@
+# T25 scheduler comparison
+
+Use the P1.1 frozen host, production and instrumented binaries and the v2 TCP release, clock, stage, skip and timeout definitions. Exclude trace, diagnostic readers, other studies and policy fault injection. Use one QNX guest. Record all nine sessions in order, including any startup failure, unqualified load or missed release. Each session has 260 scheduled releases. The order is idle, below, same, same, below, idle, below, same, idle.
+
+The burner uses SCHED_RR at priority 7 for below and 8 for same, with the original mask 1 and 6 ms work / 4 ms sleep. Verify assigned and effective priority, mask and at least 10% measured burner CPU during the frame span. Verify the original FIFO and affinity readbacks in all conditions. Idle has no burner. Use nearest-rank quantiles pooled over observed frames within each condition. Report counts, missing slots, per-trial qualification and CPU fractions.
+
+NFR-02 passes separately in a condition only when all 780 scheduled releases complete the fourth substep before their own absolute deadline. T25 requires the below-priority guest-service p99 to be at most 1.0 ms and at most three times the idle p99. Both conditions must have three qualified, complete measurements for a passing verdict. Same-priority results are descriptive. Retain failed or incomplete measurements. [Settings](paced-v3.json) · [v2 reference](paced-v2-protocol.md)
