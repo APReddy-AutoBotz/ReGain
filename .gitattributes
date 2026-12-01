@@ -12,3 +12,7 @@ experiments/*.md text eol=lf
 # Retain the exact recorded bytes of the G2 transcripts across checkout platforms.
 evidence/g2/20261129-close/**/*.txt -text
 evidence/g2/20261129-close/*.txt -text
+
+# The G3 run manifests verify the exact bytes captured on the measurement host.
+evidence/g3/**/*.txt -text
+evidence/g3/**/*.json -text

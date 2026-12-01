@@ -1,0 +1,11 @@
+Original audit invocation on the closed native study:
+.\.venv\Scripts\python.exe -B -m experiments.audit_matched_native evidence/g3/20261129-native/matched
+Exit 1 before trajectory or score readback.
+
+In audit(), original line 270:
+mujoco.mj_setState(plant.model,plant.data,np.frombuffer(buf,dtype="<f8"),mujoco.mjtState.mjSTATE_INTEGRATION)
+
+TypeError: mj_setState(): incompatible function arguments. The following argument types are supported:
+1. (m: mujoco._structs.MjModel, d: mujoco._structs.MjData, state: typing.Annotated[numpy.typing.NDArray[numpy.float64], "[m, 1]", "flags.writeable"], sig: typing.SupportsInt) -> None
+
+The decoded immutable bytes produced a read-only array. The revised reader copies those exact float64 values into a writable buffer before restoring each snapshot. The native study and its raw evidence were not rerun. This diagnostic excerpt omits the binding's dump of pointer addresses and the first complete Walker state.

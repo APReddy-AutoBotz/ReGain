@@ -1,0 +1,14 @@
+{
+  "branch": "codex/g3-native-evaluation",
+  "design_revision": "3c3fc064ca308fadbb346ee3ffe369e91b7cd826",
+  "recorded_at_utc": "2026-11-29T02:10:50.642660+00:00",
+  "guest": "QNX/8.0.0/x86pc",
+  "production_basename": "regain-loop-cde51a94a7012e88",
+  "qnx_dgst_sha256": "cde51a94a7012e8897bebed0538700bd2720b8772e2b4c536d54286d4060c365",
+  "guest_cpus": 4,
+  "ssh_pin_verified_against_signed_in_guest": true,
+  "setup": "QEMU/KVM private loopback, 4-vCPU launch recorded in G2",
+  "probe": "authenticated serial / uname / openssl dgst -sha256 / getconf",
+  "exit": 0,
+  "cpu_count_source": "pidin info (guest-cpus.txt); getconf query did not yield a count"
+}

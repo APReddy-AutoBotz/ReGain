@@ -1,0 +1,9 @@
+trial 1 load=0 attempted=252 approved=252 soft_misses=7 skipped=8 hard=0
+trial 2 load=1 attempted=205 approved=205 soft_misses=47 skipped=55 hard=0
+trial 3 load=1 attempted=230 approved=230 soft_misses=27 skipped=30 hard=0
+trial 4 load=0 attempted=247 approved=247 soft_misses=9 skipped=13 hard=0
+trial 5 load=0 attempted=250 approved=250 soft_misses=9 skipped=10 hard=0
+trial 6 load=1 attempted=210 approved=210 soft_misses=46 skipped=50 hard=0
+MEASURED
+python -B -m experiments.paced_native evidence/g3/20261129-native/paced
+exit=0

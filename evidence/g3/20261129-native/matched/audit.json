@@ -1,0 +1,815 @@
+{
+  "audit": "PASS",
+  "executing_auditor_sha256": "0116d47abf408a9b43199874ce92b63a401e5f5f8a5d271363cfeed64b2d85e4",
+  "measurement_auditor_sha256": "f0c30ddb47d7cbf0ad2f6a4af1fdc451567749a7f3ced9dc387d8a9d3c30b8dd",
+  "study_status": "PASS",
+  "passive_reference": {
+    "nominal": {
+      "complete": 10,
+      "total": 10,
+      "metric_ranges": {
+        "right_peak_resultant_n": [
+          270.2238896554541,
+          270.24398381599
+        ],
+        "right_peak_normal_n": [
+          270.2079643702067,
+          270.22881045191986
+        ],
+        "normal_excess_peak_n": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_duration_s": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_integral_n_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_pitch_rad": [
+          0.06306876181675013,
+          0.06416346772436586
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.14303618144800873,
+          0.14388077284718
+        ],
+        "min_com_z_m": [
+          0.7632764199136899,
+          0.7633190367795808
+        ],
+        "command_total_variation": [
+          0.0,
+          0.0
+        ],
+        "peak_slew_per_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_x_n": [
+          18.53223237583919,
+          18.87798026744913
+        ],
+        "rms_support_x_n": [
+          11.672377788334826,
+          11.81839545992683
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "restricted": {
+      "complete": 10,
+      "total": 10,
+      "metric_ranges": {
+        "right_peak_resultant_n": [
+          270.2238896554541,
+          270.24398381599
+        ],
+        "right_peak_normal_n": [
+          270.2079643702067,
+          270.22881045191986
+        ],
+        "normal_excess_peak_n": [
+          46.22351684087744,
+          46.2443629225906
+        ],
+        "normal_excess_duration_s": [
+          0.4175,
+          0.4175
+        ],
+        "normal_excess_integral_n_s": [
+          18.531596285548137,
+          18.53986358494238
+        ],
+        "peak_abs_pitch_rad": [
+          0.06306876181675013,
+          0.06416346772436586
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.14303618144800873,
+          0.14388077284718
+        ],
+        "min_com_z_m": [
+          0.7632764199136899,
+          0.7633190367795808
+        ],
+        "command_total_variation": [
+          0.0,
+          0.0
+        ],
+        "peak_slew_per_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_x_n": [
+          18.53223237583919,
+          18.87798026744913
+        ],
+        "rms_support_x_n": [
+          11.672377788334826,
+          11.81839545992683
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "bit_identical_physics_repeat_pairs": 60,
+  "bit_identical_command_repeat_pairs": 60,
+  "total_repeat_pairs": 60,
+  "completed_scored": 120,
+  "completed_conditioning": 10,
+  "matched_initial_states": true,
+  "repeatable_metrics": true,
+  "reconciled": {
+    "conditioning": {
+      "sessions": 10,
+      "physics_steps": 16000,
+      "approved": 4000,
+      "attempted": 4000
+    },
+    "scored": {
+      "sessions": 120,
+      "physics_steps": 124800,
+      "approved": 31200,
+      "attempted": 31200
+    },
+    "stopped_requests": 0
+  },
+  "comparison_summary": {
+    "nominal/A": {
+      "total": 10,
+      "eligible": 10,
+      "all_rules": 0,
+      "rule_pass_counts": {
+        "meaningful_peak_drop": 0,
+        "integral": 10,
+        "duration": 10,
+        "support": 0,
+        "body": 10,
+        "command_bounds": 10
+      },
+      "delta_ranges": {
+        "right_peak_resultant_n": [
+          -0.7730883666467889,
+          -0.696059002851598
+        ],
+        "right_peak_normal_n": [
+          -0.7735110485105565,
+          -0.6962266349905235
+        ],
+        "normal_excess_peak_n": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_duration_s": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_integral_n_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_pitch_rad": [
+          -8.175866456350267e-06,
+          0.0001599591810980544
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.00012966320115603835,
+          0.0005741506194508195
+        ],
+        "min_com_z_m": [
+          -1.7770498548230762e-06,
+          1.1912379435097264e-06
+        ],
+        "command_total_variation": [
+          -0.00128674522906147,
+          0.0014843125164758497
+        ],
+        "peak_slew_per_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_x_n": [
+          0.008974172233264355,
+          0.04720097559648728
+        ],
+        "rms_support_x_n": [
+          -0.0005798039853068815,
+          0.030095444494111945
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      },
+      "profile_wide_effect": false
+    },
+    "nominal/B": {
+      "total": 10,
+      "eligible": 10,
+      "all_rules": 10,
+      "rule_pass_counts": {
+        "meaningful_peak_drop": 10,
+        "integral": 10,
+        "duration": 10,
+        "support": 10,
+        "body": 10,
+        "command_bounds": 10
+      },
+      "delta_ranges": {
+        "right_peak_resultant_n": [
+          -8.542022150294144,
+          -8.277149091567026
+        ],
+        "right_peak_normal_n": [
+          -8.542426340015936,
+          -8.277886798945133
+        ],
+        "normal_excess_peak_n": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_duration_s": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_integral_n_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_pitch_rad": [
+          -0.00017318659496021876,
+          -2.5939901261137766e-05
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.011180831724721951,
+          0.011576045664544787
+        ],
+        "min_com_z_m": [
+          0.00039289778368212236,
+          0.00039578552582020254
+        ],
+        "command_total_variation": [
+          0.06509815710018368,
+          0.06700241337414559
+        ],
+        "peak_slew_per_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_x_n": [
+          -9.440037409023912,
+          -9.380700657900514
+        ],
+        "rms_support_x_n": [
+          -7.2812676043093685,
+          -7.239549870149517
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      },
+      "profile_wide_effect": true
+    },
+    "nominal/C-ablation": {
+      "total": 10,
+      "eligible": 10,
+      "all_rules": 0,
+      "rule_pass_counts": {
+        "meaningful_peak_drop": 0,
+        "integral": 10,
+        "duration": 10,
+        "support": 0,
+        "body": 10,
+        "command_bounds": 10
+      },
+      "delta_ranges": {
+        "right_peak_resultant_n": [
+          -0.7607355041838559,
+          -0.6923443674537566
+        ],
+        "right_peak_normal_n": [
+          -0.7609125398333845,
+          -0.6924915476755586
+        ],
+        "normal_excess_peak_n": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_duration_s": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_integral_n_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_pitch_rad": [
+          -8.799132676144683e-06,
+          -8.162791765763122e-06
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.00010912798244455679,
+          0.00014141275829776534
+        ],
+        "min_com_z_m": [
+          9.6554682582628e-07,
+          1.2295216014202026e-06
+        ],
+        "command_total_variation": [
+          -5.991888960299452e-05,
+          -4.400250827291119e-05
+        ],
+        "peak_slew_per_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_x_n": [
+          0.008567465462114399,
+          0.009210062216860493
+        ],
+        "rms_support_x_n": [
+          -0.002363375150050473,
+          0.0009539884776579299
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      },
+      "profile_wide_effect": false
+    },
+    "nominal/phase": {
+      "total": 10,
+      "eligible": 10,
+      "all_rules": 10,
+      "rule_pass_counts": {
+        "meaningful_peak_drop": 10,
+        "integral": 10,
+        "duration": 10,
+        "support": 10,
+        "body": 10,
+        "command_bounds": 10
+      },
+      "delta_ranges": {
+        "right_peak_resultant_n": [
+          -13.428552058777825,
+          -13.174130590701225
+        ],
+        "right_peak_normal_n": [
+          -13.429629265998756,
+          -13.175180322411052
+        ],
+        "normal_excess_peak_n": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_duration_s": [
+          0.0,
+          0.0
+        ],
+        "normal_excess_integral_n_s": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_pitch_rad": [
+          -0.002770906413746506,
+          -0.0024872914426837256
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.004892676059797485,
+          0.005797404980473736
+        ],
+        "min_com_z_m": [
+          0.00037603405137909274,
+          0.0003870318898469005
+        ],
+        "command_total_variation": [
+          0.10900904362323882,
+          0.11167816629734356
+        ],
+        "peak_slew_per_s": [
+          -4.440892098500626e-16,
+          -4.440892098500626e-16
+        ],
+        "peak_abs_support_x_n": [
+          -4.575690262109852,
+          -4.451347883914199
+        ],
+        "rms_support_x_n": [
+          -2.5157800409448328,
+          -2.3965843174546624
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      },
+      "profile_wide_effect": true
+    },
+    "restricted/A": {
+      "total": 10,
+      "eligible": 10,
+      "all_rules": 0,
+      "rule_pass_counts": {
+        "meaningful_peak_drop": 10,
+        "integral": 10,
+        "duration": 10,
+        "support": 0,
+        "body": 10,
+        "command_bounds": 10
+      },
+      "delta_ranges": {
+        "right_peak_resultant_n": [
+          -22.280812046785655,
+          -22.034920690519755
+        ],
+        "right_peak_normal_n": [
+          -22.334439321005647,
+          -22.08889568673422
+        ],
+        "normal_excess_peak_n": [
+          -22.334439321005647,
+          -22.08889568673422
+        ],
+        "normal_excess_duration_s": [
+          -0.009999999999999953,
+          -0.004999999999999949
+        ],
+        "normal_excess_integral_n_s": [
+          -8.584596447403113,
+          -8.45231187198693
+        ],
+        "peak_abs_pitch_rad": [
+          -0.000773894726253839,
+          -0.0006072494329860817
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.013055579736668793,
+          0.013767779141303726
+        ],
+        "min_com_z_m": [
+          0.00020073379575225037,
+          0.00024109096552504816
+        ],
+        "command_total_variation": [
+          0.37609972240176537,
+          0.41473231188062293
+        ],
+        "peak_slew_per_s": [
+          1.7763568394002505e-15,
+          1.7763568394002505e-15
+        ],
+        "peak_abs_support_x_n": [
+          0.10771388540007543,
+          0.1444444607532347
+        ],
+        "rms_support_x_n": [
+          0.04051146790445159,
+          0.08356004661176719
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      },
+      "profile_wide_effect": false
+    },
+    "restricted/B": {
+      "total": 10,
+      "eligible": 10,
+      "all_rules": 10,
+      "rule_pass_counts": {
+        "meaningful_peak_drop": 10,
+        "integral": 10,
+        "duration": 10,
+        "support": 10,
+        "body": 10,
+        "command_bounds": 10
+      },
+      "delta_ranges": {
+        "right_peak_resultant_n": [
+          -29.95988315852574,
+          -29.760938720002002
+        ],
+        "right_peak_normal_n": [
+          -30.014219135066327,
+          -29.810395918127995
+        ],
+        "normal_excess_peak_n": [
+          -30.014219135066327,
+          -29.810395918127995
+        ],
+        "normal_excess_duration_s": [
+          -0.007499999999999951,
+          -0.0024999999999999467
+        ],
+        "normal_excess_integral_n_s": [
+          -14.903815589541265,
+          -14.794997439638243
+        ],
+        "peak_abs_pitch_rad": [
+          -0.0009413408338691878,
+          -0.0007931485153452739
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.024128763271866555,
+          0.024769674186397694
+        ],
+        "min_com_z_m": [
+          0.0005945982306366782,
+          0.00063640360443451
+        ],
+        "command_total_variation": [
+          0.44284570904014386,
+          0.4802026812684267
+        ],
+        "peak_slew_per_s": [
+          1.7763568394002505e-15,
+          1.7763568394002505e-15
+        ],
+        "peak_abs_support_x_n": [
+          -9.32056760137166,
+          -9.283457172743766
+        ],
+        "rms_support_x_n": [
+          -7.231241200736649,
+          -7.198458598259759
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      },
+      "profile_wide_effect": true
+    },
+    "restricted/C-ablation": {
+      "total": 10,
+      "eligible": 10,
+      "all_rules": 0,
+      "rule_pass_counts": {
+        "meaningful_peak_drop": 10,
+        "integral": 10,
+        "duration": 10,
+        "support": 0,
+        "body": 10,
+        "command_bounds": 10
+      },
+      "delta_ranges": {
+        "right_peak_resultant_n": [
+          -22.27645273962426,
+          -22.03119621214563
+        ],
+        "right_peak_normal_n": [
+          -22.33041516362485,
+          -22.08515075950524
+        ],
+        "normal_excess_peak_n": [
+          -22.33041516362485,
+          -22.08515075950524
+        ],
+        "normal_excess_duration_s": [
+          -0.009999999999999953,
+          -0.004999999999999949
+        ],
+        "normal_excess_integral_n_s": [
+          -8.580819168104975,
+          -8.451754842494047
+        ],
+        "peak_abs_pitch_rad": [
+          -0.0007766046505893048,
+          -0.0007663582513914233
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.013035044517957312,
+          0.013332339461301246
+        ],
+        "min_com_z_m": [
+          0.00020058584851989636,
+          0.0002419890620346532
+        ],
+        "command_total_variation": [
+          0.37611303361478415,
+          0.4131880804745441
+        ],
+        "peak_slew_per_s": [
+          1.7763568394002505e-15,
+          1.7763568394002505e-15
+        ],
+        "peak_abs_support_x_n": [
+          0.09503179982773169,
+          0.12867718855149235
+        ],
+        "rms_support_x_n": [
+          0.038727896739708,
+          0.05392016234769592
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      },
+      "profile_wide_effect": false
+    },
+    "restricted/phase": {
+      "total": 10,
+      "eligible": 10,
+      "all_rules": 10,
+      "rule_pass_counts": {
+        "meaningful_peak_drop": 10,
+        "integral": 10,
+        "duration": 10,
+        "support": 10,
+        "body": 10,
+        "command_bounds": 10
+      },
+      "delta_ranges": {
+        "right_peak_resultant_n": [
+          -34.84726220101916,
+          -34.6579202191362
+        ],
+        "right_peak_normal_n": [
+          -34.90231560283749,
+          -34.707689441593914
+        ],
+        "normal_excess_peak_n": [
+          -34.90231560283749,
+          -34.707689441593914
+        ],
+        "normal_excess_duration_s": [
+          -0.007499999999999951,
+          -0.0024999999999999467
+        ],
+        "normal_excess_integral_n_s": [
+          -16.651928552296187,
+          -16.53745231992982
+        ],
+        "peak_abs_pitch_rad": [
+          -0.0035379523060070986,
+          -0.003248082987841905
+        ],
+        "peak_abs_pitch_rate_rad_s": [
+          0.018083602762800965,
+          0.0189799263171265
+        ],
+        "min_com_z_m": [
+          0.00057586335003601,
+          0.0006277914302801335
+        ],
+        "command_total_variation": [
+          0.4851660797462959,
+          0.5249261656614906
+        ],
+        "peak_slew_per_s": [
+          1.3322676295501878e-15,
+          1.3322676295501878e-15
+        ],
+        "peak_abs_support_x_n": [
+          -4.489225927744235,
+          -4.3318780762619475
+        ],
+        "rms_support_x_n": [
+          -2.4657536373721136,
+          -2.355493045564904
+        ],
+        "peak_abs_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "rms_support_y_nm": [
+          0.0,
+          0.0
+        ],
+        "peak_abs_support_z_n": [
+          0.0,
+          0.0
+        ],
+        "rms_support_z_n": [
+          0.0,
+          0.0
+        ]
+      },
+      "profile_wide_effect": true
+    }
+  },
+  "termination_counts": {
+    "completed": 120
+  }
+}

@@ -12,7 +12,7 @@ Active baseline v0.2, 2026-11-28 IST. The baseline incorporates two independent 
 | D06 Left virtual powered ankle / planar model | Verified for the G1 maneuver | Pinned Walker with horizontal support and free root pitch passed T15. Other movements and profiles need evidence. |
 | D07 Supported transfer P0; single step P1 | Revised | Authority before tuning, continuous walking stretch |
 | D08 Local/mirroring/C + passive/C-ablation | Revised | Isolate contribution, freeze matched protocol |
-| D09 100 Hz/10 ms experimental period | Provisional | Measure, no guarantee; freeze after profiling |
+| D09 100 Hz/10 ms experimental period | Measured on the G3 setup | The fixed 10 ms trial missed scheduled completions with and without added CPU load. [Paced results](../evidence/g3/20261129-native/paced/report.md) |
 | D10 MIT original materials | Retained | Third-party terms unchanged |
 | D11 Documentation main; focused engineering branches | Revised | Parallel worktrees optional, gate reviews instead of PR per minor task; main merge needs owner authorization |
 | D12 Zero incremental budget | Retained | Owner approves cost/system changes |
@@ -31,12 +31,12 @@ Active baseline v0.2, 2026-11-28 IST. The baseline incorporates two independent 
 | G0-B | Owner accepted · PASS (HOST-ONLY) | Pinned Walker assets, solver force sign and balance, repeatable supported stance and paired one-step response. [Raw result](../evidence/g0-b/20261128-stand-01/result.json) |
 | G1 | Owner accepted · PASS (HOST-ONLY, free pitch) | All 40 transfers completed. Higher left-ankle input increased peak right-foot resultant by 30.888–30.900 N across the five initial velocity variations. The original pitch-supported configuration failed its support guard. [Both protocols and results](experiment-protocol.md) |
 | G2 | PASS · native QNX and MuJoCo | T03, T04, T05, T07, T08 and T16 passed. The 48-trial scheduling matrix included 24 loaded runs. Eight native race cases passed twice. Process-loss and refusal tests counted zero unapproved physics steps. [Gate report and raw results](../evidence/g2/20261129-close/report.md) |
-| G3 | Full native comparison and paced timing NOT RUN | All 120 matched portable transfers completed and reproduced. C failed the frozen combined benefit rule against A and C-ablation in both profiles. Paced target timing and the full native six-arm comparison remain outstanding. [Raw data and report](../evidence/g2/runner/20261128-matched-v1/report.md) |
+| G3 | Native comparison and T09 measurement complete · 100 Hz target FAIL | All 120 matched transfers completed and repeated. The frozen composite criterion failed for C versus A and C-ablation in both profiles. On-time completion was 724/780 idle and 525/780 loaded. [G3 results](../evidence/g3/20261129-native/report.md) |
 | G4 | NOT RUN | Workbench/launch not implemented |
 | G5 | NOT RUN | Reproduction and audit not done |
 | G6 | NOT RUN | Submission not made |
 
-Open questions include sustained native behavior across the full comparison matrix, end-to-end timing at the proposed 100 Hz and how the proposed controller compares with its ablation. Final comparison requires a separate native runtime freeze.
+The full native matrix and paced timing data are available for owner review. G4 is the next unexecuted gate.
 
 ## November 28 engineering checkpoint
 
@@ -73,3 +73,7 @@ A sustained native C and C-ablation pair completed 120 approved cycles per arm. 
 ### November 29 G2 gate review
 
 The licensed QNX guest passed the frozen scheduling and fault suites. Production FIFO priorities read back as 10/9/8 for supervisor, ingress and dispatch, and policy respectively. A fresh run through the default guest executable again produced a 0.0043901931 rad/s difference in next ankle velocity after four real MuJoCo steps per arm. Historical failed trials remain in the evidence. G3 still requires the matched native evaluation and paced timing. [G2 checkpoint](../evidence/g2/20261129-close/report.md)
+
+### November 29 G3 native results
+
+The G3 protocol froze the mechanical comparison and paced deadline rules before evaluation. The signed-in QNX guest returned all 35,200 matched-study approvals. Both the independent metric audit and offline reintegration passed. The measured 100 Hz schedule missed deadlines with and without added CPU load. The frozen hypothesis failed against local active control and the bilateral ablation in both envelopes. [Protocol](../experiments/g3-protocol.md) · [Native evidence and reproducible commands](../evidence/g3/20261129-native/report.md)
