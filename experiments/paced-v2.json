@@ -1,0 +1,39 @@
+{
+  "id": "p1-paced-native-v2",
+  "transport": "tcp",
+  "period_ns": 10000000,
+  "slots_per_trial": 260,
+  "ready_lead_ns": 20000000,
+  "hard_watchdog_ns": 250000000,
+  "startup_timeout_s": 15,
+  "outer_trial_timeout_s": 75,
+  "clock": "time.perf_counter_ns",
+  "arm": "C",
+  "envelope_fraction": 0.8,
+  "root_x_velocity_offset_m_s": 0,
+  "physics_steps_per_approved": 4,
+  "chronological_load": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+  ],
+  "burner": {
+    "cpu_mask": 1,
+    "policy": "SCHED_RR",
+    "priority": 8,
+    "work_ns": 6000000,
+    "sleep_ns": 4000000,
+    "max_lifetime_s": 12,
+    "minimum_qualified_cpu_fraction": 0.1
+  },
+  "expected_fixture_cpu_mask": 1,
+  "nearest_rank_quantiles": [
+    0.5,
+    0.95,
+    0.99,
+    1
+  ]
+}
