@@ -19,14 +19,15 @@ class Walker:
         self.feet = {self.model.geom(side + "_foot").id: side for side in ("left", "right")}
         self.weight_n = mujoco.mj_getTotalmass(self.model) * -self.model.opt.gravity[2]
 
-    def drive(self, ankle_ctrl):
+    def drive(self, ankle_ctrl, posture=None):
         """Apply the fixed virtual posture driver and the separate left ankle input."""
         if not np.isfinite(ankle_ctrl) or not -1 <= ankle_ctrl <= 1:
             raise ValueError("left ankle ctrl must be finite and in [-1, 1]")
         for name in DRIVEN_JOINTS:
             joint = self.data.joint(name)
             gear = self.model.actuator(name).gear[0]
-            torque = -220 * joint.qpos[0] - 12 * joint.qvel[0]
+            reference = 0.0 if posture is None else posture[name]
+            torque = 220 * (reference - joint.qpos[0]) - 12 * joint.qvel[0]
             self.data.actuator(name).ctrl[0] = np.clip(torque / gear, -1, 1)
         self.data.actuator("left_ankle").ctrl[0] = ankle_ctrl
 
@@ -39,8 +40,8 @@ class Walker:
             force = -stiffness * joint.qpos[0] - damping * joint.qvel[0]
             joint.qfrc_applied[0] = np.clip(force, -bound, bound)
 
-    def step(self, ankle_ctrl):
-        self.drive(ankle_ctrl)
+    def step(self, ankle_ctrl, posture=None):
+        self.drive(ankle_ctrl, posture)
         mujoco.mj_step(self.model, self.data)
         # mj_step integrates qpos/qvel after computing contacts. Re-evaluate
         # derived quantities so pose, forces and time refer to the same sample.
