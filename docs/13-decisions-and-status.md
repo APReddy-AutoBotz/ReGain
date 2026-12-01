@@ -35,10 +35,10 @@ Active baseline v0.2, 2026-11-28 IST. The baseline incorporates two independent 
 | G4 | PASS | [Native workbench and launch](../evidence/g4/20261129-workbench/report.md) |
 | G5 | PASS for engineering reproduction | [Clean-clone launch and independent G3 readback](../evidence/g5/20261129-release/report.md) |
 | P1 | Merged in PR #7 at `e5cf0f9`. Final freeze verified on both transports. NFR-02 FAIL. | [Clean-clone verification and T22](../evidence/p1/20261201-closeout/report.md), [TCP timing](../evidence/p1/20261201-tcp/report.md), [phase](../evidence/p1/20261201-phase/report.md), [degraded transfers](../evidence/p1/20261201-degraded/report.md), [diagnostics](../evidence/p1/20261201-diagnostics/report.md) and [kernel trace](../evidence/p1/20261201-trace/report.md) |
-| P1.1 | T22 and T25 PASS. NFR-02 FAIL in all three conditions. | [Full native equivalence](../evidence/p1-1/20261201-t22/report.md) · [Host profile](../evidence/p1-1/20261201-host-physics/report.md) · [Nine-session timing study](../evidence/p1-1/20261201-preemption/paced-01/report.md) |
+| P1.1 | T22 and T25 PASS. NFR-02 FAIL in all three conditions. Soak 120/120. | [Full native equivalence](../evidence/p1-1/20261201-t22/report.md) · [Host profile](../evidence/p1-1/20261201-host-physics/report.md) · [Nine-session timing study](../evidence/p1-1/20261201-preemption/paced-01/report.md) · [Soak outcomes](../evidence/p1-1/20261201-soak/report.md) |
 | G6 | NOT RUN | Submission not made |
 
-The G3 matrix and both paced studies are available for review. The P1 TCP run reduced median round-trip time and reproduced all frozen G3 command bits. NFR-02 failed under both idle and loaded conditions. T14 captured the policy-loss transition, native IPC and deadline pulse. [TCP comparison](../evidence/p1/20261201-tcp/matched-02/equivalence.json) · [QNX kernel trace](../evidence/p1/20261201-trace/report.md)
+The G3 matrix, the original SSH and TCP timing studies, and the P1.1 priority comparison are available for review. The P1 TCP run reduced median round-trip time and reproduced all frozen G3 command bits. NFR-02 failed under both idle and loaded conditions. T14 captured the policy-loss transition, native IPC and deadline pulse. [TCP comparison](../evidence/p1/20261201-tcp/matched-02/equivalence.json) · [QNX kernel trace](../evidence/p1/20261201-trace/report.md)
 
 ## November 28 engineering checkpoint
 

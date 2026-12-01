@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "receipts": 120,
+  "distinct_session_ids": 120,
+  "blocks": {
+    "A": {
+      "PASS": 50
+    },
+    "B": {
+      "PASS": 50
+    },
+    "C": {
+      "PASS": 20
+    }
+  },
+  "successful_session_decisions": {
+    "APPROVED": 26800,
+    "DEGRADED_APPROVED": 4400
+  },
+  "successful_session_steps": 124800,
+  "successful_session_unapproved_steps": 0,
+  "first_success_start_utc": "2026-12-01T13:01:34.721307+00:00",
+  "last_success_end_utc": "2026-12-01T13:44:04.446481+00:00",
+  "ordered_result_hash_sha256": "7d9e6900d1b3fe295d06e1148759dfe9163895a2fdd74f11bc6999aec4b41b2d"
+}

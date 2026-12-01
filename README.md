@@ -8,6 +8,8 @@ ReGain Research Studio is a QNX 8.0-powered virtual development and verification
 
 The P1.1 release reproduced all 35,200 G3 command bit patterns over each of SSH stdio and TCP. Independent replay verified 140,800 solver steps per transport. In the nine-session TCP timing study, guest-service p99 was 0.376 ms idle, 0.867 ms with load below policy priority, and 4.660 ms with equal-priority load. T25 passed. The 10 ms end-to-end requirement (NFR-02) failed in all three conditions, with 779, 774 and 742 of 780 releases on time respectively. [Equivalence](evidence/p1-1/20261201-t22/report.md) · [Timing measurements](evidence/p1-1/20261201-preemption/paced-01/report.md)
 
+The workbench soak completed 50/50 ordinary TCP transfers, 50/50 SSH stdio transfers and 20/20 TCP transfers with the policy killed before cycle 41. Each fault run completed with 40 ordinary approvals and 220 fresh degraded approvals. [Soak outcomes and failure classes](evidence/p1-1/20261201-soak/report.md)
+
 ## Launch the workbench
 
 For a fresh checkout, install the pinned environment using the [clean-clone guide](docs/g5-reproduction.md) and provision the guest using the [P1.1 build and deployment commands](docs/p1-reproduction.md). From the prepared Windows installation, run one command.
@@ -56,6 +58,7 @@ Configure a synthetic experiment, run an actual QNX-approved virtual prosthesis 
 | P1 release equivalence | Both transports reproduced 35,200 G3 command bit patterns and 140,800 physics substeps on the final freeze | [T22 and clean-clone checks](evidence/p1/20261201-closeout/report.md) · [Earlier baseline attempts](evidence/p1/20261201-behaviour-lock/report.md) |
 | P1.1 host physics and release equivalence | Compared the old and revised posture drivers on the same measured inputs. Both transports reproduced the full native G3 command stream. | [Host profile](evidence/p1-1/20261201-host-physics/report.md) · [T22](evidence/p1-1/20261201-t22/report.md) |
 | Scheduler preemption and end-to-end deadlines | Nine TCP sessions compared idle, priority-7 and priority-8 load on one guest CPU. | [T25 and NFR-02](evidence/p1-1/20261201-preemption/paced-01/report.md) |
+| Workbench soak and sign-in recovery | 120 sequential fresh sessions, including 20 policy kills before cycle 41. | [Block outcomes and readback](evidence/p1-1/20261201-soak/report.md) · [Sign-in recovery](evidence/p1-1/20261201-soak/operating-conditions.md) |
 | One-command launch after prerequisites | [Windows launcher](regain.cmd) and [local server](studio/server.py) | [G4 launch tests](evidence/g4/20261129-workbench/launcher-test.json) and [G5 release review](evidence/g5/20261129-release/report.md) |
 
 The QNX ingress sends typed requests to `serve_supervisor`, which receives observations, guard proposals and kernel pulses. Only a matching approval releases the next four MuJoCo steps. [Native event loop](controller/qnx/supervisor_service.cpp) · [Host approval gate](protocol/host_gate.py)

@@ -45,6 +45,8 @@ T22 passed on TCP and SSH stdio. Each transport reproduced all 35,200 G3 command
 
 T25 passed in nine qualified sessions. With the burner below policy priority, guest-service p99 was 0.867 ms, 2.31 times the idle p99. With equal-priority load it was 4.660 ms. The 10 ms NFR-02 deadline failed for idle (779/780 on time), below-priority (774/780) and equal-priority (742/780) conditions. [Timing distributions](../evidence/p1-1/20261201-preemption/paced-01/report.md) · [Independent slot readback](../evidence/p1-1/20261201-preemption/readback.json)
 
+The preregistered workbench soak completed 50 ordinary TCP, 50 ordinary SSH and 20 degraded TCP sessions. The latter acknowledged policy loss before cycle 41 and applied 220 fresh degraded approvals each. Sign-in recovery was exercised separately. [Soak receipts](../evidence/p1-1/20261201-soak/report.md)
+
 ## Scenario matrix (synthetic; no patient)
 S01 normal capacity single transfer, start right. S02 restricted biological-side load envelope, start right. S03 reverse initial support. S04 biological capacity shift between runs (not live modification). S05 invalid/stale sensor input. S06 target IPC timeout/supervisor death. S07 CPU/logging stress. S08 optional bounded disturbance. S09 optional speed change. Use at least 5 declared seeds per P0 comparison scenario where meaningful; if fully deterministic, repeat runs for reproducibility and use declared initial-condition/perturbation variation, not artificial noise. Freeze trial count and parameter grid before comparative evaluation.
 

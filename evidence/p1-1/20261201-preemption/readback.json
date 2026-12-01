@@ -31,5 +31,17 @@
       "on_time": 742,
       "guest_p99_ns": 4660392
     }
+  },
+  "source_byte_comparison": {
+    "experiments/paced-v3.json": {
+      "difference": "Windows CRLF measurement and LF Git blob",
+      "measured_sha256": "223e64f62653693dfaca2b9e95e21c77a35682eb6800a2a6000a5d9ba8de4302",
+      "git_blob_content_sha256": "6433e32d5455539e9666b27da21e124788b0d1457e4ad1d1a68bf7757f5d9eee"
+    },
+    "experiments/p1-1-runtime-v1.json": {
+      "difference": "Windows CRLF measurement and LF Git blob",
+      "measured_sha256": "ce7bce355a83d9c1d2f21175ef05e104fb18ae2b1b50b999348a6498f6e4cf88",
+      "git_blob_content_sha256": "dd49c3020379abda64e5789aeee50e26ae702220e7c9d4630ba9b32366386a96"
+    }
   }
 }
