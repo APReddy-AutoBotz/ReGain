@@ -3,7 +3,6 @@ import argparse
 import csv
 import gzip
 import hashlib
-import itertools
 import json
 from pathlib import Path
 import struct
@@ -58,7 +57,11 @@ def audit(directory, host=None):
                 require(row["session_id"]==result["session_id"] and int(row["step"])==step,key+" solver identity")
                 measured=authority_v2.sample(plant,step,command)
                 for field,val in measured.items():
-                    require(bits(float(row[field]))==bits(val),f"{key} step {step} {field}")
+                    if isinstance(val, (bool, np.bool_)):
+                        equal = row[field] == str(bool(val))
+                    else:
+                        equal = bits(float(row[field])) == bits(val)
+                    require(equal, f"{key} step {step} {field}")
             check_row((0.0,0.0))
             for seq in range(1,result["attempted"]+1):
                 e=next(entries)
