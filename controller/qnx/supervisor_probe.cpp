@@ -124,7 +124,7 @@ uint64_t now_ns() {
 
 Request request(Operation op, uint32_t seq) {
     Request r{};
-    r.version = 1;
+    r.version = regain::qnx::local_abi_version;
     r.bytes = sizeof(r);
     r.operation = op;
     r.generation = generation;
@@ -136,7 +136,7 @@ int exchange(int coid, const Request& req, Reply& reply, uint64_t timeout = clie
     if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_SEND | _NTO_TIMEOUT_REPLY,
                      nullptr, &timeout, nullptr) == -1) return errno;
     if (MsgSend(coid, &req, sizeof(req), &reply, sizeof(reply)) == -1) return errno;
-    if (reply.version != 1 || reply.bytes != sizeof(reply) || reply.generation != generation ||
+    if (reply.version != regain::qnx::local_abi_version || reply.bytes != sizeof(reply) || reply.generation != generation ||
         reply.seq != req.seq) return EPROTO;
     return 0;
 }

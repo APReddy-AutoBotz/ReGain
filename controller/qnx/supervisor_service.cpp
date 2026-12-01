@@ -3,6 +3,7 @@
 #error "Build the native supervisor only with the installed QNX target SDK."
 #endif
 #include "supervisor_service.h"
+#include "diag_snapshot.h"
 #ifdef REGAIN_T16_PROBE
 #include "supervisor_race_hooks.h"
 #endif
@@ -14,6 +15,7 @@
 #include <ctime>
 #include <sched.h>
 #include <sys/neutrino.h>
+#include <sys/trace.h>
 #include <unistd.h>
 
 namespace regain::qnx {
@@ -42,6 +44,7 @@ struct Server {
     int self_connection = -1;
     timer_t timer{};
     bool has_timer = false;
+    SnapshotWriter diagnostics{};
 
     ~Server() {
         // An exceptional exit destroys the channel, waking blocked senders.
@@ -65,7 +68,10 @@ struct Server {
             e.command = msg->ankle_ctrl;
         }
         rg_decision outcome{};
+        const auto previous_reason = guard.degraded_reason;
         rg_guard_dispatch(&guard, &e, &outcome);
+        if (session.trace && !previous_reason && guard.degraded_reason)
+            trace_logf(1, "ReGain entered DEGRADED last_seq=%u reason=%u", guard.seq, guard.degraded_reason);
         return outcome;
     }
 
@@ -75,7 +81,7 @@ struct Server {
         return nullptr;
     }
 
-    int send_reply(rcvid_t id, const rg_decision& d) {
+    int send_reply(rcvid_t id, const rg_decision& d, uint32_t phase = no_policy_phase) {
         sched_param scheduling{};
         if (SchedGet(0, 0, &scheduling) == -1) {
             int failure = errno;
@@ -83,7 +89,8 @@ struct Server {
             return failure;
         }
         Reply reply{};
-        reply.version = 1;
+        reply.version = local_abi_version;
+        reply.phase = phase;
         reply.bytes = sizeof(reply);
         reply.status = d.status;
         reply.generation = d.generation;
@@ -94,17 +101,24 @@ struct Server {
         reply.ankle_ctrl = d.command;
         reply.assigned_priority = scheduling.sched_priority;
         reply.effective_priority = scheduling.sched_curpriority;
-        return MsgReply(id, 0, &reply, sizeof(reply)) == -1 ? errno : 0;
+        if (MsgReply(id, 0, &reply, sizeof(reply)) == -1) return errno;
+        if (session.trace && d.decided_ns && (d.seq == 40 || d.seq == 41))
+            trace_logf(2, "ReGain delivered seq=%u status=%u supervisor=%d", d.seq, d.status, int(getpid()));
+        if (session.diagnostic_session && d.decided_ns) {
+            diagnostics.publish(d.generation, d.seq, d.status, d.reason, reply.assigned_priority,
+                                reply.effective_priority, d.decided_ns);
+        }
+        return 0;
     }
 
-    int settle(const rg_decision& outcome) {
+    int settle(const rg_decision& outcome, uint32_t phase = no_policy_phase) {
         if (!held.id || outcome.status == RG_IGNORED || outcome.status == RG_REGISTERED) return 0;
         rcvid_t id = held.id;
         held = {}; // Consume this receive ID before the sole terminal delivery attempt.
 #ifdef REGAIN_T16_PROBE
         race::before_terminal(chid, outcome.seq, outcome.status, outcome.reason);
 #endif
-        const int result = send_reply(id, outcome);
+        const int result = send_reply(id, outcome, phase);
 #ifdef REGAIN_T16_PROBE
         race::after_terminal(outcome.seq, result);
 #endif
@@ -119,7 +133,7 @@ struct Server {
         return send_reply(id, d);
     }
 
-    int check_pending(uint64_t now) {
+    int check_pending(uint64_t now, bool ingress_ending) {
         if (!held.id) return 0;
         _msg_info live{};
         const auto& saved = held.identity;
@@ -138,6 +152,7 @@ struct Server {
             MsgError(id, ECANCELED);
             return ECANCELED;
         }
+        if (ingress_ending) return 0;
         const auto d = event(RG_TIMER, ingress.token, now);
         const int err = settle(d);
         if (err) return err;
@@ -151,7 +166,7 @@ struct Server {
             return 0;
         }
         if (info.srcmsglen != sizeof(Request) || info.msglen != sizeof(Request) ||
-            info.dstmsglen != sizeof(Reply) || m.version != 1 || m.bytes != sizeof(Request) || m.reserved) {
+            info.dstmsglen != sizeof(Reply) || m.version != local_abi_version || m.bytes != sizeof(Request) || m.reserved) {
             MsgError(id, EPROTO);
             return EPROTO;
         }
@@ -160,10 +175,11 @@ struct Server {
             return 0;
         }
         if (m.operation == Operation::bind && m.seq == 0) {
+            if (peer == &policy && guard.degraded_reason) { MsgError(id, EPERM); return 0; }
             peer->scoid = info.scoid;
             return ack(id, 0, RG_IGNORED);
         }
-        if (peer->scoid == -1 || ingress.scoid == -1 || policy.scoid == -1) {
+        if (peer->scoid == -1 || ingress.scoid == -1 || (policy.scoid == -1 && !guard.degraded_reason)) {
             MsgError(id, ENOTCONN);
             return 0;
         }
@@ -173,14 +189,17 @@ struct Server {
             return ack(id, m.seq, RG_STOP);
         }
         if (m.operation == Operation::register_observation && peer == &ingress) {
+            if (session.trace && m.seq == 40)
+                trace_logf(3, "ReGain register seq=40 ingress=%d supervisor=%d", int(info.pid), int(getpid()));
             if (held.id) { MsgError(id, EBUSY); return EPROTO; }
             const auto d = event(RG_REGISTER, ingress.token, now, &m);
             if (d.status != RG_REGISTERED) {
                 const int err = send_reply(id, d);
+                if (d.status == RG_DEGRADED_APPROVED) return err;
                 return err ? err : EPROTO;
             }
             held = {id, info, false};
-            const uint64_t deadline = now + session.timeout_ns;
+            const uint64_t deadline = now + (session.policy_budget_ns ? session.policy_budget_ns : session.timeout_ns);
             if (deadline < now) return EOVERFLOW;
             itimerspec alarm{};
             alarm.it_value.tv_sec = static_cast<time_t>(deadline / one_second);
@@ -190,6 +209,7 @@ struct Server {
 #endif
             return timer_settime(timer, TIMER_ABSTIME, &alarm, nullptr) == -1 ? errno : 0;
         }
+        if (guard.degraded_reason) { MsgError(id, ECANCELED); return 0; }
         if (!held.id || m.seq != guard.seq) { MsgError(id, ESTALE); return 0; }
         if (m.operation == Operation::check_registered && peer == &ingress) {
             const int err = ack(id, m.seq, RG_REGISTERED);
@@ -203,15 +223,17 @@ struct Server {
             return acknowledged ? acknowledged : ECANCELED;
         }
         if (m.operation == Operation::propose && peer == &policy && held.released) {
+            if (session.trace && m.seq == 40)
+                trace_logf(4, "ReGain propose seq=40 policy=%d supervisor=%d", int(info.pid), int(getpid()));
             if (info.flags & _NTO_MI_UNBLOCK_REQ) { MsgError(id, ECANCELED); return ECANCELED; }
             const auto d = event(RG_PROPOSE, policy.token, now, &m);
-            const int err = settle(d);
+            const int err = settle(d, d.status == RG_DEGRADED_APPROVED ? no_policy_phase : m.phase);
             if (err) { MsgError(id, err); return err; }
             // A proposal sender never receives an apply-capable result.
             const int acknowledged = ack(id, m.seq, RG_IGNORED);
             if (acknowledged) return acknowledged;
             if (d.status == RG_STOP) return ETIMEDOUT;
-            return d.status == RG_APPROVED ? 0 : EDOM;
+            return d.status == RG_APPROVED || d.status == RG_DEGRADED_APPROVED ? 0 : EDOM;
         }
         MsgError(id, EPERM);
         return 0;
@@ -232,12 +254,15 @@ int create_supervisor_channel(bool fixed_priority) {
     return ChannelCreate(flags);
 }
 
-int serve_supervisor(int chid, const Session& cfg) {
+int serve_supervisor(int chid, const Session& cfg, bool* degraded) {
     if (chid < 0) return EINVAL;
     Server s{chid, cfg, {cfg.ingress_pid, -1, 1}, {cfg.policy_pid, -1, 2}};
     if (cfg.ingress_pid <= 0 || cfg.policy_pid <= 0 || cfg.ingress_pid == cfg.policy_pid ||
+        (cfg.policy_budget_ns && cfg.policy_budget_ns >= cfg.timeout_ns) ||
         !rg_guard_reset(&s.guard, cfg.generation, cfg.timeout_ns, s.ingress.token, s.policy.token, cfg.max_step))
         return EINVAL;
+    if (cfg.policy_budget_ns && !rg_guard_set_policy_budget(&s.guard, cfg.policy_budget_ns)) return EINVAL;
+    if (cfg.diagnostic_session && !s.diagnostics.open(cfg.diagnostic_session)) return errno ? errno : EIO;
     s.self_connection = ConnectAttach(0, 0, chid, _NTO_SIDE_CHANNEL, 0);
     if (s.self_connection == -1) return errno;
     sched_param priority{};
@@ -252,7 +277,7 @@ int serve_supervisor(int chid, const Session& cfg) {
         alignas(Request) unsigned char buffer[sizeof(Request) > sizeof(_pulse) ? sizeof(Request) : sizeof(_pulse)]{};
         _msg_info info{};
         if (s.held.id) {
-            const uint64_t deadline = s.guard.received_ns + cfg.timeout_ns;
+            const uint64_t deadline = s.guard.received_ns + (cfg.policy_budget_ns ? cfg.policy_budget_ns : cfg.timeout_ns);
             if (TimerTimeout(CLOCK_MONOTONIC, TIMER_ABSTIME | _NTO_TIMEOUT_RECEIVE,
                              nullptr, &deadline, nullptr) == -1) { failure = errno; break; }
         }
@@ -260,7 +285,19 @@ int serve_supervisor(int chid, const Session& cfg) {
         const int receive_error = id == -1 ? errno : 0;
         uint64_t now = 0;
         failure = monotonic(now);
-        if (!failure) failure = s.check_pending(now);
+        bool ingress_ending = false;
+        if (id == 0) {
+            _pulse pending{};
+            std::memcpy(&pending, buffer, sizeof(pending));
+            if (cfg.trace && pending.code == wake_pulse)
+                trace_logf(5, "ReGain deadline pulse last_seq=%u pending=%d", s.guard.seq, int(s.held.id != 0));
+            ingress_ending = pending.code == _PULSE_CODE_DISCONNECT && pending.scoid == s.ingress.scoid;
+        } else if (id > 0 && info.pid == s.ingress.pid && info.scoid == s.ingress.scoid) {
+            Request next{};
+            std::memcpy(&next, buffer, sizeof(next));
+            ingress_ending = next.operation == Operation::stop || next.operation == Operation::cancel;
+        }
+        if (!failure) failure = s.check_pending(now, ingress_ending);
         if (failure || rg_guard_stopped(&s.guard)) {
             if (id > 0) MsgError(id, ECANCELED);
             break;
@@ -279,7 +316,8 @@ int serve_supervisor(int chid, const Session& cfg) {
                 if (p.scoid == s.ingress.scoid || p.scoid == s.policy.scoid) {
                     const uint64_t peer = p.scoid == s.ingress.scoid ? s.ingress.token : s.policy.token;
                     failure = s.settle(s.event(RG_DISCONNECT, peer, now));
-                    if (!failure) failure = ENOTCONN;
+                    if (peer == s.policy.token && cfg.policy_budget_ns) s.policy.scoid = -1;
+                    else if (!failure) failure = ENOTCONN;
                 }
                 ConnectDetach(p.scoid);
             }
@@ -300,6 +338,7 @@ int serve_supervisor(int chid, const Session& cfg) {
         const int cleanup = s.settle(s.event(RG_DISCONNECT, s.ingress.token, now));
         if (!failure) failure = cleanup;
     }
+    if (degraded) *degraded = s.guard.degraded_reason != 0;
     return failure;
 }
 }

@@ -1,0 +1,17 @@
+{
+  "test": "T22 partial evidence inventory",
+  "status": "FAIL",
+  "study": "tcp",
+  "attempt": 1,
+  "native_approvals": 0,
+  "bit_mismatches": 0,
+  "full_command_sequences": {},
+  "terminal_requests": [],
+  "stream_errors": [],
+  "first_mismatches": [],
+  "raw_sha256": {
+    "physics.csv.gz": "b359b1c167604f10fa22989f81cd5fc2252f010979f487b91aad9c4a8cbef9cb",
+    "requests.jsonl.gz": "70b200facd649605d9489606e443eea3d64b2771512d1c8ab2d7eae1e8f390a2",
+    "states.jsonl.gz": "ee724d95d11f4f5a4d6dee7b8863f1232c5f0d2d8be1effbcc2aab6b1f01255f"
+  }
+}

@@ -34,7 +34,10 @@ class HostStepGate:
     """One accepted response invokes one control interval. Single event owner."""
 
     def __init__(self, session_id, authority, *, control_period_s=0.01, timeout_ns=10_000_000,
-                 clock=time.monotonic_ns):
+                 clock=time.monotonic_ns, allow_degraded=False):
+        if type(allow_degraded) is not bool:
+            raise ValueError("degraded mode requires a boolean pre-run setting")
+        self.allow_degraded = allow_degraded
         if type(timeout_ns) is not int or not 0 < timeout_ns < 2**63:
             raise ValueError("invalid host deadline")
         if not 0 < control_period_s <= 0.5 or not math.isfinite(control_period_s):
@@ -58,6 +61,7 @@ class HostStepGate:
         self.last_command = 0.0
         self.last_sim_time = -1.0
         self.stopped_reason = None
+        self.degraded = False
 
     def stop(self, reason):
         self.stopped_reason = self.stopped_reason or reason
@@ -99,7 +103,8 @@ class HostStepGate:
         if ((response.version, response.generation, response.session_id, response.seq, response.host_token) != expected
                 or any(type(value) is not int for value in (response.version, response.generation, response.seq))):
             self._fail("response identity")
-        if response.status != "APPROVED":
+        fallback = response.status == "DEGRADED_APPROVED" and self.allow_degraded
+        if (response.status != "APPROVED" or self.degraded) and not fallback:
             self._fail(response.reason if response.status in ("STOP", "REJECTED") else "unsupported status")
         if (type(response.received_ns) is not int or type(response.decided_ns) is not int
                 or not 0 <= response.received_ns <= response.decided_ns < 2**64):
@@ -109,6 +114,11 @@ class HostStepGate:
             self._fail("invalid virtual command")
         if abs(command - self.last_command) > self.max_step + 1e-12:
             self._fail("invalid virtual command slew")
+        if fallback:
+            expected = math.copysign(max(0, abs(self.last_command) - self.max_step), self.last_command)
+            if abs(command - expected) > 1e-12:
+                self._fail("invalid degraded ramp")
+            self.degraded = True
         self.remaining_ns()
         self.pending = None
         self.seq += 1

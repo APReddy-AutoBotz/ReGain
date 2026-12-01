@@ -1,0 +1,98 @@
+{
+  "mode": "NATIVE QNX LOCKSTEP",
+  "study": "P1 release equivalence to G3",
+  "test_ids": [
+    "T22"
+  ],
+  "git_sha": "7e3f5dbbe4050fa3cef6658e64f16bd8b6e2794c",
+  "branch": "codex/p1-hardening",
+  "started_utc": "2026-12-01T10:32:53.717149+00:00",
+  "freeze": "experiments/p1-runtime-v1.json",
+  "input_sha256": {
+    "experiments/matched_native.py": "515b33c7b7eabe5eef6913289a36c21647a2e7e6f4abda755d65ccd6593afb91",
+    "experiments/audit_matched_native.py": "0116d47abf408a9b43199874ce92b63a401e5f5f8a5d271363cfeed64b2d85e4",
+    "experiments/g3_transport.py": "95f3d5f21542615fd014ac96835f4050b2c3661f665edf7ca4bda5ef7e55b329",
+    "experiments/matched_host.py": "dc4f7cddfa8d35e4d52f77ea3fed6a25af4a24fafa439837a68482f24a94a3a2",
+    "experiments/matched-host-v1.json": "b9b3e637e92a52a1b6399607e3251e2a7198fd55a0003736afb3d870034f084d",
+    "experiments/matched-host-protocol.md": "b8ac793a31e3a04131da2503125e40ec1dfb1d6791e629430eed70a132c6b39e",
+    "experiments/authority.py": "24111c577b4fb774ccd1079a1f37d9fe89afec72f441f0846e2701018e5da2be",
+    "experiments/authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "experiments/free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "experiments/transfer.py": "cd1dad1b4b7da9f08918a52c655c75494688ccbdbe2e3a14950d90ed29351e3c",
+    "sim/g0_probe.py": "32b29bf8089dfd8a36bcc04d347efaff191ad34a15e138c048aeca539621fc2d",
+    "sim/walker.py": "2c049add27930782ce7fe09b84b81020a4990d2df6a9afa4ce79dc52ce44f625",
+    "protocol/native_loop.py": "85104937dd4b08c07930554846f56b72c6a7c6f9e24d9a827926a3ee01eb0a58",
+    "protocol/host_gate.py": "acbe7d0ffa269f398d49d8ef1bede52dac5ac259763d140f65a0ac05a49f5a8f",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "controller/qnx/native_loop.cpp": "de35bcbec035e5e61887e61a70bace5b670b2afd1a970b1bbcaf1338bea71552",
+    "controller/qnx/supervisor_service.cpp": "71af9058ee2f8511d21ade5cdf3994e34734089c455abfdb42e6e11ef963c826",
+    "controller/core/policy.cpp": "7717132df6cbda8387c1a95a6fd01175a9164c2f7174dbe51bd3e3d4ba56e98b",
+    "controller/supervision/guard.cpp": "a6324b8bf362133b0da17a27318850602c1ccda7a56bddfae3b2847e8d74a777",
+    "experiments/g3-runtime-v1.json": "3f51112f0f01f4ac39a7cd1ebd964127516a5419ab3259100fe2ac0b6bc01751",
+    "protocol/qnx_ssh_session.py": "5dd8d1c5f3517436c433eebc16540a501248370c6f6c369cc7685cf2b4c7f9f1",
+    "sim/third_party/dm_control/walker.xml": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "sim/third_party/dm_control/common/materials.xml": "83ee4f7d3f0c9b3003ad121c2c35169a32a922c437321278f27db60d577ccfac",
+    "sim/third_party/dm_control/common/skybox.xml": "71db77c7c88dd4e1b54eb394deecfba673bbf539d110de68aa229dee00abf107",
+    "sim/third_party/dm_control/common/visual.xml": "1e338ca511de35b902c4ca944d857c23fe4e7a5aea46a475cdc317dd454245b0",
+    "experiments/p1-runtime-v1.json": "094c6381ac6f6fde46bac7da39ecbf8f158d6cafb5d678e646a66bf27fc6949c"
+  },
+  "source_hash_encoding": "file bytes with CRLF normalized to LF",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.9",
+    "numpy": "2.5.5",
+    "mujoco": "3.3.7"
+  },
+  "physics_step_s": 0.0025,
+  "control_period_s": 0.01,
+  "host_interval_timeout_ns": 1000000000,
+  "host_startup_timeout_s": 20,
+  "host_clock": "time.perf_counter_ns",
+  "guest_clock": "QNX CLOCK_MONOTONIC",
+  "matrix": {
+    "id": "walker-free-pitch-host-matched-v1",
+    "arms": [
+      "A",
+      "B",
+      "C",
+      "C-ablation",
+      "phase",
+      "passive"
+    ],
+    "right_normal_envelope_fraction": {
+      "nominal": 1.0,
+      "restricted": 0.8
+    },
+    "root_x_velocity_offsets_m_s": [
+      -0.025,
+      -0.0125,
+      0.0,
+      0.0125,
+      0.025
+    ],
+    "repeats": 2,
+    "physics_steps_per_control": 4,
+    "host_watchdog_ns": 1000000000,
+    "max_abs_command": 0.5,
+    "slew_limit_per_s": 2.0,
+    "comparison_baselines": [
+      "A",
+      "B",
+      "C-ablation",
+      "phase"
+    ],
+    "repeat_tolerance_si": 1e-08,
+    "peak_effect_fraction_weight": 0.02
+  },
+  "model_weight_n": 279.98055941166155,
+  "native_elf_sha256": "b89e767dbaeabfc74dd702c64329d3f90f011de9ad89a7ed8b30574ccf9d59e0",
+  "ordering": "offset, independent repeat, envelope, controller arm",
+  "transport": "tcp",
+  "ended_utc": "2026-12-01T10:43:03.389489+00:00",
+  "artifact_sha256": {
+    "states.jsonl.gz": "84c830c0c8c26add14747cfdecd603b57aef8ee080d6a375bb2ca225de47da9f",
+    "physics.csv.gz": "a21a5cba92cbcb73dac0c4ca843073d86171889e834ff8503368b6059c256a7b",
+    "requests.jsonl.gz": "77c7165948372da432ed41764456ce327b2cf9b49df46e5425e574d7cc9e2789",
+    "results.json": "bfb11170d22b1af7efd879ad875f7283d98216e8c2eb0382df69a8e130290e8c"
+  }
+}

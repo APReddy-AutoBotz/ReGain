@@ -184,6 +184,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/start":
                 return self.reply(self.server.live.start(data))
             actions = {"/api/stop": self.server.live.stop, "/api/fault": self.server.live.fault,
+                       "/api/stop-policy": lambda: self.server.live.fault("policy"),
                        "/api/reset": self.server.live.reset, "/api/check": self.server.check_target,
                        "/api/login": self.server.login}
             if path in actions and not data:

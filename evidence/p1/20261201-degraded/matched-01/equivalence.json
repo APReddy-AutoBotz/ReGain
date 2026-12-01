@@ -1,0 +1,19 @@
+{
+  "commands": "PASS",
+  "conditioning": 10,
+  "scored": 120,
+  "approved_commands": 35200,
+  "production_sha256": "8276318bb1d225b70f79b1ec031e25915659772e6d371fd35617719c75f29b90",
+  "physics": {
+    "mode": "OFFLINE readback of recorded live QNX decisions",
+    "status": "PASS",
+    "checked": {
+      "observations": 35200,
+      "native_approvals": 35200,
+      "substeps": 140800,
+      "final_states": 130,
+      "conditioning_snapshots": 10,
+      "stopped_requests": 0
+    }
+  }
+}

@@ -179,7 +179,8 @@ extern "C" long paced_send(int coid, const void* data, size_t bytes, void* out, 
 }
 
 int main(int argc, char** argv) {
-    if (argc != 6 || (std::strcmp(argv[5], "load") && std::strcmp(argv[5], "idle"))) return 2;
+    if ((argc != 6 && argc != 7) || (std::strcmp(argv[5], "load") && std::strcmp(argv[5], "idle")) ||
+        (argc == 7 && std::strcmp(argv[6], "tcp"))) return 2;
     if (!pin_descendants()) { std::perror("paced affinity"); return 1; }
     void* mem = mmap(nullptr, sizeof(Capture), PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANON, -1, 0);
     if (mem == MAP_FAILED) return 1;
@@ -193,7 +194,8 @@ int main(int argc, char** argv) {
         for (int i = 0; i < 250 && !capture->load_cpu.load(std::memory_order_acquire); ++i) usleep(4000);
     }
     const bool ready = !loaded || capture->load_cpu.load(std::memory_order_acquire);
-    const int rc = ready ? regain_paced_entry(5, argv) : 1;
+    if (argc == 7) argv[5] = argv[6];
+    const int rc = ready ? regain_paced_entry(argc - 1, argv) : 1;
     capture->stop.store(true);
     const bool worker_ok = !loaded || reaped(worker);
     emit(argv[1], loaded, rc, worker_ok);

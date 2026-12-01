@@ -1,0 +1,71 @@
+{
+  "protocol_id": "p1-paced-native-v2",
+  "started_utc": "2026-12-01T09:27:45.759672+00:00",
+  "git_head": "7f373998d9e18302de92e4ee7ebeb05860ddae60",
+  "git_branch": "",
+  "python": "3.12.9",
+  "mujoco": "3.3.7",
+  "host_clock": "QueryPerformanceCounter()",
+  "host_resolution_s": 1e-07,
+  "host_watchdog_clock": "GetTickCount64()",
+  "guest_clock": "CLOCK_MONOTONIC; worker CLOCK_THREAD_CPUTIME_ID",
+  "working_sha256": {
+    "experiments/paced-v2.json": "67e16c76b1c37299e9bd70809777f26f8e0ef781948aa50a0a2996b1e1d0e0ee",
+    "experiments/paced_native.py": "89941f1e9c81516289ed1f5eb4fa66d2bd72ed48d201040dc64cbab456a9f96c",
+    "experiments/paced-v2-protocol.md": "89f53ff2a661e3b983bf915dfa549e837cfb4316b1e11050fbb8e9657692a60b",
+    "experiments/g3_transport.py": "5d10464dd204c4a63ac70ce4e6835cc87ff16c685484b53df09c55fd61fd916b",
+    "scripts/build-qnx-paced.sh": "455f2498a32b61ce94c801c7c1f5b0082c45fce67d000ac0571de5e86e92a486",
+    "controller/qnx/paced_instrumentation.cpp": "82052f5febadaa276d2e5e965d0605890156c84e7a7b6a41e500ec5d34900dce",
+    "experiments/p1-runtime-v1.json": "7f01be0cabe7bd92b33545263321baa1c8c1d040622a90d50d0b42ffd91921c7",
+    "protocol/native_loop.py": "0261ee2064945785576a7f33bb6d1684a0a4865e52532952fc2a6d09cad31cce",
+    "protocol/host_gate.py": "c61c6a7f9b0ace2aefd460edc0147de3a37a3049e6bd6b39a8aafc2a968329d5",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "protocol/qnx_ssh_session.py": "5dd8d1c5f3517436c433eebc16540a501248370c6f6c369cc7685cf2b4c7f9f1",
+    "experiments/authority.py": "24111c577b4fb774ccd1079a1f37d9fe89afec72f441f0846e2701018e5da2be",
+    "experiments/transfer.py": "cd1dad1b4b7da9f08918a52c655c75494688ccbdbe2e3a14950d90ed29351e3c",
+    "sim/walker.py": "2c049add27930782ce7fe09b84b81020a4990d2df6a9afa4ce79dc52ce44f625",
+    "sim/third_party/dm_control/walker.xml": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "experiments/authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "experiments/free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "build/qnx/regain-loop-paced": "ee4eef08f8350d8c6497e96ba5fb3611d0f9319d5ee5cd4eb9f0e0e5c9455347"
+  },
+  "trials": [
+    {
+      "index": 1,
+      "load": false,
+      "exit": 0,
+      "result_sha256": "f35188a5ba338380bbcb3ee5677c65bfd0f03b24186c2a3bee15efc21107feb6"
+    },
+    {
+      "index": 2,
+      "load": true,
+      "exit": 0,
+      "result_sha256": "e11acf89a938a6e61435fc976007f2cfb1629f1a51423c8d683a1d14eb598bcf"
+    },
+    {
+      "index": 3,
+      "load": true,
+      "exit": 0,
+      "result_sha256": "b32e89922b21bf0d6544216e5ecb417979f1b2e509bd2b1f80f7587ce0ccc228"
+    },
+    {
+      "index": 4,
+      "load": false,
+      "exit": 0,
+      "result_sha256": "a65414d57da43cda1e44f239ca70f8e2acfb8613d018759fb1364dc2c78743f1"
+    },
+    {
+      "index": 5,
+      "load": false,
+      "exit": 0,
+      "result_sha256": "5b5134f408105193b334c658f16717f718639b8ec012d8b1eae5f5a02581fbb7"
+    },
+    {
+      "index": 6,
+      "load": true,
+      "exit": 0,
+      "result_sha256": "51b5dd6ac6c5ee3348b2bcec7c2707d53be95baa8d956a38b0c19a4e081e0105"
+    }
+  ],
+  "ended_utc": "2026-12-01T09:28:18.434242+00:00"
+}

@@ -20,16 +20,30 @@ void finish(rg_guard_state& s, rg_decision& d, uint32_t status, uint32_t reason,
     d.reason = reason;
     d.command = command;
     s.pending = 0;
-    if (status == RG_APPROVED) {
+    if (status == RG_APPROVED || status == RG_DEGRADED_APPROVED) {
         s.last_command = command;
         ++s.seq;
     } else {
         s.stopped = 1;
     }
 }
+
+void degrade(rg_guard_state& s, rg_decision& d, uint32_t reason, uint64_t now) {
+    if (!s.degraded_reason) s.degraded_reason = reason;
+    if (!s.pending) return;
+    const double old = s.last_command;
+    const double next = old > s.max_step ? old - s.max_step : old < -s.max_step ? old + s.max_step : 0.0;
+    finish(s, d, RG_DEGRADED_APPROVED, s.degraded_reason, now, next);
+}
 }
 
 extern "C" uint32_t rg_guard_size() { return sizeof(rg_guard_state); }
+extern "C" int rg_guard_set_policy_budget(rg_guard_state* s, uint64_t budget) {
+    if (!s->generation || s->pending || s->stopped || s->seq != 1 || s->last_sim_time >= 0 ||
+        s->policy_budget_ns || !budget || budget >= s->timeout_ns) return 0;
+    s->policy_budget_ns = budget;
+    return 1;
+}
 extern "C" int rg_guard_stopped(const rg_guard_state* s) { return !s->generation || s->stopped; }
 
 extern "C" int rg_guard_reset(rg_guard_state* s, uint64_t gen, uint64_t timeout,
@@ -48,6 +62,8 @@ extern "C" int rg_guard_reset(rg_guard_state* s, uint64_t gen, uint64_t timeout,
     s->max_step = max_step;
     s->last_command = 0.0;
     s->last_sim_time = -1.0;
+    s->policy_budget_ns = 0;
+    s->degraded_reason = 0;
     return 1;
 }
 
@@ -66,6 +82,10 @@ extern "C" void rg_guard_dispatch(rg_guard_state* state, const rg_event* event, 
     if (e.generation != s.generation) return;
     if (e.kind == RG_DISCONNECT) {
         if (e.peer != s.ingress_peer && e.peer != s.policy_peer) return;
+        if (e.peer == s.policy_peer && s.policy_budget_ns) {
+            degrade(s, d, RG_DISCONNECTED, e.now_ns);
+            return;
+        }
         if (s.pending) finish(s, d, RG_STOP, RG_DISCONNECTED, e.now_ns);
         s.stopped = 1;
         return;
@@ -91,6 +111,10 @@ extern "C" void rg_guard_dispatch(rg_guard_state* state, const rg_event* event, 
         }
         s.last_sim_time = e.sim_time_s;
         s.pending = 1;
+        if (s.degraded_reason) {
+            degrade(s, d, s.degraded_reason, e.now_ns);
+            return;
+        }
         d.status = RG_REGISTERED;
         return;
     }
@@ -99,13 +123,20 @@ extern "C" void rg_guard_dispatch(rg_guard_state* state, const rg_event* event, 
         finish(s, d, RG_STOP, RG_CANCELED, e.now_ns);
         return;
     }
+    if (s.policy_budget_ns && (e.kind == RG_TIMER || (e.kind == RG_PROPOSE && e.peer == s.policy_peer))
+        && e.now_ns - s.received_ns >= s.policy_budget_ns) {
+        degrade(s, d, RG_POLICY_BUDGET, e.now_ns);
+        return;
+    }
     if (e.kind != RG_PROPOSE) return;
     if (e.peer != s.policy_peer) {
         finish(s, d, RG_REJECTED, RG_UNAUTHORIZED, e.now_ns);
     } else if (!in_range(e.command, -max_command, max_command)) {
-        finish(s, d, RG_REJECTED, RG_BOUNDS, e.now_ns);
+        if (s.policy_budget_ns) degrade(s, d, RG_BOUNDS, e.now_ns);
+        else finish(s, d, RG_REJECTED, RG_BOUNDS, e.now_ns);
     } else if (!in_range(e.command - s.last_command, -s.max_step - slew_roundoff, s.max_step + slew_roundoff)) {
-        finish(s, d, RG_REJECTED, RG_SLEW, e.now_ns);
+        if (s.policy_budget_ns) degrade(s, d, RG_SLEW, e.now_ns);
+        else finish(s, d, RG_REJECTED, RG_SLEW, e.now_ns);
     } else {
         finish(s, d, RG_APPROVED, RG_OK, e.now_ns, e.command);
     }

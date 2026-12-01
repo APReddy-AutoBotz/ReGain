@@ -1,0 +1,8 @@
+{
+  "command": "/tmp/regain-20261128/regain-diag-80c2bcecf361a6b2 --probe",
+  "guest_user": "qnxuser",
+  "sha256": "80c2bcecf361a6b2db0c506876e2664b2d25e4f58bbd5fc3206f31de95ac1d5b",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "resmgr_attach /dev/regain/status: Operation not permitted\n"
+}

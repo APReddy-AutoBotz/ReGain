@@ -162,12 +162,13 @@ function charts() {
     }
 }
 function render() {
-    const s = live, row = last.at(-1), valid = last.findLast(a => a.decision === "APPROVED"), running = active(s.status), final = !running && s.status !== "idle";
+    const s = live, row = last.at(-1), valid = last.findLast(a => ["APPROVED", "DEGRADED_APPROVED"].includes(a.decision)), running = active(s.status), final = !running && s.status !== "idle";
     if (s.id) {
-        for (const k of ["arm", "profile", "offset"])
+        for (const k of ["arm", "profile", "offset", "degraded"])
             $(k).value = String(s.config[k]);
+        $("policy-budget").value = String(s.config.policy_budget_ms);
     }
-    for (const k of ["arm", "profile", "offset"])
+    for (const k of ["arm", "profile", "offset", "degraded", "policy-budget"])
         $(k).disabled = !!s.id || busy;
     $("start").disabled = !!s.id || busy || !targetOnline || feedLost;
     $("stop").disabled = !running || busy;
@@ -175,6 +176,7 @@ function render() {
     $("reset").hidden = !final;
     $("reset").disabled = busy;
     $("fault").disabled = s.status !== "running" || s.fault_pending || busy;
+    $("stop-policy").disabled = $("fault").disabled || s.policy_killed;
     $("export-live").hidden = !s.id || !final;
     txt("state", s.status.charAt(0).toUpperCase() + s.status.slice(1));
     $("state").className = "pill " + s.status;
@@ -195,7 +197,7 @@ function render() {
     txt("host-time", fmt(row?.host_rtt_ms, 3, " ms"));
     txt("frame-id", s.id || "Side view");
     txt("session", s.id || "—");
-    txt("guest-phase", row?.guest_phase || "—");
+    txt("guest-phase", row?.guest_phase_source === "policy" ? row.guest_phase + " (policy)" : row?.guest_phase || "—");
     txt("envelope", fmt(s.envelope_n, 2, " N"));
     charts();
 }
@@ -270,7 +272,9 @@ async function action(name) {
     notice("");
     render();
     try {
-        const body = name === "start" ? { arm: $("arm").value, profile: $("profile").value, offset: Number($("offset").value) } : {};
+        const body = name === "start" ? { arm: $("arm").value, profile: $("profile").value,
+            offset: Number($("offset").value), degraded: $("degraded").value === "true",
+            policy_budget_ms: Number($("policy-budget").value) } : {};
         const data = await request("/api/" + name, body);
         if ("samples" in data)
             applyState(data, false);
@@ -391,7 +395,7 @@ for (const el of document.querySelectorAll(".offset"))
         const opt = new Option((n > 0 ? "+" : "") + n + " m/s", String(n), n === 0, n === 0);
         el.add(opt);
     }
-for (const name of ["start", "stop", "reset", "fault", "login", "check"])
+for (const name of ["start", "stop", "reset", "fault", "stop-policy", "login", "check"])
     $(name).addEventListener("click", () => action(name));
 for (const name of ["cprofile", "coffset", "repeat"])
     $(name).addEventListener("change", loadComparison);

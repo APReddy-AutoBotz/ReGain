@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MATCHED = ROOT / "evidence/g3/20261129-native/matched"
 MATRIX = json.loads((ROOT / "experiments/matched-host-v1.json").read_bytes())
 SCENARIO = {**json.loads(authority.CONFIG.read_bytes()), **json.loads(authority.FREE_PITCH_CONFIG.read_bytes())}
-DEFAULT = {"arm": "C", "profile": "restricted", "offset": 0.0}
+DEFAULT = {"arm": "C", "profile": "restricted", "offset": 0.0, "degraded": False, "policy_budget_ms": 50}
 GROUP = MATRIX["physics_steps_per_control"]
 INTERVALS = (SCENARIO["transfer_steps"] + SCENARIO["end_hold_steps"]) // GROUP
 DISPLAY_PERIOD_S = 15 / INTERVALS
@@ -45,6 +45,8 @@ def _config(values):
     if type(values) is not dict or set(values) - DEFAULT.keys():
         raise ValueError("Unknown live run configuration")
     selected = {**DEFAULT, **values}
+    if type(selected["degraded"]) is not bool or type(selected["policy_budget_ms"]) is not int or not 1 <= selected["policy_budget_ms"] < 250:
+        raise ValueError("Choose a pre-run policy budget of 1 to 249 ms")
     if selected["arm"] not in ARMS or selected["profile"] not in ("nominal", "restricted"):
         raise ValueError("Unknown controller or synthetic profile")
     offset = selected["offset"]
@@ -182,13 +184,15 @@ class LiveRuns:
                 self._wake.set()
         return self.snapshot()
 
-    def fault(self):
+    def fault(self, kind="pitch"):
         with self._interval, self._lock:
             if (self._state["status"] != "running" or self._state["fault_pending"] or
                     self._state["steps"] == INTERVALS * GROUP):
                 raise RuntimeError("A running native session is required to inject a fault")
             self._state["fault_pending"] = True
-            self._event("synthetic_pitch_fault_requested", value_rad=0.75, physics_steps=self._state["steps"])
+            self._state["fault_kind"] = kind
+            self._event("policy_kill_requested" if kind == "policy" else "synthetic_pitch_fault_requested",
+                        physics_steps=self._state["steps"])
             self._wake.set()
         return self.snapshot()
 
@@ -217,7 +221,7 @@ class LiveRuns:
 
     def _run(self, session, config):
         try:
-            runtime = frozen_runtime()
+            runtime = frozen_runtime(p1=True)
             plant, receipt = _restore(config["offset"])
             envelope = MATRIX["right_normal_envelope_fraction"][config["profile"]]
             with self._lock:
@@ -225,7 +229,8 @@ class LiveRuns:
                     return
                 self._state.update(weight_n=float(plant.weight_n), envelope_n=float(plant.weight_n * envelope))
                 self._state["manifest"] = {
-                    **receipt, "production_revision": runtime["production_revision"],
+                    **receipt, "g3_baseline_revision": runtime["production_revision"],
+                    "production_freeze": "experiments/p1-runtime-v1.json",
                     "production_elf_sha256": runtime["guest_elf_sha256"]["regain-loop"], "mujoco": mujoco.mj_versionString(),
                     "scenario": SCENARIO["id"], "seed": None, "deterministic_driver": True, "steps_per_interval": GROUP,
                     "physics_timestep_s": float(plant.model.opt.timestep), "requested_intervals": INTERVALS,
@@ -234,9 +239,11 @@ class LiveRuns:
                     "guest_watchdog_ns": 250000000, "right_normal_envelope_fraction": envelope,
                 }
 
-            command = native_command(session, config["arm"], float(plant.weight_n), envelope)
+            command = native_command(session, config["arm"], float(plant.weight_n), envelope, p1=True, fault_panel=True,
+                                     policy_budget_ms=config["policy_budget_ms"] if config["degraded"] else None)
             with RecordingSession(command, session, config["arm"], startup_timeout_s=STARTUP_S,
-                                  timeout_ns=MATRIX["host_watchdog_ns"], stderr=subprocess.DEVNULL) as peer:
+                                  timeout_ns=MATRIX["host_watchdog_ns"], stderr=subprocess.DEVNULL,
+                                  allow_degraded=config["degraded"]) as peer:
                 with self._lock:
                     if self._state["status"] != "starting":
                         return
@@ -268,7 +275,8 @@ class LiveRuns:
                 with self._lock:
                     if self._state["status"] != "running":
                         return
-                    inject = self._state["fault_pending"]
+                    pending_fault = self._state.get("fault_kind") if self._state["fault_pending"] else None
+                    inject = pending_fault == "pitch"
                     step = self._state["steps"]
                 observed = plant.observation(session, seq, time.monotonic_ns())
                 sent = {**observed, "torso_pitch_rad": 0.75} if inject else observed
@@ -295,6 +303,13 @@ class LiveRuns:
                 peer.last_body = None
                 failure = None
                 try:
+                    if pending_fault == "policy":
+                        peer.fault_policy("kill")
+                        with self._lock:
+                            self._state["fault_pending"] = False
+                            self._state["policy_killed"] = True
+                            self._event("policy_killed", before_seq=seq, receipt=peer.packet())
+                        peer.last_body = None
                     reply = peer.cycle(sent, advance)
                 except (GateStopped, OSError, ValueError, subprocess.SubprocessError) as exc:
                     failure = str(exc) or type(exc).__name__
@@ -310,6 +325,7 @@ class LiveRuns:
                 guest_phase = packet.get("phase") if isinstance(packet, dict) else None
                 after = plant.observation(session, seq, time.monotonic_ns())
                 sample = _sample(plant, after, origin, applied, decision, guest_phase)
+                sample["guest_phase_source"] = packet.get("phase_source") if isinstance(packet, dict) else None
                 service_ms = None
                 if reply:
                     service_ms = (reply.decided_ns - reply.received_ns) / 1e6

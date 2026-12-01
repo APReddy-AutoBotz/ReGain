@@ -1,0 +1,87 @@
+
+[traceprinter lines 1 through 19]
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION --
+            TRACE_DATE:: Tue Dec  1 10:23:13 2026
+       TRACE_VER_MAJOR:: 2
+       TRACE_VER_MINOR:: 01
+   TRACE_LITTLE_ENDIAN:: TRUE
+        TRACE_ENCODING:: 16 byte events
+       TRACE_BOOT_DATE:: Tue Dec  1 10:00:52 2026
+  TRACE_CYCLES_PER_SEC:: 3184792354
+         TRACE_CPU_NUM:: 4
+         TRACE_SYSNAME:: QNX
+        TRACE_NODENAME:: qnxqemu
+     TRACE_SYS_RELEASE:: 8.0.0
+     TRACE_SYS_VERSION:: 2026/06/05-16:26:03EDT
+         TRACE_MACHINE:: x86pc
+     TRACE_SYSPAGE_LEN:: 2464
+       TRACE_FILE_NAME:: /tmp/regain-t14-dec01a/capture.kev
+TRACE_TRACELOGGER_ARGS:: tracelogger -s 4 -S 12M -F2 -f /tmp/regain-t14-dec01a/capture.kev
+
+[traceprinter lines 1849 through 1865]
+t:0x3f64a4fd42c CPU:03 PROCESS         :PROCCREATE_NAME
+                      ppid:540693
+                       pid:10461214
+                      name:tmp/regain-20261128/regain-loop-b89e767dbaeabfc7
+t:0x3f64a4fdbfe CPU:03 THREAD          :THCREATE           pid:10461214 tid:1
+t:0x3f64a4fdf4c CPU:03 THREAD          :THRECEIVE          pid:10461214 tid:1
+t:0x3f64a4feaf0 CPU:03 PROCESS         :PROCCREATE_NAME
+                      ppid:10461214
+                       pid:10469407
+                      name:tmp/regain-20261128/regain-loop-b89e767dbaeabfc7
+t:0x3f64a4ff2e4 CPU:03 THREAD          :THCREATE           pid:10469407 tid:1
+t:0x3f64a4ff612 CPU:03 THREAD          :THREPLY            pid:10469407 tid:1
+t:0x3f64a500068 CPU:03 PROCESS         :PROCCREATE_NAME
+                      ppid:10461214
+                       pid:10469408
+                      name:tmp/regain-20261128/regain-loop-b89e767dbaeabfc7
+t:0x3f64a500748 CPU:03 THREAD          :THCREATE           pid:10469408 tid:1
+
+[traceprinter lines 13359 through 13367]
+t:0x3f663b9ed3a CPU:03 KER_CALL        :MSG_SENDV/11       coid:0x40000001 msg[0]:"" (0x00400002)
+t:0x3f663b9f9be CPU:03 COMM            :SND_MESSAGE        rcvid:0x00000003 pid:10461214
+t:0x3f663ba1ed6 CPU:03 THREAD          :THREPLY            pid:10469408 tid:1
+t:0x3f663ba2166 CPU:03 THREAD          :THRUNNING          pid:10461214 tid:1
+t:0x3f663ba466e CPU:03 COMM            :REC_MESSAGE        rcvid:0x00000003 pid:10461214
+t:0x3f663ba4b86 CPU:03 KER_EXIT        :MSG_RECEIVEV/14    rcvid:0x00000003 rmsg[0]:"" (0x00400002)
+t:0x3f663bba72a CPU:03 USREVENT        :EVENT:3            STR:"ReGain register seq=40 ingress=10469408 supervisor=10461214", d0:0x61476552 d1:0x72206e69 d2:0x73696765 d3:0x20726574 d4:0x3d716573 d5:0x69203034 d6:0x6572676e d7:0x313d7373 d8:0x39363430 d9:0x20383034 d10:0x65707573 d11:0x73697672 d12:0x313d726f d13:0x31363430 d14:0x00343132 d15:0x00000000
+t:0x3f663bbc252 CPU:03 KER_CALL        :TIMER_SETTIME/72   id:0x00000000 itime->nsec(sec):1341
+t:0x3f663bbf37e CPU:03 KER_EXIT        :TIMER_SETTIME/72   ret_val:0x00000000 oitime->nsec(sec):0
+
+[traceprinter lines 13496 through 13501]
+t:0x3f663ce0a6c CPU:00 KER_CALL        :MSG_SENDV/11       coid:0x40000001 msg[0]:"" (0x00400002)
+t:0x3f663ce2b64 CPU:00 COMM            :SND_MESSAGE        rcvid:0x00000001 pid:10461214
+t:0x3f663ce708c CPU:00 THREAD          :THREPLY            pid:10469407 tid:1
+t:0x3f663ce78b8 CPU:00 THREAD          :THRUNNING          pid:10461214 tid:1
+t:0x3f663ceb7b4 CPU:00 COMM            :REC_MESSAGE        rcvid:0x00000001 pid:10461214
+t:0x3f663cec2e0 CPU:00 KER_EXIT        :MSG_RECEIVEV/14    rcvid:0x00000001 rmsg[0]:"" (0x00400002)
+
+[traceprinter lines 13506 through 13514]
+t:0x3f663d013d4 CPU:00 USREVENT        :EVENT:4            STR:"ReGain propose seq=40 policy=10469407 supervisor=10461214", d0:0x61476552 d1:0x70206e69 d2:0x6f706f72 d3:0x73206573 d4:0x343d7165 d5:0x6f702030 d6:0x7963696c d7:0x3430313d d8:0x30343936 d9:0x75732037 d10:0x76726570 d11:0x726f7369 d12:0x3430313d d13:0x31323136 d14:0x00000034 d15:0x00000000
+t:0x3f663d0321c CPU:00 KER_CALL        :SCHED_GET/88       pid:0 tid:0
+t:0x3f663d03eec CPU:00 KER_EXIT        :SCHED_GET/88       ret_val:1 sched_priority:10
+t:0x3f663d04824 CPU:00 KER_CALL        :MSG_REPLYV/15      rcvid:0x00000003 status:0x00000000
+t:0x3f663d051a0 CPU:00 COMM            :REPLY_MESSAGE      tid:1 pid:10469408
+t:0x3f663d057f0 CPU:00 THREAD          :THREADY            pid:10469408 tid:1
+t:0x3f663d05d60 CPU:00 SYSTEM          :SEND_IPI_64        target_cpu = 1, ipicmd = 0x000001 RESCHED
+t:0x3f663d06304 CPU:00 KER_EXIT        :MSG_REPLYV/15      ret_val:0 empty:0x00000000
+t:0x3f663d0a30c CPU:00 USREVENT        :EVENT:2            STR:"ReGain delivered seq=40 status=2 supervisor=10461214", d0:0x61476552 d1:0x64206e69 d2:0x76696c65 d3:0x64657265 d4:0x71657320 d5:0x2030343d d6:0x74617473 d7:0x323d7375 d8:0x70757320 d9:0x69767265 d10:0x3d726f73 d11:0x36343031 d12:0x34313231 d13:0x00000000
+
+[traceprinter lines 15363 through 15366]
+t:0x3f666ba6dd2 CPU:03 SYSTEM          :SEND_IPI_64        target_cpu = 1, ipicmd = 0x000001 RESCHED
+t:0x3f666ba8f34 CPU:03 COMM            :REC_PULSE          scoid:0x00010001 pid:10461214
+t:0x3f666ba9326 CPU:03 KER_EXIT        :MSG_RECEIVEV/14    rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x3f666bbaeee CPU:03 USREVENT        :EVENT:1            STR:"ReGain entered DEGRADED last_seq=41 reason=8", d0:0x61476552 d1:0x65206e69 d2:0x7265746e d3:0x44206465 d4:0x41524745 d5:0x20444544 d6:0x7473616c d7:0x7165735f d8:0x2031343d d9:0x73616572 d10:0x383d6e6f d11:0x00000000
+
+[traceprinter lines 15994 through 15994]
+t:0x3f66762e5d0 CPU:01 USREVENT        :EVENT:2            STR:"ReGain delivered seq=41 status=5 supervisor=10461214", d0:0x61476552 d1:0x64206e69 d2:0x76696c65 d3:0x64657265 d4:0x71657320 d5:0x2031343d d6:0x74617473 d7:0x353d7375 d8:0x70757320 d9:0x69767265 d10:0x3d726f73 d11:0x36343031 d12:0x34313231 d13:0x00000000
+
+[traceprinter lines 19084 through 19089]
+t:0x3f66d5885d8 CPU:03 THREAD          :THRUNNING          pid:10461214 tid:1
+t:0x3f66d58cfd0 CPU:03 COMM            :REC_PULSE          scoid:0x00010002 pid:10461214
+t:0x3f66d58df3c CPU:03 KER_EXIT        :MSG_RECEIVEV/14    rcvid:0x00000000 rmsg[0]:"" (0x00000000)
+t:0x3f66d5acc64 CPU:00 THREAD          :THREADY            pid:1 tid:5
+t:0x3f66d5ade78 CPU:00 THREAD          :THREADY            pid:1 tid:1
+t:0x3f66d5b66e0 CPU:03 USREVENT        :EVENT:5            STR:"ReGain deadline pulse last_seq=44 pending=0", d0:0x61476552 d1:0x64206e69 d2:0x6c646165 d3:0x20656e69 d4:0x736c7570 d5:0x616c2065 d6:0x735f7473 d7:0x343d7165 d8:0x65702034 d9:0x6e69646e d10:0x00303d67 d11:0x00000000

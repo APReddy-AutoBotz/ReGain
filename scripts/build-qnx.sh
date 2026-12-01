@@ -21,8 +21,10 @@ compile_c -I"$build" controller/qnx/replay.c -o "$build/regain-replay"
 compile_cpp -c controller/core/policy.cpp -o "$build/policy.o"
 compile_cpp -c controller/supervision/guard.cpp -o "$build/guard.o"
 compile_cpp -c controller/qnx/supervisor_service.cpp -o "$build/supervisor_service.o"
-compile_cpp controller/qnx/supervisor_probe.cpp "$build/supervisor_service.o" "$build/guard.o" \
+compile_cpp -c controller/qnx/diag_snapshot.cpp -o "$build/diag_snapshot.o"
+compile_cpp controller/qnx/regain_diag.cpp controller/qnx/diag_snapshot.cpp -o "$build/regain-diag"
+compile_cpp controller/qnx/supervisor_probe.cpp "$build/supervisor_service.o" "$build/diag_snapshot.o" "$build/guard.o" \
     -o "$build/supervisor_probe"
 compile_cpp controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp \
-    "$build/supervisor_service.o" "$build/guard.o" "$build/policy.o" -o "$build/regain-loop"
+    controller/qnx/tcp_ingress.cpp "$build/supervisor_service.o" "$build/diag_snapshot.o" "$build/guard.o" "$build/policy.o" -lsocket -o "$build/regain-loop"
 file "$build/hello" "$build/ipc_smoke" "$build/regain-replay" "$build/supervisor_probe" "$build/regain-loop"

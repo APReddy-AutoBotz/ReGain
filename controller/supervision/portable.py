@@ -21,6 +21,7 @@ class Status(IntEnum):
     APPROVED = 2
     REJECTED = 3
     STOP = 4
+    DEGRADED_APPROVED = 5
 
 
 class Reason(IntEnum):
@@ -35,6 +36,7 @@ class Reason(IntEnum):
     DISCONNECTED = 8
     OVERLAP = 9
     CLOCK = 10
+    POLICY_BUDGET = 11
 
 
 class Event(ct.Structure):
@@ -57,6 +59,8 @@ def _library():
     lib.rg_guard_size.restype = ct.c_uint32
     lib.rg_guard_reset.argtypes = [ct.c_void_p, ct.c_uint64, ct.c_uint64, ct.c_uint64, ct.c_uint64, ct.c_double]
     lib.rg_guard_reset.restype = ct.c_int
+    lib.rg_guard_set_policy_budget.argtypes = [ct.c_void_p, ct.c_uint64]
+    lib.rg_guard_set_policy_budget.restype = ct.c_int
     lib.rg_guard_dispatch.argtypes = [ct.c_void_p, ct.POINTER(Event), ct.POINTER(Outcome)]
     lib.rg_guard_dispatch.restype = None
     lib.rg_guard_stopped.argtypes = [ct.c_void_p]
@@ -72,9 +76,11 @@ class PortableSupervisor:
         words = (self.lib.rg_guard_size() + 7) // 8
         self._state = (ct.c_uint64 * words)()
 
-    def reset(self, generation, timeout_ns, ingress_peer, policy_peer, max_step):
+    def reset(self, generation, timeout_ns, ingress_peer, policy_peer, max_step, *, policy_budget_ns=None):
         if not self.lib.rg_guard_reset(self._state, generation, timeout_ns, ingress_peer, policy_peer, max_step):
             raise ValueError("supervisor reset denied")
+        if policy_budget_ns is not None and not self.lib.rg_guard_set_policy_budget(self._state, policy_budget_ns):
+            raise ValueError("invalid pre-run policy budget")
 
     @property
     def stopped(self):

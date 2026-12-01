@@ -1,0 +1,5 @@
+{
+  "case": "hang-1",
+  "status": "FAIL",
+  "error": "host deadline"
+}

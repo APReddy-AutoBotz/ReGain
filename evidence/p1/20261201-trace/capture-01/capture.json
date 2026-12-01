@@ -1,0 +1,11 @@
+{
+  "trial_status": "PASS",
+  "session": "t18-d5804b59d39f4e5f9d7b9792db1b63bb",
+  "tracelogger_exit": 0,
+  "path": "capture.kev",
+  "bytes": 4548976,
+  "sha256": "9c94c928fdce697b38108342dee5268b882e592601f882f139f4c93ab9bf2acc",
+  "requested_seconds": 4,
+  "size_limit": "12M",
+  "excluded_from_paced_statistics": true
+}

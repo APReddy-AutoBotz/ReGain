@@ -1,0 +1,50 @@
+{
+  "decoded_sha256": "7d5160f0c2f1f6cc5cf5c613672175b90fdd99945011490f959b33192dd76391",
+  "decoder_exit": 0,
+  "decoder": "traceprinter 1.02, traceparser 1.02",
+  "decoder_sha256": "dfbda5858d4438ef1b7bc9b9eb9edcf99ba5ce46be3a249b4887dfae74d34a0c",
+  "logger_version": "QNXOS_805_B132",
+  "logger_build_id": "c9e858ae1be95012b55a18f207d7163b",
+  "first_observed_cycle": 4356338343771,
+  "last_observed_cycle": 4369099397225,
+  "cycles_per_second": 3184792354,
+  "observed_span_s": 4.006871417526645,
+  "decoded_lines": 284691,
+  "excerpt_line_ranges": [
+    [
+      1,
+      19
+    ],
+    [
+      1849,
+      1865
+    ],
+    [
+      13359,
+      13367
+    ],
+    [
+      13496,
+      13501
+    ],
+    [
+      13506,
+      13514
+    ],
+    [
+      15363,
+      15366
+    ],
+    [
+      15994,
+      15994
+    ],
+    [
+      19084,
+      19089
+    ]
+  ],
+  "normal_approvals": 40,
+  "degraded_approvals": 220,
+  "steps": 1040
+}

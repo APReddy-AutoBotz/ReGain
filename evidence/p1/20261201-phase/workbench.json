@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "steps": 1040,
+  "samples": 260,
+  "phases": [
+    [
+      "double-support",
+      "policy"
+    ],
+    [
+      "left-support",
+      "policy"
+    ],
+    [
+      "right-support",
+      "policy"
+    ],
+    [
+      "unknown",
+      "policy"
+    ]
+  ],
+  "reason": null
+}

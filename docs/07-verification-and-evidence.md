@@ -26,6 +26,17 @@ The procedures below define the v0.2 acceptance criteria. The [gate ledger](13-d
 | T19 | R-21 | Optional bounded read-only resource manager; permissions, no control bypass/policy changes. |
 | T20 | R-22 | One tested launch command after separately installed licensed prerequisites; healthy start, clear errors, clean stop, actual reproduction. |
 | T21 | R-23 | Optional tutorial authored during competition, independently runnable, tested commands and permitted assets. |
+| T22 | R-07/NFR-03 | Require all 35,200 approved command bit patterns from ten conditioning sessions and 120 scored transfers to match G3. Independently reintegrate every candidate observation and substep. Run the host regression suite. |
+| T23 | R-08/NFR-01 | Reject invalid authentication, a second connection, an occupied port, oversize frames and incomplete frames. Verify the host applies zero unapproved steps. |
+| T24 | R-04/R-11 | Compare every native phase against the portable policy on a restricted C session. Verify the live workbench displays the phase and its policy source. |
+
+## P1 verification results
+
+The final freeze passed T22 over both SSH stdio and authenticated TCP. Each run reproduced all 35,200 approved command bit patterns and independently reintegrated 140,800 solver steps. All 71 host tests passed in the clean clone. Earlier failed and interrupted attempts are retained with their original receipts. [Clean-clone results](../evidence/p1/20261201-closeout/report.md)
+
+T23 passed all six connection and framing cases. T09 accounted for all 1,560 scheduled TCP slots. NFR-02 failed because 26 idle releases and 253 loaded releases missed the 10 ms criterion. [TCP results and original timing comparison](../evidence/p1/20261201-tcp/report.md)
+
+T24 matched all 260 phase values. T18 passed the seven policy-fault trials. T19 matched the restricted C cell after loss of the diagnostic manager. T14 captured the normal cycle, policy-disconnect transition and later deadline pulse on the guest. [Phase](../evidence/p1/20261201-phase/report.md) · [Degraded operation](../evidence/p1/20261201-degraded/report.md) · [Diagnostics](../evidence/p1/20261201-diagnostics/report.md) · [Kernel trace](../evidence/p1/20261201-trace/report.md)
 
 ## Scenario matrix (synthetic; no patient)
 S01 normal capacity single transfer, start right. S02 restricted biological-side load envelope, start right. S03 reverse initial support. S04 biological capacity shift between runs (not live modification). S05 invalid/stale sensor input. S06 target IPC timeout/supervisor death. S07 CPU/logging stress. S08 optional bounded disturbance. S09 optional speed change. Use at least 5 declared seeds per P0 comparison scenario where meaningful; if fully deterministic, repeat runs for reproducibility and use declared initial-condition/perturbation variation, not artificial noise. Freeze trial count and parameter grid before comparative evaluation.

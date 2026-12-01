@@ -16,3 +16,6 @@ evidence/g2/20261129-close/*.txt -text
 # The G3 run manifests verify the exact bytes captured on the measurement host.
 evidence/g3/**/*.txt -text
 evidence/g3/**/*.json -text
+evidence/p1/**/*.json -text whitespace=trailing-space,cr-at-eol
+evidence/p1/**/*.jsonl -text whitespace=trailing-space,cr-at-eol
+evidence/p1/**/*.txt -text whitespace=trailing-space,cr-at-eol

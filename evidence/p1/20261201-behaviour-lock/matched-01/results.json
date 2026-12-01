@@ -1,0 +1,1201 @@
+{
+  "status": "FAIL",
+  "record_type": "post-run inventory of surviving raw artifacts",
+  "runner_exit": 1,
+  "runner_error": "TypeError: Object of type bool is not JSON serializable",
+  "limitations": "The measurement process ended before writing its paired results. Counts below come from the archived physics and request streams.",
+  "cells": [
+    {
+      "session_id": "g3-adb70d0764ad-setup-0-1",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "1096"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-1-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "-0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-0-2",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1600"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-0-2-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "-0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-1-1",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1600"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-1-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-1-2",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1600"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-1-2-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "-0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-2-1",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "1472"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-1-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.0",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-2-2",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1600"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-2-2-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.0",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-3-1",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1600"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-1-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-3-2",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1600"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "420"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-3-2-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.0125",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-4-1",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1600"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-1-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "1",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-setup-4-2",
+      "stage": "conditioning",
+      "profile": "setup",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1600"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-nominal-A",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-nominal-B",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-nominal-C",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-nominal-C-ablation",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-nominal-phase",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-nominal-passive",
+      "stage": "scored",
+      "profile": "nominal",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-restricted-A",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "A",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-restricted-B",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "B",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "608"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-restricted-C",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "0"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-restricted-C-ablation",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "C-ablation",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-restricted-phase",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "phase",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    },
+    {
+      "session_id": "g3-adb70d0764ad-4-2-restricted-passive",
+      "stage": "scored",
+      "profile": "restricted",
+      "arm": "passive",
+      "repeat": "2",
+      "offset_m_s": "0.025",
+      "step": "1040"
+    }
+  ],
+  "stops": [
+    [
+      "g3-adb70d0764ad-setup-0-1",
+      275,
+      "host deadline"
+    ],
+    [
+      "g3-adb70d0764ad-setup-2-1",
+      369,
+      "host deadline"
+    ],
+    [
+      "g3-adb70d0764ad-3-2-nominal-A",
+      106,
+      "host deadline"
+    ],
+    [
+      "g3-adb70d0764ad-4-2-restricted-B",
+      153,
+      "host deadline"
+    ]
+  ]
+}

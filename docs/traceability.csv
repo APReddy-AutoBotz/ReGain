@@ -13,10 +13,10 @@ R-11,P0,G4,T11,PASS live native workbench and recorded G3 comparison,evidence/g4
 R-12,P0,G5,T12,T12 PASS engineering / public video delivery pending G6,evidence/g5/20261129-release/report.md
 R-13,P1,G4,T13,NOT RUN,
 R-14,P1,G4,T13,NOT RUN,
-R-15,P1,G0-A;G3,T14,Native T14 capability probe executed / kernel capture blocked by guest privilege,evidence/g0-a/20261129-native/guest-probes-184302.txt
+R-15,P1,G0-A;P1,T14,PASS / privileged four-second capture decoded with native IPC and timer pulse and DEGRADED transition,evidence/p1/20261201-trace/report.md
 R-16,P2,POST-HACKATHON,,DEFERRED,
 NFR-01,P0,G2,T07;T08;T16,PASS T07 T08 T16 / native terminal counts and verified host step gate,evidence/g2/20261129-close/report.md
-NFR-02,P0,G3,T09,100 Hz on-time objective FAIL / 724 of 780 idle and 525 of 780 loaded releases completed on time,evidence/g3/20261129-native/paced/audit.json
+NFR-02,P0,G3;P1,T09,FAIL / TCP on time 754 of 780 idle and 527 of 780 loaded / SSH stdio 724 and 525,evidence/p1/20261201-tcp/report.md
 NFR-03,P0,G5,T10;T12,T10 and T12 PASS / pinned rebuild and independent G3 readback,evidence/g5/20261129-release/report.md
 NFR-04,P0,G5,T07;T12,T07 and T12 PASS / local operation after licensed setup,evidence/g5/20261129-release/report.md
 NFR-05,P0,G4,T11,PASS keyboard and narrow viewport with reduced motion,evidence/g4/20261129-workbench/report.md
@@ -24,7 +24,10 @@ NFR-06,P0,G5,T12,T12 PASS / synthetic simulation and rights review,evidence/g5/2
 R-17,P0,G1,T15,PASS HOST-ONLY free pitch / pitch-supported configuration FAIL,docs/experiment-protocol.md
 R-18,P0,G2;G3,T16;T09,T16 PASS / T09 measured with and without CPU load / 100 Hz target missed,evidence/g3/20261129-native/report.md
 R-19,P0,G3,T17;T06,T17 and T06 PASS / passive and matched C-ablation results reported,evidence/g3/20261129-native/matched/report.md
-R-20,P1,G4,T18,NOT RUN,
-R-21,P1,G4,T19,NOT RUN,
+R-20,P1,G4;P1,T18,PASS / restricted transfer completed after policy kill and hang with fresh guard approvals,evidence/p1/20261201-degraded/report.md
+R-21,P1,G4;P1,T19,PASS / live snapshots aligned and restricted cell reproduced through loss of manager,evidence/p1/20261201-diagnostics/report.md
 R-22,P0,G4;G5,T20;T12,T20 and T12 PASS / clean clone and restart,evidence/g5/20261129-release/report.md
 R-23,P1,G5,T21,NOT RUN,
+NFR-03,P0,P1,T22,PASS on final freeze over default SSH and authenticated TCP / each 35200 commands and 140800 reintegrated substeps / 71 host tests,evidence/p1/20261201-closeout/report.md
+NFR-01,P0,P1,T23,PASS / six native connection and framing cases with zero unapproved steps,evidence/p1/20261201-tcp/t23-01.jsonl
+R-04,P0,P1,T24,PASS phase comparison / all 260 native values matched the portable policy,evidence/p1/20261201-phase/report.md

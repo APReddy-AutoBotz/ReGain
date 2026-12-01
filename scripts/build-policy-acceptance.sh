@@ -19,7 +19,8 @@ case "$1" in
     bounds)
         compile controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp \
             controller/qnx/supervisor_service.cpp controller/supervision/guard.cpp controller/core/policy.cpp \
-            controller/qnx/candidate_fault_fixture.cpp -Wl,--wrap=regain_propose -o "$build/regain-loop-bad-candidate"
+            controller/qnx/diag_snapshot.cpp controller/qnx/tcp_ingress.cpp controller/qnx/candidate_fault_fixture.cpp \
+            -lsocket -Wl,--wrap=regain_propose -o "$build/regain-loop-bad-candidate"
         file "$build/regain-loop-bad-candidate"
         sha256sum "$build/regain-loop-bad-candidate" controller/qnx/native_loop.cpp controller/qnx/observation_reader.cpp \
             controller/qnx/supervisor_service.cpp controller/supervision/guard.cpp controller/core/policy.cpp \

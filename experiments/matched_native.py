@@ -37,8 +37,14 @@ STUDY_INPUTS = (
 )
 
 
+def numpy_scalar(value):
+    if isinstance(value, np.generic):
+        return value.item()
+    raise TypeError(f"unsupported measurement value: {type(value).__name__}")
+
+
 def dump(path, value):
-    path.write_text(json.dumps(value, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, allow_nan=False, indent=2, default=numpy_scalar) + "\n", encoding="utf-8")
 
 
 def line(stream, value):
@@ -90,7 +96,7 @@ _DIAGNOSTIC = re.compile(r"(?:role=(?:supervisor|policy|ingress|dispatch) fifo=\
                          r"service_decision seq=\d+ channel=fixed assigned=\d+ effective=\d+|supervisor errno=\d+)")
 
 
-def run_session(plant, identity, config, matrix, streams, failure=None):
+def run_session(plant, identity, config, matrix, streams, failure=None, *, p1=False, transport="stdio"):
     """One fresh control process tree, a single sequential send per attempted interval."""
     from experiments.g3_transport import native_command
 
@@ -118,9 +124,9 @@ def run_session(plant, identity, config, matrix, streams, failure=None):
     if not failure:
         stderr = tempfile.TemporaryFile()
         try:
-            cmd = native_command(session, identity["arm"], float(plant.weight_n), envelope)
+            cmd = native_command(session, identity["arm"], float(plant.weight_n), envelope, p1=p1, transport=transport)
             with RecordingSession(cmd, session, identity["arm"], startup_timeout_s=20,
-                                  timeout_ns=matrix["host_watchdog_ns"], stderr=stderr) as peer:
+                                  timeout_ns=matrix["host_watchdog_ns"], stderr=stderr, transport=transport) as peer:
                 ready = peer.packet()
                 while step < horizon and not failure:
                     attempted += 1
@@ -194,8 +200,12 @@ def run_session(plant, identity, config, matrix, streams, failure=None):
     return metrics
 
 
-def frozen_runtime():
+def frozen_runtime(p1=False):
     runtime = json.loads((ROOT / "experiments/g3-runtime-v1.json").read_bytes())
+    if p1:
+        candidate = json.loads((ROOT / "experiments/p1-runtime-v1.json").read_bytes())
+        runtime["input_sha256"].update(candidate["input_sha256"])
+        runtime["guest_elf_sha256"] = candidate["guest_elf_sha256"]
     for name, expected in runtime["input_sha256"].items():
         actual = hashlib.sha256((ROOT / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         if actual != expected:
@@ -210,8 +220,10 @@ def source_hash(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def run(destination, freeze):
-    runtime = frozen_runtime()
+def run(destination, freeze, transport="stdio"):
+    from experiments.g3_transport import P1_FREEZE
+    p1 = freeze == P1_FREEZE
+    runtime = frozen_runtime(p1)
     matrix = json.loads(matched_host.MATRIX.read_bytes())
     config = matched_host.shape_config(matrix)
     step_s = float(TransferWalker(free_pitch=True).model.opt.timestep)
@@ -233,6 +245,8 @@ def run(destination, freeze):
         "native_elf_sha256": runtime["guest_elf_sha256"]["regain-loop"],
         "ordering": "offset, independent repeat, envelope, controller arm",
     }
+    if p1:
+        manifest.update(study="P1 release equivalence to G3", test_ids=["T22"], transport=transport)
     dump(destination / "manifest.json", manifest)
     trials, setups = [], []
     run_tag = uuid4().hex[:12]
@@ -248,7 +262,7 @@ def run(destination, freeze):
                 setup_id = f"g3-{run_tag}-setup-{index}-{repeat}"
                 common = {"offset_m_s": offset, "repeat": repeat, "conditioning_id": setup_id}
                 ident = {**common, "stage":"conditioning", "profile":"setup", "arm":"passive", "session_id":setup_id}
-                setup = run_session(setup_plant, ident, config, matrix, (writer, requests))
+                setup = run_session(setup_plant, ident, config, matrix, (writer, requests), p1=p1, transport=transport)
                 if setup["completed"]:
                     setup_plant.data.joint("rootx").qvel[0] += offset
                     mujoco.mj_forward(setup_plant.model, setup_plant.data)
@@ -267,7 +281,8 @@ def run(destination, freeze):
                         name = f"g3-{run_tag}-{index}-{repeat}-{profile}-{arm}"
                         ident = {**common, "stage":"scored", "profile":profile, "arm":arm, "session_id":name}
                         failure = None if setup["completed"] else "conditioning failed: " + str(setup["failure"])
-                        summary = run_session(plant, ident, cfg, matrix, (writer, requests), failure)
+                        summary = run_session(plant, ident, cfg, matrix, (writer, requests), failure,
+                                              p1=p1, transport=transport)
                         trials.append(summary)
                         print(f"{len(trials)}/120 {name} {summary['termination']} steps={summary['physics_steps']}", flush=True)
                 physics_stream.flush()
@@ -288,5 +303,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path, help="new output directory")
     parser.add_argument("--freeze", required=True, type=Path, help="committed G3 protocol or freeze manifest")
+    parser.add_argument("--transport", choices=("stdio", "tcp"), default="stdio")
     args = parser.parse_args()
-    raise SystemExit(0 if run(args.destination, args.freeze.resolve()) else 1)
+    raise SystemExit(0 if run(args.destination, args.freeze.resolve(), args.transport) else 1)

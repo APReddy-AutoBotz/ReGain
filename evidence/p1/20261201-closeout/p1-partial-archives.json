@@ -1,0 +1,12 @@
+{
+  "physics.csv.gz": {
+    "compressed_sha256": "50c3f4bbea4b17e5e05ce85c149f211bffeb3c6fa56ecbc83a4fe77099d0a708",
+    "readable_bytes_scanned": 24557246,
+    "readable_sha256": "582f5d9774ba08326715fbfd67ea29ce817a5ecf41d1c5995c7aeacc9c4a6565"
+  },
+  "requests.jsonl.gz": {
+    "compressed_sha256": "78b22e25bbd2967a8b6a739481107487522d4b146662e1fe6e7303abff9de60a",
+    "readable_bytes_scanned": 18320171,
+    "readable_sha256": "245d4c710b7056df961fffa568753df3e11648e4b16a2fc308393dae0ba82f6e"
+  }
+}

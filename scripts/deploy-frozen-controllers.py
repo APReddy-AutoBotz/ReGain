@@ -1,7 +1,8 @@
-"""Provision rebuilt, hash-pinned G3 controllers via the existing local guest sign-in.
+"""Provision hash-pinned ReGain binaries via the existing local guest sign-in.
 
-Run under Ubuntu from the repository root after the QNX build. Only the two
-ReGain executables named by the G3 freeze are eligible for transmission.
+Run under Ubuntu from the repository root after the QNX build. The default
+freeze is G3. Select P1 to provision its controllers and optional diagnostic
+manager alongside G3 under distinct digest names.
 """
 import argparse
 import hashlib
@@ -54,15 +55,22 @@ printf '%s %s %s\\n' "$action" "$name" "$expected"
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--paced", action="store_true", help="Also provision the instrumented timing controller.")
+    parser.add_argument("--p1", action="store_true", help="Select the separately frozen P1 executables.")
+    parser.add_argument("--diag", action="store_true", help="Also provision the read-only P1 diagnostic manager.")
     args = parser.parse_args()
+    if args.diag and not args.p1:
+        parser.error("--diag requires --p1")
     runtime = Path.home() / ".local/state/regain/qsti-20261128-a"
     master = runtime / "session-ssh.sock"
     for path, kind in ((runtime, stat.S_ISDIR), (master, stat.S_ISSOCK)):
         info = path.lstat()
         if not kind(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
             raise ValueError("Expected the private, authenticated ReGain runtime and session socket")
-    pins = json.loads(Path("experiments/g3-runtime-v1.json").read_bytes())["guest_elf_sha256"]
+    freeze = "p1-runtime-v1.json" if args.p1 else "g3-runtime-v1.json"
+    pins = json.loads((Path("experiments") / freeze).read_bytes())["guest_elf_sha256"]
     programs = ["regain-loop", "regain-loop-paced"] if args.paced else ["regain-loop"]
+    if args.diag:
+        programs.append("regain-diag")
     for program in programs:
         payload = (Path("build/qnx") / program).read_bytes()
         digest = hashlib.sha256(payload).hexdigest()
