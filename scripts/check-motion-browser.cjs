@@ -219,9 +219,46 @@ async function main() {
     await page.locator("#brake-limit").selectOption("0");await ready();
     assert.deepEqual(await peakPair(),["2.35°","2.35°","0.00°"]);
     assert.match(await page.locator("#delay-detail").innerText(),/brake is off/);
+    await page.goto(new URL("?experiment=ankle-brake&delay=100&rise=200",url).href);await ready();
+    const rise = async ms => {
+      await page.locator("#brake-rise").fill(String(ms));
+      await page.waitForFunction(n => document.querySelector("#trial-title").textContent===n+" ms rise" &&
+        !document.querySelector("#play").disabled, ms);
+    };
+    const risePeaks=await peakPair();
+    assert.equal(await page.locator("#brake-reference").inputValue(),"step");
+    assert.deepEqual(risePeaks,["2.01°","2.11°","+0.10°"]);
+    assert.match(await page.locator("#load-detail").innerText(),/262\.5 N vertically/);
+    assert.match(await page.locator("#delay-detail").innerText(),/Full strength is reached at 1\.50 s/);
+    await jump(129);assert.ok((await readings()).every(([a,b])=>a===b));
+    await jump(130);const riseOnset=await readings();
+    assert.ok(riseOnset.slice(0,-1).every(([a,b])=>a===b));
+    assert.deepEqual(riseOnset.at(-1),["4 N·m","0 N·m"]);
+    assert.deepEqual(riseOnset.slice(4,6),brakeOnset.slice(4,6));
+    await jump(140);const halfStrength=await readings();
+    assert.deepEqual(halfStrength.at(-1),["4 N·m","2 N·m"]);
+    assert.notEqual(...halfStrength[0]);
+    assert.match(await page.locator("#status").innerText(),/building strength/);
+    if (out) await page.screenshot({path:path.join(out,"rise-desktop.png"),fullPage:true});
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if (out) await page.screenshot({path:path.join(out,"rise-mobile.png"),fullPage:true});
+    await jump(149);assert.deepEqual((await readings()).at(-1),["4 N·m","3.8 N·m"]);
+    await jump(150);assert.deepEqual((await readings()).at(-1),["4 N·m","4 N·m"]);
+    await rise(0);await jump(146);
+    assert.deepEqual(await peakPair(),["2.01°","2.01°","0.00°"]);
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    await rise(500);await jump(170);
+    assert.deepEqual(await peakPair(),["2.01°","2.19°","+0.18°"]);
+    assert.deepEqual((await readings()).at(-1),["4 N·m","3.2 N·m"]);
+    assert.match(await page.locator("#delay-detail").innerText(),/end of observation.*3\.2 N·m of 4 N·m/);
+    await page.locator("#brake-reference").selectOption("off");await ready();
+    assert.match(await page.locator("#delay-detail").innerText(),/same delay.*2\.01°.*\+0\.18°/);
+    await page.locator("#brake-limit").selectOption("0");await ready();
+    assert.deepEqual(await peakPair(),["2.35°","2.35°","0.00°"]);
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
-      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,errors},null,2));
+      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,errors},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});

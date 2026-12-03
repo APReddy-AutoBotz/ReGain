@@ -32,8 +32,10 @@
       <select id="brake-limit"><option value="0">0 N·m (off)</option><option value="2">2 N·m</option><option value="4" selected>4 N·m</option><option value="8">8 N·m</option></select>
       <div class="range-label"><label for="brake-delay">Brake engagement delay</label><output id="delay-value" for="brake-delay">0 ms</output></div>
       <input id="brake-delay" type="range" min="0" max="500" step="10" value="0">
+      <div class="range-label"><label for="brake-rise">Time to full strength</label><output id="rise-value" for="brake-rise">0 ms</output></div>
+      <input id="brake-rise" type="range" min="0" max="500" step="10" value="0">
       <label for="brake-reference">Compare selected brake with</label><select id="brake-reference">
-      <option value="off">No brake</option><option value="immediate">Same brake at 0 ms</option></select></div>
+      <option value="off">No brake</option><option value="immediate">Full strength at sensor loss</option><option value="step">Full strength after same delay</option></select></div>
       <div class="range-label"><label id="when-label" for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
       <input id="when" type="range" min="0" max="259" value="40" step="1">
       <button type="button" id="interrupt">Interrupt at playhead</button>
