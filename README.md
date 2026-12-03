@@ -1,24 +1,52 @@
-# ReGain
+# ReGain Research Studio
 
-**Two legs. One rhythm. Renewed confidence.**
+ReGain is a QNX 8.0 simulation workbench for measuring how a prosthetic-ankle controller or its failure changes the load on a virtual body before anyone wears a device.
 
-ReGain Research Studio is a QNX 8.0-powered virtual development and verification workbench for prosthetic-control research. It investigates constraint-aware bilateral coordination when the opposite biological limb has reduced capacity, rather than copying impairment or blindly equalizing force. The long-term goal is mobility confidence and independence; the hackathon product is an engineering testbed.
+## The 20-second result
 
-**Simulation only · December 1, 2026.** The QNX 8.0.0 controller and independent supervisor approve each command before MuJoCo advances the virtual left ankle. Across 120 matched G3 transfers, controller C reduced peak opposite-foot resultant force relative to A under the restricted envelope and required more horizontal support. C failed the frozen combined criterion against A and C-ablation in both envelopes. [G3 comparison](evidence/g3/20261129-native/matched/report.md)
+In a supported transfer from right to left, we stopped the left ankle’s policy process. The QNX supervisor reduced that ankle’s command to zero while the right policy kept receiving approvals. The **right foot’s peak resultant force rose from 234.8 N to 269.8 N (+35.0 N)** in the scoring window. Open **Left policy killed** and move the cursor through the fault. The replay opens without the guest or SDK. [Recorded comparison](https://apreddy-autobotz.github.io/ReGain/) · [Offline copy to open from your checkout](site/index.html) · [Original measurements](evidence/v2/20261201-stage-d/faults/physical-outcomes.md)
 
-The P1.1 release reproduced all 35,200 G3 command bit patterns over each of SSH stdio and TCP. Independent replay verified 140,800 solver steps per transport. In the nine-session TCP timing study, guest-service p99 was 0.376 ms idle, 0.867 ms with load below policy priority, and 4.660 ms with equal-priority load. T25 passed. The 10 ms end-to-end requirement (NFR-02) failed in all three conditions, with 779, 774 and 742 of 780 releases on time respectively. [Equivalence](evidence/p1-1/20261201-t22/report.md) · [Timing measurements](evidence/p1-1/20261201-preemption/paced-01/report.md)
+## How ReGain uses QNX
 
-The workbench soak completed 50/50 ordinary TCP transfers, 50/50 SSH stdio transfers and 20/20 TCP transfers with the policy killed before cycle 41. Each fault run completed with 40 ordinary approvals and 220 fresh degraded approvals. [Soak outcomes and failure classes](evidence/p1-1/20261201-soak/report.md)
+| QNX feature | What ReGain uses it for | File and function |
+| --- | --- | --- |
+| Channels, native messages and disconnect pulses | The supervisor holds the request from the physics host, checks each ankle’s proposal and replies with a pair of decisions. A disconnect identifies the lost policy. The two-ankle controller uses a fixed-priority channel. | [`two_loop.cpp`, `main`](controller/qnx/two_loop.cpp#L274), [`two_service.cpp`, `serve`](controller/qnx/two_service.cpp#L203) |
+| Receive priority and timer pulses | The one-ankle service can create a channel with or without fixed priority. The scheduling study measured inherited and fixed priorities. A monotonic timer can wake the supervisor while a policy is silent. | [`supervisor_service.cpp`, `create_supervisor_channel` and `serve_supervisor`](controller/qnx/supervisor_service.cpp#L251), [scheduling study](evidence/g2/20261129-close/scheduling/report.md) |
+| Side-channel connections | The ingress and policies connect to the supervisor with `ConnectAttach` using `_NTO_SIDE_CHANNEL`. | [`native_loop.cpp`, `bind_peer`](controller/qnx/native_loop.cpp#L131), [`two_loop.cpp`, `bind`](controller/qnx/two_loop.cpp#L116) |
+| Kernel send and reply timeouts | `TimerTimeout` bounds blocking in the following `MsgSend`. The caller checks the result before using the reply. | [`native_loop.cpp`, `send_request`](controller/qnx/native_loop.cpp#L123), [`two_loop.cpp`, `send_request`](controller/qnx/two_loop.cpp#L111) |
+| Process isolation | The two-ankle launcher forks a policy process per ankle and a separate ingress process. The parent supervises them. | [`two_loop.cpp`, `main`](controller/qnx/two_loop.cpp#L274) |
+| FIFO scheduling and affinity | Each role sets its scheduling policy and reads back its effective priority. The separate timing executable pins descendants to a common CPU for the load study. | [`native_loop.cpp`, `configure_role`](controller/qnx/native_loop.cpp#L51), [`paced_instrumentation.cpp`, `pin_descendants`](controller/qnx/paced_instrumentation.cpp#L54) |
+| Read-only resource manager | A separate process attaches `/dev/regain/status` and serves the latest decision. The one-policy device read passed. The paired supervisor has verified private snapshot reads. | [`regain_diag.cpp`, `main` and `read_status`](controller/qnx/regain_diag.cpp#L31), [`regain_pair_diag.cpp`, `main` and `read_status`](controller/qnx/regain_pair_diag.cpp#L31), [paired evidence](evidence/v2/20261201-stage-e/report.md) |
+| Shared memory | The supervisor publishes a session-specific snapshot. A diagnostic reader opens it read-only and checks the revision for consistency. | [`diag_snapshot.cpp`, `SnapshotWriter::open`, `publish` and `read_snapshot`](controller/qnx/diag_snapshot.cpp#L20) |
+| Kernel tracing | The one-ankle supervisor emits a fault marker alongside recorded kernel IPC and timer events. | [`supervisor_service.cpp`, `Server::event`](controller/qnx/supervisor_service.cpp#L56), [T14 decoded trace](evidence/p1/20261201-trace/report.md) |
 
-## Launch the workbench
+## Measured results
 
-For a fresh checkout, install the pinned environment using the [clean-clone guide](docs/g5-reproduction.md) and provision the guest using the [P1.1 build and deployment commands](docs/p1-reproduction.md). From the prepared Windows installation, run one command.
+| Experiment | Outcome |
+| --- | --- |
+| One virtual prosthesis | In the restricted transfer, C lowered peak force on the opposite foot and needed more horizontal support. C failed the combined criterion against local control and its own ablation in both loading conditions. [120 matched transfers](evidence/g3/20261129-native/matched/report.md) |
+| Two virtual prostheses | X2 lowered peak force on the initially loaded foot by 23.5–23.9 N against local control and its ablation. RMS horizontal support rose. All 80 transfers completed and all 40 combined comparisons failed. [Native comparison](evidence/v2/20261201-stage-d/matched-results.md) |
+| Timing under load | Guest-service p99 was 0.867 ms with lower-priority CPU load, passing T25. The end-to-end 10 ms deadline requirement, NFR-02, failed in all three load conditions. [Timing and missed releases](evidence/p1-1/20261201-preemption/paced-01/report.md) |
+
+## Build and run
+
+For native control, the measured setup used a Windows 11 x64 host, CPython 3.12, Ubuntu 24.04 on WSL2 and a QEMU/KVM x86_64 guest running QNX 8.0.0. Source the licensed QNX SDP 8.0.0 environment in Ubuntu. The C build uses `qcc -Vgcc_ntox86_64` and the C++ build uses `q++ -Vgcc_ntox86_64_cxx`. Follow the clean-clone instructions to install the pinned Python environment, then the preview guide to build and deploy both controller families. [Clean-clone setup](docs/g5-reproduction.md) · [Build and deployment commands](docs/19-two-prosthesis-preview.md#reproduce-on-the-prepared-installation) · [QNX package record](docs/qnx8-api-ref.md) · [Compiler variants](scripts/build-qnx.sh)
+
+From PowerShell at the root of that prepared checkout, run one command.
 
 ```powershell
-F:\ReGain\regain.cmd
+.\regain.cmd
 ```
 
-The browser opens the local live experiment and recorded G3 comparison. Choose a controller and envelope before starting. Use **Reset run** to begin another session after completion or a latched stop. Shut down with `F:\ReGain\regain.cmd --stop`. [Operator guide and prerequisites](docs/g4-workbench.md) · [G4 measured evidence](evidence/g4/20261129-workbench/report.md)
+The browser opens the local workbench. Choose **Two prostheses (preview)** for the native two-ankle experiment, or open the standalone recorded comparison above. Use **Reset run** for another experiment and `.\regain.cmd --stop` to shut down the server. [Operator guide](docs/g4-workbench.md)
+
+## Model and release evidence
+
+The planar model uses external horizontal support and prescribed hip and knee motion. The studies examine weight transfer with one or two virtual ankles. Walking confidence and independence motivate the research. These experiments contain no device or human measurements. [Model and scope](docs/19-two-prosthesis-preview.md#scope-of-the-measurements)
+
+The P1.1 release reproduced all 35,200 G3 command bit patterns over each of SSH stdio and TCP. Independent replay verified 140,800 solver steps per transport. Guest-service p99 was 0.376 ms idle and 4.660 ms with equal-priority load. Idle, lower-priority and equal-priority conditions completed 779, 774 and 742 of 780 releases on time, respectively. [Equivalence](evidence/p1-1/20261201-t22/report.md) · [Timing measurements](evidence/p1-1/20261201-preemption/paced-01/report.md)
+
+The workbench soak completed 50/50 ordinary TCP transfers, 50/50 SSH stdio transfers and 20/20 TCP transfers with the policy killed before cycle 41. Each fault run completed with 40 ordinary approvals and 220 fresh degraded approvals. [Soak outcomes and failure classes](evidence/p1-1/20261201-soak/report.md)
 
 ## Reproduce the host feasibility check on Windows
 

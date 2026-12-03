@@ -42,3 +42,5 @@ R-18,P0,v2,T29,PASS / single-leg and both-leg kill and hang latched at 41 / inva
 R-11,P0,v2,T11,PASS / three live browser exports each retained 260 approved cycles and 1040 solver steps / both per-leg controls exercised,evidence/v2/20261201-stage-e/browser/exports-readback.json
 NFR-03,P0,v2,T12,PASS / nine pinned wheels and five native executable digests reproduced in a fresh checkout / 79 host tests,evidence/v2/20261201-stage-e/report.md
 NFR-03,P0,v2,T26,PASS at each of five stages on both transports / 35200 original G3 commands and 140800 replayed substeps per check,evidence/v2/20261201-stage-e/report.md
+R-11,P0,Submission,T30,PASS four matched replay presets against native frames / real incomplete run and unequal-state coverage,evidence/sprint/20261203-replay/report.md
+NFR-03,P0,Submission,T31,PASS embedded offline replay / byte-identical Windows and Ubuntu builds / keyboard mobile and print checks,evidence/sprint/20261203-replay/report.md

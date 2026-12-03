@@ -71,3 +71,12 @@ P0 functional success: all mandatory guard and causality tests pass; genuine QNX
 Each run: run manifest (git SHA, model/profile hash, mode, seed, hardware/OS/tool versions, scenario, controller, timing budget, support/constraints), raw telemetry, stdout/stderr, result JSON, metrics summary, test ID and reviewer. Publish only reviewed, synthetic artifacts. Preserve both successful and failed evidence. Use evidence/README.md templates. Record host-only tests clearly. Test status PASS/FAIL/BLOCKED/NOT RUN; all start NOT RUN.
 
 The two-prosthesis preview completed T26 on both transports after every stage. Its clean checkout passed 79 host tests and three browser-driven native transfers. T27 reached GO. T28 and T29 passed. All 40 host and native X2 comparisons failed their combined mechanical criterion. [Clean-clone results](../evidence/v2/20261201-stage-e/report.md) · [Native fault results](../evidence/v2/20261201-stage-d/report.md)
+
+## Submission replay verification
+
+| Test | Acceptance condition | Result |
+| --- | --- | --- |
+| T30 | Compare the four presets with native frame and physics files at each cycle. Check initial states, full-window peaks, fault cycles, and the observed portion of an early STOP. | PASS |
+| T31 | Apply the same checks to the embedded dataset. Open the standalone page offline, operate the scrubber with the keyboard, inspect the mobile and print layouts, and compare independent builds byte for byte. | PASS |
+
+[Replay results and reproduction](../evidence/sprint/20261203-replay/report.md) · [Host-only interrupted-transfer decision](../evidence/sprint/20261203-interrupt/report.md)
