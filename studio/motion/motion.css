@@ -23,6 +23,7 @@ button:hover:enabled{background:#e8f3ed}button:disabled,fieldset:disabled{opacit
 .quarter-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem .8rem;border-top:1px solid #d4dfd9;padding-top:.65rem}
 .quarter-pair strong{grid-column:1/-1;font-size:.9rem}.quarter-pair output{display:block;font-size:.82rem;font-variant-numeric:tabular-nums}
 .quarter-pair input[id^="ref"]{accent-color:#596b6a}
+#quarter-settings.shared-curve .quarter-pair{grid-template-columns:1fr}
 input[type=range]{width:100%;height:1.55rem;cursor:pointer;accent-color:#19765f;margin:.15rem 0 .35rem}
 .hint,#status,footer{line-height:1.5;color:#49605c;font-size:.85rem}.hint{margin:.8rem 0 0}
 .transport{grid-column:1/-1;padding:.85rem 1.2rem;border-top:1px solid #bdcfc6}.play-row label{font-size:.85rem;font-weight:600}.play-row output{margin-left:auto}

@@ -4,15 +4,15 @@ const el = id => document.getElementById(id);
 const palette = ["#71e1c0","#f8bb79"];
 const sides = ["Left","Right"];
 const radiansToDegrees = 180 / Math.PI;
-const deg = value => (value*radiansToDegrees).toFixed(2)+"°";
-const signedDeg = value => (value>0 ? "+" : "")+deg(value);
+const deg = (value,digits=2) => (value*radiansToDegrees).toFixed(digits)+"°";
+const signedDeg = (value,digits=2) => (value>0 ? "+" : "")+deg(value,digits);
 const torqueLimit = value => Number(value.toFixed(2))+" N·m";
 const seconds = cycle => (cycle / 100).toFixed(2) + " s";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const query = new URLSearchParams(location.search);
 const experiment = query.get("experiment");
 const compareBrake = experiment === "ankle-brake";
-const quarterMode = compareBrake && query.get("shape")==="quarters";
+const quarterMode = compareBrake && ["quarters","smooth"].includes(query.get("shape"));
 const profileNames = {linear:"Even rise",early:"Faster at the start",late:"Faster at the end"};
 const midpointParam = key => /^[1-9]\d?$/.test(query.get(key)) ? Number(query.get(key)) : null;
 const selectedMid = midpointParam("mid"), referenceMid = midpointParam("refmid");
@@ -45,9 +45,7 @@ if (compareBrake) {
     }
   }
   if (quarterMode) {
-    document.title="Quarter-rise comparison · ReGain Research Studio";
-    el("heading").textContent="Quarter-rise comparison";
-    el("question").textContent="With halfway strength held fixed, how much does changing the brake earlier or later affect ankle rotation?";
+    el("quarter-comparison").value=query.get("shape");
     el("profile-settings").hidden=true;el("quarter-settings").hidden=false;
     el("shared-mid").value=selectedMid ?? 50;
     setQuarterBounds();
@@ -70,7 +68,7 @@ if (compareBrake) {
   el("loss-title").textContent="Peak ankle rotation in the first 0.50 s";
   el("delay-detail").hidden=false;
   el("assumption").textContent="Both runs switch off both ankle motors at sensor loss. The selected profile controls how much braking torque is available during the rise. A 0 ms rise applies full capacity at once. The joint can still slip. The comparison uses the same load, support and prescribed hip and knee motion.";
-  if (quarterMode) el("assumption").textContent="Both runs cut motor torque at sensor loss and use the same load, support and prescribed hip and knee motion. Available brake torque changes linearly between your settings at 25%, 50% and 75% of the rise, from zero at engagement to the same final limit. The ankle can still move under load.";
+  if (quarterMode) showQuarterComparison();
 }
 let result, wanted = 0, position = 0, playing = false, lastTime, request;
 let session, pending = false, queued, focusAfterChange = false;
@@ -128,7 +126,7 @@ function draw(canvas, frame) {
 }
 
 const rows = [
-  ...sides.map((s,i) => [s+" ankle angle", f => (f.angles[i]*radiansToDegrees).toFixed(2)+"°"]),
+  ...sides.map((s,i) => [s+" ankle angle", f => deg(f.angles[i],result.measurement?.smoothRise ? 4 : 2)]),
   ...sides.map((s,i) => [s+" foot resultant force", f => f.force[i].toFixed(1)+" N"]),
   ...sides.map((s,i) => [s+" ankle command", f => f.commands[i] === null ? "Drive off" : f.commands[i].toFixed(3)]),
   ["Horizontal support force", f => f.support.toFixed(1)+" N"],
@@ -159,6 +157,7 @@ function canvasInPixels(canvas) {
 }
 
 function drawHistory(reference, trial, m, at, capacity=false) {
+  const samplesPerStep=capacity ? m.capacitySamplesPerStep : 1;
   const {ctx,w,h}=canvasInPixels(el(capacity ? "capacity-history" : "angle-history"));
   const lines=[reference,trial].map(frames => {
     const postLoss=frames.slice(m.lossCycle+1);
@@ -189,10 +188,11 @@ function drawHistory(reference, trial, m, at, capacity=false) {
   lines.forEach((points,i) => {
     ctx.strokeStyle=i ? "#13785f" : "#596b6a";ctx.lineWidth=2;ctx.setLineDash(i ? [] : [5,4]);
     ctx.beginPath();points.forEach((v,j) => {
-      if (!j) ctx.moveTo(x(j),y(v));
+      const sampleX=x(j/samplesPerStep);
+      if (!j) ctx.moveTo(sampleX,y(v));
       else {
-        if (capacity && !m.riseMs && v!==points[j-1]) ctx.lineTo(x(j),y(points[j-1]));
-        ctx.lineTo(x(j),y(v));
+        if (capacity && !m.riseMs && v!==points[j-1]) ctx.lineTo(sampleX,y(points[j-1]));
+        ctx.lineTo(sampleX,y(v));
       }
     });
     ctx.stroke();
@@ -202,13 +202,13 @@ function drawHistory(reference, trial, m, at, capacity=false) {
     for (const fraction of (m.quarters ? [.25,.5,.75] : [.5])) {
       const j=(m.delayMs+m.riseMs*fraction)/2.5;
       if (j>200) continue;
-      ctx.strokeStyle="#596b6a";ctx.beginPath();ctx.arc(x(j),y(lines[0][j]),5,0,2*Math.PI);ctx.stroke();
-      ctx.fillStyle="#13785f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j]),3,0,2*Math.PI);ctx.fill();
+      ctx.strokeStyle="#596b6a";ctx.beginPath();ctx.arc(x(j),y(lines[0][j*samplesPerStep]),5,0,2*Math.PI);ctx.stroke();
+      ctx.fillStyle="#13785f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j*samplesPerStep]),3,0,2*Math.PI);ctx.fill();
     }
   }
   if (at>=m.lossCycle) {
     const j=(at-m.lossCycle)*4;
-    ctx.fillStyle="#10392f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j]),4,0,2*Math.PI);ctx.fill();
+    ctx.fillStyle="#10392f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j*samplesPerStep]),4,0,2*Math.PI);ctx.fill();
   }
 }
 
@@ -217,9 +217,11 @@ function describeBrakes(m) {
   const sameDelay=m.brakeReference==="step";
   const name = (shape,pct,quarters) => quarters ? [quarters[0],pct,quarters[1]].join(" / ")+"%" :
     shape==="custom" ? pct+"% at halfway" : profileNames[shape];
-  const base=name(m.brakeReference,m.referenceMidpointPct,m.quarters?.reference) ?? (sameDelay ? "Full strength after delay" : immediate ? "Immediate brake" : "Without brake");
+  const base=m.smoothRise ? "Straight-line rise" : name(m.brakeReference,m.referenceMidpointPct,m.quarters?.reference) ??
+    (sameDelay ? "Full strength after delay" : immediate ? "Immediate brake" : "Without brake");
   let trial="With brake";
-  if (m.matchedProfiles || m.profile!=="linear") trial=name(m.profile,m.midpointPct,m.quarters?.selected);
+  if (m.smoothRise) trial="Smooth rise";
+  else if (m.matchedProfiles || m.profile!=="linear") trial=name(m.profile,m.midpointPct,m.quarters?.selected);
   else if (m.riseMs || sameDelay) trial=m.riseMs+" ms rise";
   else if (m.delayMs || immediate) trial=m.delayMs+" ms delay";
   el("base-title").textContent=el("base-column").textContent=base;
@@ -233,16 +235,22 @@ function describeBrakes(m) {
     el("trial-peak-label").textContent="Selected · "+trial.toLowerCase();
     el("change-label").textContent="Peak change from reference";
   }
-  el("unbraked-peak").textContent=deg(m.referenceExcursion);
-  el("braked-peak").textContent=deg(m.excursion);
+  const digits=m.smoothRise ? 4 : 2;
+  el("unbraked-peak").textContent=deg(m.referenceExcursion,digits);
+  el("braked-peak").textContent=deg(m.excursion,digits);
   const change=m.excursion-m.referenceExcursion;
-  el("brake-change").textContent=m.quarters && change!==0 && Math.abs(change*radiansToDegrees)<0.01 ?
-    "<0.01° "+(change<0 ? "less" : "more") : signedDeg(change);
+  const resolution=10**(-digits);
+  el("brake-change").textContent=m.quarters && change!==0 && Math.abs(change*radiansToDegrees)<resolution ?
+    "<"+resolution+"° "+(change<0 ? "less" : "more") : signedDeg(change,digits);
   const key="solid green = "+trial.toLowerCase()+", dashed gray = "+base.toLowerCase();
   el("capacity-figure").hidden=!m.matchedProfiles;
   if (m.matchedProfiles) {
     let caption="Available brake capacity (N·m) · "+key+".";
-    if (m.quarters && m.riseMs>0 && m.brakeNm>0) {
+    if (m.smoothRise && m.riseMs>0 && m.brakeNm>0) {
+      const anchors=[m.quarters.selected[0],m.midpointPct,m.quarters.selected[1]].map(pct=>torqueLimit(m.brakeNm*pct/100));
+      caption+=" At 25%, 50% and 75% of the rise, both curves are set to "+anchors.join(", ")+
+        ", respectively. Markers appear within the 500 ms observation.";
+    } else if (m.quarters && m.riseMs>0 && m.brakeNm>0) {
       caption+=" Markers show 25%, 50% and 75% of the rise when they fall within the 500 ms observation. Both brakes are set to "+
         torqueLimit(m.brakeNm*m.midpointPct/100)+" at halfway.";
     } else if (m.riseMs>0 && m.brakeNm>0) {
@@ -259,6 +267,8 @@ function describeBrakes(m) {
     (waiting ? ". Tan marks the "+m.delayMs+" ms delay." : ".")+
     (m.brakeNm && m.riseMs && m.delayMs<500 ? " Blue marks the rise in braking capacity." : "");
   el("peak-detail").textContent="Each peak is the farthest the ankle rotated from its angle at signal loss.";
+  if (m.smoothRise) el("peak-detail").textContent+=" The largest angle difference at the same instant was "+
+    deg(m.separation,digits)+".";
   let detail="The brake is off in both runs.";
   if (m.brakeNm>0) {
     detail="At "+seconds(m.lossCycle+m.delayMs/10)+", the selected brake engages"+
@@ -279,8 +289,9 @@ function describeBrakes(m) {
 
 function renderYield(at, frame, m) {
   const after=at>=m.lossCycle;
-  el("trial-delta").textContent=after ? deg(frame.angles[0]-m.angleAtLoss)+" from loss pose" : "Left sensor reporting";
-  el("base-delta").textContent=after ? deg(result.baseline[at].angles[0]-m.angleAtLoss)+" from loss pose" : "Left sensor reporting";
+  const digits=m.smoothRise ? 4 : 2;
+  el("trial-delta").textContent=after ? deg(frame.angles[0]-m.angleAtLoss,digits)+" from loss pose" : "Left sensor reporting";
+  el("base-delta").textContent=after ? deg(result.baseline[at].angles[0]-m.angleAtLoss,digits)+" from loss pose" : "Left sensor reporting";
   if (m.riseMs>0 && after) {
     el("trial-delta").textContent+=" · brake "+torqueLimit(frame.brakeNm);
     el("base-delta").textContent+=" · brake "+torqueLimit(result.baseline[at].brakeNm);
@@ -361,6 +372,22 @@ function fail() {
   el("settings").disabled=true;el("timeline").disabled=true;el("play").disabled=true;
   el("status").textContent="The browser could not calculate this transfer. Reload to retry or open Recorded QNX runs.";
 }
+function showQuarterComparison() {
+  const smooth=el("quarter-comparison").value==="smooth";
+  const heading=smooth ? "Smooth vs. straight-line rise" : "Quarter-rise comparison";
+  document.title=heading+" · ReGain Research Studio";
+  el("heading").textContent=heading;
+  el("question").textContent=smooth ? "How far does the ankle rotate when both brakes reach the same strengths but take different paths between them?" :
+    "With halfway strength held fixed, how much does changing the brake earlier or later affect ankle rotation?";
+  el("quarter-settings").classList.toggle("shared-curve",smooth);
+  for (const point of ["25","75"]) {
+    el("ref"+point).parentElement.hidden=smooth;
+    el("q"+point+"-arm").textContent=smooth ? "Both brakes" : "Selected";
+  }
+  const shape=smooth ? "The straight-line brake connects the shared strengths with straight segments. The smooth brake passes through each strength with a continuous slope and eases into engagement and full strength." :
+    "Available brake torque changes linearly between your settings at 25%, 50% and 75% of the rise, from zero at engagement to the same final limit.";
+  el("assumption").textContent="Both runs cut motor torque at sensor loss and use the same load, support and prescribed hip and knee motion. "+shape+" The ankle can still move under load.";
+}
 function setQuarterBounds() {
   const mid=el("shared-mid").value;
   for (const id of ["q25","ref25"]) el(id).max=mid;
@@ -415,8 +442,9 @@ function solve(focus = true) {
     if (quarterMode) {
       updateQuarterControls(brakeNm,riseMs);
       const pct=id => Number(el(id).value), mid=pct("shared-mid");
-      Object.assign(task.device,{profile:"custom",brakeReference:"custom",midpointPct:mid,referenceMidpointPct:mid,
-        quarters:{selected:[pct("q25"),pct("q75")],reference:[pct("ref25"),pct("ref75")]}});
+      const smoothRise=el("quarter-comparison").value==="smooth", selected=[pct("q25"),pct("q75")];
+      Object.assign(task.device,{profile:"custom",brakeReference:"custom",midpointPct:mid,referenceMidpointPct:mid,smoothRise,
+        quarters:{selected,reference:smoothRise ? selected : [pct("ref25"),pct("ref75")]}});
     } else {
       updateMidpointControls(brakeNm,riseMs);
       Object.assign(task.device,{midpointPct:Number(el("brake-midpoint").value),referenceMidpointPct:Number(el("reference-midpoint").value),
@@ -458,7 +486,14 @@ el("brake-profile").onchange=() => {
   solve();
 };
 let editFrame;
-el("quarter-settings").oninput=() => {
+el("quarter-settings").oninput=event => {
+  if (event.target.id==="quarter-comparison") {
+    showQuarterComparison();
+    const url=new URL(location.href);
+    for (const [key,input] of [["shape","quarter-comparison"],["mid","shared-mid"],["q25","q25"],["q75","q75"],
+      ["ref25","ref25"],["ref75","ref75"],["delay","brake-delay"],["rise","brake-rise"]]) url.searchParams.set(key,el(input).value);
+    history.replaceState(null,"",url);
+  }
   updateQuarterControls(Number(el("brake-limit").value),Number(el("brake-rise").value));
   cancelAnimationFrame(editFrame);
   editFrame=requestAnimationFrame(() => solve(false));
