@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "experiments.authority_v2",
+    "evidence\\v2\\20261201-stage-b\\authority",
+    "--owner-condition",
+    "Owner confirmed heavy applications closed; project validation is sequential."
+  ],
+  "exit": 0,
+  "started_utc": "2026-12-01T14:25:32.062901+00:00",
+  "ended_utc": "2026-12-01T14:28:46.359034+00:00"
+}

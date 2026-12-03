@@ -1,0 +1,49 @@
+### Result
+[{"run":"one","progress":"1040 solver steps","selected":"one-prosthesis","left":null,"right":null}]
+### Ran Playwright code
+```js
+await (async page => {
+    const dir = "D:/ReGain/v2-worktree/evidence/v2/20261201-stage-e/browser/";
+    const button = label => page.getByRole("button", {name:label,exact:true});
+    const waitForState = (state) => page.waitForFunction(s => document.getElementById("state").textContent === s, state, {timeout:65000});
+    const save = async (name) => {
+        const pending = page.waitForEvent("download");
+        await page.getByRole("link",{name:/Download run evidence/}).click();
+        await (await pending).saveAs(dir+name+".zip");
+    };
+    const results = [];
+    if (await page.getByLabel("Configuration").inputValue() !== "one-prosthesis") throw Error("default configuration");
+    for (const [name, side, direction] of [["one", null, null]]) {
+        if (name !== "one") {
+            await button("Reset run").click();
+            await page.getByLabel("Configuration").selectOption("two-prosthesis");
+            await page.getByLabel("Transfer direction").selectOption(direction);
+            await page.getByLabel("On policy fault").selectOption("true");
+        }
+        await page.getByRole("button",{name:/Run experiment/}).click();
+        await waitForState("Running");
+        if (!await page.getByLabel("Configuration").isDisabled()) throw Error("configuration mutable mid-run");
+        if (side) {
+            await page.waitForFunction(() => parseInt(document.getElementById("progress").textContent)>=120,null,{timeout:30000});
+            await button("Stop "+side+" policy").click();
+            await page.waitForFunction(s => document.getElementById(s+"-state").textContent.includes("DEGRADED_APPROVED"),side,{timeout:20000});
+            const healthy = side==="left"?"right":"left";
+            const healthyState = await page.locator("#"+healthy+"-state").innerText();
+            if (!healthyState.startsWith("APPROVED")) throw Error("healthy policy lost approval");
+            if (await page.locator("#view-label").innerText()!=="Two prostheses (preview)") throw Error("missing preview label");
+            if (side==="left") await page.screenshot({path:dir+"left-policy-stopped.png",fullPage:true});
+        }
+        await waitForState("Completed");
+        results.push({run:name,progress:await page.locator("#progress").innerText(),
+                      selected:await page.getByLabel("Configuration").inputValue(),
+                      left:side?await page.locator("#left-state").innerText():null,
+                      right:side?await page.locator("#right-state").innerText():null});
+        await save(name);
+    }
+    return results;
+}
+)(page);
+```
+### Events
+- Downloading file regain-live-evidence.zip ...
+- Downloaded file regain-live-evidence.zip to ".playwright-cli\regain-live-evidence.zip"

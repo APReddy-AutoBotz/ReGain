@@ -1,0 +1,27 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "ssh",
+    "-F",
+    "/dev/null",
+    "-T",
+    "-S",
+    "/home/mailtoapreddy/.local/state/regain/qsti-20261128-a/session-ssh.sock",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ProxyCommand=/bin/false",
+    "-o",
+    "ClearAllForwardings=yes",
+    "-p",
+    "45222",
+    "qnxuser@127.0.0.1",
+    "if test -e /dev/regain/status; then ls -ld /dev/regain/status; else echo 'status path currently unregistered'; fi"
+  ],
+  "exit": 0,
+  "started_utc": "2026-12-01T14:47:42.943890+00:00",
+  "ended_utc": "2026-12-01T14:47:43.280441+00:00"
+}

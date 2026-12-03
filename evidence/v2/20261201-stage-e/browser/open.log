@@ -1,0 +1,10 @@
+### Browser `regain-v2-check` opened with pid 30932.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:8786');
+```
+### Page
+- Page URL: http://127.0.0.1:8786/
+- Page Title: ReGain · Research Studio
+### Snapshot
+- [Snapshot](.playwright-cli\page-2026-12-01T15-41-29-025Z.yml)

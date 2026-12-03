@@ -1,0 +1,17 @@
+{
+  "mode": "NATIVE-QNX",
+  "host_conditions": {
+    "owner_report": "Owner confirmed heavy applications closed; project validation is sequential.",
+    "recorded_at_utc": "2026-12-01T15:13:51.465220+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_processors": 16,
+    "python": "3.12.9",
+    "other_project_measurements": "none scheduled concurrently"
+  },
+  "git_head": "d47fe92c889d20a85154700c72b9548adea7522f",
+  "program": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+  "fault_before_cycle": 41,
+  "secondary_fault_before_cycle": 71,
+  "policy_budget_ms": 50,
+  "watchdog_ms": 250
+}

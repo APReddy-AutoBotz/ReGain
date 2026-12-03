@@ -1,0 +1,30 @@
+two-f-wrong-joint-1 PASS UNAUTHORIZED
+two-f-wrong-joint-2 PASS UNAUTHORIZED
+two-f-duplicate-1 PASS OVERLAP
+two-f-duplicate-2 PASS OVERLAP
+two-f-missing-1 PASS TIMEOUT
+two-f-missing-2 PASS TIMEOUT
+two-f-kill-left-1 PASS completed
+two-f-kill-left-2 PASS completed
+two-f-kill-right-1 PASS completed
+two-f-kill-right-2 PASS completed
+two-f-kill-both-1 PASS completed
+two-f-kill-both-2 PASS completed
+two-f-hang-left-1 PASS completed
+two-f-hang-left-2 PASS completed
+two-f-hang-right-1 PASS completed
+two-f-hang-right-2 PASS completed
+two-f-hang-both-1 PASS completed
+two-f-hang-both-2 PASS completed
+two-f-invalid-degraded-1 PASS INVALID_OBS
+two-f-invalid-degraded-2 PASS INVALID_OBS
+two-f-restart-degraded-1 PASS completed
+two-f-restart-degraded-2 PASS completed
+two-f-default-off-1 PASS DISCONNECTED
+two-f-default-off-2 PASS DISCONNECTED
+two-f-loss-ingress-1 PASS guest stream disconnected
+two-f-loss-ingress-2 PASS guest stream disconnected
+two-f-loss-supervisor-1 PASS guest stream disconnected
+two-f-loss-supervisor-2 PASS guest stream disconnected
+two-f-loss-channel-1 PASS guest stream disconnected
+two-f-loss-channel-2 PASS guest stream disconnected

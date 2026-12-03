@@ -7,6 +7,14 @@ const colors = { left: "#007e6e", right: "#ad691d", A: "#5274aa", B: "#b87821", 
 let live = { id: null, status: "idle", samples: [] }, last = [], preview = null, comparison = null;
 let feedLost = false, targetOnline = false, busy = false, compareToken = 0, previewToken = 0, view = "", pollToken = 0;
 function txt(id, value) { $(id).textContent = value; }
+const oneArmOptions = Array.from($("arm").options, o => [o.value, o.textContent]);
+const twoArmOptions = [["X2","X2 · Opposite-foot load"],["L2","L2 · Local impedance"],["X2-ablation","X2-ablation"],["Passive","Passive"]];
+const twoMode = () => $("roles").value === "two-prosthesis";
+function setArmChoices() {
+    const options = twoMode() ? twoArmOptions : oneArmOptions;
+    if ($("arm").options[0]?.value !== options[0][0])
+        $("arm").replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+}
 function notice(message) { txt("notice", message); $("notice").hidden = !message; }
 async function request(url, body) {
     const r = await fetch(url, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -94,7 +102,7 @@ function model() {
         stroke(ctx, sx, sy, sx + direction * 22, ey, col);
         stroke(ctx, sx + direction * 22, ey, ex, ey, col);
         const pointX = ex + (sign > 0 ? 1 : -1);
-        caption(ctx, side === "left" ? "VIRTUAL ANKLE" : "BIOLOGICAL SIDE", pointX, ey - 7, col, sign > 0 ? "right" : "left");
+        caption(ctx, twoMode() ? side.toUpperCase() + " VIRTUAL ANKLE" : side === "left" ? "VIRTUAL ANKLE" : "BIOLOGICAL SIDE", pointX, ey - 7, col, sign > 0 ? "right" : "left");
         if (current) {
             const label = current[side + "_contact"] ? "contact" : "no contact";
             caption(ctx, fmt(current[side], 1, " N") + " · " + label, pointX, ey + 15, "#c3dad0", sign > 0 ? "right" : "left");
@@ -155,7 +163,9 @@ function charts() {
     if (view === "live") {
         model();
         chart("forces", [{ data: last, key: "left", color: colors.left }, { data: last, key: "right", pattern: [7, 3], color: colors.right }], { limit: live.envelope_n });
-        chart("commands", [{ data: last, key: "command", color: colors.left }], { command: true });
+        const commands = [{ data: last, key: "command", color: colors.left }];
+        if (twoMode()) commands.push({ data: last, key: "right_command", pattern: [7, 3], color: colors.right });
+        chart("commands", commands, { command: true });
     }
     else if (comparison) {
         chart("comparison-plot", comparison.arms.filter(a => ["A", "B", "C"].includes(a.arm)).map(a => ({ data: a.samples, key: "right", color: colors[a.arm], pattern: ({ A: [2, 3], B: [7, 3], C: [] })[a.arm] })), { limit: comparison.summary.envelope_n, windowRange: comparison.summary.window_s });
@@ -163,13 +173,40 @@ function charts() {
 }
 function render() {
     const s = live, row = last.at(-1), valid = last.findLast(a => ["APPROVED", "DEGRADED_APPROVED"].includes(a.decision)), running = active(s.status), final = !running && s.status !== "idle";
+    if (s.id) $("roles").value = s.config.roles || "one-prosthesis";
+    setArmChoices();
+    const two = twoMode();
     if (s.id) {
+        if (two) $("direction").value = s.config.direction;
         for (const k of ["arm", "profile", "offset", "degraded"])
             $(k).value = String(s.config[k]);
         $("policy-budget").value = String(s.config.policy_budget_ms);
     }
-    for (const k of ["arm", "profile", "offset", "degraded", "policy-budget"])
+    for (const k of ["roles", "direction", "arm", "profile", "offset", "degraded", "policy-budget"])
         $(k).disabled = !!s.id || busy;
+    for (const id of ["movement","right-command-row","left-state-row","right-state-row","joint-legend","stop-left","stop-right"])
+        $(id).hidden = !two;
+    $("stop-policy").hidden = two;
+    if (two) {
+        $("profile").value = "restricted";
+        $("policy-budget").value = "50";
+        $("profile").disabled = $("policy-budget").disabled = true;
+    }
+    if (two && targetOnline) txt("target-label", "QNX target online");
+    txt("right-role", two ? "Right · virtual ankle" : "Right · biological driver");
+    $("commands").setAttribute("aria-label", two ? "Left and right approved virtual ankle commands over simulation time" : "Approved virtual ankle command over simulation time");
+    $("forces").setAttribute("aria-label", two ? "Left and right foot normal forces with the common synthetic envelope" : "Left and right foot normal forces and the right foot envelope");
+    updatePreviewStatus();
+    txt("command-heading", two ? "Approved ankle commands" : "Approved ankle command");
+    txt("profile-label", two ? "Synthetic envelope on each foot" : "Synthetic right-foot envelope");
+    txt("force-envelope", two ? "Both foot envelopes" : "Right envelope");
+    txt("limit-label", two ? "Each foot force limit" : "Right force limit");
+    txt("command-label", two ? "Left ankle command" : "Approved command");
+    txt("driver-description", two ? "Both ankles take approved commands. The hip and knee drivers stay fixed." : "The right-side posture driver stays fixed across controllers.");
+    if (view === "live") {
+        txt("view-label", two ? "Two prostheses (preview)" : "Native control experiment");
+        txt("intro", two ? "Inspect both virtual ankle commands during a supported transfer." : "Inspect a planar Walker as the QNX controller drives its virtual left ankle.");
+    }
     $("start").disabled = !!s.id || busy || !targetOnline || feedLost;
     $("stop").disabled = !running || busy;
     $("stop").hidden = final;
@@ -177,12 +214,18 @@ function render() {
     $("reset").disabled = busy;
     $("fault").disabled = s.status !== "running" || s.fault_pending || busy;
     $("stop-policy").disabled = $("fault").disabled || s.policy_killed;
+    for (const side of ["left","right"]) {
+        const joint = row?.joints?.[side+"_ankle"];
+        $("stop-"+side).disabled = $("fault").disabled || (s.stopped_legs || []).includes(side) || joint?.status === "DEGRADED_APPROVED";
+        txt(side+"-state", joint ? joint.status + " · " + joint.reason : "—");
+    }
+    txt("right-command", fmt(row?.right_command, 4));
     $("export-live").hidden = !s.id || !final;
     txt("state", s.status.charAt(0).toUpperCase() + s.status.slice(1));
     $("state").className = "pill " + s.status;
     txt("progress", s.id ? (s.steps ?? 0) + " solver steps" : "Waiting to start");
     txt("reason", s.native_fault_confirmed ? "Native supervisor STOP · " + s.reason + ". Host physics is latched." : s.reason || "");
-    txt("scene-mode", feedLost ? "FEED DISCONNECTED · LAST FRAME" : row ? (s.status === "running" ? "LIVE · QNX TARGET" : s.status.toUpperCase() + " · LAST FRAME") : (preview ? "G3 STARTING POSE · RECORDED" : "WAITING FOR MODEL"));
+    txt("scene-mode", feedLost ? "FEED DISCONNECTED · LAST FRAME" : row ? (s.status === "running" ? "LIVE · QNX TARGET" : s.status.toUpperCase() + " · LAST FRAME") : (preview ? (two ? "STAGE C STARTING POSE · HOST-ONLY" : "G3 STARTING POSE · RECORDED") : "WAITING FOR MODEL"));
     txt("clock", fmt(row?.t, 2, " s"));
     txt("last-time", fmt(valid?.t, 3, " s"));
     txt("left", fmt(row?.left, 1, " N"));
@@ -214,7 +257,7 @@ function applyState(s, incremental) {
 async function loadPreview() {
     const token = ++previewToken;
     try {
-        const data = await request("/api/preview?offset=" + encodeURIComponent($("offset").value));
+        const data = await request("/api/preview?" + new URLSearchParams({offset: $("offset").value, roles: $("roles").value, direction: $("direction").value}));
         if (token === previewToken) {
             preview = data;
             render();
@@ -274,7 +317,8 @@ async function action(name) {
     try {
         const body = name === "start" ? { arm: $("arm").value, profile: $("profile").value,
             offset: Number($("offset").value), degraded: $("degraded").value === "true",
-            policy_budget_ms: Number($("policy-budget").value) } : {};
+            policy_budget_ms: Number($("policy-budget").value), roles: $("roles").value,
+            ...(twoMode() ? {direction: $("direction").value} : {}) } : {};
         const data = await request("/api/" + name, body);
         if ("samples" in data)
             applyState(data, false);
@@ -369,9 +413,13 @@ async function loadComparison() {
         }
     }
 }
+function updatePreviewStatus() {
+    $("preview-running").hidden = !(view === "compare" && live.config?.roles === "two-prosthesis" && active(live.status));
+}
 function selectView() {
     view = location.hash === "#comparison" ? "compare" : "live";
     const isLive = view === "live";
+    updatePreviewStatus();
     $("live").hidden = !isLive;
     $("compare").hidden = isLive;
     $("nav-live").removeAttribute("aria-current");
@@ -395,11 +443,12 @@ for (const el of document.querySelectorAll(".offset"))
         const opt = new Option((n > 0 ? "+" : "") + n + " m/s", String(n), n === 0, n === 0);
         el.add(opt);
     }
-for (const name of ["start", "stop", "reset", "fault", "stop-policy", "login", "check"])
+for (const name of ["start", "stop", "reset", "fault", "stop-policy", "stop-left", "stop-right", "login", "check"])
     $(name).addEventListener("click", () => action(name));
 for (const name of ["cprofile", "coffset", "repeat"])
     $(name).addEventListener("change", loadComparison);
-$("offset").addEventListener("change", loadPreview);
+for (const id of ["offset","roles","direction"])
+    $(id).addEventListener("change", () => { preview = null; render(); loadPreview(); });
 $("nav-live").onclick = () => { location.hash = "live"; };
 $("nav-compare").onclick = () => { location.hash = "comparison"; };
 window.addEventListener("hashchange", selectView);

@@ -1,0 +1,27 @@
+{
+  "regain-loop": {
+    "expected": "cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+    "rebuilt": "cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+    "matches": true
+  },
+  "regain-loop-paced": {
+    "expected": "3e907bcf4bfa32d1799b58c94dfdefa8ed96e1cdb83a7f0be2b97dea7735b9fc",
+    "rebuilt": "3e907bcf4bfa32d1799b58c94dfdefa8ed96e1cdb83a7f0be2b97dea7735b9fc",
+    "matches": true
+  },
+  "regain-diag": {
+    "expected": "80c2bcecf361a6b2db0c506876e2664b2d25e4f58bbd5fc3206f31de95ac1d5b",
+    "rebuilt": "80c2bcecf361a6b2db0c506876e2664b2d25e4f58bbd5fc3206f31de95ac1d5b",
+    "matches": true
+  },
+  "regain-two-diag": {
+    "expected": "2dfb839d3ca14416e1dba0de0ed88e149da3e4e46d63bcb64acca3bb7f27fabc",
+    "rebuilt": "2dfb839d3ca14416e1dba0de0ed88e149da3e4e46d63bcb64acca3bb7f27fabc",
+    "matches": true
+  },
+  "regain-two-loop": {
+    "expected": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+    "rebuilt": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+    "matches": true
+  }
+}

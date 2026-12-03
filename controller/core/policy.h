@@ -8,6 +8,7 @@
 
 // In-process C ABI. Never transmit these records across the host/guest wire.
 enum PolicyArm { Local, Mirror, Bilateral, BilateralAblation, FixedPhase, Passive };
+enum AnkleSide { LeftAnkle, RightAnkle };
 enum Phase { Unknown, RightSupport, DoubleSupport, LeftSupport };
 enum CandidateReason { LocalImpedance, MirroredMotion, BilateralLoad, Posture,
                        FixedPhaseBias, ZeroInput, UncertainContact };
@@ -21,7 +22,7 @@ struct WalkerSensors {
 
 struct PhaseState {
     int phase, pending, consecutive;
-    int left_loaded, right_loaded;
+    int own_loaded, opposite_loaded;
 };
 
 // Zero-initialize separately for each new run. One state per policy worker.
@@ -38,6 +39,9 @@ struct WalkerCandidate {
 extern "C" {
 REGAIN_POLICY_EXPORT int regain_update_phase(PhaseState* state, const WalkerSensors* observation,
                                               double weight_n);
+REGAIN_POLICY_EXPORT int regain_propose_side(PolicyState* state, const WalkerSensors* observation, int side,
+                                             double left_resultant_n, int arm, double weight_n,
+                                             double envelope_fraction, double period_s, WalkerCandidate* candidate);
 REGAIN_POLICY_EXPORT int regain_propose(PolicyState* state, const WalkerSensors* observation, int arm,
                                         double weight_n, double envelope_fraction, double period_s,
                                         WalkerCandidate* candidate);

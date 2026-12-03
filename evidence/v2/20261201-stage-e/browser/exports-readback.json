@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "runs": [
+    {
+      "run": "one",
+      "session": "studio-755032527af8406fb0af8c9a60008acd",
+      "steps": 1040,
+      "requests": 260,
+      "decision_version": 1
+    },
+    {
+      "run": "left-stop",
+      "session": "studio-two-95c5165ce8ec4c31850c0c93d0047ec3",
+      "steps": 1040,
+      "requests": 260,
+      "decision_version": 2,
+      "first_degraded": 33,
+      "first_zero": 46,
+      "healthy_approvals": 260
+    },
+    {
+      "run": "right-stop",
+      "session": "studio-two-350d2e3b0589442cb495032c3fe5e2bb",
+      "steps": 1040,
+      "requests": 260,
+      "decision_version": 2,
+      "first_degraded": 32,
+      "first_zero": 45,
+      "healthy_approvals": 260
+    }
+  ]
+}

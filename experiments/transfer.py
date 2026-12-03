@@ -3,13 +3,14 @@
 import math
 
 from sim.walker import Walker
+from protocol.roles import LimbRoles
 
 
 class TransferWalker(Walker):
     """Moves leg posture references. All generalized coordinates remain dynamic."""
 
-    def __init__(self, free_pitch=False):
-        super().__init__()
+    def __init__(self, free_pitch=False, *, roles=LimbRoles.ONE):
+        super().__init__(roles=roles)
         self.free_pitch = free_pitch
 
     def drive(self, ankle_ctrl, posture=None):

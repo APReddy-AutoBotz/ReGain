@@ -1,0 +1,1046 @@
+{
+  "status": "PASS",
+  "verified_sessions": 80,
+  "sessions": [
+    {
+      "session": "two-q-right-to-left-0-1-L2",
+      "ingress_pid": 51826719,
+      "left_policy_pid": 51826717,
+      "right_policy_pid": 51826718,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-0-1-X2",
+      "ingress_pid": 51851295,
+      "left_policy_pid": 51851293,
+      "right_policy_pid": 51851294,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-0-1-X2-ablation",
+      "ingress_pid": 51875871,
+      "left_policy_pid": 51875869,
+      "right_policy_pid": 51875870,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-0-1-Passive",
+      "ingress_pid": 51900447,
+      "left_policy_pid": 51900445,
+      "right_policy_pid": 51900446,
+      "effective_fifo": {
+        "supervisor": 10,
+        "right-policy": 8,
+        "left-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-0-2-L2",
+      "ingress_pid": 51925023,
+      "left_policy_pid": 51925021,
+      "right_policy_pid": 51925022,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "ingress": 9,
+        "right-policy": 8,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-0-2-X2",
+      "ingress_pid": 51949599,
+      "left_policy_pid": 51949597,
+      "right_policy_pid": 51949598,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-0-2-X2-ablation",
+      "ingress_pid": 51974175,
+      "left_policy_pid": 51974173,
+      "right_policy_pid": 51974174,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-0-2-Passive",
+      "ingress_pid": 51998751,
+      "left_policy_pid": 51998749,
+      "right_policy_pid": 51998750,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-1-1-L2",
+      "ingress_pid": 52023327,
+      "left_policy_pid": 52023325,
+      "right_policy_pid": 52023326,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-1-1-X2",
+      "ingress_pid": 52047903,
+      "left_policy_pid": 52047901,
+      "right_policy_pid": 52047902,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-1-1-X2-ablation",
+      "ingress_pid": 52072479,
+      "left_policy_pid": 52072477,
+      "right_policy_pid": 52072478,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-1-1-Passive",
+      "ingress_pid": 52097055,
+      "left_policy_pid": 52097053,
+      "right_policy_pid": 52097054,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-1-2-L2",
+      "ingress_pid": 52121631,
+      "left_policy_pid": 52121629,
+      "right_policy_pid": 52121630,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-1-2-X2",
+      "ingress_pid": 52146207,
+      "left_policy_pid": 52146205,
+      "right_policy_pid": 52146206,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-1-2-X2-ablation",
+      "ingress_pid": 52170783,
+      "left_policy_pid": 52170781,
+      "right_policy_pid": 52170782,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-1-2-Passive",
+      "ingress_pid": 52195359,
+      "left_policy_pid": 52195357,
+      "right_policy_pid": 52195358,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-2-1-L2",
+      "ingress_pid": 52219935,
+      "left_policy_pid": 52219933,
+      "right_policy_pid": 52219934,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-2-1-X2",
+      "ingress_pid": 52244511,
+      "left_policy_pid": 52244509,
+      "right_policy_pid": 52244510,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-2-1-X2-ablation",
+      "ingress_pid": 52269087,
+      "left_policy_pid": 52269085,
+      "right_policy_pid": 52269086,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-2-1-Passive",
+      "ingress_pid": 52293663,
+      "left_policy_pid": 52293661,
+      "right_policy_pid": 52293662,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-2-2-L2",
+      "ingress_pid": 52318239,
+      "left_policy_pid": 52318237,
+      "right_policy_pid": 52318238,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-2-2-X2",
+      "ingress_pid": 52342815,
+      "left_policy_pid": 52342813,
+      "right_policy_pid": 52342814,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-2-2-X2-ablation",
+      "ingress_pid": 52367391,
+      "left_policy_pid": 52367389,
+      "right_policy_pid": 52367390,
+      "effective_fifo": {
+        "supervisor": 10,
+        "right-policy": 8,
+        "left-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-2-2-Passive",
+      "ingress_pid": 52391967,
+      "left_policy_pid": 52391965,
+      "right_policy_pid": 52391966,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-3-1-L2",
+      "ingress_pid": 52416543,
+      "left_policy_pid": 52416541,
+      "right_policy_pid": 52416542,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-3-1-X2",
+      "ingress_pid": 52441119,
+      "left_policy_pid": 52441117,
+      "right_policy_pid": 52441118,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-3-1-X2-ablation",
+      "ingress_pid": 52465695,
+      "left_policy_pid": 52465693,
+      "right_policy_pid": 52465694,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-3-1-Passive",
+      "ingress_pid": 52490271,
+      "left_policy_pid": 52490269,
+      "right_policy_pid": 52490270,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-3-2-L2",
+      "ingress_pid": 52514847,
+      "left_policy_pid": 52514845,
+      "right_policy_pid": 52514846,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-3-2-X2",
+      "ingress_pid": 52539423,
+      "left_policy_pid": 52539421,
+      "right_policy_pid": 52539422,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-3-2-X2-ablation",
+      "ingress_pid": 52563999,
+      "left_policy_pid": 52563997,
+      "right_policy_pid": 52563998,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-3-2-Passive",
+      "ingress_pid": 52588575,
+      "left_policy_pid": 52588573,
+      "right_policy_pid": 52588574,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-4-1-L2",
+      "ingress_pid": 52613151,
+      "left_policy_pid": 52613149,
+      "right_policy_pid": 52613150,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "ingress": 9,
+        "right-policy": 8,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-4-1-X2",
+      "ingress_pid": 52637727,
+      "left_policy_pid": 52637725,
+      "right_policy_pid": 52637726,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-4-1-X2-ablation",
+      "ingress_pid": 52662303,
+      "left_policy_pid": 52662301,
+      "right_policy_pid": 52662302,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-4-1-Passive",
+      "ingress_pid": 52686879,
+      "left_policy_pid": 52686877,
+      "right_policy_pid": 52686878,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-4-2-L2",
+      "ingress_pid": 52711455,
+      "left_policy_pid": 52711453,
+      "right_policy_pid": 52711454,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-4-2-X2",
+      "ingress_pid": 52736031,
+      "left_policy_pid": 52736029,
+      "right_policy_pid": 52736030,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-4-2-X2-ablation",
+      "ingress_pid": 52760607,
+      "left_policy_pid": 52760605,
+      "right_policy_pid": 52760606,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-right-to-left-4-2-Passive",
+      "ingress_pid": 52785183,
+      "left_policy_pid": 52785181,
+      "right_policy_pid": 52785182,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-0-1-L2",
+      "ingress_pid": 52809759,
+      "left_policy_pid": 52809757,
+      "right_policy_pid": 52809758,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-0-1-X2",
+      "ingress_pid": 52834335,
+      "left_policy_pid": 52834333,
+      "right_policy_pid": 52834334,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-0-1-X2-ablation",
+      "ingress_pid": 52858911,
+      "left_policy_pid": 52858909,
+      "right_policy_pid": 52858910,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-0-1-Passive",
+      "ingress_pid": 52883487,
+      "left_policy_pid": 52883485,
+      "right_policy_pid": 52883486,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-0-2-L2",
+      "ingress_pid": 52908063,
+      "left_policy_pid": 52908061,
+      "right_policy_pid": 52908062,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-0-2-X2",
+      "ingress_pid": 52932639,
+      "left_policy_pid": 52932637,
+      "right_policy_pid": 52932638,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-0-2-X2-ablation",
+      "ingress_pid": 52957215,
+      "left_policy_pid": 52957213,
+      "right_policy_pid": 52957214,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-0-2-Passive",
+      "ingress_pid": 52981791,
+      "left_policy_pid": 52981789,
+      "right_policy_pid": 52981790,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-1-1-L2",
+      "ingress_pid": 53006367,
+      "left_policy_pid": 53006365,
+      "right_policy_pid": 53006366,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-1-1-X2",
+      "ingress_pid": 53030943,
+      "left_policy_pid": 53030941,
+      "right_policy_pid": 53030942,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-1-1-X2-ablation",
+      "ingress_pid": 53055519,
+      "left_policy_pid": 53055517,
+      "right_policy_pid": 53055518,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-1-1-Passive",
+      "ingress_pid": 53080095,
+      "left_policy_pid": 53080093,
+      "right_policy_pid": 53080094,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-1-2-L2",
+      "ingress_pid": 53104671,
+      "left_policy_pid": 53104669,
+      "right_policy_pid": 53104670,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-1-2-X2",
+      "ingress_pid": 53129247,
+      "left_policy_pid": 53129245,
+      "right_policy_pid": 53129246,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-1-2-X2-ablation",
+      "ingress_pid": 53153823,
+      "left_policy_pid": 53153821,
+      "right_policy_pid": 53153822,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-1-2-Passive",
+      "ingress_pid": 53178399,
+      "left_policy_pid": 53178397,
+      "right_policy_pid": 53178398,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-2-1-L2",
+      "ingress_pid": 53202975,
+      "left_policy_pid": 53202973,
+      "right_policy_pid": 53202974,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-2-1-X2",
+      "ingress_pid": 53227551,
+      "left_policy_pid": 53227549,
+      "right_policy_pid": 53227550,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-2-1-X2-ablation",
+      "ingress_pid": 53252127,
+      "left_policy_pid": 53252125,
+      "right_policy_pid": 53252126,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-2-1-Passive",
+      "ingress_pid": 53276703,
+      "left_policy_pid": 53276701,
+      "right_policy_pid": 53276702,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-2-2-L2",
+      "ingress_pid": 53301279,
+      "left_policy_pid": 53301277,
+      "right_policy_pid": 53301278,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-2-2-X2",
+      "ingress_pid": 53325855,
+      "left_policy_pid": 53325853,
+      "right_policy_pid": 53325854,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-2-2-X2-ablation",
+      "ingress_pid": 53350431,
+      "left_policy_pid": 53350429,
+      "right_policy_pid": 53350430,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-2-2-Passive",
+      "ingress_pid": 53375007,
+      "left_policy_pid": 53375005,
+      "right_policy_pid": 53375006,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-3-1-L2",
+      "ingress_pid": 53399583,
+      "left_policy_pid": 53399581,
+      "right_policy_pid": 53399582,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-3-1-X2",
+      "ingress_pid": 53424159,
+      "left_policy_pid": 53424157,
+      "right_policy_pid": 53424158,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-3-1-X2-ablation",
+      "ingress_pid": 53448735,
+      "left_policy_pid": 53448733,
+      "right_policy_pid": 53448734,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-3-1-Passive",
+      "ingress_pid": 53473311,
+      "left_policy_pid": 53473309,
+      "right_policy_pid": 53473310,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-3-2-L2",
+      "ingress_pid": 53497887,
+      "left_policy_pid": 53497885,
+      "right_policy_pid": 53497886,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-3-2-X2",
+      "ingress_pid": 53522463,
+      "left_policy_pid": 53522461,
+      "right_policy_pid": 53522462,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-3-2-X2-ablation",
+      "ingress_pid": 53547039,
+      "left_policy_pid": 53547037,
+      "right_policy_pid": 53547038,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-3-2-Passive",
+      "ingress_pid": 53571615,
+      "left_policy_pid": 53571613,
+      "right_policy_pid": 53571614,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-4-1-L2",
+      "ingress_pid": 53596191,
+      "left_policy_pid": 53596189,
+      "right_policy_pid": 53596190,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-4-1-X2",
+      "ingress_pid": 53620767,
+      "left_policy_pid": 53620765,
+      "right_policy_pid": 53620766,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-4-1-X2-ablation",
+      "ingress_pid": 53645343,
+      "left_policy_pid": 53645341,
+      "right_policy_pid": 53645342,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-4-1-Passive",
+      "ingress_pid": 53669919,
+      "left_policy_pid": 53669917,
+      "right_policy_pid": 53669918,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-4-2-L2",
+      "ingress_pid": 53694495,
+      "left_policy_pid": 53694493,
+      "right_policy_pid": 53694494,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-4-2-X2",
+      "ingress_pid": 53719071,
+      "left_policy_pid": 53719069,
+      "right_policy_pid": 53719070,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-4-2-X2-ablation",
+      "ingress_pid": 53743647,
+      "left_policy_pid": 53743645,
+      "right_policy_pid": 53743646,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    },
+    {
+      "session": "two-q-left-to-right-4-2-Passive",
+      "ingress_pid": 53768223,
+      "left_policy_pid": 53768221,
+      "right_policy_pid": 53768222,
+      "effective_fifo": {
+        "supervisor": 10,
+        "left-policy": 8,
+        "right-policy": 8,
+        "ingress": 9,
+        "dispatch": 9
+      }
+    }
+  ]
+}

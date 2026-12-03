@@ -1,0 +1,21 @@
+### Result
+{"text":"Two prostheses (preview)","display":"TWO PROSTHESES (PREVIEW)","session":"studio-two-95c5165ce8ec4c31850c0c93d0047ec3"}
+### Ran Playwright code
+```js
+await (async page => {
+    const dir="D:/ReGain/v2-worktree/evidence/v2/20261201-stage-e/browser/";
+    const label=page.locator("#view-label");
+    const text=await label.textContent(), display=await label.innerText();
+    if (!await label.isVisible() || text !== "Two prostheses (preview)") throw Error("preview heading");
+    if (await page.locator("#state").innerText()!=="Completed" || await page.locator("#left-state").innerText() !== "DEGRADED_APPROVED · DISCONNECTED" || await page.locator("#right-state").innerText() !== "APPROVED · OK") throw Error("completed left isolation display");
+    await page.screenshot({path:dir+"left-policy-stopped.png",fullPage:true});
+    const pending=page.waitForEvent("download");
+    await page.getByRole("link",{name:/Download run evidence/}).click();
+    await (await pending).saveAs(dir+"left-stop.zip");
+    return {text,display,session:await page.locator("#frame-id").textContent()};
+}
+)(page);
+```
+### Events
+- Downloading file regain-live-evidence.zip ...
+- Downloaded file regain-live-evidence.zip to ".playwright-cli\regain-live-evidence-1.zip"

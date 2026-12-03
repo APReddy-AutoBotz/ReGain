@@ -1,0 +1,24 @@
+{
+  "stage": "B/T27",
+  "mode": "HOST-ONLY",
+  "roles": "two-prosthesis",
+  "host_conditions": {
+    "owner_report": "Owner confirmed heavy applications closed; project validation is sequential.",
+    "recorded_at_utc": "2026-12-01T14:25:35.327670+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_processors": 16,
+    "python": "3.12.9",
+    "other_project_measurements": "none scheduled concurrently"
+  },
+  "git_head": "9cce43086f2c0593845317ec6de342a17453a272",
+  "mujoco": "3.3.7",
+  "portable_policy_sha256": "b6c649f1f14b8436215867a7d19905acc9ef470ee92e3d908256a93d2a183ac1",
+  "input_sha256": {
+    "authority-v2.json": "b66870b5148e68527fbdb467c7027ba6f4a5b90ce9298ab6f0d85776d4116c12",
+    "authority_v2.py": "48bbbf185b3fbb7abd134afa0466289bfed4e4d5bed938733524727fc7bb4b08",
+    "authority-v2-protocol.md": "f359e1470d523a42142d8ff6316eb89e621d3e8f3284653b1e7e6c42970b0d09",
+    "authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "v2-runtime-v1.json": "ff93cf5d18658188abefb905d0144778f09040fbfea9d75ddc97bae550e4cca5"
+  }
+}

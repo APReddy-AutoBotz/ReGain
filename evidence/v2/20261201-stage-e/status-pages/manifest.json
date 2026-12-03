@@ -1,0 +1,17 @@
+{
+  "mode": "NATIVE-QNX diagnostic run",
+  "host_conditions": {
+    "owner_report": "Owner confirmed heavy applications closed; project validation is sequential.",
+    "recorded_at_utc": "2026-12-01T15:32:44.008729+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_processors": 16,
+    "python": "3.12.9",
+    "other_project_measurements": "none scheduled concurrently"
+  },
+  "trace_label": null,
+  "source": "private supervisor pages",
+  "executables": {
+    "regain-two-diag": "2dfb839d3ca14416e1dba0de0ed88e149da3e4e46d63bcb64acca3bb7f27fabc",
+    "regain-two-loop": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35"
+  }
+}

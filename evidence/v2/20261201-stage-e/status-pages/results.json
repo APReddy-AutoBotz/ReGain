@@ -1,0 +1,88 @@
+{
+  "measurements": {
+    "session_id": "two-diag-v2",
+    "direction": "right-to-left",
+    "offset_m_s": 0.0,
+    "repeat": 1,
+    "arm": "X2",
+    "completed": true,
+    "termination": "completed",
+    "samples": 1041,
+    "window_samples": 321,
+    "weight_n": 279.98055941166155,
+    "peak_abs_pitch_rad": 0.021072303474748633,
+    "min_com_z_m": 0.7636848940411779,
+    "normal_excess_peak_n": 45.81620533378316,
+    "normal_excess_duration_s": 0.40750000000000003,
+    "normal_excess_integral_n_s": 15.553112373915948,
+    "peak_abs_support_x_n": 12.022003632372348,
+    "rms_support_x_n": 8.66160946555945,
+    "peak_abs_support_y_nm": 0.0,
+    "rms_support_y_nm": 0.0,
+    "peak_abs_support_z_n": 0.0,
+    "rms_support_z_n": 0.0,
+    "loaded_peak_resultant_n": 269.8252948264277,
+    "loaded_peak_normal_n": 269.8006528631124,
+    "left_peak_resultant_n": 264.9036575242347,
+    "left_peak_normal_n": 264.7972648478323,
+    "left_command_total_variation": 0.5875312526322415,
+    "left_peak_slew_per_s": 2.0000000000000018,
+    "left_peak_abs_command": 0.2922557458465093,
+    "right_peak_resultant_n": 269.8252948264277,
+    "right_peak_normal_n": 269.8006528631124,
+    "right_command_total_variation": 0.33638558311646444,
+    "right_peak_slew_per_s": 2.0,
+    "right_peak_abs_command": 0.19113776624498383,
+    "peak_abs_pitch_rate_rad_s": 0.06366024863170035,
+    "initial_state_sha256": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+    "final_state_sha256": "1c906d81fe817a4d80b1ec3ae47908200ebe61dcc8824fbc2d3e1cb6d57d6fb9",
+    "attempted": 260,
+    "approved": 260,
+    "steps": 1040
+  },
+  "page_reads": [
+    {
+      "cycle": 35,
+      "received": "460000000000000001000000000000002300000000000000020000000000000000000000000000002300000000000000000000000000000000000000000000000a000000000000000a0000000000000094adf68e9b100000460000000000000001000000000000002300000000000000020000000000000000000000000000002300000000000000000000000000000000000000000000000a000000000000000a0000000000000094adf68e9b100000",
+      "fields": {
+        "session": "two-diag-v2",
+        "generation": "1",
+        "seq": "35",
+        "left_state": "ACTIVE",
+        "left_reason": "0",
+        "right_state": "ACTIVE",
+        "right_reason": "0"
+      },
+      "matches_pair": true
+    },
+    {
+      "cycle": 41,
+      "received": "520000000000000001000000000000002900000000000000050000000000000008000000000000002800000000000000010000000000000000000000000000000a000000000000000a0000000000000099a082a09b100000520000000000000001000000000000002900000000000000020000000000000000000000000000002900000000000000000000000000000000000000000000000a000000000000000a0000000000000099a082a09b100000",
+      "fields": {
+        "session": "two-diag-v2",
+        "generation": "1",
+        "seq": "41",
+        "left_state": "DEGRADED",
+        "left_reason": "8",
+        "right_state": "ACTIVE",
+        "right_reason": "0"
+      },
+      "matches_pair": true
+    },
+    {
+      "cycle": 65,
+      "received": "820000000000000001000000000000004100000000000000050000000000000008000000000000002800000000000000190000000000000000000000000000000a000000000000000a000000000000009317eeb89b100000820000000000000001000000000000004100000000000000020000000000000000000000000000004100000000000000000000000000000000000000000000000a000000000000000a000000000000009317eeb89b100000",
+      "fields": {
+        "session": "two-diag-v2",
+        "generation": "1",
+        "seq": "65",
+        "left_state": "DEGRADED",
+        "left_reason": "8",
+        "right_state": "ACTIVE",
+        "right_reason": "0"
+      },
+      "matches_pair": true
+    }
+  ],
+  "status": "PASS"
+}

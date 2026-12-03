@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "mode": "HOST-ONLY replay",
+  "source_session": "g3-6e607a2de7c9-2-1-restricted-C",
+  "cases": [
+    {
+      "arm": "A",
+      "original_side": "left",
+      "comparisons": 260,
+      "command_sha256": "663ab7a3a2c1dafeb2bbe6c95c794a3d376bf7b9f49a716a0a2959b63c1f16e9"
+    },
+    {
+      "arm": "A",
+      "original_side": "right",
+      "comparisons": 260,
+      "command_sha256": "de9eb8ab8e1be048fa725e7653cb2d6a0d18d66f2eaea3f7d8120bc189af1630"
+    },
+    {
+      "arm": "B",
+      "original_side": "left",
+      "comparisons": 260,
+      "command_sha256": "e3c79de26d3ca431fddd4010dd89f932ff906dd3d126a04d84f88e673927e890"
+    },
+    {
+      "arm": "B",
+      "original_side": "right",
+      "comparisons": 260,
+      "command_sha256": "358962a87d50d54e697c2a1f0bfb136767bc66cd3cb0258eb565cba1d4cefbad"
+    },
+    {
+      "arm": "C",
+      "original_side": "left",
+      "comparisons": 260,
+      "command_sha256": "0ea61595672e76250a92cabf4d0245746b25f2f623daeb6de3ffc91c4bd53e90"
+    },
+    {
+      "arm": "C",
+      "original_side": "right",
+      "comparisons": 260,
+      "command_sha256": "c13c93ddd38cdca20d58a0b53f6967710b522c22dbc7f30709ff84cd2c684bd9"
+    },
+    {
+      "arm": "C-ablation",
+      "original_side": "left",
+      "comparisons": 260,
+      "command_sha256": "76e2f0317b1174a172d8c59c800815bedce914998df6e5f8722391963a8c6d69"
+    },
+    {
+      "arm": "C-ablation",
+      "original_side": "right",
+      "comparisons": 260,
+      "command_sha256": "b14e176bf9a2ee316670745aa70c910276af42f6d85d2126db925dfd8011aba2"
+    },
+    {
+      "arm": "phase",
+      "original_side": "left",
+      "comparisons": 260,
+      "command_sha256": "e75d63c30f943318411dbb652edb41aed2d55d4d6a3ea57c20483b1c663a778b"
+    },
+    {
+      "arm": "phase",
+      "original_side": "right",
+      "comparisons": 260,
+      "command_sha256": "e75d63c30f943318411dbb652edb41aed2d55d4d6a3ea57c20483b1c663a778b"
+    },
+    {
+      "arm": "passive",
+      "original_side": "left",
+      "comparisons": 260,
+      "command_sha256": "74ad040475ba3d4aac1053a289121a2c5922daac47e395648debf7165ec7e08f"
+    },
+    {
+      "arm": "passive",
+      "original_side": "right",
+      "comparisons": 260,
+      "command_sha256": "74ad040475ba3d4aac1053a289121a2c5922daac47e395648debf7165ec7e08f"
+    }
+  ]
+}

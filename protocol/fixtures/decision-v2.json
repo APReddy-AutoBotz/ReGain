@@ -1,0 +1,22 @@
+{
+  "type": "DECISION",
+  "version": 2,
+  "generation": 1,
+  "session_id": "synthetic-g0-replay",
+  "seq": 1,
+  "host_sent_monotonic_ns": "9007199254740993",
+  "received_ns": "10",
+  "decided_ns": "11",
+  "joints": {
+    "left_ankle": {
+      "status": "APPROVED",
+      "command": -0.02,
+      "reason": "OK"
+    },
+    "right_ankle": {
+      "status": "APPROVED",
+      "command": 0.02,
+      "reason": "OK"
+    }
+  }
+}

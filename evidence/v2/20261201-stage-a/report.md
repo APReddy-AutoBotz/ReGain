@@ -1,0 +1,11 @@
+# Stage A · one-prosthesis equivalence and side symmetry
+
+**T26 PASS over SSH stdio and TCP.** On each transport, ten conditioning runs and 120 fresh scored transfers produced the same 35,200 binary64 commands as G3. Each independent replay matched all 35,200 observations, 140,800 substeps and 130 final states. All native sessions reached READY and closed successfully. The comparison used the original v1 decision frame and the P1.1 cached posture driver with one commanded ankle. [SSH readback](t26-stdio/equivalence.json) · [TCP readback](t26-tcp/equivalence.json)
+
+**Side symmetry PASS, HOST-ONLY.** On a recorded 260-observation restricted C session, each of six arms matched its mirrored counterpart in both orientations. All 3,120 command comparisons matched bit for bit, and the phases exchanged physical side labels. [Source session and per-arm digests](symmetry.json)
+
+All 76 host regression tests passed, including the per-joint decision, bounds, slew, latching, atomic application and plant-role cases. Stage A provides the two-ankle frame codec and host gate; the native comparison exercised one commanded ankle. [Host output](host-regression.log) · [Decision fixture](../../../protocol/fixtures/decision-v2.json) · [Frame schema](../../../protocol/decision-v2.schema.json)
+
+Branch `codex/v2-two-prosthesis`; measured revision `02dcae5d96a7c14296c282cef05705f9dfe7bbfd`; preregistration `748f18f`. The owner confirmed other heavy applications were closed. The transport runs were sequential on the prepared Windows host and QNX 8 guest. [Commands, timestamps and exit codes](commands.jsonl) · [SSH manifest](t26-stdio/manifest.json) · [TCP manifest](t26-tcp/manifest.json)
+
+The installed SDK built the production and paced targets with `sh scripts/build-qnx.sh` and `sh scripts/build-qnx-paced.sh`, both exit 0. Deployment with `python3 -B scripts/deploy-frozen-controllers.py --v2 --paced --diag` verified the executable digests and exited 0. Both host test libraries rebuilt with `python -B -m controller.core.build_policy` and the respective `policy` and `guard` arguments, exit 0. Next gate: the preregistered Stage B host-only mechanical sweep. [Runtime pins](../../../experiments/v2-runtime-v1.json) · [Stage B protocol](../../../experiments/authority-v2-protocol.md)

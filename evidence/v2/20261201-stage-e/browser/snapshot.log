@@ -1,0 +1,155 @@
+### Page
+- Page URL: http://127.0.0.1:8786/
+- Page Title: ReGain · Research Studio
+### Snapshot
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to workspace" [ref=e2] [cursor=pointer]:
+    - /url: "#workspace"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]: ReGain
+      - generic [ref=e11]: Research Studio
+      - navigation "Workbench views" [ref=e12]:
+        - button "Live experiment" [ref=e13] [cursor=pointer]
+        - button "G3 comparison" [ref=e14] [cursor=pointer]
+      - generic [ref=e15]:
+        - generic [aria-hidden] [ref=e16]: ◇
+        - text: Simulation only
+  - main [ref=e17]:
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - paragraph [ref=e20]: Native control experiment
+        - heading "Supported transfer" [level=1] [ref=e21]
+        - paragraph [ref=e22]: Inspect a planar Walker as the QNX controller drives its virtual left ankle.
+      - status [ref=e23]:
+        - generic [ref=e25]: QNX 8.0.0 · verified
+    - region "Live experiment" [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - article [ref=e29]:
+            - generic [ref=e30]:
+              - generic [ref=e31]:
+                - paragraph [ref=e32]: Model viewport
+                - heading "Planar Walker" [level=2] [ref=e33]
+              - generic [ref=e34]: G3 STARTING POSE · RECORDED
+            - generic [ref=e35]:
+              - img "Measured sagittal Walker pose and foot contact forces" [ref=e36]
+              - generic [ref=e37]:
+                - generic [ref=e38]: Z ↑ X →
+                - generic [ref=e39]: Sagittal plane
+              - generic [ref=e40]:
+                - generic [ref=e41]: SIM TIME
+                - generic [ref=e42]: —
+            - generic [ref=e43]:
+              - generic [ref=e44]: Left · virtual ankle
+              - generic [ref=e46]: Right · biological driver
+              - generic [ref=e49]: Side view
+          - article [ref=e50]:
+            - generic [ref=e51]:
+              - generic [ref=e52]:
+                - paragraph [ref=e53]: Measured telemetry
+                - heading "Foot normal force" [level=2] [ref=e54]
+              - generic [ref=e55]: Newtons · N
+            - generic [ref=e56]:
+              - generic [ref=e57]: Left foot
+              - generic [ref=e59]: Right foot
+              - generic [ref=e61]: Right envelope
+            - img "Left and right foot normal forces and the right foot envelope" [ref=e64]
+            - generic [ref=e65]:
+              - generic [ref=e66]:
+                - generic [ref=e67]: Left foot
+                - strong [ref=e68]: —
+              - generic [ref=e69]:
+                - generic [ref=e70]: Right foot
+                - strong [ref=e71]: —
+              - generic [ref=e72]:
+                - generic [ref=e73]: Contact phase
+                - strong [ref=e74]: —
+          - article [ref=e75]:
+            - generic [ref=e76]:
+              - generic [ref=e77]:
+                - paragraph [ref=e78]: Native output
+                - heading "Approved ankle command" [level=2] [ref=e79]
+              - generic [ref=e80]: Normalized control
+            - img "Approved virtual ankle command over simulation time" [ref=e81]
+        - complementary [ref=e82]:
+          - generic [ref=e83]:
+            - generic [ref=e84]:
+              - generic [ref=e85]:
+                - paragraph [ref=e86]: Experiment setup
+                - heading "Run controls" [level=2] [ref=e87]
+              - generic [aria-hidden] [ref=e88]: ☷
+            - generic [ref=e89]: Configuration
+            - combobox "Configuration" [ref=e90]:
+              - option "One prosthesis" [selected]
+              - option "Two prostheses (preview)"
+            - generic [ref=e91]: Controller
+            - combobox "Controller" [ref=e92]:
+              - option "C · Bilateral coordination" [selected]
+              - option "A · Local active"
+              - option "B · Bounded mirroring"
+              - option "C-ablation"
+              - option "Phase reference"
+              - option "Passive reference"
+            - generic [ref=e93]: Synthetic right-foot envelope
+            - combobox "Synthetic right-foot envelope" [ref=e94]:
+              - option "Restricted · 0.8 × model weight" [selected]
+              - option "Nominal · 1.0 × model weight"
+            - generic [ref=e95]: Initial horizontal velocity offset
+            - combobox "Initial horizontal velocity offset" [ref=e96]:
+              - option "-0.025 m/s"
+              - option "-0.0125 m/s"
+              - option "0 m/s" [selected]
+              - option "+0.0125 m/s"
+              - option "+0.025 m/s"
+            - generic [ref=e97]: On policy fault
+            - combobox "On policy fault" [ref=e98]:
+              - option "Stop the run" [selected]
+              - option "Ramp to passive under supervision"
+            - generic [ref=e99]: Policy budget (ms)
+            - spinbutton "Policy budget (ms)" [ref=e100]: "50"
+            - generic [ref=e101]:
+              - button "Run experiment" [ref=e102] [cursor=pointer]: ▷ Run experiment
+              - button "Stop run" [disabled] [ref=e103]
+            - generic [ref=e104]:
+              - generic [ref=e105]: Idle
+              - generic [ref=e106]: Waiting to start
+          - generic [ref=e107]:
+            - generic [ref=e108]:
+              - generic [ref=e109]:
+                - paragraph [ref=e110]: Verified interval
+                - heading "Supervisor" [level=2] [ref=e111]
+              - generic [aria-hidden] [ref=e112]: ⌁
+            - generic [ref=e113]:
+              - generic [ref=e114]:
+                - term [ref=e115]: Native decision
+                - definition [ref=e116]: —
+              - generic [ref=e117]:
+                - term [ref=e118]: Approved command
+                - definition [ref=e119]: —
+              - generic [ref=e120]:
+                - term [ref=e121]: Horizontal support
+                - definition [ref=e122]: —
+              - generic [ref=e123]:
+                - term [ref=e124]: Torso pitch
+                - definition [ref=e125]: —
+              - generic [ref=e126]:
+                - term [ref=e127]: Guest service
+                - definition [ref=e128]: —
+              - generic [ref=e129]:
+                - term [ref=e130]: Host round trip
+                - definition [ref=e131]: —
+            - group [ref=e132]:
+              - generic "Model and session details" [ref=e133] [cursor=pointer]
+          - generic [ref=e134]:
+            - heading "Fault and evidence" [level=2] [ref=e135]
+            - button "Inject invalid observation" [disabled] [ref=e136]
+            - button "Stop policy process" [disabled] [ref=e137]
+          - generic [ref=e138]:
+            - text: Guest OS and controller digest verified.
+            - button "Check target" [ref=e139] [cursor=pointer]
+    - generic [ref=e140]:
+      - generic [ref=e141]: ReGain Research Studio
+      - generic [ref=e142]: Virtual prosthetic DOF · Simulation only
+```

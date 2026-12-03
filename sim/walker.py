@@ -5,6 +5,8 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+from protocol.roles import LimbRoles
+
 
 MODEL_XML = Path(__file__).parent / "third_party" / "dm_control" / "walker.xml"
 DRIVEN_JOINTS = ("right_hip", "right_knee", "right_ankle", "left_hip", "left_knee")
@@ -19,7 +21,12 @@ def _bounded(value, limit):
 
 
 class Walker:
-    def __init__(self):
+    @property
+    def roles(self):
+        return self._roles
+
+    def __init__(self, *, roles=LimbRoles.ONE):
+        self._roles = LimbRoles(roles)
         self.model = mujoco.MjModel.from_xml_path(str(MODEL_XML))
         self.data = mujoco.MjData(self.model)
         mujoco.mj_forward(self.model, self.data)
@@ -29,21 +36,27 @@ class Walker:
         # These arrays are live views into this plant's model and data.
         self._posture_axes = []
         for name in DRIVEN_JOINTS:
+            if name in self.roles.joints:
+                continue
             joint = self.data.joint(name)
             self._posture_axes.append((name, joint.qpos, joint.qvel, self.model.actuator(name).gear,
                                        self.data.actuator(name).ctrl))
-        self._ankle_input = self.data.actuator("left_ankle").ctrl
+        self._ankle_inputs = tuple(self.data.actuator(j).ctrl for j in self.roles.joints)
         self._supports = [(self.data.joint("rootx"), 350, 65, 45), (self.data.joint("rooty"), 180, 30, 30)]
 
     def drive(self, ankle_ctrl, posture=None):
         """Apply the fixed virtual posture driver and the separate left ankle input."""
-        if not np.isfinite(ankle_ctrl) or not -1 <= ankle_ctrl <= 1:
-            raise ValueError("left ankle ctrl must be finite and in [-1, 1]")
+        commands = (ankle_ctrl,) if self.roles is LimbRoles.ONE else ankle_ctrl
+        if (not isinstance(commands, tuple) or len(commands) != len(self._ankle_inputs) or
+                any(isinstance(v, (bool, np.bool_)) or not isinstance(v, (int, float, np.floating, np.integer))
+                    or not -1 <= v <= 1 for v in commands)):
+            raise ValueError("expected a finite control in [-1, 1] for each commanded ankle")
         for name, qpos, qvel, gear, ctrl in self._posture_axes:
             reference = 0.0 if posture is None else posture[name]
             torque = 220 * (reference - qpos[0]) - 12 * qvel[0]
             ctrl[0] = _bounded(torque / gear[0], 1)
-        self._ankle_input[0] = ankle_ctrl
+        for target, value in zip(self._ankle_inputs, commands):
+            target[0] = value
 
         # Generalized horizontal force and pitch moment; the root Z DOF is free.
         for joint, stiffness, damping, bound in self._supports:

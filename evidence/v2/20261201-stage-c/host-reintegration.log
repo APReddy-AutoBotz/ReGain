@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\ReGain\v2-worktree\experiments\two_readback.py", line 106, in <module>
+    audit(a.directory,a.compare_host)
+  File "D:\ReGain\v2-worktree\experiments\two_readback.py", line 62, in audit
+    check_row((0.0,0.0))
+  File "D:\ReGain\v2-worktree\experiments\two_readback.py", line 61, in check_row
+    require(bits(float(row[field]))==bits(val),f"{key} step {step} {field}")
+                 ^^^^^^^^^^^^^^^^^
+ValueError: could not convert string to float: 'True'

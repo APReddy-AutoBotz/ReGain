@@ -1,0 +1,18 @@
+{
+  "mode": "Live browser against clean-clone QNX simulation",
+  "source": "04f8b38d6bbb294d251ca3bf433e769e2055d9ab",
+  "owner_condition": "Owner confirmed heavy applications closed",
+  "sequencing": "One active transfer at a time. Native G3 equivalence ran separately.",
+  "launcher": [
+    "regain.cmd",
+    "--no-browser",
+    "--port",
+    "8786"
+  ],
+  "launcher_exit": 0,
+  "tests": [
+    "studio-755032527af8406fb0af8c9a60008acd",
+    "studio-two-95c5165ce8ec4c31850c0c93d0047ec3",
+    "studio-two-350d2e3b0589442cb495032c3fe5e2bb"
+  ]
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "scenario": "kill-left",
+    "repeat": 1,
+    "legs": {
+      "left": {
+        "first_degraded": 41,
+        "first_zero": 55,
+        "reason": "DISCONNECTED",
+        "degraded_cycles": 220
+      },
+      "right": {
+        "approved_cycles": 260
+      }
+    }
+  },
+  {
+    "scenario": "kill-left",
+    "repeat": 2,
+    "legs": {
+      "left": {
+        "first_degraded": 41,
+        "first_zero": 55,
+        "reason": "DISCONNECTED",
+        "degraded_cycles": 220
+      },
+      "right": {
+        "approved_cycles": 260
+      }
+    }
+  },
+  {
+    "scenario": "kill-right",
+    "repeat": 1,
+    "legs": {
+      "left": {
+        "approved_cycles": 260
+      },
+      "right": {
+        "first_degraded": 41,
+        "first_zero": 44,
+        "reason": "DISCONNECTED",
+        "degraded_cycles": 220
+      }
+    }
+  },
+  {
+    "scenario": "kill-right",
+    "repeat": 2,
+    "legs": {
+      "left": {
+        "approved_cycles": 260
+      },
+      "right": {
+        "first_degraded": 41,
+        "first_zero": 44,
+        "reason": "DISCONNECTED",
+        "degraded_cycles": 220
+      }
+    }
+  },
+  {
+    "scenario": "kill-both",
+    "repeat": 1,
+    "legs": {
+      "left": {
+        "first_degraded": 41,
+        "first_zero": 55,
+        "reason": "DISCONNECTED",
+        "degraded_cycles": 220
+      },
+      "right": {
+        "first_degraded": 41,
+        "first_zero": 44,
+        "reason": "DISCONNECTED",
+        "degraded_cycles": 220
+      }
+    }
+  },
+  {
+    "scenario": "kill-both",
+    "repeat": 2,
+    "legs": {
+      "left": {
+        "first_degraded": 41,
+        "first_zero": 55,
+        "reason": "DISCONNECTED",
+        "degraded_cycles": 220
+      },
+      "right": {
+        "first_degraded": 41,
+        "first_zero": 44,
+        "reason": "DISCONNECTED",
+        "degraded_cycles": 220
+      }
+    }
+  },
+  {
+    "scenario": "hang-left",
+    "repeat": 1,
+    "legs": {
+      "left": {
+        "first_degraded": 41,
+        "first_zero": 55,
+        "reason": "POLICY_BUDGET",
+        "degraded_cycles": 220
+      },
+      "right": {
+        "approved_cycles": 260
+      }
+    }
+  },
+  {
+    "scenario": "hang-left",
+    "repeat": 2,
+    "legs": {
+      "left": {
+        "first_degraded": 41,
+        "first_zero": 55,
+        "reason": "POLICY_BUDGET",
+        "degraded_cycles": 220
+      },
+      "right": {
+        "approved_cycles": 260
+      }
+    }
+  },
+  {
+    "scenario": "hang-right",
+    "repeat": 1,
+    "legs": {
+      "left": {
+        "approved_cycles": 260
+      },
+      "right": {
+        "first_degraded": 41,
+        "first_zero": 44,
+        "reason": "POLICY_BUDGET",
+        "degraded_cycles": 220
+      }
+    }
+  },
+  {
+    "scenario": "hang-right",
+    "repeat": 2,
+    "legs": {
+      "left": {
+        "approved_cycles": 260
+      },
+      "right": {
+        "first_degraded": 41,
+        "first_zero": 44,
+        "reason": "POLICY_BUDGET",
+        "degraded_cycles": 220
+      }
+    }
+  },
+  {
+    "scenario": "hang-both",
+    "repeat": 1,
+    "legs": {
+      "left": {
+        "first_degraded": 41,
+        "first_zero": 55,
+        "reason": "POLICY_BUDGET",
+        "degraded_cycles": 220
+      },
+      "right": {
+        "first_degraded": 41,
+        "first_zero": 44,
+        "reason": "POLICY_BUDGET",
+        "degraded_cycles": 220
+      }
+    }
+  },
+  {
+    "scenario": "hang-both",
+    "repeat": 2,
+    "legs": {
+      "left": {
+        "first_degraded": 41,
+        "first_zero": 55,
+        "reason": "POLICY_BUDGET",
+        "degraded_cycles": 220
+      },
+      "right": {
+        "first_degraded": 41,
+        "first_zero": 44,
+        "reason": "POLICY_BUDGET",
+        "degraded_cycles": 220
+      }
+    }
+  }
+]

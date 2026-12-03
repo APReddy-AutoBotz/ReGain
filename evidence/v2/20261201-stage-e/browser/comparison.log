@@ -1,0 +1,32 @@
+### Result
+[{"mobile":{"viewport":390,"content":375}}]
+### Ran Playwright code
+```js
+await (async page => {
+    const dir = "D:/ReGain/v2-worktree/evidence/v2/20261201-stage-e/browser/";
+    const button = label => page.getByRole("button", {name:label,exact:true});
+    const waitForState = (state) => page.waitForFunction(s => document.getElementById("state").textContent === s, state, {timeout:65000});
+    const save = async (name) => {
+        const pending = page.waitForEvent("download");
+        await page.getByRole("link",{name:/Download run evidence/}).click();
+        await (await pending).saveAs(dir+name+".zip");
+    };
+    const results = [];
+    await button("Reset run").click();
+    await page.getByLabel("Configuration").selectOption("one-prosthesis");
+    await button("G3 comparison").click();
+    await page.getByRole("link",{name:/Download selection JSON/}).waitFor();
+    await button("Live experiment").click();
+    await page.getByLabel("Configuration").selectOption("two-prosthesis");
+    await page.setViewportSize({width:390,height:844});
+    await page.locator("#view-label").filter({hasText:"Two prostheses (preview)"}).waitFor();
+    const widths=await page.evaluate(() => ({viewport:window.innerWidth,content:document.documentElement.scrollWidth}));
+    if (widths.content > widths.viewport + 1) throw Error("Preview horizontal overflow "+JSON.stringify(widths));
+    await page.screenshot({path:dir+"mobile-preview.png",fullPage:true});
+    results.push({mobile:widths});
+    return results;
+})(page);
+```
+### Page
+- Page URL: http://127.0.0.1:8786/#live
+- Page Title: ReGain · Research Studio

@@ -1,0 +1,52 @@
+{
+  "scenario": "loss-ingress",
+  "metrics": {
+    "session_id": "two-f-loss-ingress-1",
+    "direction": "right-to-left",
+    "offset_m_s": 0.0,
+    "repeat": 1,
+    "arm": "X2",
+    "completed": false,
+    "termination": "guest stream disconnected",
+    "samples": 161,
+    "window_samples": 1,
+    "weight_n": 279.98055941166155,
+    "peak_abs_pitch_rad": 0.011472614963927295,
+    "min_com_z_m": 0.7760238751068386,
+    "normal_excess_peak_n": 7.347601183695133,
+    "normal_excess_duration_s": 0.0025,
+    "normal_excess_integral_n_s": 0.018369002959237834,
+    "peak_abs_support_x_n": 6.121476058606556,
+    "rms_support_x_n": 4.618519661047878,
+    "peak_abs_support_y_nm": 0.0,
+    "rms_support_y_nm": 0.0,
+    "peak_abs_support_z_n": 0.0,
+    "rms_support_z_n": 0.0,
+    "loaded_peak_resultant_n": 231.3467008133273,
+    "loaded_peak_normal_n": 231.3320487130244,
+    "left_peak_resultant_n": 46.98284553449613,
+    "left_peak_normal_n": 46.84604543581543,
+    "left_command_total_variation": 0.29527550678573217,
+    "left_peak_slew_per_s": 2.0000000000000004,
+    "left_peak_abs_command": 0.2922557458465093,
+    "right_peak_resultant_n": 231.3467008133273,
+    "right_peak_normal_n": 231.3320487130244,
+    "right_command_total_variation": 0.06308736705560643,
+    "right_peak_slew_per_s": 2.0,
+    "right_peak_abs_command": 0.06290693372302443,
+    "peak_abs_pitch_rate_rad_s": 0.03107760204107594,
+    "initial_state_sha256": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+    "final_state_sha256": "84bd6bf42558fd6e238d19f0f711716b8530e85b5fab427cb3eccec4c7d009c2",
+    "attempted": 41,
+    "approved": 40,
+    "steps": 160
+  },
+  "actions": [
+    {
+      "seq": 41,
+      "action": "loss-ingress"
+    }
+  ],
+  "errors": [],
+  "pass": true
+}

@@ -30,6 +30,10 @@ The procedures below define the v0.2 acceptance criteria. The [gate ledger](13-d
 | T23 | R-08/NFR-01 | Reject invalid authentication, a second connection, an occupied port, oversize frames and incomplete frames. Verify the host applies zero unapproved steps. |
 | T24 | R-04/R-11 | Compare every native phase against the portable policy on a restricted C session. Verify the live workbench displays the phase and its policy source. |
 | T25 | R-09/R-18 | On TCP, pool three qualified 260-release sessions per condition. Priority-7 load passes if guest service p99 is at most 1 ms and at most three times the idle p99. Report equal-priority load and NFR-02 separately. [Frozen protocol](../experiments/paced-v3-protocol.md) |
+| T26 | NFR-03/R-06 | After each preview stage, reproduce all 35,200 one-ankle G3 commands bit for bit on SSH and TCP, independently reintegrate all solver steps and run the full host regression. |
+| T27 | R-17/R-19 | Two-ankle host-only authority sweep in both directions. Require reference completion and ten same-sign qualifying opposite-foot contrasts for each ankle in at least one movement. [Frozen rules](../experiments/authority-v2-protocol.md) |
+| T28 | R-08/R-18 | On QNX, send a wrong-joint proposal, a duplicate, and a missing second proposal with degradation disabled. The pending pair must stop before either ankle advances. |
+| T29 | R-08/R-18 | With degradation enabled, kill or hang each policy separately and both together. Verify a fresh latched ramp to zero within 25 cycles, continued approval for the healthy leg, global STOP on invalid observations, and denied reactivation. Compare physical outcomes with the unfaulted X2 transfer. [Matched and fault protocol](../experiments/v2-matched-protocol.md) |
 
 ## P1 verification results
 
@@ -65,3 +69,5 @@ P0 functional success: all mandatory guard and causality tests pass; genuine QNX
 
 ## Evidence structure
 Each run: run manifest (git SHA, model/profile hash, mode, seed, hardware/OS/tool versions, scenario, controller, timing budget, support/constraints), raw telemetry, stdout/stderr, result JSON, metrics summary, test ID and reviewer. Publish only reviewed, synthetic artifacts. Preserve both successful and failed evidence. Use evidence/README.md templates. Record host-only tests clearly. Test status PASS/FAIL/BLOCKED/NOT RUN; all start NOT RUN.
+
+The two-prosthesis preview completed T26 on both transports after every stage. Its clean checkout passed 79 host tests and three browser-driven native transfers. T27 reached GO. T28 and T29 passed. All 40 host and native X2 comparisons failed their combined mechanical criterion. [Clean-clone results](../evidence/v2/20261201-stage-e/report.md) · [Native fault results](../evidence/v2/20261201-stage-d/report.md)
