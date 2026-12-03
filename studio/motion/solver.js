@@ -3,6 +3,24 @@
 const sides = ["left", "right"];
 const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
+export const presetMidpoints = Object.freeze({early:75, linear:50, late:25});
+
+// Two quadratic segments meet at the requested strength with the same slope.
+// Limiting that slope keeps each segment increasing, even near the slider ends.
+export function brakeFraction(u, percent) {
+  if (percent===50) return u;
+  if (percent===75) return u*(2-u);
+  if (percent===25) return u*u;
+  const p = percent/100;
+  const tangent = Math.min(0.25, p, 1-p);
+  if (u<=0.5) {
+    const v = 2*u;
+    return 2*(1-v)*v*(p-tangent) + v*v*p;
+  }
+  const v = 2*u-1;
+  return (1-v)*(1-v)*p + 2*(1-v)*v*(p+tangent) + v*v;
+}
+
 export class Walker {
   constructor(mj, policy, input) {
     this.mj = mj;
@@ -102,13 +120,11 @@ export class Walker {
     const endStep = device ? (device.lossCycle + 50)*4 : transfer+hold;
     const engageStep = device?.cut ? (device.lossCycle + (device.delayMs ?? 0)/10)*4 : Infinity;
     const riseSteps = (device?.riseMs ?? 0)/(1000*this.dt);
-    const profile = device?.profile ?? "linear";
+    const midpointPct = device?.midpointPct ?? 50;
     const brakeCapacity = sample => {
       if (sample < engageStep || !device?.brakeNm) return 0;
       const fraction = riseSteps ? Math.min(1,(sample-engageStep)/riseSteps) : 1;
-      if (profile==="early") return device.brakeNm*fraction*(2-fraction);
-      if (profile==="late") return device.brakeNm*fraction*fraction;
-      return device.brakeNm*fraction;
+      return device.brakeNm*brakeFraction(fraction,midpointPct);
     };
     let previousCount = null, leftSubsteps = [], capacitySubsteps = [];
     let status = [null,null], commands = [0,0];
@@ -153,9 +169,10 @@ export class Walker {
       for (let sub = 1; sub <= 4; sub++) {
         const end = step+sub;
         if (step >= engageStep && device.brakeNm > 0) {
-          // Simpson's rule is exact for both quadratic profiles. All timing boundaries align with steps.
+          // Delay, halfway and full strength fall on integration boundaries.
+          // Simpson's rule gives the exact mean for each quadratic segment.
           const midpoint = brakeCapacity(end-0.5);
-          const mean = profile==="linear" ? midpoint : (brakeCapacity(end-1)+4*midpoint+brakeCapacity(end))/6;
+          const mean = midpointPct===50 ? midpoint : (brakeCapacity(end-1)+4*midpoint+brakeCapacity(end))/6;
           model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + mean;
         }
         if (device?.recordCapacity) capacitySubsteps.push(brakeCapacity(end));

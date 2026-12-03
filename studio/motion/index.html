@@ -35,10 +35,18 @@
       <div class="range-label"><label for="brake-rise">Time to full strength</label><output id="rise-value" for="brake-rise">0 ms</output></div>
       <input id="brake-rise" type="range" min="0" max="500" step="10" value="0">
       <label for="brake-profile">How the brake builds strength</label><select id="brake-profile">
-      <option value="linear">Even rise</option><option value="early">Faster at the start</option><option value="late">Faster at the end</option></select>
+      <option value="linear">Even rise</option><option value="early">Faster at the start</option><option value="late">Faster at the end</option><option value="custom">Custom midpoint</option></select>
+      <div id="midpoint-settings" hidden>
+        <div class="range-label"><label for="brake-midpoint">Selected strength at halfway</label><output id="midpoint-value" for="brake-midpoint"></output></div>
+        <input id="brake-midpoint" type="range" min="1" max="99" step="1" value="50">
+      </div>
       <label for="brake-reference">Compare selected brake with</label><select id="brake-reference">
-      <optgroup label="Same delay and rise time"><option value="early">Faster at the start</option><option value="linear">Even rise</option><option value="late">Faster at the end</option></optgroup>
-      <optgroup label="Other comparisons"><option value="off" selected>No brake</option><option value="immediate">Full strength at sensor loss</option><option value="step">Full strength after same delay</option></optgroup></select></div>
+      <optgroup label="Same delay and rise time"><option value="early">Faster at the start</option><option value="linear">Even rise</option><option value="late">Faster at the end</option><option value="custom">Custom midpoint</option></optgroup>
+      <optgroup label="Other comparisons"><option value="off" selected>No brake</option><option value="immediate">Full strength at sensor loss</option><option value="step">Full strength after same delay</option></optgroup></select>
+      <div id="reference-midpoint-settings" hidden>
+        <div class="range-label"><label for="reference-midpoint">Reference strength at halfway</label><output id="reference-midpoint-value" for="reference-midpoint"></output></div>
+        <input id="reference-midpoint" type="range" min="1" max="99" step="1" value="50">
+      </div></div>
       <div class="range-label"><label id="when-label" for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
       <input id="when" type="range" min="0" max="259" value="40" step="1">
       <button type="button" id="interrupt">Interrupt at playhead</button>

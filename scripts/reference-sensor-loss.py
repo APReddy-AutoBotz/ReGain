@@ -16,7 +16,30 @@ from experiments import authority_v2
 from experiments.transfer import smooth_fraction
 
 
-PROFILES = ("linear", "early", "late")
+PRESET_MIDPOINTS = {"linear": 50, "early": 75, "late": 25}
+
+
+def midpoint_percent(profile):
+    if profile in PRESET_MIDPOINTS:
+        return PRESET_MIDPOINTS[profile]
+    if str(profile).isascii() and str(profile).isdigit() and 1 <= int(profile) <= 99:
+        return int(profile)
+    raise ValueError("Expected early, linear, late or a midpoint percentage from 1 to 99")
+
+
+def mean_rise_fraction(a, b, percent):
+    """Analytic mean over one physics step, normalized to the full rise."""
+    p = percent / 100
+    if percent == 50:
+        return (a+b)/2
+    tangent = min(.25, p, 1-p)
+    if b <= .5:
+        start, control, end = 0., p-tangent, p
+        a, b = 2*a, 2*b
+    else:
+        start, control, end = p, p+tangent, 1.
+        a, b = 2*a-1, 2*b-1
+    return start + (control-start)*(a+b) + (start-2*control+end)*(a*a+a*b+b*b)/3
 
 
 def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0, profile="linear"):
@@ -31,6 +54,7 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
     ankle_dof = walker.model.joint("left_ankle").dofadr[0]
     passive_friction = walker.model.dof_frictionloss[ankle_dof]
     start_ms = cycle*10+delay_ms
+    percent = midpoint_percent(profile)
     path = [float(ankle.qpos[0])]
     previous = None
     loss_load = None
@@ -52,13 +76,11 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
             for step in range(tick*4+1, tick*4+5):
                 midpoint_ms = (step-0.5)*2.5
                 if cut and brake_nm and midpoint_ms >= start_ms:
-                    fraction = min(1., (midpoint_ms-start_ms)/rise_ms) if rise_ms else 1.
-                    if profile != "linear" and rise_ms and midpoint_ms < start_ms+rise_ms:
-                        # Integral of u² divided by interval width, with u normalized to the rise time.
+                    fraction = 1.
+                    if rise_ms and midpoint_ms < start_ms+rise_ms:
                         a = ((step-1)*2.5-start_ms)/rise_ms
                         b = (step*2.5-start_ms)/rise_ms
-                        mean_square = (a*a+a*b+b*b)/3
-                        fraction = a+b-mean_square if profile=="early" else mean_square
+                        fraction = mean_rise_fraction(a, b, percent)
                     walker.model.dof_frictionloss[ankle_dof] = passive_friction + brake_nm*fraction
                 walker.data.body("torso").xfrc_applied[2] = -load_n*smooth_fraction(step, 80)
                 fraction = smooth_fraction(step, cfg["transfer_steps"])
@@ -70,8 +92,6 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
 
 
 def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None, profile="linear", against=None):
-    if profile not in PROFILES or (against is not None and against not in PROFILES):
-        raise ValueError("Unknown brake rise profile")
     if (against is not None or profile!="linear") and rise_ms is None:
         raise ValueError("A brake profile needs a rise time")
     if rise_ms is not None and delay_ms is None:
@@ -103,6 +123,7 @@ def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None
                 result["immediate_max_travel_deg"] = reference_peak
             elif against is not None:
                 result.update(rise_ms=rise_ms, profile=profile, reference_profile=against,
+                              midpoint_percent=midpoint_percent(profile), reference_midpoint_percent=midpoint_percent(against),
                               reference_max_travel_deg=reference_peak)
             else:
                 result.update(rise_ms=rise_ms, same_delay_step_max_travel_deg=reference_peak)
@@ -123,9 +144,15 @@ if __name__ == "__main__":
                     help="Compare the selected engagement delay with the same brake applied immediately")
     ap.add_argument("--rise-ms", type=int, choices=range(0, 501, 10), metavar="0..500",
                     help="Compare a linear rise in brake capacity with full strength after the same delay")
-    ap.add_argument("--profile", choices=PROFILES, default="linear", help="Selected brake capacity profile")
-    ap.add_argument("--against", choices=PROFILES, help="Reference profile using the same delay and rise time")
+    ap.add_argument("--profile", default="linear", help="Selected midpoint (1..99 percent) or early, linear, late")
+    ap.add_argument("--against", help="Reference midpoint or preset using the same delay and rise time")
     args = ap.parse_args()
+    try:
+        midpoint_percent(args.profile)
+        if args.against is not None:
+            midpoint_percent(args.against)
+    except ValueError as exc:
+        ap.error(str(exc))
     if (args.delay_ms is not None or args.rise_ms is not None) and args.brake_nm is None:
         ap.error("brake timing requires --brake-nm")
     if (args.against or args.profile!="linear") and args.rise_ms is None:
