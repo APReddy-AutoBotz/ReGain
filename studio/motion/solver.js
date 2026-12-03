@@ -121,9 +121,15 @@ export class Walker {
     const engageStep = device?.cut ? (device.lossCycle + (device.delayMs ?? 0)/10)*4 : Infinity;
     const riseSteps = (device?.riseMs ?? 0)/(1000*this.dt);
     const midpointPct = device?.midpointPct ?? 50;
+    const levels = device?.quarterStrengths && [0, device.quarterStrengths[0], midpointPct, device.quarterStrengths[1], 100];
     const brakeCapacity = sample => {
       if (sample < engageStep || !device?.brakeNm) return 0;
       const fraction = riseSteps ? Math.min(1,(sample-engageStep)/riseSteps) : 1;
+      if (levels) {
+        const quarter = Math.min(3,Math.floor(4*fraction));
+        const percent = levels[quarter] + (4*fraction-quarter)*(levels[quarter+1]-levels[quarter]);
+        return device.brakeNm*percent/100;
+      }
       return device.brakeNm*brakeFraction(fraction,midpointPct);
     };
     let previousCount = null, leftSubsteps = [], capacitySubsteps = [];
@@ -169,10 +175,10 @@ export class Walker {
       for (let sub = 1; sub <= 4; sub++) {
         const end = step+sub;
         if (step >= engageStep && device.brakeNm > 0) {
-          // Delay, halfway and full strength fall on integration boundaries.
-          // Simpson's rule gives the exact mean for each quadratic segment.
+          // Each quarter of a supported rise is a multiple of the 2.5 ms step.
+          // The midpoint is exact on linear segments, Simpson's rule on quadratics.
           const midpoint = brakeCapacity(end-0.5);
-          const mean = midpointPct===50 ? midpoint : (brakeCapacity(end-1)+4*midpoint+brakeCapacity(end))/6;
+          const mean = levels || midpointPct===50 ? midpoint : (brakeCapacity(end-1)+4*midpoint+brakeCapacity(end))/6;
           model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + mean;
         }
         if (device?.recordCapacity) capacitySubsteps.push(brakeCapacity(end));

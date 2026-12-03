@@ -35,12 +35,20 @@ self.onmessage = async ({data:{id, direction, stops, device}}) => {
           !(matchedProfiles || ["off","immediate","step"].includes(brakeReference)) ||
           (!comparingBrakes && (delayMs || riseMs || profile!=="linear" || brakeReference!=="off")))
         throw Error("Invalid brake comparison");
-      const run = (cut,capacity,delay,rise=0,midpointPct=50) => plant.solve(direction,[null,null],
-        {lossCycle,loadN,cut,brakeNm:capacity,delayMs:delay,riseMs:rise,midpointPct,recordCapacity:matchedProfiles});
+      const quarters=device.quarters;
+      if (quarters!==undefined) {
+        const validPair = pair => Array.isArray(pair) && pair.length===2 &&
+          validPercent(pair[0]) && pair[0]<=midpointPct && validPercent(pair[1]) && pair[1]>=midpointPct;
+        if (!comparingBrakes || profile!=="custom" || brakeReference!=="custom" ||
+            midpointPct!==referenceMidpointPct || !validPair(quarters?.reference) || !validPair(quarters?.selected))
+          throw Error("Quarter strengths must share a midpoint and increase or hold during each rise");
+      }
+      const run = (cut,capacity,delay,rise=0,midpointPct=50,quarterStrengths) => plant.solve(direction,[null,null],
+        {lossCycle,loadN,cut,brakeNm:capacity,delayMs:delay,riseMs:rise,midpointPct,quarterStrengths,recordCapacity:matchedProfiles});
       const baseDelay = matchedProfiles || brakeReference==="step" ? delayMs : 0;
-      const reference = matchedProfiles ? run(true,brakeNm,delayMs,riseMs,referenceMidpointPct) :
+      const reference = matchedProfiles ? run(true,brakeNm,delayMs,riseMs,referenceMidpointPct,quarters?.reference) :
         run(comparingBrakes,brakeReference==="off" ? 0 : brakeNm,baseDelay);
-      const trial = run(true,brakeNm,delayMs,riseMs,midpointPct);
+      const trial = run(true,brakeNm,delayMs,riseMs,midpointPct,quarters?.selected);
       // For a rise, isolate its contribution with an abrupt brake at the same delay.
       // With no rise, the timing comparison isolates the delay relative to signal loss.
       const timingDelay = riseMs ? delayMs : 0;
@@ -63,7 +71,7 @@ self.onmessage = async ({data:{id, direction, stops, device}}) => {
         });
       }
       const measurement={lossCycle,loadN,brakeNm,delayMs,riseMs,profile,matchedProfiles,brakeReference,timingExcursion,
-                         midpointPct,referenceMidpointPct,
+                         midpointPct,referenceMidpointPct,quarters,
                          angleAtEngagement:trial[lossCycle+delayMs/10].angles[0],
                          angleAtLoss,excursion,peakTime,separation,referenceExcursion,weightN:plant.weight,
                          footLoadN:trial[lossCycle].normal[0]};

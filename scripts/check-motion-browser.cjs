@@ -345,10 +345,83 @@ async function main() {
     await page.locator("#brake-profile").selectOption("custom");await ready();
     assert.equal(await page.locator("#brake-reference").inputValue(),"linear");
     assert.equal((await peakPair())[2],"0.00°");
+    await page.getByRole("link",{name:"Quarter-rise comparison"}).click();await ready();
+    assert.ok(await page.getByRole("slider",{name:"At 25% of the rise Selected"}).isEnabled());
+    const quarterPeaks=await peakPair();
+    assert.deepEqual(quarterPeaks,["2.11°","2.09°","-0.02°"]);
+    assert.match(await page.locator("#load-detail").innerText(),/262\.5 N vertically/);
+    await jump(130);assert.ok((await readings()).every(([a,b])=>a===b));
+    const quarterCapacities=[];
+    for (const at of [135,140,145,150]) {await jump(at);quarterCapacities.push((await readings()).at(-1));}
+    assert.deepEqual(quarterCapacities,[["1 N·m","1.6 N·m"],["2 N·m","2 N·m"],["3 N·m","3 N·m"],["4 N·m","4 N·m"]]);
+    await jump(140);
+    const quarterAngles=(await readings())[0], quarterPose=await scene();
+    assert.notEqual(...quarterAngles);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if (out) await page.screenshot({path:path.join(out,"quarters-mobile.png"),fullPage:true});
+    const setQuarter=async (id,pct,title) => {
+      await page.locator("#"+id).fill(String(pct));
+      await page.waitForFunction(([arm,text])=>document.getElementById(arm+"-title").textContent===text &&
+        !document.querySelector("#play").disabled,[id.startsWith("ref") ? "base" : "trial",title]);
+    };
+    await setQuarter("q25",25,"25 / 50 / 75%");
+    assert.equal(await page.locator("#clock").textContent(),"1.40 s");
+    assert.deepEqual(await peakPair(),["2.11°","2.11°","0.00°"]);
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    assert.notEqual(await scene(),quarterPose);
+    await setQuarter("q75",90,"25 / 50 / 90%");
+    const lateQuarterPeaks=await peakPair();
+    assert.deepEqual(lateQuarterPeaks,["2.11°","2.11°","<0.01° less"]);
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    await jump(145);assert.deepEqual((await readings()).at(-1),["3 N·m","3.6 N·m"]);
+    await setQuarter("ref75",90,"25 / 50 / 90%");
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    assert.equal((await peakPair())[2],"0.00°");
+    await setQuarter("ref25",40,"40 / 50 / 90%");
+    await jump(135);assert.deepEqual((await readings()).at(-1),["1.6 N·m","1 N·m"]);
+    await page.setViewportSize({width:1152,height:850});
+    if (out) await page.screenshot({path:path.join(out,"quarters-desktop.png"),fullPage:true});
+    await setQuarter("shared-mid",30,"25 / 30 / 90%");
+    assert.equal(await page.locator("#ref25").inputValue(),"30");
+    await jump(140);assert.deepEqual((await readings()).at(-1),["1.2 N·m","1.2 N·m"]);
+    await page.locator("#q75").focus();await page.keyboard.press("Home");
+    await page.waitForFunction(()=>document.querySelector("#trial-title").textContent==="25 / 30 / 30%");
+    await jump(145);assert.deepEqual((await readings()).at(-1),["3.6 N·m","1.2 N·m"]);
+    await page.locator("#brake-limit").selectOption("0");await ready();
+    assert.equal((await peakPair())[2],"0.00°");
+    assert.ok(await page.locator("#q25").isDisabled());
+    await page.locator("#brake-limit").selectOption("4");await ready();
+    await page.locator("#brake-rise").fill("0");
+    await page.waitForFunction(()=>document.querySelector("#delay-detail").textContent.includes("zero rise time"));
+    assert.ok(await page.locator("#q75").isDisabled());
+    assert.equal((await peakPair())[2],"0.00°");
+    await page.goto(new URL("?experiment=ankle-brake&shape=quarters&delay=480&rise=100&mid=65&q25=55&q75=90",url).href);
+    await ready();await jump(170);
+    assert.deepEqual((await readings()).at(-1),["0.8 N·m","1.76 N·m"]);
+    assert.match(await page.locator("#delay-detail").innerText(),/end of observation/);
+    // A 10 ms rise puts the quarter landmarks between displayed frames.
+    const shortestRise=await page.evaluate(async () => {
+      const worker=new Worker("./worker.js",{type:"module"});
+      try {
+        const data=await new Promise((resolve,reject)=>{
+          worker.onmessage=e=>resolve(e.data);worker.onerror=e=>reject(Error(e.message));
+          worker.postMessage({id:1,direction:"left-to-right",device:{lossCycle:120,loadN:25,brakeNm:8,delayMs:20,riseMs:10,
+            profile:"custom",brakeReference:"custom",midpointPct:30,referenceMidpointPct:30,
+            quarters:{selected:[1,99],reference:[30,30]}}});
+        });
+        if (data.error) throw Error(data.error);
+        return {selected:data.trial[123].capacitySubsteps,reference:data.baseline[123].capacitySubsteps,
+          peakDeg:data.measurement.excursion*180/Math.PI,referencePeakDeg:data.measurement.referenceExcursion*180/Math.PI};
+      } finally {worker.terminate();}
+    });
+    assert.deepEqual(shortestRise.selected,[0.08,2.4,7.92,8]);
+    assert.deepEqual(shortestRise.reference,[2.4,2.4,2.4,8]);
+    assert.ok(Math.abs(shortestRise.peakDeg-0.51824446)<0.0001);
+    assert.ok(Math.abs(shortestRise.referencePeakDeg-0.50423547)<0.0001);
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
       left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,shapePeaks,
-      midpointPeaks,halfwayCapacity:midpointRows.at(-1),errors},null,2));
+      midpointPeaks,halfwayCapacity:midpointRows.at(-1),quarterPeaks,quarterCapacities,lateQuarterPeaks,shortestRise,errors},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});

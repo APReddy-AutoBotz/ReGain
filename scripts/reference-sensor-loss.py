@@ -42,7 +42,7 @@ def mean_rise_fraction(a, b, percent):
     return start + (control-start)*(a+b) + (start-2*control+end)*(a*a+a*b+b*b)/3
 
 
-def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0, profile="linear"):
+def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0, profile="linear", quarters=None):
     walker = authority_v2.plant()
     cfg = json.loads((ROOT / "experiments/authority-v1.json").read_bytes())
     state = ROOT / "evidence/v2/20261201-stage-c/matched/states" / f"{direction}-2-1.npy"
@@ -55,6 +55,8 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
     passive_friction = walker.model.dof_frictionloss[ankle_dof]
     start_ms = cycle*10+delay_ms
     percent = midpoint_percent(profile)
+    if quarters is not None:
+        levels = np.array([0, quarters[0], percent, quarters[1], 100]) / 100
     path = [float(ankle.qpos[0])]
     previous = None
     loss_load = None
@@ -80,7 +82,11 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
                     if rise_ms and midpoint_ms < start_ms+rise_ms:
                         a = ((step-1)*2.5-start_ms)/rise_ms
                         b = (step*2.5-start_ms)/rise_ms
-                        fraction = mean_rise_fraction(a, b, percent)
+                        if quarters is None:
+                            fraction = mean_rise_fraction(a, b, percent)
+                        else:
+                            # All quarter knots lie on step edges, so the endpoint average is exact.
+                            fraction = np.interp([a, b], [0, .25, .5, .75, 1], levels).mean()
                     walker.model.dof_frictionloss[ankle_dof] = passive_friction + brake_nm*fraction
                 walker.data.body("torso").xfrc_applied[2] = -load_n*smooth_fraction(step, 80)
                 fraction = smooth_fraction(step, cfg["transfer_steps"])
@@ -91,7 +97,16 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
     return np.array(path), loss_load
 
 
-def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None, profile="linear", against=None):
+def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None, profile="linear", against=None,
+            quarters=None, reference_quarters=None):
+    if quarters is not None or reference_quarters is not None:
+        mid = midpoint_percent(profile)
+        if against is not None and midpoint_percent(against) != mid:
+            raise ValueError("Quarter profiles require the same halfway strength")
+        for pair in (quarters, reference_quarters):
+            if pair is None or len(pair)!=2 or not all(isinstance(p, int) for p in pair) or not 1 <= pair[0] <= mid <= pair[1] <= 99:
+                raise ValueError("Both quarter pairs must satisfy 1 <= first <= halfway <= third <= 99")
+        against = profile
     if (against is not None or profile!="linear") and rise_ms is None:
         raise ValueError("A brake profile needs a rise time")
     if rise_ms is not None and delay_ms is None:
@@ -102,8 +117,8 @@ def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None
     reference_brake = brake_nm if delay_ms is not None else 0
     base_delay = delay_ms if rise_ms is not None else 0
     reference, reference_load = trajectory(direction, cycle, load_n, brake_nm is not None, reference_brake, base_delay,
-                                           rise_ms if against else 0, against or "linear")
-    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0, delay_ms or 0, rise_ms or 0, profile)
+                                           rise_ms if against else 0, against or "linear", reference_quarters)
+    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0, delay_ms or 0, rise_ms or 0, profile, quarters)
     start = cycle*4
     matched_end = start + base_delay//10*4 + 1
     if reference_load != loss_load or not np.array_equal(reference[:matched_end], cut[:matched_end]):
@@ -114,6 +129,8 @@ def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None
             "max_travel_deg": math.degrees(max(motion)), "peak_after_loss_ms": int(np.argmax(motion))*2.5,
             "max_difference_deg": math.degrees(max(np.abs(cut-reference)))}
     if brake_nm is not None:
+        if quarters is not None:
+            result.update(quarter_strengths_percent=quarters, reference_quarter_strengths_percent=reference_quarters)
         result["brake_capacity_nm"] = brake_nm
         reference_peak = math.degrees(max(np.abs(reference[start:]-reference[start])))
         if delay_ms is None:
@@ -146,6 +163,8 @@ if __name__ == "__main__":
                     help="Compare a linear rise in brake capacity with full strength after the same delay")
     ap.add_argument("--profile", default="linear", help="Selected midpoint (1..99 percent) or early, linear, late")
     ap.add_argument("--against", help="Reference midpoint or preset using the same delay and rise time")
+    ap.add_argument("--quarters", nargs=2, type=int, metavar=("FIRST", "THIRD"), help="Selected strength at 25%% and 75%% of the rise")
+    ap.add_argument("--reference-quarters", nargs=2, type=int, metavar=("FIRST", "THIRD"), help="Reference strengths using the same midpoint")
     args = ap.parse_args()
     try:
         midpoint_percent(args.profile)
@@ -157,5 +176,9 @@ if __name__ == "__main__":
         ap.error("brake timing requires --brake-nm")
     if (args.against or args.profile!="linear") and args.rise_ms is None:
         ap.error("a profile comparison requires --rise-ms")
-    print(json.dumps(measure(args.direction, args.cycle, args.load, args.brake_nm, args.delay_ms,
-                             args.rise_ms, args.profile, args.against), indent=2))
+    try:
+        result = measure(args.direction, args.cycle, args.load, args.brake_nm, args.delay_ms, args.rise_ms,
+                         args.profile, args.against, args.quarters, args.reference_quarters)
+    except ValueError as exc:
+        ap.error(str(exc))
+    print(json.dumps(result, indent=2))
