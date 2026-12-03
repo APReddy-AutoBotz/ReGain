@@ -101,6 +101,12 @@ export class Walker {
     const frames = [];
     const endStep = device ? (device.lossCycle + 50)*4 : transfer+hold;
     const engageStep = device?.cut ? (device.lossCycle + (device.delayMs ?? 0)/10)*4 : Infinity;
+    const riseSteps = (device?.riseMs ?? 0)/(1000*this.dt);
+    const brakeCapacity = sample => {
+      if (sample < engageStep || !device?.brakeNm) return 0;
+      const fraction = riseSteps ? Math.min(1,(sample-engageStep)/riseSteps) : 1;
+      return device.brakeNm*fraction;
+    };
     let previousCount = null, leftSubsteps = [];
     let status = [null,null], commands = [0,0];
     for (let step = 0; step <= endStep; step += 4) {
@@ -114,12 +120,8 @@ export class Walker {
       const frame = {pose:this.pose(), angles, force:load.resultant, normal:load.normal, status,
                      commands:silent ? [null,null] : commands, time:step*this.dt, support:d.qfrc_applied[a.rootx.v]};
       if (device) Object.assign(frame, {silent, leftSubsteps});
-      if (device?.brakeNm !== undefined) frame.brakeNm = step >= engageStep ? device.brakeNm : 0;
+      if (device?.brakeNm !== undefined) frame.brakeNm = brakeCapacity(step);
       frames.push(frame);
-      if (step === engageStep && device.brakeNm > 0) {
-        // The frame is the pose at engagement. Friction acts over the following time step.
-        model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + device.brakeNm;
-      }
       if (step === endStep) break;
       if (silent) {
         commands = null;
@@ -144,6 +146,10 @@ export class Walker {
       }
       leftSubsteps = [];
       for (let sub = 1; sub <= 4; sub++) {
+        if (step >= engageStep && device.brakeNm > 0) {
+          // Midpoint capacity is the mean of the linear profile over this integration interval.
+          model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + brakeCapacity(step+sub-0.5);
+        }
         const t = Math.min(1,(step+sub)/transfer);
         const f = t*t*(3-2*t);
         const ramp = Math.min(1,(step+sub)*this.dt/0.20);
