@@ -20,7 +20,12 @@ jobs:
           cmp site/index.html "$RUNNER_TEMP/replay.html"
           python3 -m unittest studio.test_recorded_replay
       - name: Build the browser simulator
-        run: python3 scripts/build-motion-site.py "$RUNNER_TEMP/public"
+        run: |
+          if ! command -v ld.lld >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends lld
+          fi
+          python3 scripts/build-motion-site.py "$RUNNER_TEMP/public"
       - name: Verify browser controls and physical response
         env:
           REGAIN_BROWSER: chrome
