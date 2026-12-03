@@ -48,6 +48,8 @@
         <input id="reference-midpoint" type="range" min="1" max="99" step="1" value="50">
       </div></div>
       <div id="quarter-settings" hidden>
+        <label for="quarter-comparison">Compare brake rises</label>
+        <select id="quarter-comparison"><option value="quarters">Different quarter strengths</option><option value="smooth">Smooth vs. straight-line rise</option></select>
         <div class="range-label"><label for="shared-mid">Shared halfway strength</label><output id="shared-mid-value" for="shared-mid"></output></div>
         <input id="shared-mid" type="range" min="1" max="99" step="1" value="50">
         <div class="quarter-pair" role="group" aria-labelledby="quarter-first-label">

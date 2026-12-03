@@ -400,28 +400,81 @@ async function main() {
     assert.deepEqual((await readings()).at(-1),["0.8 N·m","1.76 N·m"]);
     assert.match(await page.locator("#delay-detail").innerText(),/end of observation/);
     // A 10 ms rise puts the quarter landmarks between displayed frames.
-    const shortestRise=await page.evaluate(async () => {
+    const shortRiseRun=options=>page.evaluate(async options => {
       const worker=new Worker("./worker.js",{type:"module"});
       try {
         const data=await new Promise((resolve,reject)=>{
           worker.onmessage=e=>resolve(e.data);worker.onerror=e=>reject(Error(e.message));
           worker.postMessage({id:1,direction:"left-to-right",device:{lossCycle:120,loadN:25,brakeNm:8,delayMs:20,riseMs:10,
             profile:"custom",brakeReference:"custom",midpointPct:30,referenceMidpointPct:30,
-            quarters:{selected:[1,99],reference:[30,30]}}});
+            quarters:{selected:[1,99],reference:[30,30]},...options}});
         });
         if (data.error) throw Error(data.error);
         return {selected:data.trial[123].capacitySubsteps,reference:data.baseline[123].capacitySubsteps,
           peakDeg:data.measurement.excursion*180/Math.PI,referencePeakDeg:data.measurement.referenceExcursion*180/Math.PI};
       } finally {worker.terminate();}
-    });
+    },options);
+    const shortestRise=await shortRiseRun({});
     assert.deepEqual(shortestRise.selected,[0.08,2.4,7.92,8]);
     assert.deepEqual(shortestRise.reference,[2.4,2.4,2.4,8]);
     assert.ok(Math.abs(shortestRise.peakDeg-0.51824446)<0.0001);
     assert.ok(Math.abs(shortestRise.referencePeakDeg-0.50423547)<0.0001);
+    const shortSmooth=await shortRiseRun({smoothRise:true,quarters:{selected:[30,75],reference:[30,75]}});
+    assert.equal(shortSmooth.selected.length,16);
+    assert.deepEqual(shortSmooth.selected.filter((_,i)=>i%4===3),[2.4,2.4,6,8]);
+    assert.deepEqual(shortSmooth.reference.filter((_,i)=>i%4===3),[2.4,2.4,6,8]);
+    assert.ok(shortSmooth.selected.every((v,i,a)=>v>=0 && v<=8 && (!i || v>=a[i-1])));
+    assert.ok(shortSmooth.selected.slice(3,8).every(v=>v===2.4));
+    assert.notEqual(shortSmooth.selected[0],shortSmooth.reference[0]);
+    await assert.rejects(shortRiseRun({smoothRise:true}),/must use the same strengths/);
+    await page.getByRole("link",{name:"Quarter-rise comparison"}).click();await ready();
+    await jump(132);
+    await page.locator("#quarter-comparison").selectOption("smooth");
+    await page.waitForFunction(()=>document.querySelector("#trial-title").textContent==="Smooth rise");
+    assert.equal(await page.locator("#base-title").textContent(),"Straight-line rise");
+    assert.equal(await page.locator("#clock").textContent(),"1.32 s");
+    assert.ok(await page.locator("#ref25").isHidden());
+    assert.equal(await page.getByRole("slider",{name:"At 25% of the rise Both brakes"}).inputValue(),"40");
+    const smoothPeaks=await peakPair(), betweenAnchors=(await readings()).at(-1);
+    assert.deepEqual(smoothPeaks,["2.0887°","2.0904°","+0.0017°"]);
+    assert.notEqual(...(await readings())[0]);
+    assert.deepEqual(betweenAnchors,["0.64 N·m","0.5 N·m"]);
+    assert.match(await page.locator("#peak-detail").innerText(),/0\.0031°/);
+    assert.match(await page.locator("#load-detail").innerText(),/262\.5 N vertically/);
+    await jump(130);assert.ok((await readings()).every(([a,b])=>a===b));
+    for (const [at,value] of [[135,"1.6 N·m"],[140,"2 N·m"],[145,"3 N·m"],[150,"4 N·m"]]) {
+      await jump(at);assert.deepEqual((await readings()).at(-1),[value,value]);
+    }
+    await jump(132);const smoothCurve=await curveImage();
+    if (out) await page.screenshot({path:path.join(out,"smooth-desktop.png"),fullPage:true});
+    await page.locator("#q25").fill("20");
+    await page.waitForFunction(()=>document.querySelector("#capacity-caption").textContent.includes("0.8 N·m, 2 N·m, 3 N·m"));
+    assert.notEqual(await curveImage(),smoothCurve);
+    await jump(135);assert.deepEqual((await readings()).at(-1),["0.8 N·m","0.8 N·m"]);
+    await page.locator("#q75").focus();await page.keyboard.press("Home");
+    await page.waitForFunction(()=>document.querySelector("#capacity-caption").textContent.includes("0.8 N·m, 2 N·m, 2 N·m"));
+    await jump(143);assert.deepEqual((await readings()).at(-1),["2 N·m","2 N·m"]);
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if (out) await page.screenshot({path:path.join(out,"smooth-mobile.png"),fullPage:true});
+    await page.locator("#quarter-comparison").selectOption("quarters");
+    await page.waitForFunction(()=>document.querySelector("#trial-title").textContent==="20 / 50 / 50%");
+    assert.equal(await page.locator("#ref25").inputValue(),"25");
+    await page.goto(new URL("?experiment=ankle-brake&shape=smooth&delay=480&rise=100&mid=65&q25=55&q75=90",url).href);
+    await ready();await jump(170);
+    assert.equal(await page.locator("#quarter-comparison").inputValue(),"smooth");
+    assert.notEqual(...(await readings()).at(-1));
+    assert.match(await page.locator("#delay-detail").innerText(),/end of observation/);
+    await page.locator("#brake-rise").fill("0");
+    await page.waitForFunction(()=>document.querySelector("#delay-detail").textContent.includes("zero rise time"));
+    assert.equal((await peakPair())[2],"0.0000°");
+    await page.locator("#brake-limit").selectOption("0");await ready();
+    assert.equal((await peakPair())[2],"0.0000°");
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
       left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,shapePeaks,
-      midpointPeaks,halfwayCapacity:midpointRows.at(-1),quarterPeaks,quarterCapacities,lateQuarterPeaks,shortestRise,errors},null,2));
+      midpointPeaks,halfwayCapacity:midpointRows.at(-1),quarterPeaks,quarterCapacities,lateQuarterPeaks,shortestRise,
+      smoothPeaks,betweenAnchors,errors},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});

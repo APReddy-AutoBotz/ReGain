@@ -42,7 +42,23 @@ def mean_rise_fraction(a, b, percent):
     return start + (control-start)*(a+b) + (start-2*control+end)*(a*a+a*b+b*b)/3
 
 
-def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0, profile="linear", quarters=None):
+def smooth_quarter_integrals(levels):
+    """Antiderivatives in local quarter time for an endpoint-clamped Hermite rise."""
+    increments = np.diff(levels)
+    slopes = np.zeros(5)
+    for i in range(1, 4):
+        previous, following = increments[i-1:i+1]
+        if previous > 0 and following > 0:
+            slopes[i] = 2 / (1/previous + 1/following)
+    integrals = []
+    for i, change in enumerate(increments):
+        left, right = slopes[i:i+2]
+        cubic = np.polynomial.Polynomial([levels[i], left, 3*change-2*left-right, left+right-2*change])
+        integrals.append(cubic.integ())
+    return integrals
+
+
+def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0, profile="linear", quarters=None, smooth_rise=False):
     walker = authority_v2.plant()
     cfg = json.loads((ROOT / "experiments/authority-v1.json").read_bytes())
     state = ROOT / "evidence/v2/20261201-stage-c/matched/states" / f"{direction}-2-1.npy"
@@ -57,6 +73,7 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
     percent = midpoint_percent(profile)
     if quarters is not None:
         levels = np.array([0, quarters[0], percent, quarters[1], 100]) / 100
+        integrals = smooth_quarter_integrals(levels) if smooth_rise else None
     path = [float(ankle.qpos[0])]
     previous = None
     loss_load = None
@@ -84,6 +101,11 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
                         b = (step*2.5-start_ms)/rise_ms
                         if quarters is None:
                             fraction = mean_rise_fraction(a, b, percent)
+                        elif smooth_rise:
+                            quarter = int(2*(a+b))
+                            lo, hi = 4*a-quarter, 4*b-quarter
+                            integral = integrals[quarter]
+                            fraction = (integral(hi)-integral(lo))/(hi-lo)
                         else:
                             # All quarter knots lie on step edges, so the endpoint average is exact.
                             fraction = np.interp([a, b], [0, .25, .5, .75, 1], levels).mean()
@@ -98,7 +120,11 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0,
 
 
 def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None, profile="linear", against=None,
-            quarters=None, reference_quarters=None):
+            quarters=None, reference_quarters=None, smooth_rise=False):
+    if smooth_rise:
+        if quarters is None or (reference_quarters is not None and quarters!=reference_quarters):
+            raise ValueError("Smooth rise requires matching quarter strengths")
+        reference_quarters = quarters
     if quarters is not None or reference_quarters is not None:
         mid = midpoint_percent(profile)
         if against is not None and midpoint_percent(against) != mid:
@@ -118,7 +144,7 @@ def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None
     base_delay = delay_ms if rise_ms is not None else 0
     reference, reference_load = trajectory(direction, cycle, load_n, brake_nm is not None, reference_brake, base_delay,
                                            rise_ms if against else 0, against or "linear", reference_quarters)
-    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0, delay_ms or 0, rise_ms or 0, profile, quarters)
+    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0, delay_ms or 0, rise_ms or 0, profile, quarters, smooth_rise)
     start = cycle*4
     matched_end = start + base_delay//10*4 + 1
     if reference_load != loss_load or not np.array_equal(reference[:matched_end], cut[:matched_end]):
@@ -131,6 +157,8 @@ def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None
     if brake_nm is not None:
         if quarters is not None:
             result.update(quarter_strengths_percent=quarters, reference_quarter_strengths_percent=reference_quarters)
+        if smooth_rise:
+            result.update(selected_interpolation="monotone cubic Hermite", reference_interpolation="piecewise linear")
         result["brake_capacity_nm"] = brake_nm
         reference_peak = math.degrees(max(np.abs(reference[start:]-reference[start])))
         if delay_ms is None:
@@ -165,6 +193,7 @@ if __name__ == "__main__":
     ap.add_argument("--against", help="Reference midpoint or preset using the same delay and rise time")
     ap.add_argument("--quarters", nargs=2, type=int, metavar=("FIRST", "THIRD"), help="Selected strength at 25%% and 75%% of the rise")
     ap.add_argument("--reference-quarters", nargs=2, type=int, metavar=("FIRST", "THIRD"), help="Reference strengths using the same midpoint")
+    ap.add_argument("--smooth-rise", action="store_true", help="Use the selected quarter strengths for both a smooth trial and a straight-line reference")
     args = ap.parse_args()
     try:
         midpoint_percent(args.profile)
@@ -178,7 +207,7 @@ if __name__ == "__main__":
         ap.error("a profile comparison requires --rise-ms")
     try:
         result = measure(args.direction, args.cycle, args.load, args.brake_nm, args.delay_ms, args.rise_ms,
-                         args.profile, args.against, args.quarters, args.reference_quarters)
+                         args.profile, args.against, args.quarters, args.reference_quarters, args.smooth_rise)
     except ValueError as exc:
         ap.error(str(exc))
     print(json.dumps(result, indent=2))

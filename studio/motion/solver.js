@@ -5,6 +5,16 @@ const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
 
 export const presetMidpoints = Object.freeze({early:75, linear:50, late:25});
 
+// Slopes are percent capacity per quarter of elapsed rise. A flat interval
+// flattens both its tangents. The end slopes match the delay and final hold.
+function smoothSlopes(levels) {
+  return levels.map((value,i) => {
+    if (i===0 || i===levels.length-1) return 0;
+    const left=value-levels[i-1], right=levels[i+1]-value;
+    return left && right ? 2*left*right/(left+right) : 0;
+  });
+}
+
 // Two quadratic segments meet at the requested strength with the same slope.
 // Limiting that slope keeps each segment increasing, even near the slider ends.
 export function brakeFraction(u, percent) {
@@ -122,12 +132,18 @@ export class Walker {
     const riseSteps = (device?.riseMs ?? 0)/(1000*this.dt);
     const midpointPct = device?.midpointPct ?? 50;
     const levels = device?.quarterStrengths && [0, device.quarterStrengths[0], midpointPct, device.quarterStrengths[1], 100];
+    const slopes = device?.smoothRise ? smoothSlopes(levels) : null;
+    const linearInterval = levels ? !slopes : midpointPct===50;
+    const capacitySamplesPerStep = device?.capacitySamplesPerStep ?? 1;
     const brakeCapacity = sample => {
       if (sample < engageStep || !device?.brakeNm) return 0;
       const fraction = riseSteps ? Math.min(1,(sample-engageStep)/riseSteps) : 1;
       if (levels) {
         const quarter = Math.min(3,Math.floor(4*fraction));
-        const percent = levels[quarter] + (4*fraction-quarter)*(levels[quarter+1]-levels[quarter]);
+        const u=4*fraction-quarter, delta=levels[quarter+1]-levels[quarter];
+        let percent=levels[quarter]+u*delta;
+        // Hermite interpolation written as a correction to the straight segment.
+        if (slopes) percent+=u*(1-u)*((1-u)*(slopes[quarter]-delta)+u*(delta-slopes[quarter+1]));
         return device.brakeNm*percent/100;
       }
       return device.brakeNm*brakeFraction(fraction,midpointPct);
@@ -176,12 +192,14 @@ export class Walker {
         const end = step+sub;
         if (step >= engageStep && device.brakeNm > 0) {
           // Each quarter of a supported rise is a multiple of the 2.5 ms step.
-          // The midpoint is exact on linear segments, Simpson's rule on quadratics.
+          // The midpoint is exact on lines, Simpson's rule on quadratics and cubics.
           const midpoint = brakeCapacity(end-0.5);
-          const mean = levels || midpointPct===50 ? midpoint : (brakeCapacity(end-1)+4*midpoint+brakeCapacity(end))/6;
+          const mean = linearInterval ? midpoint : (brakeCapacity(end-1)+4*midpoint+brakeCapacity(end))/6;
           model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + mean;
         }
-        if (device?.recordCapacity) capacitySubsteps.push(brakeCapacity(end));
+        if (device?.recordCapacity) {
+          for (let i=1;i<=capacitySamplesPerStep;i++) capacitySubsteps.push(brakeCapacity(end-1+i/capacitySamplesPerStep));
+        }
         const t = Math.min(1,(step+sub)/transfer);
         const f = t*t*(3-2*t);
         const ramp = Math.min(1,(step+sub)*this.dt/0.20);
