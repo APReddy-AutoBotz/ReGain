@@ -9,22 +9,26 @@
 <body>
 <header><nav><span class="brand">ReGain <small>Research Studio</small></span><a href="./compare.html">Recorded QNX runs <span aria-hidden="true">↗</span></a></nav></header>
 <main>
-  <div class="intro"><h1>Weight transfer</h1><p>What happens under the other foot when one prosthetic ankle loses its controller?</p></div>
+  <div class="intro"><div class="experiments" aria-label="Experiments"><a id="control-link" href="./">Controller interruption</a><a id="loss-link" href="?experiment=sensor-loss">Ankle sensor loss</a></div>
+    <h1 id="heading">Weight transfer</h1><p id="question">What happens under the other foot when one prosthetic ankle loses its controller?</p></div>
   <section class="console" aria-label="Interactive weight transfer">
     <div class="stage">
-      <div class="stage-head"><strong>Motion comparison</strong><span>Browser simulation</span></div>
+      <div class="stage-head"><strong>Motion comparison</strong><span>Browser simulation · ¼ speed</span></div>
       <div class="views">
-        <figure><figcaption>Both ankles active</figcaption><canvas id="base-view" width="360" height="345" aria-label="Reference model pose. Joint angles are listed below."></canvas><div id="base-load" class="loads"></div></figure>
-        <figure><figcaption>Your experiment</figcaption><canvas id="trial-view" width="360" height="345" aria-label="Experiment model pose. Joint angles are listed below."></canvas><div id="trial-load" class="loads"></div></figure>
+        <figure><figcaption id="base-title">Both ankles active</figcaption><canvas id="base-view" width="360" height="345" aria-label="Reference model pose. Joint angles are listed below."></canvas><div id="base-load" class="loads"></div></figure>
+        <figure><figcaption id="trial-title">Your experiment</figcaption><canvas id="trial-view" width="360" height="345" aria-label="Experiment model pose. Joint angles are listed below."></canvas><div id="trial-load" class="loads"></div></figure>
       </div>
+      <div class="pose-deltas" id="pose-deltas" hidden><span id="base-delta"></span><span id="trial-delta"></span></div>
       <div class="stage-foot"><span><i class="left-key"></i>Left leg</span><span><i class="right-key"></i>Right leg</span><span class="view-note">Oblique view · same scale</span></div>
     </div>
     <fieldset class="settings" id="settings" disabled><legend>Experiment controls</legend>
       <label for="direction">Transfer direction</label>
       <select id="direction"><option value="right-to-left">Right foot to left foot</option><option value="left-to-right">Left foot to right foot</option></select>
-      <label for="fault">Controller interruption</label>
-      <select id="fault"><option value="left">Stop left ankle</option><option value="right">Stop right ankle</option><option value="both">Stop both ankles</option><option value="none">Keep both active</option></select>
-      <div class="range-label"><label for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
+      <div id="controller-settings"><label for="fault">Controller interruption</label>
+      <select id="fault"><option value="left">Stop left ankle</option><option value="right">Stop right ankle</option><option value="both">Stop both ankles</option><option value="none">Keep both active</option></select></div>
+      <div id="device-settings" hidden><label for="torso-load">Additional downward torso load</label>
+      <select id="torso-load"><option value="0">Model weight only</option><option value="25">Model weight + 25 N</option><option value="50">Model weight + 50 N</option></select></div>
+      <div class="range-label"><label id="when-label" for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
       <input id="when" type="range" min="0" max="259" value="40" step="1">
       <button type="button" id="interrupt">Interrupt at playhead</button>
       <p class="hint">Change a setting to calculate a new transfer from the same starting pose.</p>
@@ -35,8 +39,18 @@
       <p id="status" role="status">Loading the physics engine…</p>
     </div>
   </section>
+  <section id="loss-summary" class="loss-summary" hidden aria-labelledby="loss-title">
+    <div><h2 id="loss-title">Left ankle after signal loss</h2><p id="load-detail"></p>
+      <dl class="yield-stats"><div><dt>Rotation from loss pose</dt><dd id="delta-angle">—</dd></div>
+      <div><dt>Maximum travel in 0.50 s</dt><dd id="peak-travel">—</dd></div>
+      <div><dt>Maximum difference from powered ankle</dt><dd id="peak-gap">—</dd></div></dl>
+      <p id="peak-detail"></p></div>
+    <figure><canvas id="angle-detail" width="360" height="130" role="img" aria-label="Left ankle joint angle relative to a fixed shin. Solid is the current angle, dashed is the angle at signal loss."></canvas><figcaption>Left ankle relative to shin · dashed foot marks the loss pose</figcaption></figure>
+    <figure class="angle-history"><figcaption>Rotation over the next half-second · solid green with sensor loss, dashed gray with sensor reporting</figcaption><canvas id="angle-history" width="800" height="120" role="img" aria-label="Left ankle rotation in degrees after signal loss, compared over the same half-second with the powered reference."></canvas></figure>
+    <p class="assumption">On the first missing reading, this model cuts torque at both ankles. Joint damping, gravity, foot contact, hip and knee motion, and horizontal support continue. Results describe this simulated mechanism. A physical prosthesis needs measured braking and load-response data.</p>
+  </section>
   <section class="readings" aria-labelledby="readings-title"><h2 id="readings-title">At the playhead</h2>
-    <table><thead><tr><th>Measurement</th><th>Both active</th><th>Your experiment</th></tr></thead>
+    <table><thead><tr><th>Measurement</th><th id="base-column">Both active</th><th id="trial-column">Your experiment</th></tr></thead>
     <tbody id="readouts"></tbody></table>
   </section>
   <footer><p>This model shifts weight with prescribed hip and knee motion and horizontal support. MuJoCo 3.6 runs the physics in your browser. The ankle policies and guards use ReGain’s portable C++ code. Native QNX runs were measured separately with MuJoCo 3.3.7.</p>
