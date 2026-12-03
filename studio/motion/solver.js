@@ -31,6 +31,7 @@ export class Walker {
     this.torso = id("GEOM", "torso");
     this.weight = mj.mj_getTotalmass(model) * -model.opt.gravity[2];
     this.dt = model.opt.timestep;
+    this.unbrakedFriction = model.dof_frictionloss[this.axis.left_ankle.v];
   }
 
   loads() {
@@ -91,6 +92,8 @@ export class Walker {
     const sig = mj.mjtState.mjSTATE_INTEGRATION.value;
     const state = this.input.states[direction];
     if (!state || state.length !== mj.mj_stateSize(model, sig)) throw Error("Incompatible starting state");
+    // The worker reuses its model, including after a braked trial or failed solve.
+    model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction;
     mj.mj_resetData(model,d);
     mj.mj_setState(model,d,state,sig);
     mj.mj_forward(model,d);
@@ -110,11 +113,16 @@ export class Walker {
       const frame = {pose:this.pose(), angles, force:load.resultant, normal:load.normal, status,
                      commands:silent ? [null,null] : commands, time:step*this.dt, support:d.qfrc_applied[a.rootx.v]};
       if (device) Object.assign(frame, {silent, leftSubsteps});
+      if (device?.brakeNm !== undefined) frame.brakeNm = silent ? device.brakeNm : 0;
       frames.push(frame);
       if (step === endStep) break;
       if (silent) {
         commands = null;
         status = [null,null];
+        if (step === device.lossCycle*4 && device.brakeNm > 0) {
+          // Passive dry friction starts on the first integration step after the shared loss pose.
+          model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + device.brakeNm;
+        }
       } else {
         const sensedAngles = angles.slice();
         if (device) {

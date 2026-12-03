@@ -32,6 +32,7 @@ footer{border-top:1px solid #ccd5ce;padding:.8rem 0 2.2rem}footer p{max-width:85
 .loss-summary:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(200px,1fr);gap:.6rem 1.6rem;background:white;border:1px solid #c4d1c9;border-radius:12px;margin-top:1rem;padding:1rem 1.2rem}
 .loss-summary h2,.loss-summary p,.loss-summary figure{margin:0}.loss-summary p,.loss-summary figcaption{font-size:.85rem;line-height:1.5;color:#49605c}
 .yield-stats{display:flex;gap:1rem 1.6rem;flex-wrap:wrap;margin:.85rem 0 .35rem}.yield-stats dt{font-size:.78rem}.yield-stats dd{margin:0;font-size:1.4rem;font-weight:650}
+.yield-stats[hidden]{display:none}
 .loss-summary canvas{width:100%;height:110px}.loss-summary .assumption{grid-column:1/-1}
 @media(max-width:720px){.loss-summary:not([hidden]){grid-template-columns:1fr}.loss-summary figure{max-width:350px}.yield-stats{gap:.5rem 1.2rem}}
 .pose-deltas:not([hidden]){display:grid;grid-template-columns:1fr 1fr;text-align:center;color:#d4f1e7;font-size:.78rem;padding:.2rem 0}
