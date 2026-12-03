@@ -256,9 +256,41 @@ async function main() {
     assert.match(await page.locator("#delay-detail").innerText(),/same delay.*2\.01°.*\+0\.18°/);
     await page.locator("#brake-limit").selectOption("0");await ready();
     assert.deepEqual(await peakPair(),["2.35°","2.35°","0.00°"]);
+    await page.getByRole("link",{name:"Brake profiles",exact:true}).click();await ready();
+    assert.equal(await page.locator("#brake-profile").inputValue(),"early");
+    assert.equal(await page.locator("#brake-reference").inputValue(),"late");
+    const shapePeaks = await peakPair();
+    assert.deepEqual(shapePeaks,["2.17°","2.07°","-0.10°"]);
+    assert.match(await page.locator("#load-detail").innerText(),/262\.5 N vertically/);
+    await jump(130);assert.ok((await readings()).every(([a,b])=>a===b));
+    await jump(140);const earlyLate=await readings();
+    assert.deepEqual(earlyLate.at(-1),["1 N·m","3 N·m"]);
+    assert.notEqual(...earlyLate[0]);
+    assert.deepEqual(earlyLate.slice(4,6),brakeOnset.slice(4,6));
+    assert.ok(await page.locator("#capacity-figure").isVisible());
+    const curveImage = () => page.locator("#capacity-history").evaluate(c=>c.toDataURL());
+    const curves=await curveImage();
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if (out) await page.screenshot({path:path.join(out,"profiles-mobile.png"),fullPage:true});
+    await page.locator("#brake-profile").selectOption("linear");await ready();await jump(140);
+    assert.deepEqual((await readings()).at(-1),["1 N·m","2 N·m"]);
+    assert.deepEqual(await peakPair(),["2.17°","2.11°","-0.06°"]);
+    assert.notEqual(await curveImage(),curves);
+    await page.locator("#brake-profile").selectOption("late");await ready();await jump(145);
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    assert.deepEqual(await peakPair(),["2.17°","2.17°","0.00°"]);
+    await page.locator("#brake-reference").selectOption("early");await ready();await jump(150);
+    assert.deepEqual((await readings()).at(-1),["4 N·m","4 N·m"]);
+    assert.deepEqual(await peakPair(),["2.07°","2.17°","+0.10°"]);
+    await page.setViewportSize({width:1152,height:850});
+    if (out) await page.screenshot({path:path.join(out,"profiles-desktop.png"),fullPage:true});
+    await page.locator("#brake-rise").fill("0");
+    await page.waitForFunction(()=>document.querySelector("#delay-detail").textContent.includes("zero rise time"));
+    await jump(146);assert.ok((await readings()).every(([a,b])=>a===b));
+    assert.deepEqual(await peakPair(),["2.01°","2.01°","0.00°"]);
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
-      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,errors},null,2));
+      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,shapePeaks,errors},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});

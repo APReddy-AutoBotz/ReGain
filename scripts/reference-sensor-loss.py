@@ -16,7 +16,10 @@ from experiments import authority_v2
 from experiments.transfer import smooth_fraction
 
 
-def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0):
+PROFILES = ("linear", "early", "late")
+
+
+def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0, profile="linear"):
     walker = authority_v2.plant()
     cfg = json.loads((ROOT / "experiments/authority-v1.json").read_bytes())
     state = ROOT / "evidence/v2/20261201-stage-c/matched/states" / f"{direction}-2-1.npy"
@@ -50,6 +53,12 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0)
                 midpoint_ms = (step-0.5)*2.5
                 if cut and brake_nm and midpoint_ms >= start_ms:
                     fraction = min(1., (midpoint_ms-start_ms)/rise_ms) if rise_ms else 1.
+                    if profile != "linear" and rise_ms and midpoint_ms < start_ms+rise_ms:
+                        # Integral of u² divided by interval width, with u normalized to the rise time.
+                        a = ((step-1)*2.5-start_ms)/rise_ms
+                        b = (step*2.5-start_ms)/rise_ms
+                        mean_square = (a*a+a*b+b*b)/3
+                        fraction = a+b-mean_square if profile=="early" else mean_square
                     walker.model.dof_frictionloss[ankle_dof] = passive_friction + brake_nm*fraction
                 walker.data.body("torso").xfrc_applied[2] = -load_n*smooth_fraction(step, 80)
                 fraction = smooth_fraction(step, cfg["transfer_steps"])
@@ -60,7 +69,11 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0, rise_ms=0)
     return np.array(path), loss_load
 
 
-def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None):
+def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None, profile="linear", against=None):
+    if profile not in PROFILES or (against is not None and against not in PROFILES):
+        raise ValueError("Unknown brake rise profile")
+    if (against is not None or profile!="linear") and rise_ms is None:
+        raise ValueError("A brake profile needs a rise time")
     if rise_ms is not None and delay_ms is None:
         delay_ms = 0
     for ms in (delay_ms, rise_ms):
@@ -68,8 +81,9 @@ def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None
             raise ValueError("Brake timing needs a capacity and times of 0..500 ms in 10 ms steps")
     reference_brake = brake_nm if delay_ms is not None else 0
     base_delay = delay_ms if rise_ms is not None else 0
-    reference, reference_load = trajectory(direction, cycle, load_n, brake_nm is not None, reference_brake, base_delay)
-    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0, delay_ms or 0, rise_ms or 0)
+    reference, reference_load = trajectory(direction, cycle, load_n, brake_nm is not None, reference_brake, base_delay,
+                                           rise_ms if against else 0, against or "linear")
+    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0, delay_ms or 0, rise_ms or 0, profile)
     start = cycle*4
     matched_end = start + base_delay//10*4 + 1
     if reference_load != loss_load or not np.array_equal(reference[:matched_end], cut[:matched_end]):
@@ -87,6 +101,9 @@ def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None, rise_ms=None
         else:
             if rise_ms is None:
                 result["immediate_max_travel_deg"] = reference_peak
+            elif against is not None:
+                result.update(rise_ms=rise_ms, profile=profile, reference_profile=against,
+                              reference_max_travel_deg=reference_peak)
             else:
                 result.update(rise_ms=rise_ms, same_delay_step_max_travel_deg=reference_peak)
             result.update(delay_ms=delay_ms,
@@ -106,7 +123,12 @@ if __name__ == "__main__":
                     help="Compare the selected engagement delay with the same brake applied immediately")
     ap.add_argument("--rise-ms", type=int, choices=range(0, 501, 10), metavar="0..500",
                     help="Compare a linear rise in brake capacity with full strength after the same delay")
+    ap.add_argument("--profile", choices=PROFILES, default="linear", help="Selected brake capacity profile")
+    ap.add_argument("--against", choices=PROFILES, help="Reference profile using the same delay and rise time")
     args = ap.parse_args()
     if (args.delay_ms is not None or args.rise_ms is not None) and args.brake_nm is None:
         ap.error("brake timing requires --brake-nm")
-    print(json.dumps(measure(args.direction, args.cycle, args.load, args.brake_nm, args.delay_ms, args.rise_ms), indent=2))
+    if (args.against or args.profile!="linear") and args.rise_ms is None:
+        ap.error("a profile comparison requires --rise-ms")
+    print(json.dumps(measure(args.direction, args.cycle, args.load, args.brake_nm, args.delay_ms,
+                             args.rise_ms, args.profile, args.against), indent=2))
