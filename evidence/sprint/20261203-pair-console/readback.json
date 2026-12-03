@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "logger_exit": 0,
+  "decoded_sha256": "eece967e43f89b06f73971a59d52e882fe6b197f55e2146cc1a33cadfcdabf72",
+  "decoded_lines": 488243,
+  "capture_bytes": 7782362,
+  "capture_sha256": "32681c0248a8ebd2f236b9e3183f173abb303692037a91722b5fdf2e84795b0f",
+  "decoder": "traceprinter 1.02, traceparser 1.02",
+  "trace_header_cycles_per_second": 2925345916,
+  "first_timestamp": 3223724035490,
+  "last_timestamp": 3235938444000,
+  "first_to_last_seconds": 4.175372369877368,
+  "marker_lines": [
+    20518,
+    22555,
+    22984
+  ],
+  "device_read_cycles": [
+    35,
+    41,
+    65
+  ],
+  "right_ordinary_approvals": 260,
+  "left_ordinary_approvals": 40,
+  "left_degraded_approvals": 220,
+  "steps": 1040,
+  "reproduced_frozen_initial_state": true,
+  "reproduced_frozen_final_state": true
+}

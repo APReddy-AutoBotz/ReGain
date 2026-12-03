@@ -99,14 +99,14 @@ class Handler(BaseHTTPRequestHandler):
             return
         super().log_message(fmt, *args)
 
-    def send_data(self, data, kind, status=200, filename=None):
+    def send_data(self, data, kind, status=200, filename=None, *, policy=None):
         self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+        self.send_header("Content-Security-Policy", policy or "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
         if filename:
             self.send_header("Content-Disposition", f'attachment; filename="{filename}"')
         self.end_headers()
@@ -128,6 +128,10 @@ class Handler(BaseHTTPRequestHandler):
         path = url.path
         query = parse_qs(url.query)
         try:
+            if path == "/replay":
+                # The self-contained page pins its inline JS and CSS by digest in a CSP meta tag.
+                page = guest.ROOT / "site/index.html"
+                return self.send_data(page.read_bytes(), MIME["index.html"], policy="frame-ancestors 'none'; object-src 'none'")
             if path == "/" or path[1:] in MIME:
                 name = path[1:] or "index.html"
                 return self.send_data((ASSETS / name).read_bytes(), MIME[name])

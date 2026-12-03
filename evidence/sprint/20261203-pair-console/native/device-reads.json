@@ -1,0 +1,44 @@
+[
+  {
+    "cycle": 35,
+    "received": "session=two-diag-v2 generation=1 seq=35 left_state=ACTIVE left_reason=0 right_state=ACTIVE right_reason=0",
+    "fields": {
+      "session": "two-diag-v2",
+      "generation": "1",
+      "seq": "35",
+      "left_state": "ACTIVE",
+      "left_reason": "0",
+      "right_state": "ACTIVE",
+      "right_reason": "0"
+    },
+    "matches_pair": true
+  },
+  {
+    "cycle": 41,
+    "received": "session=two-diag-v2 generation=1 seq=41 left_state=DEGRADED left_reason=8 right_state=ACTIVE right_reason=0",
+    "fields": {
+      "session": "two-diag-v2",
+      "generation": "1",
+      "seq": "41",
+      "left_state": "DEGRADED",
+      "left_reason": "8",
+      "right_state": "ACTIVE",
+      "right_reason": "0"
+    },
+    "matches_pair": true
+  },
+  {
+    "cycle": 65,
+    "received": "session=two-diag-v2 generation=1 seq=65 left_state=DEGRADED left_reason=8 right_state=ACTIVE right_reason=0",
+    "fields": {
+      "session": "two-diag-v2",
+      "generation": "1",
+      "seq": "65",
+      "left_state": "DEGRADED",
+      "left_reason": "8",
+      "right_state": "ACTIVE",
+      "right_reason": "0"
+    },
+    "matches_pair": true
+  }
+]

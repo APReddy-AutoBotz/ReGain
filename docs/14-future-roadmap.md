@@ -11,3 +11,7 @@ Phase C: partner with biomedical engineers, prosthetists, physiotherapists, rese
 Phase D: if evidence and permissions support it, evaluate accessible commercial research tooling or OEM integration with transparent costs, maintenance, usability and regulatory obligations. Do not market an unvalidated controller as a patient product. Noncommercial QNX license requires appropriate commercial arrangements before commercial use. Original MIT code remains reusable. Traceability does not establish IEC 62304/ISO 14971 compliance. Funding, partnerships and publication are aspirations, not commitments.
 
 Human-centered objective: study how coordinated assistance could eventually support mobility confidence and independence, especially for people whose opposite limb is not fully able to compensate. Research findings, safety and patient choice take precedence over feature count or prizes.
+
+## Interrupted-transfer decision, 3 December 2026
+
+The host probe held the four hip and knee references at two cue times and measured both feet, external support and torso motion over 400 more steps. All 60 simulated transfers completed, 40 settled, and the right-foot peak at the late cue was zero under every controller. The team dropped the native scenario because the prespecified settling and force-contrast requirements failed. [Signed support impulse and both cue comparisons](../evidence/sprint/20261203-interrupt/report.md)

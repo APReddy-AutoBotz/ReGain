@@ -1,0 +1,24 @@
+{
+  "mode": "HOST-ONLY",
+  "verdict": "NO-GO",
+  "rules": {
+    "complete_matched_matrix": true,
+    "all_settled": false,
+    "C_minus_A_one_sign": false,
+    "C_minus_A_magnitude": false,
+    "passive_minus_A_magnitude": false
+  },
+  "settled_runs": 40,
+  "planned_runs": 60,
+  "recorded_revision": "59579e64754ad778ba050117d628c21c2eb33e9a",
+  "protocol_sha256": "16048479d45deda52c7ef4cfad8d3846d199237941c4ff58ed90149a72da98eb",
+  "runner_sha256": "bdbcc96cb67c6e5696ebec86bd17639cd09b38d79ef5eb9092b1b1955ebf7512",
+  "host_library_sha256": {
+    "policy": "faccb804c70b64e67da2136c76fbf0189d79ff66d4855debd10dee14378ebbf6",
+    "guard": "722ba03e5bf6908c5439b0d3c9c338638ef444da83df1b58661dfaa09f961d36"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.9",
+  "mujoco": "3.3.7",
+  "numpy": "2.5.5"
+}

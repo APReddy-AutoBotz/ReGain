@@ -1,0 +1,8 @@
+traceprinter line 20518
+t:0x2eea80c03ce CPU:01 USREVENT        :EVENT:2            STR:"ReGain two pair seq=40 left=2 right=2", d0:0x61476552 d1:0x74206e69 d2:0x70206f77 d3:0x20726961 d4:0x3d716573 d5:0x6c203034 d6:0x3d746665 d7:0x69722032 d8:0x3d746867 d9:0x00000032
+
+traceprinter line 22555
+t:0x2eea90080c0 CPU:02 USREVENT        :EVENT:1            STR:"ReGain two degraded leg=0 seq=40 reason=8", d0:0x61476552 d1:0x74206e69 d2:0x64206f77 d3:0x61726765 d4:0x20646564 d5:0x3d67656c d6:0x65732030 d7:0x30343d71 d8:0x61657220 d9:0x3d6e6f73 d10:0x00000038 d11:0x00000000
+
+traceprinter line 22984
+t:0x2eea917981e CPU:02 USREVENT        :EVENT:2            STR:"ReGain two pair seq=41 left=5 right=2", d0:0x61476552 d1:0x74206e69 d2:0x70206f77 d3:0x20726961 d4:0x3d716573 d5:0x6c203134 d6:0x3d746665 d7:0x69722035 d8:0x3d746867 d9:0x00000032
