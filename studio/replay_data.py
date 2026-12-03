@@ -76,6 +76,7 @@ def extract_run(metrics, frames, rows, label, sources, window, envelope_fraction
                                         or joint["status"] not in ("APPROVED", "DEGRADED_APPROVED")):
                 raise ValueError(f"{session}: command lacks approval at {seq}")
             cycle[f"{side}_normal_n"] = normal
+            cycle[f"{side}_angle_rad"] = obs[side]["position_rad"]
             cycle[f"{side}_command"] = None if applied is None else applied[i]
             cycle[f"{side}_status"] = joint["status"] if joint else "NO_REPLY"
         if applied is None:

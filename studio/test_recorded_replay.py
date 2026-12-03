@@ -105,6 +105,7 @@ class RecordedReplayTest(unittest.TestCase):
                 self.assertEqual(sample["support_x_n"], float(before["support_x_n"]))
                 for index, side in enumerate(("left", "right")):
                     self.assertEqual(sample[side+"_normal_n"], record["observation"][side]["normal_force_n"])
+                    self.assertEqual(sample[side+"_angle_rad"], record["observation"][side]["position_rad"])
                     self.assertEqual(sample[side+"_normal_n"], float(before[side+"_fz_n"]))
                     self.assertEqual(sample[side+"_command"], record["applied"][index])
                     self.assertEqual(sample[side+"_status"], record["decision"]["joints"][side+"_ankle"]["status"])

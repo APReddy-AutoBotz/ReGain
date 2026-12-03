@@ -133,6 +133,26 @@ function inspect() {
   const t=positions.get(selected);
   byId("position").textContent=selected+" · "+pretty(t,3)+" s";
   slider.setAttribute("aria-valuetext","Cycle "+selected+", "+pretty(t,3)+" seconds");
+  const views = [];
+  for (const [index,run] of runs.entries()) {
+    const sample=samples[index].get(selected);
+    const card=item("section","");
+    card.append(item("strong",run.label));
+    if (sample) {
+      const image=svg("svg",{viewBox:"0 0 230 86",role:"img","aria-label":"Recorded ankle angles for "+run.label});
+      ["left","right"].forEach((side,i) => {
+        const x=32+109*i, deg=sample[side+"_angle_rad"]*180/Math.PI;
+        image.append(svg("path",{d:"M"+x+" 9 v34",stroke:"#526668","stroke-width":7}));
+        image.append(svg("path",{d:"M"+(x-12)+" 43 h54",stroke:"#526668","stroke-dasharray":"3 2"}));
+        image.append(svg("path",{d:"M"+(x-10)+" 43 h47",transform:"rotate("+(-deg)+" "+x+" 43)",
+          stroke:i ? "#a3581f":"#136457","stroke-width":7,"stroke-linecap":"round"}));
+        image.append(svg("text",{x:x-18,y:77,"font-size":13},side+" "+pretty(deg,2)+"°"));
+      });
+      card.append(image);
+    } else card.append(item("p","No observation at this cycle."));
+    views.push(card);
+  }
+  byId("ankle-poses").replaceChildren(...views);
   for (const [line,x] of cursorLines) {
     line.setAttribute("x1",x(t)); line.setAttribute("x2",x(t));
   }
@@ -183,6 +203,7 @@ function selectPreset() {
 slider.addEventListener("input",inspect);
 presets.addEventListener("change",selectPreset);
 if (location.pathname==="/replay") byId("back").hidden=false;
+if (location.pathname.endsWith("/compare.html") && location.protocol!=="file:") byId("motion-link").hidden=false;
 selectPreset();
 window.addEventListener("resize",draw);
 window.addEventListener("beforeprint",draw);

@@ -1,0 +1,96 @@
+// Exercise the visitor's controls, compare actual canvas pixels and readouts, and verify the evidence link.
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const fs = require("node:fs/promises");
+const {gunzipSync} = require("node:zlib");
+const {chromium} = require("playwright");
+
+async function main() {
+  const [url, out] = process.argv.slice(2);
+  const browser = await chromium.launch({channel:process.env.REGAIN_BROWSER || "msedge"});
+  try {
+    const page = await browser.newPage({viewport:{width:1152,height:850}, reducedMotion:"reduce"});
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("console", m => {if (m.type()==="error") errors.push(m.text());});
+    const ready = async () => {
+      await page.waitForFunction(() => !document.querySelector("#play").disabled ||
+        document.querySelector("#status").textContent.includes("could not"));
+      assert.ok(await page.locator("#play").isEnabled(), errors.join("\n") || "Physics failed to load");
+    };
+    const jump = async (value) => {
+      await page.locator("#timeline").fill(String(value));
+      assert.equal(await page.locator("#clock").textContent(),(value/100).toFixed(2)+" s");
+    };
+    const readings = () => page.locator("#readouts tr").evaluateAll(rows =>
+      rows.map(r => Array.from(r.querySelectorAll("td"),td => td.textContent)));
+    const scene = () => page.locator("#trial-view").evaluate(c => c.toDataURL());
+    await page.goto(url);await ready();
+    assert.equal(await page.locator("#play").innerText(),"Play transfer");
+    await jump(35);
+    assert.ok((await readings()).every(([a,b]) => a===b));
+    await jump(84);
+    const interrupted = await readings(), interruptedImage = await scene();
+    assert.ok(interrupted[0][0] !== interrupted[0][1], "Stopped left ankle angle must diverge");
+    assert.ok(interrupted[3][0] !== interrupted[3][1], "Opposite foot force must diverge");
+    assert.ok(interrupted[5][1] !== "0.000", "Other ankle is still driven");
+    assert.equal(interrupted[4][1],"0.000");
+    const archive=path.resolve(__dirname,"../evidence/v2/20261201-stage-d/faults/two-f-kill-left-1.jsonl.gz");
+    const recorded=JSON.parse(gunzipSync(await fs.readFile(archive)).toString().split("\n")[84]).observation;
+    // This one matched instant checks units, foot identity, contact projection and controller wiring.
+    for (const [i,side] of ["left","right"].entries()) {
+      assert.ok(Math.abs(parseFloat(interrupted[i][1])-recorded[side].position_rad*180/Math.PI)<0.02);
+      assert.ok(Math.abs(parseFloat(interrupted[i+2][1])-recorded[side].resultant_force_n)<0.15);
+    }
+    if (out) {await fs.mkdir(out,{recursive:true});await page.screenshot({path:path.join(out,"motion-desktop.png")});}
+    await page.locator("#fault").selectOption("none");await ready();await jump(84);
+    assert.ok((await readings()).every(([a,b]) => a===b));
+    assert.notEqual(await scene(),interruptedImage);
+    for (const direction of ["left-to-right","right-to-left"]) {
+      await page.locator("#direction").selectOption(direction);await ready();
+      for (const fault of ["left","right","both"]) {
+        await page.locator("#fault").selectOption(fault);await ready();
+        await page.locator("#when").fill("90");
+        await page.waitForFunction(() => document.querySelector("#when-value").textContent==="0.90 s" &&
+          document.querySelector("#timeline").value==="110" && !document.querySelector("#play").disabled);
+        await jump(84);assert.ok((await readings()).every(([a,b]) => a===b));
+        await jump(140);
+        const after=await readings();
+        if (fault!=="right") assert.equal(after[4][1],"0.000");
+        if (fault!=="left") assert.equal(after[5][1],"0.000");
+        assert.ok(after.slice(0,2).some(([a,b]) => a!==b));
+        await page.locator("#when").fill("40");
+        await page.waitForFunction(() => document.querySelector("#timeline").value==="60");
+      }
+    }
+    await jump(73);
+    await page.locator("#interrupt").click();await ready();
+    assert.equal(await page.locator("#when-value").textContent(),"0.73 s");
+    await page.locator("#play").click();
+    await page.waitForFunction(() => Number(document.querySelector("#timeline").value)>95);
+    await page.locator("#play").click();
+    await page.locator("#timeline").focus();await page.keyboard.press("End");
+    assert.equal(await page.locator("#clock").textContent(),"2.60 s");
+    await page.locator("#play").click();
+    await page.waitForFunction(() => Number(document.querySelector("#timeline").value)<10);
+    await page.locator("#play").click();
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth));
+    if (out) await page.screenshot({path:path.join(out,"motion-mobile.png"),fullPage:true});
+    await page.getByRole("link",{name:"Recorded QNX runs"}).click();
+    assert.match(await page.locator("#peaks").innerText(),/234\.8 N → 269\.8 N/);
+    const angles=page.locator("#ankle-poses");
+    const initial=await angles.textContent();
+    await page.locator("#cycle").fill("84");
+    assert.notEqual(await angles.textContent(),initial);
+    assert.ok((await angles.textContent()).includes(interrupted[0][1]));
+    await page.locator("#preset").selectOption("tradeoff");
+    assert.match(await angles.innerText(),/Local control/);
+    await page.getByRole("link",{name:"Interactive simulation"}).click();
+    await ready();
+    assert.deepEqual(errors,[]);
+    console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
+      left_angle_deg:interrupted[0],right_resultant:interrupted[3],errors},null,2));
+  } finally { await browser.close(); }
+}
+main().catch(e => {console.error(e);process.exitCode=1;});

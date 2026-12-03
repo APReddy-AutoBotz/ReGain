@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./motion.css">
+  <title>Weight transfer · ReGain Research Studio</title>
+</head>
+<body>
+<header><nav><span class="brand">ReGain <small>Research Studio</small></span><a href="./compare.html">Recorded QNX runs <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+  <div class="intro"><h1>Weight transfer</h1><p>What happens under the other foot when one prosthetic ankle loses its controller?</p></div>
+  <section class="console" aria-label="Interactive weight transfer">
+    <div class="stage">
+      <div class="stage-head"><strong>Motion comparison</strong><span>Browser simulation</span></div>
+      <div class="views">
+        <figure><figcaption>Both ankles active</figcaption><canvas id="base-view" width="360" height="345" aria-label="Reference model pose. Joint angles are listed below."></canvas><div id="base-load" class="loads"></div></figure>
+        <figure><figcaption>Your experiment</figcaption><canvas id="trial-view" width="360" height="345" aria-label="Experiment model pose. Joint angles are listed below."></canvas><div id="trial-load" class="loads"></div></figure>
+      </div>
+      <div class="stage-foot"><span><i class="left-key"></i>Left leg</span><span><i class="right-key"></i>Right leg</span><span class="view-note">Oblique view · same scale</span></div>
+    </div>
+    <fieldset class="settings" id="settings" disabled><legend>Experiment controls</legend>
+      <label for="direction">Transfer direction</label>
+      <select id="direction"><option value="right-to-left">Right foot to left foot</option><option value="left-to-right">Left foot to right foot</option></select>
+      <label for="fault">Controller interruption</label>
+      <select id="fault"><option value="left">Stop left ankle</option><option value="right">Stop right ankle</option><option value="both">Stop both ankles</option><option value="none">Keep both active</option></select>
+      <div class="range-label"><label for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
+      <input id="when" type="range" min="0" max="259" value="40" step="1">
+      <button type="button" id="interrupt">Interrupt at playhead</button>
+      <p class="hint">Change a setting to calculate a new transfer from the same starting pose.</p>
+    </fieldset>
+    <div class="transport">
+      <div class="play-row"><button type="button" id="play" disabled>Play transfer</button><label for="timeline">Transfer timeline</label><output for="timeline" id="clock">0.00 s</output></div>
+      <input id="timeline" type="range" min="0" max="260" value="0" step="1" disabled>
+      <p id="status" role="status">Loading the physics engine…</p>
+    </div>
+  </section>
+  <section class="readings" aria-labelledby="readings-title"><h2 id="readings-title">At the playhead</h2>
+    <table><thead><tr><th>Measurement</th><th>Both active</th><th>Your experiment</th></tr></thead>
+    <tbody id="readouts"></tbody></table>
+  </section>
+  <footer><p>This model shifts weight with prescribed hip and knee motion and horizontal support. MuJoCo 3.6 runs the physics in your browser. The ankle policies and guards use ReGain’s portable C++ code. Native QNX runs were measured separately with MuJoCo 3.3.7.</p>
+    <a href="./compare.html">Inspect the recorded QNX comparison →</a>
+    <details><summary>Model and software credits</summary><p>Walker from DeepMind Control Suite 1.0.34. MuJoCo by Google DeepMind. Both use the Apache 2.0 license.</p><a href="./licenses/dm_control.txt">Walker license</a> · <a href="./licenses/mujoco.txt">MuJoCo license</a> · <a href="./licenses/mujoco-third-party.md">Third-party notices</a></details>
+  </footer>
+</main>
+<noscript>JavaScript and WebAssembly are required for the interactive simulation.</noscript>
+<script type="module" src="./motion.js"></script>
+</body></html>
