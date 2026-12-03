@@ -20,7 +20,7 @@ The first command should return `online: true`, `QNX`, version `8.0.0` and the v
 | 0:40–1:30 | **Live.** Select **Reset run**. Recheck the same controls as the opening take, then **Run experiment**. Once both statuses show **APPROVED**, press **Stop left policy** early in the transfer, near the first 120 solver steps. Keep the left and right supervisor readouts and command graph in frame. Expect left **DEGRADED_APPROVED**, a ramp to **0.0000**, right **APPROVED**, and **1040 solver steps** on completion. Choose **Download run evidence** before resetting. Hold the finished graph on screen. [Browser export readback](../evidence/v2/20261201-stage-e/browser/exports-readback.json) | “I’m stopping the left policy process. The supervisor now generates a fresh command for the left ankle each cycle, bringing it down to zero. The right ankle still has to earn approval on every cycle. Both decisions affect the model.” |
 | 1:30–2:00 | **Recorded.** Open the **Left policy killed** preset in the standalone page. Set focus on the scrubber, press **Home**, then use the right arrow to reach the marked cycle **41**. Advance to **55** for the zero left command. Show the recording label and both peak *resultant* forces in the summary, **234.8 N → 269.8 N (+35.0 N)**. The foot-force curves themselves show the normal component. Show the sources while leaving the summary in frame if space permits. [Fault receipts](../evidence/v2/20261201-stage-d/faults/ramp-receipts.json) · [Peak resultants](../evidence/v2/20261201-stage-d/faults/physical-outcomes.md) | “Here is the recorded comparison. The same starting condition, once with both controllers running and once with the left process stopped. Even though the right controller kept running, peak force under its foot rose by 35 newtons.” |
 | 2:00–2:25 | **Recorded.** Choose **Lower peak, more support**. Show the ordinary local controller (L2) and coordinated controller (X2). In this block, the right-foot peak is **258.6 N** under L2 and **234.8 N** under X2. RMS horizontal support is **7.2931 N** and **7.3242 N**, respectively. Use the measurements command below if the on-screen display rounds those two support values together. [Selected trials](../evidence/v2/20261201-stage-d/matched/results.json) · [Combined verdicts](../evidence/v2/20261201-stage-d/matched-results.md) | “This controller reduced the peak force on the foot. The spring supporting the body supplied more force over the run, so the controller missed our combined target. An engineer needs to see both numbers before taking this design to a test rig.” |
-| 2:25–2:43 | Show the README table **How ReGain uses QNX**. Cut to the decoded **recorded one-policy trace** and its disconnect marker. Then show the device read with the source label from the diagnostic take below. [Trace excerpt](../evidence/p1/20261201-trace/capture-01/excerpt.txt) · [One-policy device read](../evidence/p1/20261201-diagnostics/t19-01.json) | “QNX delivers the disconnect to the supervisor. An engineer can inspect the kernel trace and read the decision through a separate diagnostic process.” |
+| 2:25–2:43 | Show the README table **How ReGain uses QNX**, then the three decoded **recorded two-policy trace** markers and the paired device’s received text. Keep the recording label on the screen. [Paired trace and device reads](../evidence/sprint/20261203-pair-console/report.md) | “QNX delivers the disconnect to the supervisor. An engineer can inspect the kernel trace and read the decision through a separate diagnostic process.” |
 | 2:43–2:48 | End card with **Simulation only**, the repository name and replay address. Put both clickable URLs in the video description. [Repository](https://github.com/APReddy-AutoBotz/ReGain) · [Recorded replay](https://apreddy-autobotz.github.io/ReGain/) | “Open the replay and see what changed under each foot.” |
 
 ### Commands for the recorded shots
@@ -34,14 +34,20 @@ $study = Get-Content -Raw .\evidence\v2\20261201-stage-d\matched\results.json | 
 $study.trials | Where-Object { $_.direction -eq 'right-to-left' -and $_.offset_m_s -eq 0 -and $_.repeat -eq 1 -and $_.arm -in 'L2','X2' } | Select-Object arm,right_peak_resultant_n,rms_support_x_n
 ```
 
-For the QNX take, open the README’s source table and isolate the actual fault marker. In the terminal output the marker reads `ReGain entered DEGRADED last_seq=41 reason=8`. This capture comes from the one-ankle policy failure.
+For the QNX take, show the README table, then the three decoded markers from the **recorded two-policy trial**. Both ankles received ordinary approval at cycle 40. The left policy disconnected after that decision. The delivered pair for cycle 41 has left status 5 and right status 2. [Decoded trace markers](../evidence/sprint/20261203-pair-console/trace-excerpt.txt)
 
 ```powershell
 Select-String -SimpleMatch '## How ReGain uses QNX' .\README.md -Context 0,12
-Select-String -SimpleMatch 'ReGain entered DEGRADED' .\evidence\p1\20261201-trace\capture-01\excerpt.txt
+Get-Content .\evidence\sprint\20261203-pair-console\trace-excerpt.txt
 ```
 
-**Diagnostic take.** Use the paired device shot only after the owner has registered its session-bound manager and successfully run the paired test. The regular browser experiment picks a different session ID on every launch. Run the dedicated fixture so the manager and both ankles share `two-diag-v2`. This command invokes the actual guest `cat /dev/regain/status` at the measured cycles. It writes to a fresh directory on every take.
+**Diagnostic take.** Show the actual archived output of the guest command `cat /dev/regain/status`, labelled “Recorded QNX device read · two ankle policies”. Use the following command to display only the three received lines. At cycle **35** both sides reported **ACTIVE**. At **41** and **65**, the left reported **DEGRADED** with reason **8** (disconnect), and the right still reported **ACTIVE** with reason **0**. The same session supplies the kernel trace, the device text, and the native approvals. [Device readback](../evidence/sprint/20261203-pair-console/native/device-reads.json) · [Verification](../evidence/sprint/20261203-pair-console/report.md)
+
+```powershell
+(Get-Content -Raw .\evidence\sprint\20261203-pair-console\native\device-reads.json | ConvertFrom-Json).received
+```
+
+For a fresh take with the paired manager registered, use the dedicated fixture below. It runs `cat /dev/regain/status` on the guest at each sampled cycle. It uses the fixed session name `two-diag-v2`. The ordinary browser experiment generates a different session name on each launch. [Fixture](../experiments/two_diagnostics.py) · [Guest command](../protocol/diag_guest.py)
 
 ```powershell
 $take = 'runs/video-diag-' + (Get-Date -Format 'yyyyMMdd-HHmmss')
@@ -50,14 +56,6 @@ $condition = Read-Host 'Describe the current host load'
 if ($LASTEXITCODE -eq 0) {
     (Get-Content -Raw (Join-Path $take 'device-reads.json') | ConvertFrom-Json).received
 }
-```
-
-Show the received text. At cycle **35** expect both sides **ACTIVE**. At **41** and **65** expect **left_state=DEGRADED** and **right_state=ACTIVE**. The recorded private-page study observed left reason **8**. The device test accepts **8** (disconnect) or **11** (budget expiry) according to the actual take. [Fixture and assertions](../experiments/two_diagnostics.py) · [Guest read command](../protocol/diag_guest.py) · [Independent private-page readback](../evidence/v2/20261201-stage-e/status-pages/page-reads.json)
-
-If direct paired registration or readback is unavailable, show the successful **recorded one-policy device read**. Label it “Recorded QNX device read · one policy”. The following command displays the archived `cat /dev/regain/status` snapshot at sequence **20**, **ACTIVE**, **20 approvals**, **0 degraded**. [One-policy result](../evidence/p1/20261201-diagnostics/t19-01.json)
-
-```powershell
-(Get-Content -Raw .\evidence\p1\20261201-diagnostics\t19-01.json | ConvertFrom-Json).snapshot | Format-List
 ```
 
 The live button takes effect at the next available cycle. In the archived browser take the left ankle degraded at **33** and first reached zero at **46**. The controlled Stage D replay injected the fault at **41** and reached zero at **55**. Keep the actual cycle numbers with their own footage. Once the export has been saved, `.\regain.cmd --stop` shuts down the local server. [Browser take](../evidence/v2/20261201-stage-e/browser/exports-readback.json) · [Recorded experiment](../evidence/v2/20261201-stage-d/faults/ramp-receipts.json)

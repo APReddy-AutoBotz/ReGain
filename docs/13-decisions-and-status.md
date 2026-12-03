@@ -102,5 +102,6 @@ The engineering release candidate is the PR #9 merge commit `2b929910f77bd0351a2
 | Gate | Outcome | Evidence |
 | --- | --- | --- |
 | Recorded workbench and standalone page | T30 and T31 PASS. Four presets share the same initial state, 83 host tests passed, and the replay worked offline. | [Acceptance report](../evidence/sprint/20261203-replay/report.md) |
+| Paired QNX status device and trace | The owner armed the console. Independent device reads showed both policies active at cycle 35, then the left side degraded and the right side active at cycles 41 and 65. A four-second kernel capture was retrieved. | [Native console evidence](../evidence/sprint/20261203-pair-console/report.md) |
 | Interrupted-transfer probe | NO-GO. Every trial completed, 40 of 60 settled, and the late cue gave zero right-foot contrast. The additional native scenario is closed. | [Prospective protocol](../experiments/interrupt-probe-protocol.md) · [Measurements](../evidence/sprint/20261203-interrupt/report.md) |
 | Release materials | Devpost copy and a 2:48 recording script are ready for review. Repository settings were verified in GitHub Actions publishing mode. Deployment follows merge into main. | [Devpost draft](21-devpost-submission.md) · [Video shot list](22-video-shot-list.md) |
