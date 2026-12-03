@@ -9,7 +9,7 @@
 <body>
 <header><nav><span class="brand">ReGain <small>Research Studio</small></span><a href="./compare.html">Recorded QNX runs <span aria-hidden="true">↗</span></a></nav></header>
 <main>
-  <div class="intro"><div class="experiments" aria-label="Experiments"><a id="control-link" href="./">Controller interruption</a><a id="loss-link" href="?experiment=sensor-loss">Ankle sensor loss</a><a id="brake-link" href="?experiment=ankle-brake">Ankle brake</a></div>
+  <div class="intro"><div class="experiments" aria-label="Experiments"><a id="control-link" href="./">Controller interruption</a><a id="loss-link" href="?experiment=sensor-loss">Ankle sensor loss</a><a id="brake-link" href="?experiment=ankle-brake">Ankle brake</a><a id="profiles-link" href="?experiment=ankle-brake&amp;delay=100&amp;rise=200&amp;profile=early&amp;against=late">Brake profiles</a></div>
     <h1 id="heading">Weight transfer</h1><p id="question">What happens under the other foot when one prosthetic ankle loses its controller?</p></div>
   <section class="console" aria-label="Interactive weight transfer">
     <div class="stage">
@@ -34,8 +34,11 @@
       <input id="brake-delay" type="range" min="0" max="500" step="10" value="0">
       <div class="range-label"><label for="brake-rise">Time to full strength</label><output id="rise-value" for="brake-rise">0 ms</output></div>
       <input id="brake-rise" type="range" min="0" max="500" step="10" value="0">
+      <label for="brake-profile">How the brake builds strength</label><select id="brake-profile">
+      <option value="linear">Even rise</option><option value="early">Faster at the start</option><option value="late">Faster at the end</option></select>
       <label for="brake-reference">Compare selected brake with</label><select id="brake-reference">
-      <option value="off">No brake</option><option value="immediate">Full strength at sensor loss</option><option value="step">Full strength after same delay</option></select></div>
+      <optgroup label="Same delay and rise time"><option value="early">Faster at the start</option><option value="linear">Even rise</option><option value="late">Faster at the end</option></optgroup>
+      <optgroup label="Other comparisons"><option value="off" selected>No brake</option><option value="immediate">Full strength at sensor loss</option><option value="step">Full strength after same delay</option></optgroup></select></div>
       <div class="range-label"><label id="when-label" for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
       <input id="when" type="range" min="0" max="259" value="40" step="1">
       <button type="button" id="interrupt">Interrupt at playhead</button>
@@ -58,6 +61,7 @@
       <p id="peak-detail"></p><p id="delay-detail" hidden></p></div>
     <figure><canvas id="angle-detail" width="360" height="130" role="img" aria-labelledby="angle-caption"></canvas><figcaption id="angle-caption">Left ankle relative to shin · dashed foot marks the loss pose</figcaption></figure>
     <figure class="angle-history"><figcaption id="history-caption">Rotation over the next half-second · solid green with sensor loss, dashed gray with sensor reporting</figcaption><canvas id="angle-history" width="800" height="120" role="img" aria-labelledby="history-caption"></canvas></figure>
+    <figure id="capacity-figure" class="angle-history" hidden><figcaption id="capacity-caption">Available brake capacity</figcaption><canvas id="capacity-history" width="800" height="120" role="img" aria-labelledby="capacity-caption"></canvas></figure>
     <p class="assumption" id="assumption">On the first missing reading, this model cuts torque at both ankles. Joint damping, gravity, foot contact, hip and knee motion, and horizontal support continue. Results describe this simulated mechanism. A physical prosthesis needs measured braking and load-response data.</p>
   </section>
   <section class="readings" aria-labelledby="readings-title"><h2 id="readings-title">At the playhead</h2>

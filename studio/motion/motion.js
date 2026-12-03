@@ -10,8 +10,10 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const query = new URLSearchParams(location.search);
 const experiment = query.get("experiment");
 const compareBrake = experiment === "ankle-brake";
+const profileNames = {linear:"Even rise",early:"Faster at the start",late:"Faster at the end"};
+const profilePreset = compareBrake && Object.hasOwn(profileNames,query.get("profile"));
 const sensorLoss = compareBrake || experiment === "sensor-loss";
-const activeLink = compareBrake ? "brake-link" : sensorLoss ? "loss-link" : "control-link";
+const activeLink = profilePreset ? "profiles-link" : compareBrake ? "brake-link" : sensorLoss ? "loss-link" : "control-link";
 el(activeLink).setAttribute("aria-current","page");
 if (sensorLoss) {
   document.title="Ankle sensor loss · ReGain Research Studio";
@@ -36,12 +38,19 @@ if (compareBrake) {
       el("brake-reference").value=reference;
     }
   }
+  if (profilePreset) {
+    document.title="Brake profiles · ReGain Research Studio";
+    el("heading").textContent="Brake profiles";
+    el("question").textContent="With the same load and timing, does building brake strength earlier change ankle rotation?";
+    el("brake-profile").value=query.get("profile");
+    el("brake-reference").value=Object.hasOwn(profileNames,query.get("against")) ? query.get("against") : "linear";
+  }
   el("brake-settings").hidden=false;
   el("sensor-stats").hidden=true;
   el("brake-stats").hidden=false;
   el("loss-title").textContent="Peak ankle rotation in the first 0.50 s";
   el("delay-detail").hidden=false;
-  el("assumption").textContent="Both runs switch off both ankle motors at sensor loss. After the delay, braking capacity increases at a constant rate for the selected time. A 0 ms rise applies full capacity at once. The joint can still slip. The comparison uses the same load, support and prescribed hip and knee motion.";
+  el("assumption").textContent="Both runs switch off both ankle motors at sensor loss. The selected profile controls how much braking torque is available during the rise. A 0 ms rise applies full capacity at once. The joint can still slip. The comparison uses the same load, support and prescribed hip and knee motion.";
 }
 let result, wanted = 0, position = 0, playing = false, lastTime, request;
 let session, pending = false, queued, focusAfterChange = false;
@@ -129,12 +138,15 @@ function canvasInPixels(canvas) {
   return {ctx,w,h};
 }
 
-function drawHistory(reference, trial, m, at) {
-  const {ctx,w,h}=canvasInPixels(el("angle-history"));
-  const lines=[reference,trial].map(frames => [0,...frames.slice(m.lossCycle+1)
-    .flatMap(f => f.leftSubsteps.map(angle => (angle-m.angleAtLoss)*radiansToDegrees))]);
+function drawHistory(reference, trial, m, at, capacity=false) {
+  const {ctx,w,h}=canvasInPixels(el(capacity ? "capacity-history" : "angle-history"));
+  const lines=[reference,trial].map(frames => {
+    const postLoss=frames.slice(m.lossCycle+1);
+    if (capacity) return [frames[m.lossCycle].brakeNm,...postLoss.flatMap(f=>f.capacitySubsteps)];
+    return [0,...postLoss.flatMap(f=>f.leftSubsteps.map(angle=>(angle-m.angleAtLoss)*radiansToDegrees))];
+  });
   const low=Math.floor(Math.min(...lines[0],...lines[1],0));
-  const high=Math.max(low+1,Math.ceil(Math.max(...lines[0],...lines[1],0)));
+  const high=capacity ? Math.max(1,m.brakeNm) : Math.max(low+1,Math.ceil(Math.max(...lines[0],...lines[1],0)));
   const x=i => 35+i/200*(w-50), y=v => 9+(high-v)/(high-low)*(h-32);
   ctx.font="11px system-ui";ctx.fillStyle="#3b5450";
   if (m.brakeNm>0 && m.riseMs>0 && m.delayMs<500) {
@@ -150,13 +162,19 @@ function drawHistory(reference, trial, m, at) {
     ctx.fillStyle="#3b5450";
   }
   for (const tick of new Set([low,0,high])) {
-    ctx.fillText(tick+"°",2,y(tick)+4);
+    ctx.fillText(tick+(capacity ? "" : "°"),2,y(tick)+4);
     ctx.strokeStyle="#dae2dd";ctx.beginPath();ctx.moveTo(x(0),y(tick));ctx.lineTo(x(200),y(tick));ctx.stroke();
   }
   ctx.fillText("Loss",x(0),h-4);ctx.fillText("+0.50 s",w-49,h-4);
   lines.forEach((points,i) => {
     ctx.strokeStyle=i ? "#13785f" : "#596b6a";ctx.lineWidth=2;ctx.setLineDash(i ? [] : [5,4]);
-    ctx.beginPath();points.forEach((v,j) => {if (j) ctx.lineTo(x(j),y(v)); else ctx.moveTo(x(j),y(v));});
+    ctx.beginPath();points.forEach((v,j) => {
+      if (!j) ctx.moveTo(x(j),y(v));
+      else {
+        if (capacity && !m.riseMs && v!==points[j-1]) ctx.lineTo(x(j),y(points[j-1]));
+        ctx.lineTo(x(j),y(v));
+      }
+    });
     ctx.stroke();
   });
   ctx.setLineDash([]);
@@ -169,18 +187,28 @@ function drawHistory(reference, trial, m, at) {
 function describeBrakes(m) {
   const immediate=m.brakeReference==="immediate";
   const sameDelay=m.brakeReference==="step";
-  const base=sameDelay ? "Full strength after delay" : immediate ? "Immediate brake" : "Without brake";
-  const trial=m.riseMs || sameDelay ? m.riseMs+" ms rise" : m.delayMs || immediate ? m.delayMs+" ms delay" : "With brake";
+  const base=profileNames[m.brakeReference] ?? (sameDelay ? "Full strength after delay" : immediate ? "Immediate brake" : "Without brake");
+  let trial="With brake";
+  if (m.matchedProfiles || m.profile!=="linear") trial=profileNames[m.profile];
+  else if (m.riseMs || sameDelay) trial=m.riseMs+" ms rise";
+  else if (m.delayMs || immediate) trial=m.delayMs+" ms delay";
   el("base-title").textContent=el("base-column").textContent=base;
   el("trial-title").textContent=el("trial-column").textContent=trial;
   el("base-peak-label").textContent=sameDelay ? "Peak with 0 ms rise" : immediate ? "Peak with immediate brake" : "Peak without brake";
   el("trial-peak-label").textContent=m.riseMs || sameDelay ? "Peak with "+m.riseMs+" ms rise" :
     m.delayMs || immediate ? "Peak at "+m.delayMs+" ms delay" : "Peak with brake";
   el("change-label").textContent=sameDelay ? "Peak change due to rise time" : immediate ? "Change from immediate brake" : "Change from no brake";
+  if (m.matchedProfiles) {
+    el("base-peak-label").textContent="Reference · "+base.toLowerCase();
+    el("trial-peak-label").textContent="Selected · "+trial.toLowerCase();
+    el("change-label").textContent="Peak change from reference";
+  }
   el("unbraked-peak").textContent=deg(m.referenceExcursion);
   el("braked-peak").textContent=deg(m.excursion);
   el("brake-change").textContent=signedDeg(m.excursion-m.referenceExcursion);
   const key="solid green = "+trial.toLowerCase()+", dashed gray = "+base.toLowerCase();
+  el("capacity-figure").hidden=!m.matchedProfiles;
+  if (m.matchedProfiles) el("capacity-caption").textContent="Available brake capacity (N·m) · "+key;
   el("angle-caption").textContent="Left foot relative to shin · "+key;
   const waiting=m.brakeNm>0 && m.delayMs>0;
   el("history-caption").textContent="Rotation from the shared loss pose · "+key+
@@ -196,9 +224,10 @@ function describeBrakes(m) {
       const fullMs=m.delayMs+m.riseMs;
       if (fullMs<=500) detail+=" Full strength is reached at "+seconds(m.lossCycle+fullMs/10)+".";
       else detail+=" At the end of observation, capacity is "+torqueLimit(result.trial.at(-1).brakeNm)+" of "+torqueLimit(m.brakeNm)+".";
-      if (!sameDelay) detail+=" With the same delay and a 0 ms rise, peak rotation is "+deg(m.timingExcursion)+
+      if (!sameDelay && !m.matchedProfiles) detail+=" With the same delay and a 0 ms rise, peak rotation is "+deg(m.timingExcursion)+
         ". Gradual engagement changes the peak by "+signedDeg(m.excursion-m.timingExcursion)+".";
-    } else if (!immediate && !sameDelay && m.delayMs>0) detail+=" Immediate braking peaks at "+deg(m.timingExcursion)+
+    } else if (m.matchedProfiles) detail+=" With zero rise time, both profiles reach full strength at once.";
+    else if (!immediate && !sameDelay && m.delayMs>0) detail+=" Immediate braking peaks at "+deg(m.timingExcursion)+
       ". The delay changes peak rotation by "+signedDeg(m.excursion-m.timingExcursion)+".";
   }
   el("delay-detail").textContent=detail;
@@ -234,6 +263,7 @@ function renderYield(at, frame, m) {
   else if (after) foot(m.angleAtLoss,"#65706f",[4,4],2);
   ctx.setLineDash([]);ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fillStyle="#183c36";ctx.fill();
   drawHistory(result.baseline,result.trial,m,at);
+  if (m.matchedProfiles) drawHistory(result.baseline,result.trial,m,at,true);
 }
 
 function render() {
@@ -305,7 +335,8 @@ function solve(focus = true) {
     el("rise-value").textContent=riseMs+" ms";
     el("brake-delay").setAttribute("aria-valuetext",delayMs+" milliseconds");
     el("brake-rise").setAttribute("aria-valuetext",riseMs+" milliseconds");
-    Object.assign(task.device,{brakeNm:Number(el("brake-limit").value),delayMs,riseMs,brakeReference:el("brake-reference").value});
+    Object.assign(task.device,{brakeNm:Number(el("brake-limit").value),delayMs,riseMs,
+      profile:el("brake-profile").value,brakeReference:el("brake-reference").value});
   }
   if (pending) queued=task;
   else {pending=true;session.postMessage(task);}
@@ -333,7 +364,7 @@ el("interrupt").onclick=() => {
   el("when").value=Math.max(Number(el("when").min),Math.min(Number(el("when").max),Math.round(position)));
   solve();
 };
-for (const id of ["direction","fault","torso-load","brake-limit","brake-reference"]) el(id).onchange=() => solve();
+for (const id of ["direction","fault","torso-load","brake-limit","brake-profile","brake-reference"]) el(id).onchange=() => solve();
 let editFrame;
 for (const id of ["when","brake-delay","brake-rise"]) el(id).oninput=() => {
   if (id==="when") el("when-value").textContent=seconds(Number(el(id).value));

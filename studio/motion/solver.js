@@ -102,12 +102,15 @@ export class Walker {
     const endStep = device ? (device.lossCycle + 50)*4 : transfer+hold;
     const engageStep = device?.cut ? (device.lossCycle + (device.delayMs ?? 0)/10)*4 : Infinity;
     const riseSteps = (device?.riseMs ?? 0)/(1000*this.dt);
+    const profile = device?.profile ?? "linear";
     const brakeCapacity = sample => {
       if (sample < engageStep || !device?.brakeNm) return 0;
       const fraction = riseSteps ? Math.min(1,(sample-engageStep)/riseSteps) : 1;
+      if (profile==="early") return device.brakeNm*fraction*(2-fraction);
+      if (profile==="late") return device.brakeNm*fraction*fraction;
       return device.brakeNm*fraction;
     };
-    let previousCount = null, leftSubsteps = [];
+    let previousCount = null, leftSubsteps = [], capacitySubsteps = [];
     let status = [null,null], commands = [0,0];
     for (let step = 0; step <= endStep; step += 4) {
       const load = this.loads();
@@ -121,6 +124,7 @@ export class Walker {
                      commands:silent ? [null,null] : commands, time:step*this.dt, support:d.qfrc_applied[a.rootx.v]};
       if (device) Object.assign(frame, {silent, leftSubsteps});
       if (device?.brakeNm !== undefined) frame.brakeNm = brakeCapacity(step);
+      if (device?.recordCapacity) frame.capacitySubsteps = capacitySubsteps;
       frames.push(frame);
       if (step === endStep) break;
       if (silent) {
@@ -145,11 +149,16 @@ export class Walker {
         commands = sides.map((_, i) => p.command(i));
       }
       leftSubsteps = [];
+      capacitySubsteps = [];
       for (let sub = 1; sub <= 4; sub++) {
+        const end = step+sub;
         if (step >= engageStep && device.brakeNm > 0) {
-          // Midpoint capacity is the mean of the linear profile over this integration interval.
-          model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + brakeCapacity(step+sub-0.5);
+          // Simpson's rule is exact for both quadratic profiles. All timing boundaries align with steps.
+          const midpoint = brakeCapacity(end-0.5);
+          const mean = profile==="linear" ? midpoint : (brakeCapacity(end-1)+4*midpoint+brakeCapacity(end))/6;
+          model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + mean;
         }
+        if (device?.recordCapacity) capacitySubsteps.push(brakeCapacity(end));
         const t = Math.min(1,(step+sub)/transfer);
         const f = t*t*(3-2*t);
         const ramp = Math.min(1,(step+sub)*this.dt/0.20);
