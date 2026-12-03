@@ -288,9 +288,67 @@ async function main() {
     await page.waitForFunction(()=>document.querySelector("#delay-detail").textContent.includes("zero rise time"));
     await jump(146);assert.ok((await readings()).every(([a,b])=>a===b));
     assert.deepEqual(await peakPair(),["2.01°","2.01°","0.00°"]);
+    const midpointUrl=new URL("?experiment=ankle-brake&delay=100&rise=200&mid=65&refmid=35",url);
+    await page.goto(midpointUrl.href);await ready();
+    const midpointPeaks=await peakPair();
+    assert.deepEqual(midpointPeaks,["2.14°","2.08°","-0.06°"]);
+    assert.match(await page.locator("#load-detail").innerText(),/262\.5 N vertically/);
+    await jump(130);assert.ok((await readings()).every(([a,b])=>a===b));
+    await jump(140);const midpointRows=await readings();
+    assert.deepEqual(midpointRows.at(-1),["1.4 N·m","2.6 N·m"]);
+    assert.deepEqual(midpointRows.slice(4,6),brakeOnset.slice(4,6));
+    assert.notEqual(...midpointRows[0]);
+    assert.match(await page.locator("#capacity-caption").innerText(),/\+200 ms.*2\.6 N·m selected and 1\.4 N·m reference/);
+    if (out) await page.screenshot({path:path.join(out,"midpoint-desktop.png"),fullPage:true});
+    await page.setViewportSize({width:390,height:844});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const midpointCurve=await curveImage(), midpointPose=await scene();
+    if (out) await page.screenshot({path:path.join(out,"midpoint-mobile.png"),fullPage:true});
+    await jump(149);assert.ok((await readings()).at(-1).every(v=>parseFloat(v)<4));
+    await jump(150);assert.deepEqual((await readings()).at(-1),["4 N·m","4 N·m"]);
+    const midpoint = async (arm,pct) => {
+      const reference=arm==="reference";
+      await page.locator(reference ? "#reference-midpoint" : "#brake-midpoint").fill(String(pct));
+      await page.waitForFunction(([id,n])=>document.getElementById(id).textContent===n+"% at halfway" &&
+        !document.querySelector("#play").disabled,[reference ? "base-title" : "trial-title",pct]);
+    };
+    await midpoint("selected",35);await jump(140);
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    assert.deepEqual(await peakPair(),["2.14°","2.14°","0.00°"]);
+    assert.notEqual(await curveImage(),midpointCurve);
+    assert.notEqual(await scene(),midpointPose);
+    await midpoint("reference",65);
+    assert.deepEqual(await peakPair(),["2.08°","2.14°","+0.06°"]);
+    await page.locator("#brake-reference").selectOption("early");await ready();
+    await midpoint("selected",75);await jump(145);
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    assert.deepEqual(await peakPair(),["2.07°","2.07°","0.00°"]);
+    await midpoint("reference",1);
+    await page.locator("#brake-midpoint").focus();await page.keyboard.press("End");
+    await page.waitForFunction(()=>document.querySelector("#trial-title").textContent==="99% at halfway");
+    await jump(140);assert.deepEqual((await readings()).at(-1),["0.04 N·m","3.96 N·m"]);
+    await page.locator("#brake-limit").selectOption("8");await ready();await jump(140);
+    assert.deepEqual((await readings()).at(-1),["0.08 N·m","7.92 N·m"]);
+    await page.locator("#torso-load").selectOption("25");await ready();
+    assert.match(await page.locator("#load-detail").innerText(),/additional torso load 25 N/);
+    await jump(130);assert.ok((await readings()).every(([a,b])=>a===b));
+    await page.locator("#brake-delay").fill("500");
+    await page.waitForFunction(()=>document.querySelector("#capacity-caption").textContent.includes("beyond"));
+    assert.equal((await peakPair())[2],"0.00°");
+    await page.locator("#brake-rise").fill("0");
+    await page.waitForFunction(()=>document.querySelector("#delay-detail").textContent.includes("zero rise time"));
+    assert.ok(await page.locator("#brake-midpoint").isDisabled());
+    assert.equal((await peakPair())[2],"0.00°");
+    await page.locator("#brake-limit").selectOption("0");await ready();
+    assert.equal((await peakPair())[2],"0.00°");
+    await page.goto(new URL("?experiment=ankle-brake&rise=200",url).href);await ready();
+    await page.locator("#brake-profile").selectOption("custom");await ready();
+    assert.equal(await page.locator("#brake-reference").inputValue(),"linear");
+    assert.equal((await peakPair())[2],"0.00°");
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
-      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,shapePeaks,errors},null,2));
+      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,shapePeaks,
+      midpointPeaks,halfwayCapacity:midpointRows.at(-1),errors},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});

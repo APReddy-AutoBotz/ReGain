@@ -1,3 +1,5 @@
+import {presetMidpoints} from "./solver.js";
+
 const el = id => document.getElementById(id);
 const palette = ["#71e1c0","#f8bb79"];
 const sides = ["Left","Right"];
@@ -11,7 +13,9 @@ const query = new URLSearchParams(location.search);
 const experiment = query.get("experiment");
 const compareBrake = experiment === "ankle-brake";
 const profileNames = {linear:"Even rise",early:"Faster at the start",late:"Faster at the end"};
-const profilePreset = compareBrake && Object.hasOwn(profileNames,query.get("profile"));
+const midpointParam = key => /^[1-9]\d?$/.test(query.get(key)) ? Number(query.get(key)) : null;
+const selectedMid = midpointParam("mid"), referenceMid = midpointParam("refmid");
+const profilePreset = compareBrake && (Object.hasOwn(profileNames,query.get("profile")) || selectedMid!==null || referenceMid!==null);
 const sensorLoss = compareBrake || experiment === "sensor-loss";
 const activeLink = profilePreset ? "profiles-link" : compareBrake ? "brake-link" : sensorLoss ? "loss-link" : "control-link";
 el(activeLink).setAttribute("aria-current","page");
@@ -42,8 +46,10 @@ if (compareBrake) {
     document.title="Brake profiles · ReGain Research Studio";
     el("heading").textContent="Brake profiles";
     el("question").textContent="With the same load and timing, does building brake strength earlier change ankle rotation?";
-    el("brake-profile").value=query.get("profile");
+    el("brake-profile").value=Object.hasOwn(profileNames,query.get("profile")) ? query.get("profile") : "linear";
     el("brake-reference").value=Object.hasOwn(profileNames,query.get("against")) ? query.get("against") : "linear";
+    if (selectedMid!==null) {el("brake-profile").value="custom";el("brake-midpoint").value=selectedMid;}
+    if (referenceMid!==null) {el("brake-reference").value="custom";el("reference-midpoint").value=referenceMid;}
   }
   el("brake-settings").hidden=false;
   el("sensor-stats").hidden=true;
@@ -178,6 +184,12 @@ function drawHistory(reference, trial, m, at, capacity=false) {
     ctx.stroke();
   });
   ctx.setLineDash([]);
+  const halfwayMs=m.delayMs+m.riseMs/2;
+  if (capacity && m.riseMs>0 && m.brakeNm>0 && halfwayMs<=500) {
+    const j=halfwayMs/2.5;
+    ctx.strokeStyle="#596b6a";ctx.beginPath();ctx.arc(x(j),y(lines[0][j]),5,0,2*Math.PI);ctx.stroke();
+    ctx.fillStyle="#13785f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j]),3,0,2*Math.PI);ctx.fill();
+  }
   if (at>=m.lossCycle) {
     const j=(at-m.lossCycle)*4;
     ctx.fillStyle="#10392f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j]),4,0,2*Math.PI);ctx.fill();
@@ -187,9 +199,10 @@ function drawHistory(reference, trial, m, at, capacity=false) {
 function describeBrakes(m) {
   const immediate=m.brakeReference==="immediate";
   const sameDelay=m.brakeReference==="step";
-  const base=profileNames[m.brakeReference] ?? (sameDelay ? "Full strength after delay" : immediate ? "Immediate brake" : "Without brake");
+  const name = (shape,pct) => shape==="custom" ? pct+"% at halfway" : profileNames[shape];
+  const base=name(m.brakeReference,m.referenceMidpointPct) ?? (sameDelay ? "Full strength after delay" : immediate ? "Immediate brake" : "Without brake");
   let trial="With brake";
-  if (m.matchedProfiles || m.profile!=="linear") trial=profileNames[m.profile];
+  if (m.matchedProfiles || m.profile!=="linear") trial=name(m.profile,m.midpointPct);
   else if (m.riseMs || sameDelay) trial=m.riseMs+" ms rise";
   else if (m.delayMs || immediate) trial=m.delayMs+" ms delay";
   el("base-title").textContent=el("base-column").textContent=base;
@@ -208,7 +221,16 @@ function describeBrakes(m) {
   el("brake-change").textContent=signedDeg(m.excursion-m.referenceExcursion);
   const key="solid green = "+trial.toLowerCase()+", dashed gray = "+base.toLowerCase();
   el("capacity-figure").hidden=!m.matchedProfiles;
-  if (m.matchedProfiles) el("capacity-caption").textContent="Available brake capacity (N·m) · "+key;
+  if (m.matchedProfiles) {
+    let caption="Available brake capacity (N·m) · "+key+".";
+    if (m.riseMs>0 && m.brakeNm>0) {
+      const halfwayMs=m.delayMs+m.riseMs/2;
+      if (halfwayMs<=500) caption+=" At halfway (+"+halfwayMs+" ms after loss), the markers show "+
+        torqueLimit(m.brakeNm*m.midpointPct/100)+" selected and "+torqueLimit(m.brakeNm*m.referenceMidpointPct/100)+" reference.";
+      else caption+=" The rise midpoint falls beyond the 500 ms observation.";
+    }
+    el("capacity-caption").textContent=caption;
+  }
   el("angle-caption").textContent="Left foot relative to shin · "+key;
   const waiting=m.brakeNm>0 && m.delayMs>0;
   el("history-caption").textContent="Rotation from the shared loss pose · "+key+
@@ -317,6 +339,21 @@ function fail() {
   el("settings").disabled=true;el("timeline").disabled=true;el("play").disabled=true;
   el("status").textContent="The browser could not calculate this transfer. Reload to retry or open Recorded QNX runs.";
 }
+function updateMidpointControls(brakeNm,riseMs) {
+  const matched = el("brake-reference").value==="custom" || Object.hasOwn(presetMidpoints,el("brake-reference").value);
+  for (const [select,input,output,group] of [
+    ["brake-profile","brake-midpoint","midpoint-value","midpoint-settings"],
+    ["brake-reference","reference-midpoint","reference-midpoint-value","reference-midpoint-settings"]
+  ]) {
+    const shape=el(select).value, slider=el(input);
+    el(group).hidden=!matched && shape!=="custom";
+    if (Object.hasOwn(presetMidpoints,shape)) slider.value=presetMidpoints[shape];
+    slider.disabled=riseMs===0 || brakeNm===0;
+    const value=slider.value+"% · "+torqueLimit(brakeNm*Number(slider.value)/100);
+    el(output).textContent=riseMs===0 ? "Instant rise" : brakeNm===0 ? "Brake off" : value;
+    slider.setAttribute("aria-valuetext",el(output).textContent);
+  }
+}
 function solve(focus = true) {
   const fault = el("fault").value, step=Number(el("when").value);
   el("when-value").textContent=seconds(step);
@@ -335,7 +372,10 @@ function solve(focus = true) {
     el("rise-value").textContent=riseMs+" ms";
     el("brake-delay").setAttribute("aria-valuetext",delayMs+" milliseconds");
     el("brake-rise").setAttribute("aria-valuetext",riseMs+" milliseconds");
-    Object.assign(task.device,{brakeNm:Number(el("brake-limit").value),delayMs,riseMs,
+    const brakeNm=Number(el("brake-limit").value);
+    updateMidpointControls(brakeNm,riseMs);
+    Object.assign(task.device,{brakeNm,delayMs,riseMs,
+      midpointPct:Number(el("brake-midpoint").value),referenceMidpointPct:Number(el("reference-midpoint").value),
       profile:el("brake-profile").value,brakeReference:el("brake-reference").value});
   }
   if (pending) queued=task;
@@ -364,8 +404,22 @@ el("interrupt").onclick=() => {
   el("when").value=Math.max(Number(el("when").min),Math.min(Number(el("when").max),Math.round(position)));
   solve();
 };
-for (const id of ["direction","fault","torso-load","brake-limit","brake-profile","brake-reference"]) el(id).onchange=() => solve();
+for (const id of ["direction","fault","torso-load","brake-limit","brake-reference"]) el(id).onchange=() => solve();
+el("brake-profile").onchange=() => {
+  const reference=el("brake-reference");
+  if (el("brake-profile").value==="custom" && reference.value!=="custom" && !Object.hasOwn(presetMidpoints,reference.value))
+    reference.value="linear";
+  solve();
+};
 let editFrame;
+for (const [input,select] of [["brake-midpoint","brake-profile"],["reference-midpoint","brake-reference"]]) {
+  el(input).oninput=() => {
+    el(select).value="custom";
+    updateMidpointControls(Number(el("brake-limit").value),Number(el("brake-rise").value));
+    cancelAnimationFrame(editFrame);
+    editFrame=requestAnimationFrame(() => solve());
+  };
+}
 for (const id of ["when","brake-delay","brake-rise"]) el(id).oninput=() => {
   if (id==="when") el("when-value").textContent=seconds(Number(el(id).value));
   else el(id==="brake-rise" ? "rise-value" : "delay-value").textContent=el(id).value+" ms";

@@ -1,5 +1,5 @@
 import loadMuJoCo from "./mujoco.js";
-import {Walker} from "./solver.js";
+import {Walker, presetMidpoints} from "./solver.js";
 
 async function checked(path) {
   const response = await fetch(path);
@@ -25,18 +25,22 @@ self.onmessage = async ({data:{id, direction, stops, device}}) => {
       const comparingBrakes = brakeNm !== undefined;
       if (comparingBrakes && ![0,2,4,8].includes(brakeNm)) throw Error("Invalid brake capacity");
       const validTime = ms => Number.isInteger(ms) && ms>=0 && ms<=500 && ms%10===0;
-      const profiles=["linear","early","late"];
+      const profiles=[...Object.keys(presetMidpoints),"custom"];
       const matchedProfiles=profiles.includes(brakeReference);
+      const midpointPct=profile==="custom" ? device.midpointPct : presetMidpoints[profile];
+      const referenceMidpointPct=brakeReference==="custom" ? device.referenceMidpointPct : presetMidpoints[brakeReference];
+      const validPercent = pct => Number.isInteger(pct) && pct>=1 && pct<=99;
       if (!validTime(delayMs) || !validTime(riseMs) || !profiles.includes(profile) ||
+          !validPercent(midpointPct) || (matchedProfiles && !validPercent(referenceMidpointPct)) ||
           !(matchedProfiles || ["off","immediate","step"].includes(brakeReference)) ||
           (!comparingBrakes && (delayMs || riseMs || profile!=="linear" || brakeReference!=="off")))
         throw Error("Invalid brake comparison");
-      const run = (cut,capacity,delay,rise=0,shape="linear") => plant.solve(direction,[null,null],
-        {lossCycle,loadN,cut,brakeNm:capacity,delayMs:delay,riseMs:rise,profile:shape,recordCapacity:matchedProfiles});
+      const run = (cut,capacity,delay,rise=0,midpointPct=50) => plant.solve(direction,[null,null],
+        {lossCycle,loadN,cut,brakeNm:capacity,delayMs:delay,riseMs:rise,midpointPct,recordCapacity:matchedProfiles});
       const baseDelay = matchedProfiles || brakeReference==="step" ? delayMs : 0;
-      const reference = matchedProfiles ? run(true,brakeNm,delayMs,riseMs,brakeReference) :
+      const reference = matchedProfiles ? run(true,brakeNm,delayMs,riseMs,referenceMidpointPct) :
         run(comparingBrakes,brakeReference==="off" ? 0 : brakeNm,baseDelay);
-      const trial = run(true,brakeNm,delayMs,riseMs,profile);
+      const trial = run(true,brakeNm,delayMs,riseMs,midpointPct);
       // For a rise, isolate its contribution with an abrupt brake at the same delay.
       // With no rise, the timing comparison isolates the delay relative to signal loss.
       const timingDelay = riseMs ? delayMs : 0;
@@ -59,6 +63,7 @@ self.onmessage = async ({data:{id, direction, stops, device}}) => {
         });
       }
       const measurement={lossCycle,loadN,brakeNm,delayMs,riseMs,profile,matchedProfiles,brakeReference,timingExcursion,
+                         midpointPct,referenceMidpointPct,
                          angleAtEngagement:trial[lossCycle+delayMs/10].angles[0],
                          angleAtLoss,excursion,peakTime,separation,referenceExcursion,weightN:plant.weight,
                          footLoadN:trial[lossCycle].normal[0]};
