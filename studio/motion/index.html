@@ -29,7 +29,11 @@
       <div id="device-settings" hidden><label for="torso-load">Additional downward torso load</label>
       <select id="torso-load"><option value="0">Model weight only</option><option value="25">Model weight + 25 N</option><option value="50">Model weight + 50 N</option></select></div>
       <div id="brake-settings" hidden><label for="brake-limit">Left brake torque limit</label>
-      <select id="brake-limit"><option value="0">0 N·m (off)</option><option value="2">2 N·m</option><option value="4" selected>4 N·m</option><option value="8">8 N·m</option></select></div>
+      <select id="brake-limit"><option value="0">0 N·m (off)</option><option value="2">2 N·m</option><option value="4" selected>4 N·m</option><option value="8">8 N·m</option></select>
+      <div class="range-label"><label for="brake-delay">Brake engagement delay</label><output id="delay-value" for="brake-delay">0 ms</output></div>
+      <input id="brake-delay" type="range" min="0" max="500" step="10" value="0">
+      <label for="brake-reference">Compare selected brake with</label><select id="brake-reference">
+      <option value="off">No brake</option><option value="immediate">Same brake at 0 ms</option></select></div>
       <div class="range-label"><label id="when-label" for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
       <input id="when" type="range" min="0" max="259" value="40" step="1">
       <button type="button" id="interrupt">Interrupt at playhead</button>
@@ -46,10 +50,10 @@
       <dl id="sensor-stats" class="yield-stats"><div><dt>Rotation from loss pose</dt><dd id="delta-angle">—</dd></div>
       <div><dt>Maximum travel in 0.50 s</dt><dd id="peak-travel">—</dd></div>
       <div><dt>Maximum difference from powered ankle</dt><dd id="peak-gap">—</dd></div></dl>
-      <dl id="brake-stats" class="yield-stats" hidden><div><dt>Peak without brake</dt><dd id="unbraked-peak">—</dd></div>
-      <div><dt>Peak with brake</dt><dd id="braked-peak">—</dd></div>
-      <div><dt>Change in peak rotation</dt><dd id="brake-change">—</dd></div></dl>
-      <p id="peak-detail"></p></div>
+      <dl id="brake-stats" class="yield-stats" hidden><div><dt id="base-peak-label">Peak without brake</dt><dd id="unbraked-peak">—</dd></div>
+      <div><dt id="trial-peak-label">Peak with brake</dt><dd id="braked-peak">—</dd></div>
+      <div><dt id="change-label">Change in peak rotation</dt><dd id="brake-change">—</dd></div></dl>
+      <p id="peak-detail"></p><p id="delay-detail" hidden></p></div>
     <figure><canvas id="angle-detail" width="360" height="130" role="img" aria-labelledby="angle-caption"></canvas><figcaption id="angle-caption">Left ankle relative to shin · dashed foot marks the loss pose</figcaption></figure>
     <figure class="angle-history"><figcaption id="history-caption">Rotation over the next half-second · solid green with sensor loss, dashed gray with sensor reporting</figcaption><canvas id="angle-history" width="800" height="120" role="img" aria-labelledby="history-caption"></canvas></figure>
     <p class="assumption" id="assumption">On the first missing reading, this model cuts torque at both ankles. Joint damping, gravity, foot contact, hip and knee motion, and horizontal support continue. Results describe this simulated mechanism. A physical prosthesis needs measured braking and load-response data.</p>

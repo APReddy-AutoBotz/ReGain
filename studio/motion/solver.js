@@ -100,6 +100,7 @@ export class Walker {
     p.reset_pair();
     const frames = [];
     const endStep = device ? (device.lossCycle + 50)*4 : transfer+hold;
+    const engageStep = device?.cut ? (device.lossCycle + (device.delayMs ?? 0)/10)*4 : Infinity;
     let previousCount = null, leftSubsteps = [];
     let status = [null,null], commands = [0,0];
     for (let step = 0; step <= endStep; step += 4) {
@@ -113,16 +114,16 @@ export class Walker {
       const frame = {pose:this.pose(), angles, force:load.resultant, normal:load.normal, status,
                      commands:silent ? [null,null] : commands, time:step*this.dt, support:d.qfrc_applied[a.rootx.v]};
       if (device) Object.assign(frame, {silent, leftSubsteps});
-      if (device?.brakeNm !== undefined) frame.brakeNm = silent ? device.brakeNm : 0;
+      if (device?.brakeNm !== undefined) frame.brakeNm = step >= engageStep ? device.brakeNm : 0;
       frames.push(frame);
+      if (step === engageStep && device.brakeNm > 0) {
+        // The frame is the pose at engagement. Friction acts over the following time step.
+        model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + device.brakeNm;
+      }
       if (step === endStep) break;
       if (silent) {
         commands = null;
         status = [null,null];
-        if (step === device.lossCycle*4 && device.brakeNm > 0) {
-          // Passive dry friction starts on the first integration step after the shared loss pose.
-          model.dof_frictionloss[a.left_ankle.v] = this.unbrakedFriction + device.brakeNm;
-        }
       } else {
         const sensedAngles = angles.slice();
         if (device) {
