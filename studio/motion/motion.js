@@ -12,12 +12,13 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const query = new URLSearchParams(location.search);
 const experiment = query.get("experiment");
 const compareBrake = experiment === "ankle-brake";
+const quarterMode = compareBrake && query.get("shape")==="quarters";
 const profileNames = {linear:"Even rise",early:"Faster at the start",late:"Faster at the end"};
 const midpointParam = key => /^[1-9]\d?$/.test(query.get(key)) ? Number(query.get(key)) : null;
 const selectedMid = midpointParam("mid"), referenceMid = midpointParam("refmid");
 const profilePreset = compareBrake && (Object.hasOwn(profileNames,query.get("profile")) || selectedMid!==null || referenceMid!==null);
 const sensorLoss = compareBrake || experiment === "sensor-loss";
-const activeLink = profilePreset ? "profiles-link" : compareBrake ? "brake-link" : sensorLoss ? "loss-link" : "control-link";
+const activeLink = quarterMode ? "quarters-link" : profilePreset ? "profiles-link" : compareBrake ? "brake-link" : sensorLoss ? "loss-link" : "control-link";
 el(activeLink).setAttribute("aria-current","page");
 if (sensorLoss) {
   document.title="Ankle sensor loss · ReGain Research Studio";
@@ -35,6 +36,7 @@ if (compareBrake) {
   document.title="Ankle brake · ReGain Research Studio";
   el("heading").textContent="Ankle brake";
   el("question").textContent="How far does the loaded ankle rotate while its brake builds strength?";
+  if (quarterMode) {el("brake-delay").value=100;el("brake-rise").value=200;}
   for (const [key,reference] of [["delay","immediate"],["rise","step"]]) {
     const ms=query.get(key);
     if (/^\d{1,3}$/.test(ms) && Number(ms)<=500 && Number(ms)%10===0) {
@@ -42,7 +44,18 @@ if (compareBrake) {
       el("brake-reference").value=reference;
     }
   }
-  if (profilePreset) {
+  if (quarterMode) {
+    document.title="Quarter-rise comparison · ReGain Research Studio";
+    el("heading").textContent="Quarter-rise comparison";
+    el("question").textContent="With halfway strength held fixed, how much does changing the brake earlier or later affect ankle rotation?";
+    el("profile-settings").hidden=true;el("quarter-settings").hidden=false;
+    el("shared-mid").value=selectedMid ?? 50;
+    setQuarterBounds();
+    for (const id of ["q25","q75","ref25","ref75"]) {
+      const percent=midpointParam(id);
+      if (percent!==null) el(id).value=percent;
+    }
+  } else if (profilePreset) {
     document.title="Brake profiles · ReGain Research Studio";
     el("heading").textContent="Brake profiles";
     el("question").textContent="With the same load and timing, does building brake strength earlier change ankle rotation?";
@@ -57,6 +70,7 @@ if (compareBrake) {
   el("loss-title").textContent="Peak ankle rotation in the first 0.50 s";
   el("delay-detail").hidden=false;
   el("assumption").textContent="Both runs switch off both ankle motors at sensor loss. The selected profile controls how much braking torque is available during the rise. A 0 ms rise applies full capacity at once. The joint can still slip. The comparison uses the same load, support and prescribed hip and knee motion.";
+  if (quarterMode) el("assumption").textContent="Both runs cut motor torque at sensor loss and use the same load, support and prescribed hip and knee motion. Available brake torque changes linearly between your settings at 25%, 50% and 75% of the rise, from zero at engagement to the same final limit. The ankle can still move under load.";
 }
 let result, wanted = 0, position = 0, playing = false, lastTime, request;
 let session, pending = false, queued, focusAfterChange = false;
@@ -184,11 +198,13 @@ function drawHistory(reference, trial, m, at, capacity=false) {
     ctx.stroke();
   });
   ctx.setLineDash([]);
-  const halfwayMs=m.delayMs+m.riseMs/2;
-  if (capacity && m.riseMs>0 && m.brakeNm>0 && halfwayMs<=500) {
-    const j=halfwayMs/2.5;
-    ctx.strokeStyle="#596b6a";ctx.beginPath();ctx.arc(x(j),y(lines[0][j]),5,0,2*Math.PI);ctx.stroke();
-    ctx.fillStyle="#13785f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j]),3,0,2*Math.PI);ctx.fill();
+  if (capacity && m.riseMs>0 && m.brakeNm>0) {
+    for (const fraction of (m.quarters ? [.25,.5,.75] : [.5])) {
+      const j=(m.delayMs+m.riseMs*fraction)/2.5;
+      if (j>200) continue;
+      ctx.strokeStyle="#596b6a";ctx.beginPath();ctx.arc(x(j),y(lines[0][j]),5,0,2*Math.PI);ctx.stroke();
+      ctx.fillStyle="#13785f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j]),3,0,2*Math.PI);ctx.fill();
+    }
   }
   if (at>=m.lossCycle) {
     const j=(at-m.lossCycle)*4;
@@ -199,10 +215,11 @@ function drawHistory(reference, trial, m, at, capacity=false) {
 function describeBrakes(m) {
   const immediate=m.brakeReference==="immediate";
   const sameDelay=m.brakeReference==="step";
-  const name = (shape,pct) => shape==="custom" ? pct+"% at halfway" : profileNames[shape];
-  const base=name(m.brakeReference,m.referenceMidpointPct) ?? (sameDelay ? "Full strength after delay" : immediate ? "Immediate brake" : "Without brake");
+  const name = (shape,pct,quarters) => quarters ? [quarters[0],pct,quarters[1]].join(" / ")+"%" :
+    shape==="custom" ? pct+"% at halfway" : profileNames[shape];
+  const base=name(m.brakeReference,m.referenceMidpointPct,m.quarters?.reference) ?? (sameDelay ? "Full strength after delay" : immediate ? "Immediate brake" : "Without brake");
   let trial="With brake";
-  if (m.matchedProfiles || m.profile!=="linear") trial=name(m.profile,m.midpointPct);
+  if (m.matchedProfiles || m.profile!=="linear") trial=name(m.profile,m.midpointPct,m.quarters?.selected);
   else if (m.riseMs || sameDelay) trial=m.riseMs+" ms rise";
   else if (m.delayMs || immediate) trial=m.delayMs+" ms delay";
   el("base-title").textContent=el("base-column").textContent=base;
@@ -218,12 +235,17 @@ function describeBrakes(m) {
   }
   el("unbraked-peak").textContent=deg(m.referenceExcursion);
   el("braked-peak").textContent=deg(m.excursion);
-  el("brake-change").textContent=signedDeg(m.excursion-m.referenceExcursion);
+  const change=m.excursion-m.referenceExcursion;
+  el("brake-change").textContent=m.quarters && change!==0 && Math.abs(change*radiansToDegrees)<0.01 ?
+    "<0.01° "+(change<0 ? "less" : "more") : signedDeg(change);
   const key="solid green = "+trial.toLowerCase()+", dashed gray = "+base.toLowerCase();
   el("capacity-figure").hidden=!m.matchedProfiles;
   if (m.matchedProfiles) {
     let caption="Available brake capacity (N·m) · "+key+".";
-    if (m.riseMs>0 && m.brakeNm>0) {
+    if (m.quarters && m.riseMs>0 && m.brakeNm>0) {
+      caption+=" Markers show 25%, 50% and 75% of the rise when they fall within the 500 ms observation. Both brakes are set to "+
+        torqueLimit(m.brakeNm*m.midpointPct/100)+" at halfway.";
+    } else if (m.riseMs>0 && m.brakeNm>0) {
       const halfwayMs=m.delayMs+m.riseMs/2;
       if (halfwayMs<=500) caption+=" At halfway (+"+halfwayMs+" ms after loss), the markers show "+
         torqueLimit(m.brakeNm*m.midpointPct/100)+" selected and "+torqueLimit(m.brakeNm*m.referenceMidpointPct/100)+" reference.";
@@ -339,6 +361,22 @@ function fail() {
   el("settings").disabled=true;el("timeline").disabled=true;el("play").disabled=true;
   el("status").textContent="The browser could not calculate this transfer. Reload to retry or open Recorded QNX runs.";
 }
+function setQuarterBounds() {
+  const mid=el("shared-mid").value;
+  for (const id of ["q25","ref25"]) el(id).max=mid;
+  for (const id of ["q75","ref75"]) el(id).min=mid;
+}
+function updateQuarterControls(brakeNm,riseMs) {
+  setQuarterBounds();
+  for (const id of ["shared-mid","q25","q75","ref25","ref75"]) {
+    const slider=el(id);
+    const value=riseMs===0 ? "Instant rise" : brakeNm===0 ? "Brake off" :
+      slider.value+"% · "+torqueLimit(brakeNm*Number(slider.value)/100);
+    el(id+"-value").textContent=value;
+    slider.setAttribute("aria-valuetext",value);
+    slider.disabled=!riseMs || !brakeNm || slider.min===slider.max;
+  }
+}
 function updateMidpointControls(brakeNm,riseMs) {
   const matched = el("brake-reference").value==="custom" || Object.hasOwn(presetMidpoints,el("brake-reference").value);
   for (const [select,input,output,group] of [
@@ -373,10 +411,17 @@ function solve(focus = true) {
     el("brake-delay").setAttribute("aria-valuetext",delayMs+" milliseconds");
     el("brake-rise").setAttribute("aria-valuetext",riseMs+" milliseconds");
     const brakeNm=Number(el("brake-limit").value);
-    updateMidpointControls(brakeNm,riseMs);
-    Object.assign(task.device,{brakeNm,delayMs,riseMs,
-      midpointPct:Number(el("brake-midpoint").value),referenceMidpointPct:Number(el("reference-midpoint").value),
-      profile:el("brake-profile").value,brakeReference:el("brake-reference").value});
+    Object.assign(task.device,{brakeNm,delayMs,riseMs});
+    if (quarterMode) {
+      updateQuarterControls(brakeNm,riseMs);
+      const pct=id => Number(el(id).value), mid=pct("shared-mid");
+      Object.assign(task.device,{profile:"custom",brakeReference:"custom",midpointPct:mid,referenceMidpointPct:mid,
+        quarters:{selected:[pct("q25"),pct("q75")],reference:[pct("ref25"),pct("ref75")]}});
+    } else {
+      updateMidpointControls(brakeNm,riseMs);
+      Object.assign(task.device,{midpointPct:Number(el("brake-midpoint").value),referenceMidpointPct:Number(el("reference-midpoint").value),
+        profile:el("brake-profile").value,brakeReference:el("brake-reference").value});
+    }
   }
   if (pending) queued=task;
   else {pending=true;session.postMessage(task);}
@@ -392,6 +437,7 @@ function receive({data}) {
   el("timeline").max=result.trial.length-1;
   if (first) position = reduced.matches ? Number(el("when").value)+25 : 0;
   else if (focusAfterChange) position = Math.min(result.trial.length-1, Number(el("when").value)+(playing ? 0 : 20));
+  else position=Math.min(position,result.trial.length-1);
   render();
   setPlaying(first ? !reduced.matches : playing);
 }
@@ -412,6 +458,11 @@ el("brake-profile").onchange=() => {
   solve();
 };
 let editFrame;
+el("quarter-settings").oninput=() => {
+  updateQuarterControls(Number(el("brake-limit").value),Number(el("brake-rise").value));
+  cancelAnimationFrame(editFrame);
+  editFrame=requestAnimationFrame(() => solve(false));
+};
 for (const [input,select] of [["brake-midpoint","brake-profile"],["reference-midpoint","brake-reference"]]) {
   el(input).oninput=() => {
     el(select).value="custom";

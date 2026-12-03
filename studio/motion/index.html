@@ -9,7 +9,7 @@
 <body>
 <header><nav><span class="brand">ReGain <small>Research Studio</small></span><a href="./compare.html">Recorded QNX runs <span aria-hidden="true">↗</span></a></nav></header>
 <main>
-  <div class="intro"><div class="experiments" aria-label="Experiments"><a id="control-link" href="./">Controller interruption</a><a id="loss-link" href="?experiment=sensor-loss">Ankle sensor loss</a><a id="brake-link" href="?experiment=ankle-brake">Ankle brake</a><a id="profiles-link" href="?experiment=ankle-brake&amp;delay=100&amp;rise=200&amp;profile=early&amp;against=late">Brake profiles</a></div>
+  <div class="intro"><div class="experiments" aria-label="Experiments"><a id="control-link" href="./">Controller interruption</a><a id="loss-link" href="?experiment=sensor-loss">Ankle sensor loss</a><a id="brake-link" href="?experiment=ankle-brake">Ankle brake</a><a id="profiles-link" href="?experiment=ankle-brake&amp;delay=100&amp;rise=200&amp;profile=early&amp;against=late">Brake profiles</a><a id="quarters-link" href="?experiment=ankle-brake&amp;shape=quarters&amp;delay=100&amp;rise=200">Quarter-rise comparison</a></div>
     <h1 id="heading">Weight transfer</h1><p id="question">What happens under the other foot when one prosthetic ankle loses its controller?</p></div>
   <section class="console" aria-label="Interactive weight transfer">
     <div class="stage">
@@ -34,7 +34,7 @@
       <input id="brake-delay" type="range" min="0" max="500" step="10" value="0">
       <div class="range-label"><label for="brake-rise">Time to full strength</label><output id="rise-value" for="brake-rise">0 ms</output></div>
       <input id="brake-rise" type="range" min="0" max="500" step="10" value="0">
-      <label for="brake-profile">How the brake builds strength</label><select id="brake-profile">
+      <div id="profile-settings"><label for="brake-profile">How the brake builds strength</label><select id="brake-profile">
       <option value="linear">Even rise</option><option value="early">Faster at the start</option><option value="late">Faster at the end</option><option value="custom">Custom midpoint</option></select>
       <div id="midpoint-settings" hidden>
         <div class="range-label"><label for="brake-midpoint">Selected strength at halfway</label><output id="midpoint-value" for="brake-midpoint"></output></div>
@@ -46,6 +46,20 @@
       <div id="reference-midpoint-settings" hidden>
         <div class="range-label"><label for="reference-midpoint">Reference strength at halfway</label><output id="reference-midpoint-value" for="reference-midpoint"></output></div>
         <input id="reference-midpoint" type="range" min="1" max="99" step="1" value="50">
+      </div></div>
+      <div id="quarter-settings" hidden>
+        <div class="range-label"><label for="shared-mid">Shared halfway strength</label><output id="shared-mid-value" for="shared-mid"></output></div>
+        <input id="shared-mid" type="range" min="1" max="99" step="1" value="50">
+        <div class="quarter-pair" role="group" aria-labelledby="quarter-first-label">
+          <strong id="quarter-first-label">At 25% of the rise</strong>
+          <div><label id="ref25-arm" for="ref25">Reference</label><output for="ref25" id="ref25-value"></output><input id="ref25" aria-labelledby="quarter-first-label ref25-arm" type="range" min="1" max="50" value="25"></div>
+          <div><label id="q25-arm" for="q25">Selected</label><output for="q25" id="q25-value"></output><input id="q25" aria-labelledby="quarter-first-label q25-arm" type="range" min="1" max="50" value="40"></div>
+        </div>
+        <div class="quarter-pair" role="group" aria-labelledby="quarter-last-label">
+          <strong id="quarter-last-label">At 75% of the rise</strong>
+          <div><label id="ref75-arm" for="ref75">Reference</label><output for="ref75" id="ref75-value"></output><input id="ref75" aria-labelledby="quarter-last-label ref75-arm" type="range" min="50" max="99" value="75"></div>
+          <div><label id="q75-arm" for="q75">Selected</label><output for="q75" id="q75-value"></output><input id="q75" aria-labelledby="quarter-last-label q75-arm" type="range" min="50" max="99" value="75"></div>
+        </div>
       </div></div>
       <div class="range-label"><label id="when-label" for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
       <input id="when" type="range" min="0" max="259" value="40" step="1">
