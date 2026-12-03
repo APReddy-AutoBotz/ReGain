@@ -7,6 +7,8 @@
 *.json text eol=lf
 *.jsonl text eol=lf
 *.csv text eol=lf
+studio/replay/* text eol=lf
+site/index.html text eol=lf
 experiments/*.md text eol=lf
 
 # Retain the exact recorded bytes of the G2 transcripts across checkout platforms.
