@@ -1,4 +1,4 @@
-name: Publish the recorded replay
+name: Publish the simulation and recorded replay
 on:
   push:
     branches: [main]
@@ -19,10 +19,19 @@ jobs:
           python3 scripts/build-replay-site.py --output "$RUNNER_TEMP/replay.html"
           cmp site/index.html "$RUNNER_TEMP/replay.html"
           python3 -m unittest studio.test_recorded_replay
+      - name: Build the browser simulator
+        run: python3 scripts/build-motion-site.py "$RUNNER_TEMP/public"
+      - name: Verify browser controls and physical response
+        env:
+          REGAIN_BROWSER: chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser-check" --no-audit --no-fund --ignore-scripts playwright@1.58.2
+          python3 -m http.server 8772 --bind 127.0.0.1 --directory "$RUNNER_TEMP/public" &
+          NODE_PATH="$RUNNER_TEMP/browser-check/node_modules" node scripts/check-motion-browser.cjs http://127.0.0.1:8772/
       - uses: actions/upload-pages-artifact@v5.0.0
         if: github.ref == 'refs/heads/main'
         with:
-          path: site
+          path: ${{ runner.temp }}/public
   publish:
     needs: verify
     if: github.ref == 'refs/heads/main'

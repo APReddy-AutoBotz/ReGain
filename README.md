@@ -2,9 +2,11 @@
 
 ReGain is a QNX 8.0 simulation workbench for measuring how a prosthetic-ankle controller or its failure changes the load on a virtual body before anyone wears a device.
 
+Try a supported weight transfer in your browser. Interrupt either ankle at a time you choose and compare its motion and foot forces with both controllers active. This browser experiment runs the portable C++ policies and guards locally. [Open the interactive simulator](https://apreddy-autobotz.github.io/ReGain/)
+
 ## The 20-second result
 
-In a supported transfer from right to left, we stopped the left ankle’s policy process. The QNX supervisor reduced that ankle’s command to zero while the right policy kept receiving approvals. The **right foot’s peak resultant force rose from 234.8 N to 269.8 N (+35.0 N)** in the scoring window. Open **Left policy killed** and move the cursor through the fault. The replay opens without the guest or SDK. [Recorded comparison](https://apreddy-autobotz.github.io/ReGain/) · [Offline copy to open from your checkout](site/index.html) · [Original measurements](evidence/v2/20261201-stage-d/faults/physical-outcomes.md)
+In a supported transfer from right to left, we stopped the left ankle’s policy process. The QNX supervisor reduced that ankle’s command to zero while the right policy kept receiving approvals. The **right foot’s peak resultant force rose from 234.8 N to 269.8 N (+35.0 N)** in the scoring window. Open **Left policy killed** and move the cursor through the fault. The replay opens without the guest or SDK. [Recorded comparison](https://apreddy-autobotz.github.io/ReGain/compare.html) · [Offline copy to open from your checkout](site/index.html) · [Original measurements](evidence/v2/20261201-stage-d/faults/physical-outcomes.md)
 
 ## How ReGain uses QNX
 
@@ -39,6 +41,8 @@ From PowerShell at the root of that prepared checkout, run one command.
 ```
 
 The browser opens the local workbench. Choose **Two prostheses (preview)** for the native two-ankle experiment, or open the standalone recorded comparison above. Use **Reset run** for another experiment and `.\regain.cmd --stop` to shut down the server. [Operator guide](docs/g4-workbench.md)
+
+To reproduce the public website with Python and a WebAssembly-capable Clang/LLD toolchain, run `python scripts/build-motion-site.py runs/public`, then `python -m http.server 8772 --bind 127.0.0.1 --directory runs/public`. Open `http://127.0.0.1:8772/`. The build verifies the pinned MuJoCo browser package, compiles the portable policy and guard, and packages both conditioned starting states. The deployed site serves every runtime asset from the same origin.
 
 ## Model and release evidence
 

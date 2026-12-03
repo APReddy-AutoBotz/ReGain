@@ -6,7 +6,7 @@ In the focus groups behind the Prosthetic Limb Users Survey of Mobility, people 
 
 ## What it does
 
-ReGain lets a prosthetics engineer compare controllers during the same supported weight transfer. In the two-ankle simulation, the engineer can stop the left policy process and watch the supervisor reduce the left command to zero while the right policy continues to receive approvals. In the recorded example, the right foot’s peak resultant force increased from **234.8 N to 269.8 N (+35.0 N)**. The replay puts both runs on one clock and links the traces to their source files. It opens in a browser without a QNX installation. [Explore the recorded comparison](https://apreddy-autobotz.github.io/ReGain/) · [Original fault measurements](https://github.com/APReddy-AutoBotz/ReGain/blob/2b929910f77bd0351a27d281cc94f5b017d23eeb/evidence/v2/20261201-stage-d/faults/physical-outcomes.md)
+ReGain lets a prosthetics engineer compare controllers during the same supported weight transfer. In the two-ankle simulation, the engineer can stop the left policy process and watch the supervisor reduce the left command to zero while the right policy continues to receive approvals. In the recorded example, the right foot’s peak resultant force increased from **234.8 N to 269.8 N (+35.0 N)**. The replay puts both runs on one clock and links the traces to their source files. It opens in a browser without a QNX installation. [Explore the recorded comparison](https://apreddy-autobotz.github.io/ReGain/compare.html) · [Original fault measurements](https://github.com/APReddy-AutoBotz/ReGain/blob/2b929910f77bd0351a27d281cc94f5b017d23eeb/evidence/v2/20261201-stage-d/faults/physical-outcomes.md)
 
 ## How we built it
 

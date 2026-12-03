@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,"><title>Compare a failure · ReGain Research Studio</title>
 <style>{{CSS}}</style></head>
-<body><header><div class="wrap mast"><b>ReGain</b><span>Research Studio</span><a id="back" hidden href="/">Return to workbench</a></div></header>
+<body><header><div class="wrap mast"><b>ReGain</b><span>Research Studio</span><a id="back" hidden href="/">Return to workbench</a><a id="motion-link" hidden href="./">Interactive simulation</a></div></header>
 <main class="wrap">
 <p class="lead">ReGain is a QNX test workbench for measuring how a virtual prosthetic ankle controller changes the loads on a supported body.</p>
 <article aria-labelledby="title">
@@ -19,6 +19,9 @@
 <section aria-labelledby="timeline"><h2 id="timeline">Transfer timeline</h2>
 <div class="scrub"><div><label for="cycle">Inspect cycle</label> <output id="position" for="cycle"></output></div><input id="cycle" type="range" step="1" aria-describedby="keys"><p id="keys">Arrow keys move one cycle. Home and End select the first and last cycles.</p></div>
 <p id="event"></p>
+<h3>Recorded ankle motion</h3>
+<p>Each foot rotates by its recorded ankle angle relative to a fixed shin. The horizontal line marks neutral.</p>
+<div id="ankle-poses"></div>
 <div id="charts"></div>
 <h2>Values at the selected cycle</h2><p id="sampling">Force readings refer to the observation at the beginning of the cycle. The approved command applies to the following interval.</p>
 <div class="table-wrap"><table><thead><tr><th>Measurement</th><th id="baseline"></th><th id="comparison"></th></tr></thead><tbody id="values"></tbody></table></div></section>
