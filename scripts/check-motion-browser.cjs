@@ -88,9 +88,56 @@ async function main() {
     assert.match(await angles.innerText(),/Local control/);
     await page.getByRole("link",{name:"Interactive simulation"}).click();
     await ready();
+    await page.getByRole("link",{name:"Ankle sensor loss"}).click();
+    await ready();
+    const sensorLoss = {
+      load: await page.locator("#load-detail").innerText(),
+      peakRotation: await page.locator("#peak-travel").innerText(),
+      peakDifference: await page.locator("#peak-gap").innerText()
+    };
+    assert.match(sensorLoss.load, /262\.5 N vertically/);
+    assert.equal(sensorLoss.peakRotation,"2.35°");
+    assert.equal(sensorLoss.peakDifference,"0.45°");
+    assert.match(await page.locator("#peak-detail").innerText(), /428 ms/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth));
+    // Numerical references from scripts/reference-sensor-loss.py with MuJoCo 3.3.7.
+    await jump(119);
+    assert.ok((await readings()).every(([a,b]) => a===b));
+    await jump(120);
+    const onset=await readings(), onsetImage=await scene();
+    assert.equal(onset[0][0],onset[0][1]);assert.equal(onset[0][1],"5.50°");
+    assert.deepEqual(onset.slice(4,6).map(pair=>pair[1]),["Drive off","Drive off"]);
+    assert.equal(await page.locator("#delta-angle").innerText(),"0.00°");
+    await jump(150);
+    const passive=await readings();
+    assert.notEqual(passive[0][0],passive[0][1]);
+    assert.notEqual(await scene(),onsetImage);
+    assert.equal(await page.locator("#timeline").getAttribute("max"),"170");
+    if (out) {
+      await page.screenshot({path:path.join(out,"sensor-loss-mobile.png"),fullPage:true});
+      await page.setViewportSize({width:1152,height:850});
+      await page.screenshot({path:path.join(out,"sensor-loss-desktop.png"),fullPage:true});
+    }
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth<=innerWidth));
+    await page.locator("#torso-load").selectOption("50");await ready();
+    assert.equal(await page.locator("#peak-gap").innerText(),"0.74°");
+    assert.match(await page.locator("#load-detail").innerText(),/313\.1 N vertically/);
+    await page.locator("#direction").selectOption("left-to-right");await ready();
+    await page.locator("#torso-load").selectOption("25");await ready();
+    await page.locator("#when").fill("40");
+    await page.waitForFunction(() => document.querySelector("#timeline").max==="90" && !document.querySelector("#play").disabled);
+    assert.equal(await page.locator("#peak-travel").innerText(),"7.49°");
+    assert.equal(await page.locator("#peak-gap").innerText(),"2.42°");
+    await jump(90);await page.locator("#play").click();
+    await page.waitForFunction(() => Number(document.querySelector("#timeline").value)<10);
+    await page.locator("#play").click();
+    await jump(60);
+    await page.locator("#interrupt").click();await ready();
+    assert.equal(await page.locator("#when-value").textContent(),"0.60 s");
+    assert.equal(await page.locator("#timeline").getAttribute("max"),"110");
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
-      left_angle_deg:interrupted[0],right_resultant:interrupted[3],errors},null,2));
+      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,errors},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});

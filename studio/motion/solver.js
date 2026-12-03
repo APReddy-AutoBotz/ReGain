@@ -66,7 +66,7 @@ export class Walker {
       end(this.feet[i],-1), end(this.feet[i],1)])};
   }
 
-  step(fraction, commands) {
+  step(fraction, commands, torsoLoadN = 0) {
     const d = this.data, a = this.axis;
     const flexion = this.input.movement.flexion_rad;
     for (const [i, side] of sides.entries()) {
@@ -75,15 +75,17 @@ export class Walker {
         const axis = a[side+"_"+name];
         d.ctrl[axis.actuator] = clamp((220*(target-d.qpos[axis.q]) - 12*d.qvel[axis.v])/axis.gear, 1);
       }
-      d.ctrl[a[side+"_ankle"].actuator] = commands[i];
+      // An open drive supplies no motor torque. Joint damping and contact remain in the plant.
+      d.ctrl[a[side+"_ankle"].actuator] = commands === null ? 0 : commands[i];
     }
     d.qfrc_applied[a.rootx.v] = clamp(-350*d.qpos[a.rootx.q] - 65*d.qvel[a.rootx.v],45);
     d.qfrc_applied[a.rooty.v] = 0;
+    d.xfrc_applied[6*this.body+2] = -torsoLoadN;
     this.mj.mj_step(this.model,d);
     this.mj.mj_forward(this.model,d);
   }
 
-  solve(direction, stops) {
+  solve(direction, stops, device = null) {
     const {mj, model, data:d, policy:p, axis:a} = this;
     const {transfer_steps: transfer, end_hold_steps: hold} = this.input.movement;
     const sig = mj.mjtState.mjSTATE_INTEGRATION.value;
@@ -94,28 +96,50 @@ export class Walker {
     mj.mj_forward(model,d);
     p.reset_pair();
     const frames = [];
+    const endStep = device ? (device.lossCycle + 50)*4 : transfer+hold;
+    let previousCount = null, leftSubsteps = [];
     let status = [null,null], commands = [0,0];
-    for (let step = 0; step <= transfer+hold; step += 4) {
+    for (let step = 0; step <= endStep; step += 4) {
       const load = this.loads();
       const angles = sides.map(side => d.qpos[a[side+"_ankle"].q]);
       const velocity = sides.map(side => d.qvel[a[side+"_ankle"].v]);
       const pitch = d.qpos[a.rooty.q], comZ = d.subtree_com[3*this.body+2];
       if (![...angles, ...load.normal, ...load.resultant, pitch, comZ].every(Number.isFinite) ||
           Math.abs(pitch) > 0.60 || comZ < 0.55) throw Error("Model left the supported transfer bounds");
-      frames.push({pose:this.pose(), angles, force:load.resultant, normal:load.normal, status, commands,
-                   time:step*this.dt, support:d.qfrc_applied[a.rootx.v]});
-      if (step === transfer+hold) break;
-      p.observe(...load.normal, load.resultant[1], ...angles, ...velocity, pitch,
+      const silent = Boolean(device?.cut && step >= device.lossCycle*4);
+      const frame = {pose:this.pose(), angles, force:load.resultant, normal:load.normal, status,
+                     commands:silent ? [null,null] : commands, time:step*this.dt, support:d.qfrc_applied[a.rootx.v]};
+      if (device) Object.assign(frame, {silent, leftSubsteps});
+      frames.push(frame);
+      if (step === endStep) break;
+      if (silent) {
+        commands = null;
+        status = [null,null];
+      } else {
+        const sensedAngles = angles.slice();
+        if (device) {
+          // 14-bit absolute joint encoder. The first velocity estimate is initialized to zero.
+          const counts = 16384, turn = 2*Math.PI;
+          const count = Math.floor(angles[0]*counts/turn + 0.5);
+          sensedAngles[0] = count*turn/counts;
+          velocity[0] = previousCount === null ? 0 : (count-previousCount)*turn/(counts*4*this.dt);
+          previousCount = count;
+        }
+        p.observe(...load.normal, load.resultant[1], ...sensedAngles, ...velocity, pitch,
                 d.qvel[a.rooty.v], d.sensordata[0], ...load.grounded);
-      const seq = step/4+1;
-      status = sides.map((side,i) => p.decide(i, direction.endsWith(side) ? 2 : 3, seq,
+        const seq = step/4+1;
+        status = sides.map((side,i) => p.decide(i, direction.endsWith(side) ? 2 : 3, seq,
                           stops[i] === seq, d.time, comZ, load.resultant[0], this.weight));
-      if (status.some(s => s !== 2 && s !== 5)) throw Error("An ankle guard stopped the transfer");
-      commands = sides.map((_, i) => p.command(i));
+        if (status.some(s => s !== 2 && s !== 5)) throw Error("An ankle guard stopped the transfer");
+        commands = sides.map((_, i) => p.command(i));
+      }
+      leftSubsteps = [];
       for (let sub = 1; sub <= 4; sub++) {
         const t = Math.min(1,(step+sub)/transfer);
         const f = t*t*(3-2*t);
-        this.step(direction === "right-to-left" ? f : 1-f, commands);
+        const ramp = Math.min(1,(step+sub)*this.dt/0.20);
+        this.step(direction === "right-to-left" ? f : 1-f, commands, (device?.loadN ?? 0)*ramp*ramp*(3-2*ramp));
+        if (device) leftSubsteps.push(d.qpos[a.left_ankle.q]);
       }
     }
     return frames;
