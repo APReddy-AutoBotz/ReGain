@@ -2,9 +2,12 @@ const el = id => document.getElementById(id);
 const palette = ["#71e1c0","#f8bb79"];
 const sides = ["Left","Right"];
 const radiansToDegrees = 180 / Math.PI;
+const deg = value => (value*radiansToDegrees).toFixed(2)+"°";
+const signedDeg = value => (value>0 ? "+" : "")+deg(value);
 const seconds = cycle => (cycle / 100).toFixed(2) + " s";
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const experiment = new URLSearchParams(location.search).get("experiment");
+const query = new URLSearchParams(location.search);
+const experiment = query.get("experiment");
 const compareBrake = experiment === "ankle-brake";
 const sensorLoss = compareBrake || experiment === "sensor-loss";
 const activeLink = compareBrake ? "brake-link" : sensorLoss ? "loss-link" : "control-link";
@@ -24,16 +27,18 @@ if (sensorLoss) {
 if (compareBrake) {
   document.title="Ankle brake · ReGain Research Studio";
   el("heading").textContent="Ankle brake";
-  el("question").textContent="Under the same load, how far does the left ankle rotate after sensor loss with and without a brake?";
-  el("base-title").textContent=el("base-column").textContent="Without brake";
-  el("trial-title").textContent=el("trial-column").textContent="With brake";
+  el("question").textContent="How far does the loaded ankle rotate while it waits for the brake to engage?";
+  const initialDelay=query.get("delay");
+  if (/^\d{1,3}$/.test(initialDelay) && Number(initialDelay)<=500 && Number(initialDelay)%10===0) {
+    el("brake-delay").value=initialDelay;
+    el("brake-reference").value="immediate";
+  }
   el("brake-settings").hidden=false;
   el("sensor-stats").hidden=true;
   el("brake-stats").hidden=false;
   el("loss-title").textContent="Peak ankle rotation in the first 0.50 s";
-  el("angle-caption").textContent="Left foot relative to shin · solid with brake, dashed without";
-  el("history-caption").textContent="Rotation from the shared loss pose · solid green with brake, dashed gray without";
-  el("assumption").textContent="Both runs lose the left encoder reading and switch off both ankle motors. The left brake engages immediately in the braked run and resists rotation up to the selected torque limit. It can slip. Gravity, joint damping, support and prescribed hip and knee motion continue in both runs. Brake strength and engagement time are simulation assumptions.";
+  el("delay-detail").hidden=false;
+  el("assumption").textContent="Both runs switch off both ankle motors at the first missing reading. After the selected delay, the full braking capacity becomes available in one step. The joint can still slip. Gravity, damping, support and prescribed hip and knee motion continue. Delay and brake strength are simulation settings.";
 }
 let result, wanted = 0, position = 0, playing = false, lastTime, request;
 let session, pending = false, queued, focusAfterChange = false;
@@ -129,6 +134,12 @@ function drawHistory(reference, trial, m, at) {
   const high=Math.max(low+1,Math.ceil(Math.max(...lines[0],...lines[1],0)));
   const x=i => 35+i/200*(w-50), y=v => 9+(high-v)/(high-low)*(h-32);
   ctx.font="11px system-ui";ctx.fillStyle="#3b5450";
+  if (m.brakeNm>0 && m.delayMs>0) {
+    const edge=x(m.delayMs/2.5);
+    ctx.fillStyle="#fbefd9";ctx.fillRect(x(0),9,edge-x(0),h-32);
+    ctx.strokeStyle="#88642d";ctx.beginPath();ctx.moveTo(edge,9);ctx.lineTo(edge,h-23);ctx.stroke();
+    ctx.fillStyle="#3b5450";
+  }
   for (const tick of new Set([low,0,high])) {
     ctx.fillText(tick+"°",2,y(tick)+4);
     ctx.strokeStyle="#dae2dd";ctx.beginPath();ctx.moveTo(x(0),y(tick));ctx.lineTo(x(200),y(tick));ctx.stroke();
@@ -146,20 +157,42 @@ function drawHistory(reference, trial, m, at) {
   }
 }
 
+function describeBrakes(m) {
+  const immediate=m.brakeReference==="immediate";
+  const base=immediate ? "Immediate brake" : "Without brake";
+  const trial=m.delayMs || immediate ? m.delayMs+" ms delay" : "With brake";
+  el("base-title").textContent=el("base-column").textContent=base;
+  el("trial-title").textContent=el("trial-column").textContent=trial;
+  el("base-peak-label").textContent=immediate ? "Peak with immediate brake" : "Peak without brake";
+  el("trial-peak-label").textContent=m.delayMs || immediate ? "Peak at "+m.delayMs+" ms delay" : "Peak with brake";
+  el("change-label").textContent=immediate ? "Peak change due to delay" : "Change from no brake";
+  el("unbraked-peak").textContent=deg(m.referenceExcursion);
+  el("braked-peak").textContent=deg(m.excursion);
+  el("brake-change").textContent=signedDeg(m.excursion-m.referenceExcursion);
+  const key="solid green = "+trial.toLowerCase()+", dashed gray = "+base.toLowerCase();
+  el("angle-caption").textContent="Left foot relative to shin · "+key;
+  const waiting=m.brakeNm>0 && m.delayMs>0;
+  el("history-caption").textContent="Rotation from the shared loss pose · "+key+
+    (waiting ? ". Shading marks the "+m.delayMs+" ms before engagement." : ".");
+  el("peak-detail").textContent="Each peak is the farthest the ankle rotated from its angle at signal loss.";
+  let detail="The brake is off in both runs.";
+  if (m.brakeNm>0) {
+    detail="At "+seconds(m.lossCycle+m.delayMs/10)+", the selected brake engages"+
+      (m.delayMs===500 ? " at the end of observation" : "")+". At that instant the ankle has rotated "+
+      deg(m.angleAtEngagement-m.angleAtLoss)+" from the loss pose.";
+    if (!immediate && m.delayMs>0) detail+=" Immediate braking peaks at "+deg(m.immediateExcursion)+
+      ". The delay changes peak rotation by "+signedDeg(m.excursion-m.immediateExcursion)+".";
+  }
+  el("delay-detail").textContent=detail;
+}
+
 function renderYield(at, frame, m) {
-  const deg = value => (value*radiansToDegrees).toFixed(2)+"°";
   const after=at>=m.lossCycle;
   el("trial-delta").textContent=after ? deg(frame.angles[0]-m.angleAtLoss)+" from loss pose" : "Left sensor reporting";
   el("base-delta").textContent=after ? deg(result.baseline[at].angles[0]-m.angleAtLoss)+" from loss pose" : "Left sensor reporting";
   el("load-detail").textContent="At signal loss, the left foot carried "+m.footLoadN.toFixed(1)+
     " N vertically. Model weight "+m.weightN.toFixed(1)+" N · additional torso load "+m.loadN+" N.";
-  if (compareBrake) {
-    el("unbraked-peak").textContent=deg(m.referenceExcursion);
-    el("braked-peak").textContent=deg(m.excursion);
-    const change=m.excursion-m.referenceExcursion;
-    el("brake-change").textContent=(change>0 ? "+" : "")+deg(change);
-    el("peak-detail").textContent="Each peak is the farthest the ankle rotated from its angle at signal loss. Change is the braked peak minus the unbraked peak.";
-  } else {
+  if (!compareBrake) {
     el("delta-angle").textContent=after ? deg(frame.angles[0]-m.angleAtLoss) : "Before loss";
     el("peak-travel").textContent=deg(m.excursion);
     el("peak-gap").textContent=deg(m.separation);
@@ -200,8 +233,14 @@ function render() {
   if (result.measurement) {
     renderYield(at,b,result.measurement);
     detail=b.silent ? "Left sensor silent. Both ankle drives off. Showing passive motion." : "Left sensor reporting. Both ankle drives active.";
-    if (compareBrake && b.silent) detail="Sensor lost in both runs. All ankle drives off. "+
-      (b.brakeNm ? "Left brake engaged in the second run ("+b.brakeNm+" N·m limit)." : "Brake set to zero in both runs.");
+    if (compareBrake && b.silent) {
+      const m=result.measurement;
+      const remaining=m.delayMs-(at-m.lossCycle)*10;
+      let brakeStatus="Brake set to zero in both runs.";
+      if (m.brakeNm>0) brakeStatus=remaining>0 ? "Selected brake waiting until "+seconds(m.lossCycle+m.delayMs/10)+"." :
+        "Selected brake engaged ("+m.brakeNm+" N·m limit).";
+      detail="Sensor lost in both runs. All ankle drives off. "+brakeStatus;
+    }
   }
   const status = (at === result.trial.length-1 ? "Observation ended. " : "") + detail;
   if (!pending && el("status").textContent !== status) el("status").textContent=status;
@@ -237,7 +276,12 @@ function solve(focus = true) {
   const task={id:++wanted, direction:el("direction").value,
     stops:sides.map(side => fault === "both" || fault === side.toLowerCase() ? step+1 : null)};
   if (sensorLoss) task.device={lossCycle:step,loadN:Number(el("torso-load").value)};
-  if (compareBrake) task.device.brakeNm=Number(el("brake-limit").value);
+  if (compareBrake) {
+    const delayMs=Number(el("brake-delay").value);
+    el("delay-value").textContent=delayMs+" ms";
+    el("brake-delay").setAttribute("aria-valuetext",delayMs+" milliseconds");
+    Object.assign(task.device,{brakeNm:Number(el("brake-limit").value),delayMs,brakeReference:el("brake-reference").value});
+  }
   if (pending) queued=task;
   else {pending=true;session.postMessage(task);}
 }
@@ -247,6 +291,7 @@ function receive({data}) {
   if (data.error) {console.error(data.error);fail();return;}
   const first=!result;
   result=data;pending=false;
+  if (compareBrake) describeBrakes(data.measurement);
   el("settings").disabled=el("timeline").disabled=el("play").disabled=false;
   el("timeline").max=result.trial.length-1;
   if (first) position = reduced.matches ? Number(el("when").value)+25 : 0;
@@ -263,10 +308,11 @@ el("interrupt").onclick=() => {
   el("when").value=Math.max(Number(el("when").min),Math.min(Number(el("when").max),Math.round(position)));
   solve();
 };
-for (const id of ["direction","fault","torso-load","brake-limit"]) el(id).onchange=() => solve();
+for (const id of ["direction","fault","torso-load","brake-limit","brake-reference"]) el(id).onchange=() => solve();
 let editFrame;
-el("when").oninput=() => {
-  el("when-value").textContent=seconds(Number(el("when").value));
+for (const id of ["when","brake-delay"]) el(id).oninput=() => {
+  if (id==="when") el("when-value").textContent=seconds(Number(el(id).value));
+  else el("delay-value").textContent=el(id).value+" ms";
   cancelAnimationFrame(editFrame);
   editFrame=requestAnimationFrame(() => solve());
 };

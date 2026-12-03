@@ -16,7 +16,7 @@ from experiments import authority_v2
 from experiments.transfer import smooth_fraction
 
 
-def trajectory(direction, cycle, load_n, cut, brake_nm=0):
+def trajectory(direction, cycle, load_n, cut, brake_nm=0, delay_ms=0):
     walker = authority_v2.plant()
     cfg = json.loads((ROOT / "experiments/authority-v1.json").read_bytes())
     state = ROOT / "evidence/v2/20261201-stage-c/matched/states" / f"{direction}-2-1.npy"
@@ -32,8 +32,8 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0):
         for tick in range(cycle + 50):
             if tick == cycle:
                 loss_load = float(walker.ground_forces()[0]["left"][2])
-                if cut:
-                    walker.model.dof_frictionloss[walker.model.joint("left_ankle").dofadr[0]] += brake_nm
+            if cut and tick == cycle + delay_ms//10:
+                walker.model.dof_frictionloss[walker.model.joint("left_ankle").dofadr[0]] += brake_nm
             if cut and tick >= cycle:
                 drive = (0., 0.)
             else:
@@ -55,9 +55,12 @@ def trajectory(direction, cycle, load_n, cut, brake_nm=0):
     return np.array(path), loss_load
 
 
-def measure(direction, cycle, load_n, brake_nm=None):
-    reference, reference_load = trajectory(direction, cycle, load_n, brake_nm is not None)
-    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0)
+def measure(direction, cycle, load_n, brake_nm=None, delay_ms=None):
+    if delay_ms is not None and (brake_nm is None or delay_ms not in range(0, 501, 10)):
+        raise ValueError("A brake delay needs a brake capacity and a delay of 0..500 ms in 10 ms steps")
+    reference_brake = brake_nm if delay_ms is not None else 0
+    reference, reference_load = trajectory(direction, cycle, load_n, brake_nm is not None, reference_brake)
+    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0, delay_ms or 0)
     start = cycle*4
     if reference_load != loss_load or not np.array_equal(reference[:start+1], cut[:start+1]):
         raise ValueError("Unmatched load or trajectory at signal loss")
@@ -68,7 +71,13 @@ def measure(direction, cycle, load_n, brake_nm=None):
             "max_difference_deg": math.degrees(max(np.abs(cut-reference)))}
     if brake_nm is not None:
         result["brake_capacity_nm"] = brake_nm
-        result["unbraked_max_travel_deg"] = math.degrees(max(np.abs(reference[start:]-reference[start])))
+        reference_peak = math.degrees(max(np.abs(reference[start:]-reference[start])))
+        if delay_ms is None:
+            result["unbraked_max_travel_deg"] = reference_peak
+        else:
+            result.update(delay_ms=delay_ms, immediate_max_travel_deg=reference_peak,
+                          change_in_peak_deg=result["max_travel_deg"]-reference_peak,
+                          angle_change_at_delay_deg=math.degrees(cut[start+delay_ms//10*4]-cut[start]))
     return result
 
 
@@ -79,5 +88,9 @@ if __name__ == "__main__":
     ap.add_argument("--load", type=int, choices=(0, 25, 50), default=0)
     ap.add_argument("--brake-nm", type=int, choices=(0, 2, 4, 8),
                     help="Compare two sensor failures, with this passive brake torque limit and without a brake")
+    ap.add_argument("--delay-ms", type=int, choices=range(0, 501, 10), metavar="0..500",
+                    help="Compare the selected engagement delay with the same brake applied immediately")
     args = ap.parse_args()
-    print(json.dumps(measure(args.direction, args.cycle, args.load, args.brake_nm), indent=2))
+    if args.delay_ms is not None and args.brake_nm is None:
+        ap.error("--delay-ms requires --brake-nm")
+    print(json.dumps(measure(args.direction, args.cycle, args.load, args.brake_nm, args.delay_ms), indent=2))

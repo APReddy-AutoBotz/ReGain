@@ -174,9 +174,54 @@ async function main() {
     await page.waitForFunction(() => document.querySelector("#timeline").max==="90" && !document.querySelector("#play").disabled);
     assert.deepEqual(await peakPair(),["7.49°","6.09°","-1.39°"]);
     assert.match(await page.locator("#load-detail").innerText(),/244\.8 N vertically/);
+    await page.goto(new URL("?experiment=ankle-brake&delay=200",url).href);await ready();
+    const delay = async ms => {
+      await page.locator("#brake-delay").fill(String(ms));
+      await page.waitForFunction(value=>document.querySelector("#trial-title").textContent===value+" ms delay" &&
+        !document.querySelector("#play").disabled, ms);
+    };
+    assert.equal(await page.locator("#brake-reference").inputValue(),"immediate");
+    const delayPeaks=await peakPair();
+    assert.deepEqual(delayPeaks,["1.87°","2.18°","+0.31°"]);
+    assert.match(await page.locator("#load-detail").innerText(),/262\.5 N vertically/);
+    assert.match(await page.locator("#delay-detail").innerText(),/1\.40 s.*-1\.58°/);
+    await jump(119);assert.ok((await readings()).every(([a,b])=>a===b));
+    await jump(120);
+    assert.deepEqual((await readings()).slice(4,6),brakeOnset.slice(4,6));
+    assert.deepEqual((await readings()).at(-1),["4 N·m","0 N·m"]);
+    await jump(139);const waiting=await readings();
+    assert.notEqual(waiting[0][0],waiting[0][1]);
+    assert.deepEqual(waiting.at(-1),["4 N·m","0 N·m"]);
+    assert.match(await page.locator("#status").innerText(),/waiting until 1\.40 s/);
+    const waitingScene=await scene();
+    await jump(140);assert.deepEqual((await readings()).at(-1),["4 N·m","4 N·m"]);
+    assert.match(await page.locator("#status").innerText(),/Selected brake engaged/);
+    assert.notEqual(await scene(),waitingScene);
+    if (out) await page.screenshot({path:path.join(out,"delay-mobile.png"),fullPage:true});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1152,height:850});
+    if (out) await page.screenshot({path:path.join(out,"delay-desktop.png"),fullPage:true});
+    await delay(0);await jump(145);
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    assert.deepEqual(await peakPair(),["1.87°","1.87°","0.00°"]);
+    await delay(500);await jump(169);
+    assert.deepEqual((await readings()).at(-1),["4 N·m","0 N·m"]);
+    await jump(170);assert.deepEqual((await readings()).at(-1),["4 N·m","4 N·m"]);
+    assert.deepEqual(await peakPair(),["1.87°","2.35°","+0.48°"]);
+    await page.locator("#brake-reference").selectOption("off");await ready();
+    assert.deepEqual(await peakPair(),["2.35°","2.35°","0.00°"]);
+    assert.match(await page.locator("#delay-detail").innerText(),/end of observation.*\+0\.48°/);
+    await delay(200);await jump(139);
+    assert.ok((await readings()).every(([a,b])=>a===b));
+    await jump(140);
+    assert.ok((await readings()).slice(0,-1).every(([a,b])=>a===b));
+    await jump(145);assert.notEqual(...(await readings())[0]);
+    await page.locator("#brake-limit").selectOption("0");await ready();
+    assert.deepEqual(await peakPair(),["2.35°","2.35°","0.00°"]);
+    assert.match(await page.locator("#delay-detail").innerText(),/brake is off/);
     assert.deepEqual(errors,[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
-      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,errors},null,2));
+      left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,errors},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});
