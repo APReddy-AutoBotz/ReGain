@@ -16,7 +16,7 @@ from experiments import authority_v2
 from experiments.transfer import smooth_fraction
 
 
-def trajectory(direction, cycle, load_n, cut):
+def trajectory(direction, cycle, load_n, cut, brake_nm=0):
     walker = authority_v2.plant()
     cfg = json.loads((ROOT / "experiments/authority-v1.json").read_bytes())
     state = ROOT / "evidence/v2/20261201-stage-c/matched/states" / f"{direction}-2-1.npy"
@@ -32,6 +32,8 @@ def trajectory(direction, cycle, load_n, cut):
         for tick in range(cycle + 50):
             if tick == cycle:
                 loss_load = float(walker.ground_forces()[0]["left"][2])
+                if cut:
+                    walker.model.dof_frictionloss[walker.model.joint("left_ankle").dofadr[0]] += brake_nm
             if cut and tick >= cycle:
                 drive = (0., 0.)
             else:
@@ -53,17 +55,21 @@ def trajectory(direction, cycle, load_n, cut):
     return np.array(path), loss_load
 
 
-def measure(direction, cycle, load_n):
-    active, _ = trajectory(direction, cycle, load_n, False)
-    cut, loss_load = trajectory(direction, cycle, load_n, True)
+def measure(direction, cycle, load_n, brake_nm=None):
+    reference, reference_load = trajectory(direction, cycle, load_n, brake_nm is not None)
+    cut, loss_load = trajectory(direction, cycle, load_n, True, brake_nm or 0)
     start = cycle*4
-    if not np.array_equal(active[:start+1], cut[:start+1]):
-        raise ValueError("Trajectories differ before power is removed")
+    if reference_load != loss_load or not np.array_equal(reference[:start+1], cut[:start+1]):
+        raise ValueError("Unmatched load or trajectory at signal loss")
     motion = np.abs(cut[start:]-cut[start])
-    return {"direction": direction, "loss_s": cycle/100, "additional_load_n": load_n,
+    result = {"direction": direction, "loss_s": cycle/100, "additional_load_n": load_n,
             "left_vertical_at_loss_n": loss_load, "loss_angle_deg": math.degrees(cut[start]),
             "max_travel_deg": math.degrees(max(motion)), "peak_after_loss_ms": int(np.argmax(motion))*2.5,
-            "max_difference_deg": math.degrees(max(np.abs(cut-active)))}
+            "max_difference_deg": math.degrees(max(np.abs(cut-reference)))}
+    if brake_nm is not None:
+        result["brake_capacity_nm"] = brake_nm
+        result["unbraked_max_travel_deg"] = math.degrees(max(np.abs(reference[start:]-reference[start])))
+    return result
 
 
 if __name__ == "__main__":
@@ -71,5 +77,7 @@ if __name__ == "__main__":
     ap.add_argument("--direction", choices=DIRECTIONS, default="right-to-left")
     ap.add_argument("--cycle", type=int, choices=range(20, 211), metavar="20..210", default=120)
     ap.add_argument("--load", type=int, choices=(0, 25, 50), default=0)
+    ap.add_argument("--brake-nm", type=int, choices=(0, 2, 4, 8),
+                    help="Compare two sensor failures, with this passive brake torque limit and without a brake")
     args = ap.parse_args()
-    print(json.dumps(measure(args.direction, args.cycle, args.load), indent=2))
+    print(json.dumps(measure(args.direction, args.cycle, args.load, args.brake_nm), indent=2))
