@@ -7,13 +7,15 @@ const {chromium} = require("playwright");
 
 async function main() {
   const [url, out] = process.argv.slice(2);
-  const browser = await chromium.launch({channel:process.env.REGAIN_BROWSER || "msedge"});
+  const browser = await chromium.launch({channel:process.env.REGAIN_BROWSER || "msedge",
+    args:process.platform==="linux" ? ["--enable-unsafe-swiftshader"] : []});
   try {
     const page = await browser.newPage({viewport:{width:1152,height:850}, reducedMotion:"reduce"});
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
-    const warnings = [];
+    const warnings = [], consoleMessages = [];
     page.on("console", m => {
+      consoleMessages.push({type:m.type(),text:m.text(),location:m.location()});
       if (m.type()==="error") errors.push(m.text());
       if (m.type()==="warning") warnings.push(m.text());
     });
@@ -476,10 +478,10 @@ async function main() {
       }
     }
     assert.deepEqual(errors,[]);
-    assert.deepEqual(warnings.filter(message => /three(?:\.js|\b)|content security policy/i.test(message)),[]);
+    assert.deepEqual(consoleMessages,[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",oldLinks,at_s:0.84,
       left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,shapePeaks,
-      midpointPeaks,halfwayCapacity:midpointRows.at(-1),quarterPeaks,quarterCapacities,lateQuarterPeaks,shortestRise,errors,warnings},null,2));
+      midpointPeaks,halfwayCapacity:midpointRows.at(-1),quarterPeaks,quarterCapacities,lateQuarterPeaks,shortestRise,errors,warnings,consoleMessages},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});

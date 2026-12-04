@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5xzLon1ePanvu0V5fQ5jky+e+pWTgh+6qfBnbpsCyKc='; style-src 'sha256-cwD9avujyCzTo5C4hdkC9ONGqgwCw1pzH08c1vCSDcA='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ecKKxTG6ggqLBbNzifoSReYvUGxCLfsiEgqovEe8AvI='; style-src 'sha256-cwD9avujyCzTo5C4hdkC9ONGqgwCw1pzH08c1vCSDcA='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,"><title>Compare a failure · ReGain Research Studio</title>
@@ -53244,7 +53244,8 @@ const ReGainLab = (() => {
     function scopeFor(model) {
       const weight = Number.isFinite(model?.mass_kg) && Number.isFinite(model?.weight_n)
         ? ", "+model.mass_kg.toFixed(1)+" kg ("+Math.round(model.weight_n)+" N)" : "";
-      note.textContent="Simulated planar model"+weight+". "+scopeDetails;
+      const label="Simulated planar model"+weight+". "+scopeDetails;
+      if (note.textContent!==label) note.textContent=label;
     }
     scopeFor(null);
     const meta=element("div","lab-meta"), corners=element("div","lab-corners");
@@ -53262,8 +53263,10 @@ const ReGainLab = (() => {
     meta.append(source); stage.append(canvas);
     host.append(meta, stage, corners, note, toolbar, fallbackLabel);
     let gl;
-    try { gl = canvas.getContext("webgl2", {antialias:true, alpha:false})
-            || canvas.getContext("webgl", {antialias:true, alpha:false}); } catch { /* 2D below */ }
+    // The opaque model has smooth vertex normals. Single-sample rendering also
+    // keeps the software WebGL path usable on machines without a discrete GPU.
+    try { gl = canvas.getContext("webgl2", {antialias:false, alpha:false})
+            || canvas.getContext("webgl", {antialias:false, alpha:false}); } catch { /* 2D below */ }
     let renderer;
     try { if (gl && T) renderer = new T.WebGLRenderer({canvas, context:gl}); } catch { /* 2D below */ }
     if (!renderer) { keepFallback(); return {update(f) {scopeFor(f?.model);}, setPlaying() {}}; }
@@ -53333,6 +53336,7 @@ const ReGainLab = (() => {
     const shadowCanvas=document.createElement("canvas");
     shadowCanvas.width=shadowCanvas.height=512;
     const ctx=shadowCanvas.getContext("2d"), shadowSpan=5;
+    ctx.fillStyle="#c4c3ba"; ctx.fillRect(0,0,512,512); ctx.globalAlpha=.17;
     const toPixel=n=>(.5+n/shadowSpan)*shadowCanvas.width;
     const project=p=>[toPixel(p.x-p.y*sun.position.x/sun.position.y),toPixel(p.z-p.y*sun.position.z/sun.position.y)];
     ctx.strokeStyle="#384737";ctx.fillStyle="#384737";ctx.lineCap="round";ctx.filter="blur(1.8px)";
@@ -53349,8 +53353,9 @@ const ReGainLab = (() => {
       }
     }
     const floorShade=new T.Mesh(new T.PlaneGeometry(shadowSpan,shadowSpan),new T.MeshBasicMaterial({
-      map:new T.CanvasTexture(shadowCanvas),transparent:true,opacity:.21,depthWrite:false
+      map:new T.CanvasTexture(shadowCanvas)
     }));
+    floorShade.material.map.colorSpace=T.SRGBColorSpace;
     floorShade.rotation.x=-Math.PI/2;floorShade.position.y=-.011;
     scene.add(floorShade);
     const plates = {};
@@ -53446,13 +53451,20 @@ const ReGainLab = (() => {
     stage.append(labelLayer);
     const supportTag = element("span","lab-tag lab-support");
     labelLayer.append(supportTag);
+    const contactCanvas=document.createElement("canvas");
+    contactCanvas.width=contactCanvas.height=64;
+    const contactCtx=contactCanvas.getContext("2d"), gradient=contactCtx.createRadialGradient(32,32,0,32,32,32);
+    gradient.addColorStop(0,"rgba(24,41,36,.20)"); gradient.addColorStop(1,"rgba(24,41,36,0)");
+    contactCtx.fillStyle=gradient; contactCtx.fillRect(0,0,64,64);
+    const contactPaint=new T.MeshBasicMaterial({map:new T.CanvasTexture(contactCanvas),transparent:true,depthWrite:false});
+    const footprint=new T.PlaneGeometry(.44,.156);
     const caption = element("div","lab-fault");
     caption.setAttribute("role","status"); caption.hidden=true; meta.append(caption);
     // Screen-facing ribbons keep a dark silhouette at every camera angle. Their
     // first and last vertices stay on the exact measured origin and force tip.
     function overlay(color) {
       return new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,
-        opacity:1,depthWrite:false,depthTest:false,toneMapped:false,fog:false});
+        opacity:1,depthWrite:false,depthTest:false,toneMapped:false,fog:false,forceSinglePass:true});
     }
     function ribbon(group,color,order) {
       const geometry=new T.BufferGeometry();
@@ -53488,11 +53500,8 @@ const ReGainLab = (() => {
       tag.append(element("strong"),element("span","lab-state"));
       corners.append(badges[side]); labelLayer.append(tag);
       // Soft translucent contact shadow attached to the measured foot's projection.
-      const shadow = shadows[side] = new T.Group(); scene.add(shadow);
-      for (const [scale,opacity] of [[1,.055],[.77,.07],[.52,.09]]) {
-        const mesh = new T.Mesh(shapes.oval,new T.MeshBasicMaterial({color:0x182924,transparent:true,opacity,depthWrite:false}));
-        mesh.scale.set(.22*scale,.0005,.078*scale); shadow.add(mesh);
-      }
+      const shadow=shadows[side]=new T.Mesh(footprint,contactPaint);
+      shadow.rotation.x=-Math.PI/2; scene.add(shadow);
     }
     const tether = new T.Line(new T.BufferGeometry().setAttribute("position",new T.BufferAttribute(new Float32Array(17*3),3)),
       new T.LineBasicMaterial({color:0x293c39}));
@@ -53534,16 +53543,17 @@ const ReGainLab = (() => {
     }
     const waistAt=new T.Vector3(), sideAxis=new T.Vector3(), faceAxis=new T.Vector3(), basis=new T.Matrix4();
     let stamp=0, pulseMs=0, pulseSides=[];
-    function positionTags(w,h) {
+    function positionTags(w,h,dimensions) {
       const left=rings.left.position.clone().project(camera), right=rings.right.position.clone().project(camera);
       for (const side of sides) {
         const p=side==="left"?left:right, tag=footTags[side];
         const outward=(side==="left") === (left.x<right.x) ? -1 : 1;
         const gap=Math.max(13,Math.min(32,h*.065));
-        const x=(p.x*.5+.5)*w+outward*gap-(outward<0?tag.offsetWidth:0);
-        const y=(.5-p.y*.5)*h-tag.offsetHeight-7;
-        tag.style.left=Math.max(4,Math.min(w-tag.offsetWidth-4,x))+"px";
-        tag.style.top=Math.max(4,Math.min(h-tag.offsetHeight-38,y))+"px";
+        const [width,height]=dimensions[side];
+        const x=(p.x*.5+.5)*w+outward*gap-(outward<0?width:0);
+        const y=(.5-p.y*.5)*h-height-7;
+        tag.style.left=Math.max(4,Math.min(w-width-4,x))+"px";
+        tag.style.top=Math.max(4,Math.min(h-height-38,y))+"px";
         tag.dataset.edge=outward<0?"right":"left";
       }
     }
@@ -53579,12 +53589,15 @@ const ReGainLab = (() => {
       camera.position.set(anchorX+Math.sin(azimuth)*Math.cos(elevation)*framing,targetY+Math.sin(elevation)*framing,-Math.cos(azimuth)*Math.cos(elevation)*framing);
       camera.lookAt(anchorX,targetY,0); camera.updateMatrixWorld();
       if(frame && enabled) {
+        // Read layout together before writing the new projected positions.
+        const dimensions=Object.fromEntries(sides.map(s=>[s,[footTags[s].offsetWidth,footTags[s].offsetHeight]]));
+        const supportHalf=supportTag.offsetWidth/2;
         place(supportTag,waistAt);
         const waistScreen=waistAt.clone().project(camera);
         const gap=Math.min(w*.23,125);
         const x=(waistScreen.x*.5+.5)*w+(waistScreen.x>=0?gap:-gap);
-        supportTag.style.left=Math.max(supportTag.offsetWidth/2+4,Math.min(w-supportTag.offsetWidth/2-4,x))+"px";
-        positionTags(w,h);
+        supportTag.style.left=Math.max(supportHalf+4,Math.min(w-supportHalf-4,x))+"px";
+        positionTags(w,h,dimensions);
         for (const side of sides) {
           const v=arrow[side], ring=rings[side];
           sideAxis.copy(camera.position).sub(v.position).cross(v.direction).normalize();
@@ -53594,7 +53607,7 @@ const ReGainLab = (() => {
           const elapsed=2000-pulseMs;
           const wave=elapsed<750 && pulseSides.includes(side) && !reducedMotion.matches ?
             Math.sin(Math.PI*elapsed/750) : 0;
-          const radius=.066*(1+.36*wave);
+          const radius=.033*(1+.36*wave);
           ring.scale.set(radius,radius*.57,radius);
         }
       }
@@ -53664,7 +53677,10 @@ const ReGainLab = (() => {
           sizeRibbon(v.ink,length,.010,.0028);
         }
         const ring=rings[side];
-        ring.position.set(shin.x1,shin.z1,z);
+        // Attach the status ring to the outer face of the ankle. The
+        // measured ground reaction can then pass the pylon without cutting
+        // across the ring. This lateral placement is illustrative.
+        ring.position.set(shin.x1,shin.z1,z+(side==="left"?-.064:.064));
         ring.material.color.setHex(state==="STOP"?0x8b2f30:state==="DEGRADED_APPROVED"?0xba651d:state==="APPROVED"?0x096e5c:0x657575);
         const tag=badges[side];
         tag.textContent=side+" · "+(magnitude==null?"—":magnitude.toFixed(1)+" N");
@@ -53760,9 +53776,10 @@ const ReGainLab = (() => {
       }
       for (const side of sides) {
         const v=arrow[side],ring=rings[side], shell=v.shell;
-        const force=[.16,.50,.81].map(y=>sceneSample(shell.localToWorld(new T.Vector3(0,y,0)),[shell,v.ink]));
-        const rim=Array.from({length:8},(_,i)=>{
-          const a=(i+.5)*Math.PI/4;
+        const force=Array.from({length:19},(_,i)=>sceneSample(
+          shell.localToWorld(new T.Vector3(0,(i+1)/20,0)),[shell,v.ink]));
+        const rim=Array.from({length:64},(_,i)=>{
+          const a=i*Math.PI/32;
           return sceneSample(ring.localToWorld(new T.Vector3(Math.cos(a),Math.sin(a),0)),[ring]);
         });
         const obstructions=[];

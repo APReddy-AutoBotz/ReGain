@@ -27,7 +27,7 @@ async function main() {
       } finally { worker.terminate(); }
       const length=expected.trial.length, last=length-1, fault=expected.trial.findIndex(f=>f.status.includes(5));
       const cycles=[...new Set([...Array.from({length:50},(_,i)=>Math.round(i*last/49)),fault-1,fault])];
-      const details={cycles, endpoints_m:0, force_magnitude_n:0, vertical_force_n:0, contact_origin_m:0};
+      const details={cycles, endpoints_m:0, force_magnitude_n:0, force_vector_n:0, vertical_force_n:0, contact_origin_m:0};
       for (const arm of ["baseline","trial"]) {
         const select=document.querySelector("#scene-arm"); select.value=arm; select.dispatchEvent(new Event("change"));
         for (const index of cycles) {
@@ -41,6 +41,7 @@ async function main() {
             if (Boolean(shown.point)!==Boolean(point)) throw Error("Contact origin visibility differs");
             if (point) details.contact_origin_m=Math.max(details.contact_origin_m,Math.hypot(shown.point[0]-point[0],shown.point[1]-point[1]));
             details.force_magnitude_n=Math.max(details.force_magnitude_n,Math.abs(Math.hypot(...shown.force)-frame.force[i]));
+            details.force_vector_n=Math.max(details.force_vector_n,Math.hypot(...shown.force.map((f,k)=>f-ref.contacts[side].force[k])));
             details.vertical_force_n=Math.max(details.vertical_force_n,Math.abs(shown.force[2]-frame.normal[i]));
             const state=host.querySelector(".lab-"+side).dataset.state;
             if (state!==({2:"APPROVED",4:"STOP",5:"DEGRADED_APPROVED"})[frame.status[i]] && (state || frame.status[i]!==null))
@@ -58,7 +59,7 @@ async function main() {
     });
     assert.match(result.source,/Browser simulation/);
     assert.ok(result.endpoints_m<0.001 && result.contact_origin_m<0.001);
-    assert.ok(result.force_magnitude_n<1e-9 && result.vertical_force_n<1e-9);
+    assert.ok(result.force_magnitude_n<1e-9 && result.force_vector_n<1e-9 && result.vertical_force_n<1e-9);
     await page.setViewportSize({width:390,height:844});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const fallback = await chromium.launch({...options, args:["--disable-webgl"]});

@@ -8,13 +8,15 @@ const {chromium} = require("playwright");
 async function run() {
   const [server, out] = process.argv.slice(2);
   if (!server || !out) throw Error("Usage: node check-replay-browser.cjs WORKBENCH_URL OUTPUT_DIR");
-  const browser = await chromium.launch({channel: process.env.REGAIN_BROWSER || "msedge", headless: true});
+  const browser = await chromium.launch({channel: process.env.REGAIN_BROWSER || "msedge", headless: true,
+    args:process.platform==="linux" ? ["--enable-unsafe-swiftshader"] : []});
   try {
     const context = await browser.newContext({viewport:{width:1152,height:840}});
     const page = await context.newPage();
-    const errors = [], warnings = [];
+    const errors = [], warnings = [], consoleMessages = [];
     page.on("pageerror", error => errors.push(error.message));
     page.on("console", line => {
+      consoleMessages.push({type:line.type(),text:line.text(),location:line.location()});
       if (line.type() === "error") errors.push(line.text());
       if (line.type() === "warning") warnings.push(line.text());
     });
@@ -70,10 +72,10 @@ async function run() {
     assert.ok(pdf.length>1000 && pdf.toString("ascii",0,4)==="%PDF");
     assert.deepEqual(requests,[]);
     assert.deepEqual(errors,[]);
-    assert.deepEqual(warnings.filter(message=>/three(?:\.js|\b)|content security policy/i.test(message)),[]);
+    assert.deepEqual(consoleMessages,[]);
     console.log(JSON.stringify({status:"PASS",browser:browser.version(),presets:choices,offline_http_requests:requests.length,
       keyboard:["Home","ArrowRight","End","ArrowLeft"],mobile_width_px:390,printed_pdf_bytes:pdf.length,
-      workbench_route:"/replay",scope,browser_errors:errors,browser_warnings:warnings},null,2));
+      workbench_route:"/replay",scope,browser_errors:errors,browser_warnings:warnings,consoleMessages},null,2));
   } finally { await browser.close(); }
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
