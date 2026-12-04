@@ -1,0 +1,13 @@
+{
+  "test": "T34",
+  "mode": "pair",
+  "session": "final-t34-lastpolish",
+  "status": "FAIL",
+  "supervisor_pid": 17047584,
+  "supervisor_sha256": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+  "physics_steps": 32,
+  "last_approved_seq": 8,
+  "last_approved_guest_ns": 84369644386219,
+  "fresh": "session=final-t34-lastpolish state=STALE left_age_ns=601701657 right_age_ns=601701657",
+  "error": "ValueError: Fresh read does not match the live approved interval"
+}

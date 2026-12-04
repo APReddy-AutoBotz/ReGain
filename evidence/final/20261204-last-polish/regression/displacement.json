@@ -1,0 +1,84 @@
+{
+  "session": "two-f-kill-left-1",
+  "sample_count": 260,
+  "source": "evidence/final/20261204-poses/poses.json.gz",
+  "sha256": "030a409c7743886450410953083543b1bffde7663a885ef4403b5b35cf1c0e53",
+  "definition": "Pre-command cycle observations in world X (forward) and Z (up). Torso center is the midpoint of the torso capsule axis. Each hip hinge is the proximal endpoint of its thigh capsule. All distances are planar Euclidean distances, excluding illustrative lateral offsets.",
+  "points": {
+    "torso_center": {
+      "maximum_distance_from_first": {
+        "dx_m": -0.016519026120100373,
+        "dz_m": -0.012597318222003828,
+        "distance_m": 0.020774278575752952,
+        "from_cycle": 1,
+        "to_cycle": 84
+      },
+      "maximum_pairwise_excursion": {
+        "dx_m": 0.032260457436038774,
+        "dz_m": 0.011494694855780363,
+        "distance_m": 0.03424711847455159,
+        "from_cycle": 84,
+        "to_cycle": 196
+      },
+      "forward_axis_range_m": 0.032260457436038774,
+      "vertical_axis_range_m": 0.01263127555653698,
+      "net_first_to_last": {
+        "dx_m": 0.013941508336070742,
+        "dz_m": -0.0010401349753874634,
+        "distance_m": 0.013980255199807844,
+        "from_cycle": 1,
+        "to_cycle": 260
+      }
+    },
+    "left_hip": {
+      "maximum_distance_from_first": {
+        "dx_m": -0.010995944692171057,
+        "dz_m": -0.012523140948640266,
+        "distance_m": 0.016665529061292816,
+        "from_cycle": 1,
+        "to_cycle": 83
+      },
+      "maximum_pairwise_excursion": {
+        "dx_m": 0.023813286151938617,
+        "dz_m": 0.011468084252639121,
+        "distance_m": 0.02643084474207627,
+        "from_cycle": 83,
+        "to_cycle": 195
+      },
+      "forward_axis_range_m": 0.024111425676458374,
+      "vertical_axis_range_m": 0.012635313238225754,
+      "net_first_to_last": {
+        "dx_m": 0.011226982549096258,
+        "dz_m": -0.0009971861386678382,
+        "distance_m": 0.011271180832231519,
+        "from_cycle": 1,
+        "to_cycle": 260
+      }
+    },
+    "right_hip": {
+      "maximum_distance_from_first": {
+        "dx_m": -0.010995944692171054,
+        "dz_m": -0.012523140948640266,
+        "distance_m": 0.016665529061292816,
+        "from_cycle": 1,
+        "to_cycle": 83
+      },
+      "maximum_pairwise_excursion": {
+        "dx_m": 0.02381328615193861,
+        "dz_m": 0.011468084252639121,
+        "distance_m": 0.026430844742076267,
+        "from_cycle": 83,
+        "to_cycle": 195
+      },
+      "forward_axis_range_m": 0.024111425676458364,
+      "vertical_axis_range_m": 0.012635313238225754,
+      "net_first_to_last": {
+        "dx_m": 0.011226982549096268,
+        "dz_m": -0.0009971861386678382,
+        "distance_m": 0.011271180832231529,
+        "from_cycle": 1,
+        "to_cycle": 260
+      }
+    }
+  }
+}

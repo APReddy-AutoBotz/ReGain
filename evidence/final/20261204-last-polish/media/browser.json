@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "browser": "158.0.4370.45",
+  "width": 390,
+  "results": [
+    {
+      "view": "landing iframe",
+      "label": "Pre-rendered from the recorded QNX run",
+      "source_title": "Left ankle controller stopped",
+      "poster_cycle": 41,
+      "planar_scrub": true,
+      "video_played": true,
+      "width": 1280,
+      "height": 720,
+      "seconds": 2.64,
+      "console_warnings_or_errors": []
+    },
+    {
+      "view": "comparison",
+      "label": "Pre-rendered from the recorded QNX run",
+      "source_title": "Left ankle controller stopped",
+      "poster_cycle": 41,
+      "planar_scrub": true,
+      "video_played": true,
+      "width": 1280,
+      "height": 720,
+      "seconds": 2.64,
+      "console_warnings_or_errors": []
+    },
+    {
+      "view": "disconnected file",
+      "label": "Pre-rendered from the recorded QNX run",
+      "source_title": "Left ankle controller stopped",
+      "poster_cycle": 41,
+      "planar_scrub": true,
+      "video_played": true,
+      "width": 1280,
+      "height": 720,
+      "seconds": 2.64,
+      "console_warnings_or_errors": [],
+      "offline_http_requests": []
+    }
+  ]
+}

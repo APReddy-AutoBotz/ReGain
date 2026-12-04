@@ -133,3 +133,16 @@ PR #20 merged with both parents at `5f3925d`. The visual-polish branch uses the 
 | Browser and delivery | Desktop and mobile layout, silent local console, interactive WebGL and planar fallback PASS. | [Public browser](../evidence/final/20261204-polish/browser-motion.json) · [Offline browser](../evidence/final/20261204-polish/browser-offline.json) |
 | Hosted playback | PASS. At 1280 × 720 the Ubuntu runner rendered 30.55 fps. The standalone replay occupies 3,286,236 bytes. | [CI playback](../evidence/final/20261204-polish/visual/ci-playback.txt) · [Hosted run](https://github.com/APReddy-AutoBotz/ReGain/actions/runs/47346088223) |
 | Owner visual review | NOT RUN. PR #21 is open for review of the cameras, labels and final footage. | [Review PR](https://github.com/APReddy-AutoBotz/ReGain/pull/21) · [Shot list](22-video-shot-list.md) |
+
+### December 4 last presentation pass
+
+After the owner-approved PR #21 merge at `568e7c7`, the final camera pass changed how the existing transfer is shown. Maximum recorded planar displacement from the first pose was 2.08 cm at the torso center and 1.67 cm at each hip. The Three-quarter preset shows the actual 45° oblique view, and Side shows the sagittal elevation. The two corner labels were removed. Each foot carries its measured force and the state in words. [Measured displacement](../evidence/final/20261204-last-polish/regression/displacement.json) · [Four Devpost images](devpost-images/)
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| T30, T31, T32, T33 | PASS. Recorded metrics, the offline page, 200 displayed frames and 1,300 original observations reproduced. | [Replay verification](../evidence/final/20261204-last-polish/regression/report.md) · [Renderer geometry](../evidence/final/20261204-last-polish/visual/browser-results.json) |
+| T34 fresh paired guest read | PASS. Both ankles reported ACTIVE at cycle 8 and STALE after supervisor loss. Both guest ages were 2,319,438,970 ns. | [Native report and retained attempts](../evidence/final/20261204-last-polish/native/report.md) |
+| Extended T35 | PASS. All 36 visibility and colour cases passed. The retained STOP fixture also produced a red ring and the word “Stopped” on both sides. | [Camera rays and state comparisons](../evidence/final/20261204-last-polish/visual/t35-visibility.json) |
+| VP9 fallback | PASS. All 66 decoded frame hashes matched across two independent builds. The self-contained page and an extra copy of the 213,201-byte clip total 3,933,714 bytes. | [Media receipt](../evidence/final/20261204-last-polish/media/independent-builds.json) |
+| Hosted browser | PASS. Ubuntu rendered 40.0 fps at 1280 × 720 and reproduced the decoded clip across two fresh renders. | [Hosted run](https://github.com/APReddy-AutoBotz/ReGain/actions/runs/47352435950) · [Performance and console receipt](../evidence/final/20261204-last-polish/visual/ci-playback.txt) |
+| Owner review | NOT RUN. PR #22 is open for the owner's visual review. | [Review PR](https://github.com/APReddy-AutoBotz/ReGain/pull/22) · [Screenshot index](../evidence/final/20261204-last-polish/report.md) |

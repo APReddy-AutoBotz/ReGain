@@ -1,0 +1,28 @@
+{
+  "test": "unchanged T34 receipt checksum",
+  "checked_at_utc": "2026-12-04T13:58:28.955462+00:00",
+  "baseline": "eda336dd1cb62fa7ae9195037f3a2198d82b3c44",
+  "candidate": "568e7c7abc048d0adaaa6693c1efa5978a81dcb8",
+  "prior_gate_status": "PASS",
+  "files": [
+    {
+      "path": "evidence/final/20261204-diagnostics/t34-pair/results.json",
+      "source_sha256": "123e1c661562e7212d55e68fdca58ad70e1e3ee708cb2909279e0efe4b962219",
+      "candidate_sha256": "123e1c661562e7212d55e68fdca58ad70e1e3ee708cb2909279e0efe4b962219",
+      "working_file_sha256": "123e1c661562e7212d55e68fdca58ad70e1e3ee708cb2909279e0efe4b962219",
+      "baseline_blob": "d702af4b1b5f9e47031d50831d1fc5c68ff68568",
+      "working_git_blob": "d702af4b1b5f9e47031d50831d1fc5c68ff68568",
+      "matches": true
+    },
+    {
+      "path": "evidence/final/20261204-diagnostics/t34-pair/native-stderr/final-t34-pair.log",
+      "source_sha256": "7555aa35abfe866674e5157df98b8b4661a73efa1873602bd0f899123916e1aa",
+      "candidate_sha256": "7555aa35abfe866674e5157df98b8b4661a73efa1873602bd0f899123916e1aa",
+      "working_file_sha256": "c091811c2ba3be5c8a7268d9b6e5d845e44b154e24607493791907857f35ccd8",
+      "baseline_blob": "e1622cfd2b29f47a57c5050100d39b62840c825a",
+      "working_git_blob": "e1622cfd2b29f47a57c5050100d39b62840c825a",
+      "matches": true
+    }
+  ],
+  "status": "PASS"
+}

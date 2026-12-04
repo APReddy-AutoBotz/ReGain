@@ -1,0 +1,103 @@
+{
+  "browser": "158.0.4370.45",
+  "source_sha256": "c1ba42dbd0b3d112db93fab8fa3cea4b10bee31d36c7a0e137bcb539fdfe829b",
+  "images": [
+    {
+      "filename": "01-start-three-quarter.png",
+      "run": "two-f-kill-left-1",
+      "cycle": 1,
+      "time_s": 0,
+      "camera": "Three-quarter",
+      "tags": [
+        {
+          "side": "left",
+          "state": "APPROVED",
+          "text": "L · 6.7 N\nApproved"
+        },
+        {
+          "side": "right",
+          "state": "APPROVED",
+          "text": "R · 274.1 N\nApproved"
+        }
+      ],
+      "caption": null,
+      "scope": "Simulated planar model, 28.5 kg (280 N). Body shape and sideways spacing are illustrative. Support shown as a harness.",
+      "source": "Recorded native QNX 8.0 run · Cycle 1",
+      "width": 1600,
+      "height": 900,
+      "bytes": 133025,
+      "sha256": "f522a93e3818b3fe95f479e7ea2f11aa62ab10245a3869f0f3cbc87481404e14"
+    },
+    {
+      "filename": "02-controller-stopped-feet.png",
+      "run": "two-f-kill-left-1",
+      "cycle": 41,
+      "time_s": 0.4,
+      "camera": "Feet close-up",
+      "tags": [
+        {
+          "side": "left",
+          "state": "DEGRADED_APPROVED",
+          "text": "L · 47.0 N\nDegraded"
+        },
+        {
+          "side": "right",
+          "state": "APPROVED",
+          "text": "R · 231.3 N\nApproved"
+        }
+      ],
+      "caption": "Left ankle controller stopped. Supervisor takes over.",
+      "scope": "Simulated planar model, 28.5 kg (280 N). Body shape and sideways spacing are illustrative. Support shown as a harness.",
+      "source": "Recorded native QNX 8.0 run · Cycle 41",
+      "width": 1600,
+      "height": 900,
+      "bytes": 218090,
+      "sha256": "119b1eb6a0baf28363651c1b394c6e4f94a67cb60514a9b6b9bef7b5ae7188cd"
+    },
+    {
+      "filename": "03-end-three-quarter.png",
+      "run": "two-f-kill-left-1",
+      "cycle": 260,
+      "time_s": 2.59,
+      "camera": "Three-quarter",
+      "tags": [
+        {
+          "side": "left",
+          "state": "DEGRADED_APPROVED",
+          "text": "L · 267.9 N\nDegraded"
+        },
+        {
+          "side": "right",
+          "state": "APPROVED",
+          "text": "R · 13.1 N\nApproved"
+        }
+      ],
+      "caption": null,
+      "scope": "Simulated planar model, 28.5 kg (280 N). Body shape and sideways spacing are illustrative. Support shown as a harness.",
+      "source": "Recorded native QNX 8.0 run · Cycle 260",
+      "width": 1600,
+      "height": 900,
+      "bytes": 136150,
+      "sha256": "83cffe74cb90bacc77c312200a98238b07a6ae9f7fa5481d60beb73b55e7b91b"
+    },
+    {
+      "filename": "04-comparison-charts.png",
+      "run": "two-f-kill-left-1",
+      "cycle": 55,
+      "time_s": 0.54,
+      "marker": "Dotted marker · Left policy process killed at cycle 41.",
+      "charts": [
+        "Normal force under each foot (N)",
+        "Applied ankle commands (normalized)",
+        "Supervisor status by ankle",
+        "Horizontal support force (N)"
+      ],
+      "width": 1600,
+      "height": 900,
+      "bytes": 105574,
+      "sha256": "f86491930a0fb51839eccc9d39c7cb006ef9afff1308fa1439fccb3af094abd9"
+    }
+  ],
+  "consoleMessages": [],
+  "errors": []
+}

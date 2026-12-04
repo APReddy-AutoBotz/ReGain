@@ -14,10 +14,10 @@ const title = "Left ankle controller stopped";
 
 async function check(context, location, landing, offline) {
   const page = await context.newPage();
-  const errors = [], network = [];
+  const errors = [], consoleMessages = [], network = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("console", message => {
-    if (["warning", "error"].includes(message.type())) errors.push(message.text());
+    consoleMessages.push({type:message.type(),text:message.text()});
   });
   page.on("request", request => {
     if (/^https?:/.test(request.url())) network.push(request.url());
@@ -69,10 +69,11 @@ async function check(context, location, landing, offline) {
       assert.equal(await figure.locator("#clip-run").innerText(), title);
     }
     assert.deepEqual(errors, []);
+    assert.deepEqual(consoleMessages, []);
     if (offline) assert.deepEqual(network, []);
     return {view:offline ? "disconnected file" : landing ? "landing iframe" : "comparison",
       label, source_title:title, poster_cycle:41, planar_scrub:true,
-      video_played:true, ...playback, console_warnings_or_errors:errors,
+      video_played:true, ...playback, page_errors:errors, console_messages:consoleMessages,
       offline_http_requests:offline ? network : undefined};
   } finally {
     await page.close();
