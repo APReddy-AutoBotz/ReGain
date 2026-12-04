@@ -12,6 +12,16 @@ Branch `codex/last-polish` started at `568e7c7abc048d0adaaa6693c1efa5978a81dcb8`
 
 A three-second host sample taken after termination measured 83.1% CPU activity and 91% physical memory use, with 1.48 GB available. That later sample cannot establish the cause of either failure. [Host observation](host-observations.jsonl)
 
+## T26 authenticated TCP
+
+**PASS**, exit 0 after 679.492 s. The frozen controller matched all 35,200 original approved commands bit for bit in ten conditioning and 120 scored sessions. Independent host replay checked 35,200 observations, 140,800 substeps and 130 final states. [TCP result](t26-tcp/equivalence.json) · [TCP manifest](t26-tcp/manifest.json) · [Exact executable, command arguments, working directory, UTC times and exits](commands.jsonl)
+
+## T26 SSH stdio, complete repeat
+
+**PASS**, exit 0 after 1,361.099 s. A new full matrix matched all 35,200 original commands bit for bit. Independent replay verified 35,200 observations, 140,800 substeps, ten conditioning snapshots and 130 final states. There were zero stopped requests in either passing matrix. The TCP and SSH repeat manifests recorded checkout revisions `9cc25eb` and `706e4fb`, respectively. [SSH repeat receipt](t26-stdio-retry/equivalence.json) · [SSH repeat manifest](t26-stdio-retry/manifest.json)
+
+A separate SHA-256 pass read all four serialized artifacts from disk for each completed matrix and matched all eight to their own manifest entries. The same check recorded the sizes and hashes of the available artifacts from the incomplete SSH run. The wall times include independent host replay. [Serialized artifact checksums](artifact-checksums.json) · [Commands and exits for all three attempts](commands.jsonl)
+
 ## Retained T34 receipt
 
 **Checksum PASS**, exit 0. The guest receipt's original Git bytes, current Git bytes and working file all yielded SHA-256 `123e1c661562e7212d55e68fdca58ad70e1e3ee708cb2909279e0efe4b962219`. The original paired T34 reported both legs ACTIVE at cycle 8 and STALE after supervisor loss, with an age of 1,614,849,578 ns for each leg. This checkpoint verified the preserved original result. [Checksum receipt](t34-checksums.json) · [Original native observations](../../20261204-diagnostics/t34-pair/results.json)
@@ -24,10 +34,14 @@ The guest's existing paired reader (PID 9568289) was bound to the prior session 
 
 The owner registered the verified reader to `final-t34-lastpolish` (PID 16998430). The first new T34 fixture **failed**, exit 1. It applied eight approved command pairs and 32 substeps, but the first device read already had an age of 601,701,657 ns, beyond the 500 ms freshness limit. The fixture stopped before sending SIGKILL. Its normal shutdown removed both test pages and left the owner-registered reader available. [First T34 attempt](t34-pair/results.json)
 
+```powershell
+D:\ReGain\.venv\Scripts\python.exe -B evidence/final/20261204-diagnostics/t34.py pair final-t34-lastpolish evidence/final/20261204-last-polish/native/t34-pair
+```
+
 ## Fresh T34 supervisor-loss test
 
 **PASS** on the complete repeat, exit 0. After the browser and host checks exited, the same frozen fixture read `ACTIVE` on both ankles at sequence 8. It verified its own disposable supervisor PID 17117216 and sent SIGKILL (exit 0). The second device read returned `session=final-t34-lastpolish state=STALE left_age_ns=2319438970 right_age_ns=2319438970`. [Fresh and stale reads](t34-pair-retry/results.json)
 
 ```powershell
-python -B evidence/final/20261204-diagnostics/t34.py pair final-t34-lastpolish evidence/final/20261204-last-polish/native/t34-pair-retry
+D:\ReGain\.venv\Scripts\python.exe -B evidence/final/20261204-diagnostics/t34.py pair final-t34-lastpolish evidence/final/20261204-last-polish/native/t34-pair-retry
 ```

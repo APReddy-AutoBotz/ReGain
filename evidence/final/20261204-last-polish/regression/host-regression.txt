@@ -40,3 +40,50 @@ test_stale_generation_and_pulse_after_reset (protocol.test_host_gate.SupervisorE
 test_timestamp_boundary_independent_of_delivery_order (protocol.test_host_gate.SupervisorEventTests.test_timestamp_boundary_independent_of_delivery_order) ... ok
 test_closed_decision_shape_and_clock_domains (protocol.test_native_loop.FramedNativeAdapterTests.test_closed_decision_shape_and_clock_domains) ... ok
 test_driver_progresses_across_approved_intervals (protocol.test_native_loop.FramedNativeAdapterTests.test_driver_progresses_across_approved_intervals) ... ok
+test_failed_decision_latches_stop (protocol.test_native_loop.FramedNativeAdapterTests.test_failed_decision_latches_stop) ... ok
+test_host_only_peer_drives_matched_one_interval_probe (protocol.test_native_loop.FramedNativeAdapterTests.test_host_only_peer_drives_matched_one_interval_probe) ... ok
+test_two_fragmented_approvals_consumed_once (protocol.test_native_loop.FramedNativeAdapterTests.test_two_fragmented_approvals_consumed_once) ... ok
+test_wrong_startup_and_startup_timeout (protocol.test_native_loop.FramedNativeAdapterTests.test_wrong_startup_and_startup_timeout) ... ok
+test_golden_roundtrip (protocol.test_observation.ObservationTests.test_golden_roundtrip) ... ok
+test_incomplete_extra_malformed_or_ambiguous_body (protocol.test_observation.ObservationTests.test_incomplete_extra_malformed_or_ambiguous_body) ... ok
+test_invalid_fields_types_units_and_bounds (protocol.test_observation.ObservationTests.test_invalid_fields_types_units_and_bounds) ... ok
+test_length_prefix_before_body (protocol.test_observation.ObservationTests.test_length_prefix_before_body) ... ok
+test_nonfinite_rejected_on_wire (protocol.test_observation.ObservationTests.test_nonfinite_rejected_on_wire) ... ok
+test_stale_skipped_and_cross_session_rejected (protocol.test_observation.ObservationTests.test_stale_skipped_and_cross_session_rejected) ... ok
+test_unavailable_force_is_preserved (protocol.test_observation.ObservationTests.test_unavailable_force_is_preserved) ... ok
+test_deadline_and_oversized_or_truncated_peer_output (protocol.test_replay.ReplayChecks.test_deadline_and_oversized_or_truncated_peer_output) ... ok
+test_frozen_header_exactly_matches_encoded_observation (protocol.test_replay.ReplayChecks.test_frozen_header_exactly_matches_encoded_observation) ... ok
+test_no_public_target_shell_options_or_wildcard_host_key (protocol.test_replay.ReplayChecks.test_no_public_target_shell_options_or_wildcard_host_key) ... ok
+test_one_framed_exchange_with_an_explicit_host_test_peer (protocol.test_replay.ReplayChecks.test_one_framed_exchange_with_an_explicit_host_test_peer) ... ok
+test_only_closed_replay_shape_is_accepted (protocol.test_replay.ReplayChecks.test_only_closed_replay_shape_is_accepted) ... ok
+test_exact_joint_set_and_version (protocol.test_roles.RoleTests.test_exact_joint_set_and_version) ... ok
+test_invalid_right_control_never_applies_left (protocol.test_roles.RoleTests.test_invalid_right_control_never_applies_left) ... ok
+test_pair_applies_atomically_in_joint_order (protocol.test_roles.RoleTests.test_pair_applies_atomically_in_joint_order) ... ok
+test_per_joint_degradation_latches_without_partial_step (protocol.test_roles.RoleTests.test_per_joint_degradation_latches_without_partial_step) ... ok
+test_plant_roles_are_immutable_and_both_inputs_are_required (protocol.test_roles.RoleTests.test_plant_roles_are_immutable_and_both_inputs_are_required) ... ok
+test_separate_control_ownership_and_atomic_range_rejection (sim.test_walker.WalkerChecks.test_separate_control_ownership_and_atomic_range_rejection) ... ok
+test_solver_observation_passes_host_codec (sim.test_walker.WalkerChecks.test_solver_observation_passes_host_codec) ... ok
+test_vendored_files_match_upstream_hashes (sim.test_walker.WalkerChecks.test_vendored_files_match_upstream_hashes) ... ok
+test_world_force_matches_independent_body_force_with_shear (sim.test_walker.WalkerChecks.test_world_force_matches_independent_body_force_with_shear) ... ok
+test_all_selectors_export_the_scored_grid (studio.test_comparison.RecordedComparisonTest.test_all_selectors_export_the_scored_grid) ... ok
+test_frozen_scientific_outcomes_and_timing_denominators (studio.test_comparison.RecordedComparisonTest.test_frozen_scientific_outcomes_and_timing_denominators) ... ok
+test_schema_rejects_outside_grid_and_detects_integrity_failure (studio.test_comparison.RecordedComparisonTest.test_schema_rejects_outside_grid_and_detects_integrity_failure) ... ok
+test_actual_recorded_preview_in_world_metres (studio.test_live.WorkbenchTests.test_actual_recorded_preview_in_world_metres) ... ok
+test_config_only_accepts_frozen_values (studio.test_live.WorkbenchTests.test_config_only_accepts_frozen_values) ... ok
+test_fault_reply_absent_preserves_host_stop_attribution (studio.test_live.WorkbenchTests.test_fault_reply_absent_preserves_host_stop_attribution) ... ok
+test_locked_configuration_and_faults_with_zero_unauthorized_steps (studio.test_live.WorkbenchTests.test_locked_configuration_and_faults_with_zero_unauthorized_steps) ... ok
+test_shortened_local_fixture_completes_only_after_gate (studio.test_live.WorkbenchTests.test_shortened_local_fixture_completes_only_after_gate) ... ok
+test_stop_serializes_with_inflight_step_and_remains_latched (studio.test_live.WorkbenchTests.test_stop_serializes_with_inflight_step_and_remains_latched) ... ok
+test_real_terminal_stop_has_no_command_or_unobserved_peak (studio.test_recorded_replay.RecordedReplayTest.test_real_terminal_stop_has_no_command_or_unobserved_peak) ... ok
+test_t30_generated_replay_and_scoring_windows (studio.test_recorded_replay.RecordedReplayTest.test_t30_generated_replay_and_scoring_windows) ... ok
+test_t31_committed_page_against_native_frames (studio.test_recorded_replay.RecordedReplayTest.test_t31_committed_page_against_native_frames) ... ok
+test_unequal_initial_states_are_not_matched (studio.test_recorded_replay.RecordedReplayTest.test_unequal_initial_states_are_not_matched) ... ok
+test_configuration_stays_fixed_until_reset (studio.test_two_preview.PreviewTests.test_configuration_stays_fixed_until_reset) ... ok
+test_manual_stop_withholds_pair_even_after_guest_reply (studio.test_two_preview.PreviewTests.test_manual_stop_withholds_pair_even_after_guest_reply) ... ok
+test_preview_uses_each_measured_starting_pose (studio.test_two_preview.PreviewTests.test_preview_uses_each_measured_starting_pose) ... ok
+test_scene_contacts_follow_post_command_one_limb_sample (studio.test_two_preview.PreviewTests.test_scene_contacts_follow_post_command_one_limb_sample) ... ok
+
+----------------------------------------------------------------------
+Ran 84 tests in 102.036s
+
+OK

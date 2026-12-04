@@ -1,0 +1,4 @@
+# The native equivalence manifests hash the exact measurement-host bytes.
+t26-*/**/*.json -text whitespace=trailing-space,cr-at-eol
+t26-*/**/*.jsonl -text whitespace=trailing-space,cr-at-eol
+t26-*/**/*.txt -text whitespace=trailing-space,cr-at-eol

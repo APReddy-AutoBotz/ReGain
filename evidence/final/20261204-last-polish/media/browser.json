@@ -13,7 +13,8 @@
       "width": 1280,
       "height": 720,
       "seconds": 2.64,
-      "console_warnings_or_errors": []
+      "page_errors": [],
+      "console_messages": []
     },
     {
       "view": "comparison",
@@ -25,7 +26,8 @@
       "width": 1280,
       "height": 720,
       "seconds": 2.64,
-      "console_warnings_or_errors": []
+      "page_errors": [],
+      "console_messages": []
     },
     {
       "view": "disconnected file",
@@ -37,7 +39,8 @@
       "width": 1280,
       "height": 720,
       "seconds": 2.64,
-      "console_warnings_or_errors": [],
+      "page_errors": [],
+      "console_messages": [],
       "offline_http_requests": []
     }
   ]

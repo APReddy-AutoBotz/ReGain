@@ -23,7 +23,7 @@ The capture used Edge 158.0.4370.45 with SwiftShader, Node 24.22.1, Python 3.12.
 
 The deployed comparison HTML contains one copy of each media asset, including base64 overhead. The landing page embeds that same URL. Adding the separate source WebM to the complete replay HTML gives a conservative total of 3,933,714 bytes.
 
-With the packaged site served on port 8810, this check exited 0. On a 390 px viewport with WebGL disabled, the landing page, comparison and disconnected file each showed the cycle-41 poster, played the WebM and accepted planar scrubbing to the final cycle. The offline browser made zero HTTP requests. Each view recorded zero console warnings or errors.
+With the packaged site served on port 8810, this check exited 0. On a 390 px viewport with WebGL disabled, the landing page, comparison and disconnected file each showed the cycle-41 poster, played the WebM and accepted planar scrubbing to the final cycle. The offline browser made zero HTTP requests. Each view recorded zero console messages and zero JavaScript errors.
 
 ```powershell
 node scripts/check-fallback-media.cjs http://127.0.0.1:8810/ site/index.html evidence/final/20261204-last-polish/media/browser.json
