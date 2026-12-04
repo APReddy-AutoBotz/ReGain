@@ -34,6 +34,9 @@ footer{border-top:1px solid #ccd5ce;padding:.8rem 0 2.2rem}footer p{max-width:85
 .experiments a{text-decoration:none;padding-bottom:.25rem;border-bottom:2px solid transparent}
 .experiments [aria-current=page]{color:#182e32;border-color:#19765f}
 .intro .runtime{font-size:.88rem;color:#465c55}.settings summary{font-weight:650;margin-bottom:.7rem}.settings details{border-block:1px solid #d1dcd5;padding:.6rem 0;margin:0 0 .8rem}.settings details:not([open]) summary{margin:0}
+#scene-choice {font-size:.85rem;color:#f3f8ee}
+#scene-choice select {max-width:100%;margin-left:.3rem;border:1px solid #859b97;border-radius:4px;padding:.3rem;color:#183530;background:white}
+@media(max-width:520px){.stage-head{flex-wrap:wrap}.stage-head>span{font-size:.72rem}}
 .loss-summary:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(200px,1fr);gap:.6rem 1.6rem;background:white;border:1px solid #c4d1c9;border-radius:12px;margin-top:1rem;padding:1rem 1.2rem}
 .loss-summary h2,.loss-summary p,.loss-summary figure{margin:0}.loss-summary p,.loss-summary figcaption{font-size:.85rem;line-height:1.5;color:#49605c}
 .yield-stats{display:flex;gap:1rem 1.6rem;flex-wrap:wrap;margin:.85rem 0 .35rem}.yield-stats dt{font-size:.78rem}.yield-stats dd{margin:0;font-size:1.4rem;font-weight:650}

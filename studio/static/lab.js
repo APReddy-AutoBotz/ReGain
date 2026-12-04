@@ -1,15 +1,15 @@
 /* Rigid presentation of measured planar capsule axes. Local Y is up, +X is forward.
    Illustrative transverse spacing is deliberately kept out of the sagittal data. */
-"use strict";
-window.ReGainLab = (() => {
+import * as THREE from "./vendor/three.module.js";
+export const ReGainLab = (() => {
   const sides = ["left", "right"];
   const halfHip = .115, forceScale = .0018;
-  const scope = "Simulated planar model. Body shape and sideways spacing are illustrative. Support shown as a harness.";
+  const scopeDetails = "Body shape and sideways spacing are illustrative. Support shown as a harness.";
   const cameras = {
-    "Three-quarter": [0.85, 0.17, 3.25, 0.88],
+    "Three-quarter": [1.29, .19, 3.52, .79],
     "Front": [Math.PI / 2, 0.12, 3.3, 0.86],
     "Side": [0, 0.12, 3.1, 0.86],
-    "Feet close-up": [0.53, 0.34, 1.85, 0.35]
+    "Feet close-up": [1.32, .30, 1.65, .295]
   };
   const lateral = name => name.startsWith("left") ? -halfHip : name.startsWith("right") ? halfHip : 0;
   const stateText = state => ({APPROVED:"APPROVED", DEGRADED_APPROVED:"DEGRADED · policy lost", STOP:"STOP"})[state] || "Awaiting decision";
@@ -21,30 +21,37 @@ window.ReGainLab = (() => {
   }
 
   function mount(host, fallback) {
-    const T = window.THREE;
+    const T = THREE;
     const stage = element("div", "lab-stage"), canvas = element("canvas", "lab-canvas");
     canvas.setAttribute("aria-label", "Supported weight shift between parallel bars");
     canvas.setAttribute("role", "img");
-    const note = element("div", "lab-scope", scope);
+    const note = element("div", "lab-scope");
+    function scopeFor(model) {
+      const weight = Number.isFinite(model?.mass_kg) && Number.isFinite(model?.weight_n)
+        ? ", "+model.mass_kg.toFixed(1)+" kg ("+Math.round(model.weight_n)+" N)" : "";
+      note.textContent="Simulated planar model"+weight+". "+scopeDetails;
+    }
+    scopeFor(null);
+    const meta=element("div","lab-meta"), corners=element("div","lab-corners");
     const source = element("div", "lab-source");
     const toolbar = element("div", "lab-tools");
     const fallbackLabel = element("p", "lab-fallback", "Planar view · WebGL unavailable");
     const keepFallback = () => {
       host.dataset.mode = "planar";
-      stage.hidden = toolbar.hidden = true;
+      stage.hidden = toolbar.hidden = meta.hidden = corners.hidden = true;
       fallback.hidden = false;
       fallbackLabel.hidden = false;
       host.dispatchEvent(new Event("planarview"));
     };
     host.classList.add("regain-lab");
-    stage.append(canvas,source);
-    host.append(stage, note, toolbar, fallbackLabel);
+    meta.append(source); stage.append(canvas);
+    host.append(meta, stage, corners, note, toolbar, fallbackLabel);
     let gl;
-    try { gl = canvas.getContext("webgl2", {antialias:false, alpha:false})
-            || canvas.getContext("webgl", {antialias:false, alpha:false}); } catch { /* 2D below */ }
+    try { gl = canvas.getContext("webgl2", {antialias:true, alpha:false})
+            || canvas.getContext("webgl", {antialias:true, alpha:false}); } catch { /* 2D below */ }
     let renderer;
     try { if (gl && T) renderer = new T.WebGLRenderer({canvas, context:gl}); } catch { /* 2D below */ }
-    if (!renderer) { keepFallback(); return {update() {}, setPlaying() {}}; }
+    if (!renderer) { keepFallback(); return {update(f) {scopeFor(f?.model);}, setPlaying() {}}; }
     host.dataset.mode = "3d";
     fallbackLabel.hidden = true;
     fallback.hidden = true;
@@ -55,8 +62,8 @@ window.ReGainLab = (() => {
     Object.defineProperty(host,"renderCount",{get:()=>renderer.info.render.frame});
     scene.background = new T.Color(0xe4eae7);
     scene.fog = new T.FogExp2(0xe4eae7, .085);
-    scene.add(new T.HemisphereLight(0xfffaf3, 0xb7c9c1, 1.75));
-    const sun = new T.DirectionalLight(0xfff4e4, 2.25);
+    scene.add(new T.HemisphereLight(0xf7fbff, 0xc1cbd1, 1.85));
+    const sun = new T.DirectionalLight(0xfffbf5, 2.15);
     sun.position.set(1.4, 4, -2.4);
     scene.add(sun);
     const fill = new T.DirectionalLight(0xcadfe6, .9);
@@ -73,7 +80,8 @@ window.ReGainLab = (() => {
       if (!paints.has(key)) paints.set(key, new T.MeshLambertMaterial({color}));
       return paints.get(key);
     }
-    const room = new T.Group(); scene.add(room);
+    const room = new T.Group(), rails = new T.Group(), gantry = new T.Group();
+    scene.add(room,rails,gantry);
     function shape(group, type, xyz, scale, color, metal = 0) {
       const mesh = new T.Mesh(shapes[type], paint(color, metal));
       mesh.position.set(...xyz); mesh.scale.set(...scale); group.add(mesh);
@@ -86,37 +94,25 @@ window.ReGainLab = (() => {
       mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0), end.sub(start).normalize());
       return mesh;
     }
-    // A matte sprung floor, high clerestory glazing and a continuous wall handrail.
-    shape(room,"box",[0,-.071,0],[18,.11,16],0xb9aa91);
-    for (let z=-4;z<=4;z+=.65) shape(room,"box",[0,-.015,z],[15,.002,.004],0xa59883);
-    for (let row=-6;row<7;row++) for (let plank=-2;plank<3;plank++) {
-      shape(room,"box",[plank*2.7+(row%2)*1.35,-.014,row*.65+.225],[.004,.002,.646],0xb0a088);
-    }
-    shape(room,"box",[-3.5,1.48,0],[.12,3.05,12],0xe3e4da);
-    shape(room,"box",[0,1.48,3.3],[12,3.05,.12],0xdbe3dc);
-    shape(room,"box",[0,.42,3.225],[11,.85,.025],0xb6cac1);
-    shape(room,"box",[0,.08,3.2],[11,.16,.05],0x73857f);
-    for (const x of [-3,-1.5,0,1.5,3]) {
-      shape(room,"box",[x,1.99,3.21],[1.4,1.1,.04],0xeff5ec);
-      shape(room,"box",[x,1.99,3.18],[.026,1.12,.05],0xb1c3c0);
-    }
-    rod(room,[-3,.9,3.11],[4,.9,3.11],.032,0xad896b);
-    // Rail supports sit outside the plates. Nothing on the mannequin grips them.
-    const railStart=room.children.length;
-    for (const z of [-.54,.54]) {
-      for (const x of [-.9,.9]) {
-        shape(room,"box",[x,.008,z],[.19,.025,.13],0x767f7c,.35);
-        rod(room,[x,.02,z],[x,.91,z],.022,0xa1afa9,.65);
-        shape(room,"tube",[x,.55,z],[.029,.066,.029],0x5f706b,.25);
+    shape(room,"box",[0,-.071,0],[18,.11,16],0xc4c3ba);
+    shape(room,"box",[-3.5,1.65,0],[.12,3.35,14],0xe4e7e6);
+    shape(room,"box",[0,1.65,4.0],[14,3.35,.12],0xe0e5e5);
+    for (const z of [-.56,.56]) {
+      for (const x of [-.90,.90]) {
+        shape(rails,"box",[x,.008,z],[.15,.022,.11],0x899694);
+        rod(rails,[x,.02,z],[x,.91,z],.018,0x99a7a8);
       }
-      rod(room,[-1.08,.91,z],[1.08,.91,z],.03,0xb29273,.19);
+      rod(rails,[-1.08,.91,z],[1.08,.91,z],.025,0x9d856e);
     }
-    for (const x of [-1.36,1.36]) {
-      rod(room,[x,0,.71],[x,2.25,.71],.031,0x8da09c,.58);
-      rod(room,[x,2.25,.71],[x,2.25,0],.024,0x8da09c,.58);
-      rod(room,[x,2.25,0],[x,.82,0],.014,0x879996,.55);
+    // The overhead track sits on one portal behind the plates. Its travelling
+    // attachment makes the direction of the horizontal waist tether visible.
+    const rearX=-1.08, frontX=.96, trackY=1.90;
+    for (const z of [-.79,.79]) {
+      rod(gantry,[rearX,0,z],[rearX,trackY,z],.026,0x87999c);
+      shape(gantry,"box",[rearX,.012,z],[.33,.025,.14],0x839294);
     }
-    rod(room,[-1.36,2.25,.71],[1.36,2.25,.71],.026,0x8da09c,.58);
+    rod(gantry,[rearX,trackY,-.79],[rearX,trackY,.79],.025,0x87999c);
+    rod(gantry,[rearX,trackY,0],[frontX,trackY,0],.019,0x87999c);
     // Project the fixed rails onto the floor once in world coordinates. This
     // texture is produced locally from those primitives and the key light.
     const shadowCanvas=document.createElement("canvas");
@@ -125,7 +121,7 @@ window.ReGainLab = (() => {
     const toPixel=n=>(.5+n/shadowSpan)*shadowCanvas.width;
     const project=p=>[toPixel(p.x-p.y*sun.position.x/sun.position.y),toPixel(p.z-p.y*sun.position.z/sun.position.y)];
     ctx.strokeStyle="#384737";ctx.fillStyle="#384737";ctx.lineCap="round";ctx.filter="blur(1.8px)";
-    for(const mesh of room.children.slice(railStart)) {
+    for(const mesh of [...rails.children,...gantry.children]) {
       mesh.updateMatrix();
       const end=n=>project(new T.Vector3(0,n,0).applyMatrix4(mesh.matrix));
       const a=end(-.5),b=end(.5);
@@ -181,9 +177,9 @@ window.ReGainLab = (() => {
       geometry.setIndex(indices);
       group.add(new T.Mesh(geometry,fixed?fixedPaint:bakedPaint));
     }
-    batch(room,true); Object.values(plates).forEach(plate=>batch(plate,true));
-    const bones = {}, rings = {}, shadows = {}, arrow = {}, badges = {};
-    const skin = 0xc1a491, top = 0x31695f, shorts = 0x354348, sock = 0xdde0d7;
+    batch(room,true); batch(rails,true); batch(gantry,true); Object.values(plates).forEach(plate=>batch(plate,true));
+    const bones = {}, rings = {}, shadows = {}, arrow = {}, badges = {}, footTags = {};
+    const mannequin = 0x94a7ae, top = 0x577880, shorts = 0x455361, sock = 0xb7c3c6;
     const body = new T.Group(); scene.add(body);
     function segment(p, prosthetic) {
       const g = new T.Group(); body.add(g);
@@ -191,48 +187,42 @@ window.ReGainLab = (() => {
       const len = Math.hypot(p.x2-p.x1,p.z2-p.z1), end = foot ? [len,0,0] : [0,len,0];
       bones[p.name] = {g, end};
       if (torso) {
-        // All decorative anatomy is a rigid child of this measured torso axis.
-        shape(g,"oval",[.006,len*.18,0],[len*.182,len*.23,len*.25],shorts);
-        shape(g,"oval",[0,len*.49,0],[len*.17,len*.41,len*.258],top);
-        shape(g,"oval",[.008,len*.70,0],[len*.18,len*.25,len*.32],top);
-        shape(g,"oval",[.012,len*.88,0],[.05,.075,.055],skin);
-        shape(g,"oval",[.014,len*1.043,0],[len*.142,len*.198,len*.126],skin);
-        shape(g,"oval",[.075,len*1.055,0],[.033,.028,.023],skin);
-        shape(g,"oval",[.041,len*.998,0],[.058,.069,.066],skin);
-        const cap=shape(g,"oval",[-.002,len*1.127,0],[len*.143,len*.12,len*.129],0x5c5148);
-        cap.rotation.z=.16;
+        shape(g,"oval",[0,len*.17,0],[len*.169,len*.23,len*.246],shorts);
+        shape(g,"oval",[0,len*.48,0],[len*.165,len*.38,len*.27],top);
+        shape(g,"oval",[0,len*.65,0],[len*.155,len*.20,len*.295],top);
+        shape(g,"tube",[0,len*.825,0],[.041,.080,.043],mannequin);
+        shape(g,"oval",[.008,len*1.025,0],[len*.143,len*.195,len*.135],mannequin);
         for (const sign of [-1,1]) {
-          shape(g,"oval",[.007,len*1.047,sign*.072],[.018,.027,.011],skin);
-          shape(g,"oval",[.087,len*1.083,sign*.033],[.006,.003,.009],0x71645a);
-          const shoulder=[0,len*.74,sign*len*.282], elbow=[-.014,len*.39,sign*len*.336];
-          rod(g,shoulder,elbow,.043,skin);
-          shape(g,"oval",shoulder,[.064,.079,.063],top);
-          const hand=[.03,len*.075,sign*len*.345];
-          rod(g,elbow,hand,.034,skin);
-          shape(g,"oval",elbow,[.04,.043,.04],skin);
-          shape(g,"oval",hand,[.034,.061,.026],skin);
+          const shoulder=[0,len*.72,sign*len*.237], sleeve=[0,len*.57,sign*len*.285];
+          const elbow=[-.014,len*.39,sign*len*.308], hand=[.024,len*.095,sign*len*.32];
+          rod(g,shoulder,sleeve,.045,top);
+          shape(g,"oval",shoulder,[.044,.043,.044],top);
+          rod(g,sleeve,elbow,.035,mannequin);
+          shape(g,"oval",elbow,[.035,.037,.034],mannequin);
+          rod(g,elbow,hand,.030,mannequin);
+          shape(g,"oval",hand,[.032,.050,.024],mannequin);
           // Sewn harness webbing visually follows the shirt and waist.
           rod(g,[.10,len*.24,sign*.073],[.084,len*.74,sign*.096],.013,0x343f40);
         }
         shape(g,"oval",[.005,len*.235,0],[len*.21,len*.084,len*.282],0x354448);
         shape(g,"box",[len*.20,len*.24,0],[.014,.045,.058],0xb8c1bc,.6);
       } else if (p.name.endsWith("_thigh")) {
-        shape(g,"oval",[0,len*.47,0],[len*.16,len*.54,len*.145],skin);
+        shape(g,"oval",[0,len*.47,0],[len*.16,len*.54,len*.145],mannequin);
         shape(g,"oval",[0,len*.79,0],[len*.193,len*.36,len*.18],shorts);
-        shape(g,"oval",[.009,len*.035,0],[.054,.055,.053],skin);
+        shape(g,"oval",[.009,len*.035,0],[.054,.055,.053],mannequin);
       } else if (foot) {
-        const shell = prosthetic ? 0xedece1 : 0x526161;
+        const shell = prosthetic ? 0xe7eaeb : 0x526161;
         shape(g,"oval",[len*.5,-p.r*.23,0],[len*.77,p.r*.74,p.r*1.08],shell);
         shape(g,"oval",[len*.51,-p.r*.72,0],[len*.74,p.r*.25,p.r*1.08],0x334445);
         if (!prosthetic) shape(g,"oval",[len*.27,p.r*.45,0],[.053,.043,.045],sock);
       } else if (prosthetic) {
         shape(g,"tube",[0,len*.33,0],[.018,len*.57,.018],0x263438,.26);
         shape(g,"tube",[0,len*.18,0],[.023,.038,.023],0xa4b1b0,.7);
-        shape(g,"cone",[0,len*.73,0],[len*.115,len*.43,len*.12],0xcbd5d0,.22).rotation.z=Math.PI;
+        shape(g,"cone",[0,len*.73,0],[len*.115,len*.43,len*.12],0xf0f2ee,.22).rotation.z=Math.PI;
         shape(g,"oval",[0,len*.925,0],[len*.12,len*.072,len*.12],0x576968);
         shape(g,"tube",[0,len*.51,0],[.026,.045,.026],0x93a5a1,.6);
       } else {
-        shape(g,"oval",[0,len*.50,0],[len*.108,len*.51,len*.103],skin);
+        shape(g,"oval",[0,len*.50,0],[len*.108,len*.51,len*.103],mannequin);
         shape(g,"oval",[0,len*.14,0],[.042,len*.175,.04],sock);
       }
       batch(g);
@@ -241,18 +231,47 @@ window.ReGainLab = (() => {
     stage.append(labelLayer);
     const supportTag = element("span","lab-tag lab-support");
     labelLayer.append(supportTag);
+    const caption = element("div","lab-fault");
+    caption.setAttribute("role","status"); caption.hidden=true; meta.append(caption);
+    // Screen-facing ribbons keep a dark silhouette at every camera angle. Their
+    // first and last vertices stay on the exact measured origin and force tip.
+    function overlay(color) {
+      return new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,
+        opacity:1,depthWrite:false,depthTest:false,toneMapped:false,fog:false});
+    }
+    function ribbon(group,color,order) {
+      const geometry=new T.BufferGeometry();
+      geometry.setAttribute("position",new T.Float32BufferAttribute(new Float32Array(21),3));
+      geometry.setIndex([0,1,2,0,2,6,2,3,4,2,4,5,2,5,6]);
+      const mesh=new T.Mesh(geometry,overlay(color));
+      mesh.renderOrder=order; mesh.frustumCulled=false; group.add(mesh);
+      return mesh;
+    }
+    function sizeRibbon(mesh,length,width,inset) {
+      const stem=Math.min(width,length*.24), head=Math.min(width*2.35,length*.46);
+      const base=length-Math.min(.061,length*.47);
+      const margin=Math.min(inset,length*.10);
+      const corners=[[-stem+margin,margin],[stem-margin,margin],[stem-margin,base+margin],
+        [head-margin,base+margin],[0,length-margin*1.6],[-head+margin,base+margin],[-stem+margin,base+margin]];
+      const position=mesh.geometry.attributes.position;
+      corners.forEach(([x,y],i)=>position.setXYZ(i,x,y/length,0));
+      mesh.scale.y=length;
+      position.needsUpdate=true;
+      mesh.geometry.computeBoundingSphere();
+    }
     for (const side of sides) {
-      const c = side === "left" ? 0x006451 : 0x814a20;
-      const vector = arrow[side] = new T.ArrowHelper(new T.Vector3(0,1,0),new T.Vector3(),1,c);
-      // Keep the engineering vector visible when its ray passes through the foot shell.
-      for (const part of [vector.line,vector.cone]) {
-        part.material.depthTest=false; part.material.depthWrite=false; part.renderOrder=2;
-      }
+      const vector=arrow[side]=new T.Group();
+      vector.shell=ribbon(vector,0x173031,30);
+      vector.ink=ribbon(vector,side==="left"?0x52d6c1:0xffb56a,31);
+      vector.direction=new T.Vector3(0,1,0);
       scene.add(vector);
-      const ring = rings[side] = shape(scene,"ring",[0,0,0],[.074,.074,.074],0x116b59);
-      ring.material = ring.material.clone();
+      const ring=rings[side]=new T.Mesh(shapes.ring,overlay(0x116b59));
+      ring.renderOrder=25; scene.add(ring);
       badges[side] = element("span","lab-tag lab-"+side);
-      labelLayer.append(badges[side]);
+      const tag=footTags[side]=element("span","lab-foot-tag");
+      tag.dataset.side=side;
+      tag.append(element("strong"),element("span","lab-state"));
+      corners.append(badges[side]); labelLayer.append(tag);
       // Soft translucent contact shadow attached to the measured foot's projection.
       const shadow = shadows[side] = new T.Group(); scene.add(shadow);
       for (const [scale,opacity] of [[1,.055],[.77,.07],[.52,.09]]) {
@@ -263,6 +282,7 @@ window.ReGainLab = (() => {
     const tether = new T.Line(new T.BufferGeometry().setAttribute("position",new T.BufferAttribute(new Float32Array(17*3),3)),
       new T.LineBasicMaterial({color:0x293c39}));
     tether.frustumCulled=false; scene.add(tether);
+    const guide=shape(scene,"tube",[0,0,0],[.003,1,.003],0x7d9093);
     let frame=null, playing=false, moving=false, cinematic=false, enabled=true, invalid=true;
     let azimuth, elevation, distance, targetY, drag, anchorX=0, plateKey, buildKey;
     const presetSelect = element("select","lab-camera");
@@ -297,13 +317,46 @@ window.ReGainLab = (() => {
       projected.copy(point).project(camera);
       tag.style.left = (50+projected.x*50)+"%"; tag.style.top=(50-projected.y*50)+"%";
     }
-    let waistAt=new T.Vector3(), stamp=0;
+    const waistAt=new T.Vector3(), sideAxis=new T.Vector3(), faceAxis=new T.Vector3(), basis=new T.Matrix4();
+    let stamp=0, pulseMs=0, pulseSides=[];
+    function positionTags(w,h) {
+      const left=rings.left.position.clone().project(camera), right=rings.right.position.clone().project(camera);
+      for (const side of sides) {
+        const p=side==="left"?left:right, tag=footTags[side];
+        const outward=(side==="left") === (left.x<right.x) ? -1 : 1;
+        const gap=Math.max(13,Math.min(32,h*.065));
+        const x=(p.x*.5+.5)*w+outward*gap-(outward<0?tag.offsetWidth:0);
+        const y=(.5-p.y*.5)*h-tag.offsetHeight-7;
+        tag.style.left=Math.max(4,Math.min(w-tag.offsetWidth-4,x))+"px";
+        tag.style.top=Math.max(4,Math.min(h-tag.offsetHeight-38,y))+"px";
+        tag.dataset.edge=outward<0?"right":"left";
+      }
+    }
+    function updateFault(previous,current) {
+      const fault=current.fault;
+      const jumped=previous?.session!==current.session || previous.seq>current.seq;
+      if (jumped || !Number.isFinite(fault) || current.seq<fault ||
+          (!playing && current.seq!==fault && current.seq!==previous?.seq)) pulseMs=0;
+      if (Number.isFinite(fault) && (current.seq===fault && (jumped || previous?.seq!==fault)
+          || playing && !jumped && previous?.seq<fault && current.seq>=fault)) {
+        pulseSides=sides.filter(side=>["DEGRADED_APPROVED","STOP"].includes(current.states?.[side]));
+        if (pulseSides.length) {
+          caption.textContent=(pulseSides.length===2 ? "Both ankle controllers stopped." :
+            (pulseSides[0]==="left"?"Left":"Right")+" ankle controller stopped.")+" Supervisor takes over.";
+          pulseMs=2000;
+        }
+      }
+      caption.hidden=!pulseMs;
+    }
+    const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)");
     function draw(now) {
       moving=false;
       const w=stage.clientWidth,h=stage.clientHeight;
       if (!w || !h || host.dataset.mode!=="3d") return;
       if (cinematic && playing && stamp) azimuth += Math.min(.1,(now-stamp)/1000)*.14;
+      if (playing && stamp && pulseMs>0) pulseMs=Math.max(0,pulseMs-(now-stamp));
       stamp=now;
+      caption.hidden=!pulseMs;
       if (invalid || canvas.clientWidth!==w || canvas.clientHeight!==h) {
         renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); invalid=false;
       }
@@ -312,15 +365,32 @@ window.ReGainLab = (() => {
       camera.lookAt(anchorX,targetY,0); camera.updateMatrixWorld();
       if(frame && enabled) {
         place(supportTag,waistAt);
+        const waistScreen=waistAt.clone().project(camera);
+        const gap=Math.min(w*.23,125);
+        const x=(waistScreen.x*.5+.5)*w+(waistScreen.x>=0?gap:-gap);
+        supportTag.style.left=Math.max(supportTag.offsetWidth/2+4,Math.min(w-supportTag.offsetWidth/2-4,x))+"px";
+        positionTags(w,h);
+        for (const side of sides) {
+          const v=arrow[side], ring=rings[side];
+          sideAxis.copy(camera.position).sub(v.position).cross(v.direction).normalize();
+          faceAxis.crossVectors(sideAxis,v.direction);
+          v.quaternion.setFromRotationMatrix(basis.makeBasis(sideAxis,v.direction,faceAxis));
+          ring.quaternion.copy(camera.quaternion);
+          const elapsed=2000-pulseMs;
+          const wave=elapsed<750 && pulseSides.includes(side) && !reducedMotion.matches ?
+            Math.sin(Math.PI*elapsed/750) : 0;
+          const radius=.066*(1+.36*wave);
+          ring.scale.set(radius,radius*.57,radius);
+        }
       }
       renderer.render(scene,camera);
-      if (playing && cinematic) schedule();
+      if (playing && (cinematic || pulseMs)) schedule();
     }
     function schedule() {
       if (!moving) { moving=true; requestAnimationFrame(draw); }
     }
     function present() {
-      labelLayer.hidden=strip.hidden=!enabled;
+      corners.hidden=labelLayer.hidden=strip.hidden=!enabled;
       for (const side of sides) {
         arrow[side].visible=Boolean(enabled && frame?.contacts?.[side]?.point && arrow[side].userData.newtons);
         rings[side].visible=Boolean(enabled && frame && (side==="left" || frame.two));
@@ -328,13 +398,16 @@ window.ReGainLab = (() => {
       schedule();
     }
     function update(f) {
+      scopeFor(f?.model);
       if (host.dataset.mode!=="3d") return;
+      const previous=frame;
       frame=f?.pose?.length ? f : null;
-      body.visible=tether.visible=!!frame;
+      body.visible=tether.visible=guide.visible=!!frame;
       if (!frame) {
-        stage.hidden=true; toolbar.hidden=true; fallback.hidden=false; return;
+        stage.hidden=toolbar.hidden=meta.hidden=corners.hidden=true; fallback.hidden=false; return;
       }
-      stage.hidden=toolbar.hidden=false; fallback.hidden=true;
+      updateFault(previous,frame);
+      stage.hidden=toolbar.hidden=meta.hidden=false; fallback.hidden=true;
       source.textContent=frame.source+(frame.seq == null ? "" : " · Cycle "+frame.seq);
       const key = String(frame.two);
       if (buildKey!==key) {
@@ -370,9 +443,10 @@ window.ReGainLab = (() => {
         if (contact?.point && magnitude>0) {
           v.position.set(contact.point[0],contact.point[1],z);
           const [x,y,up]=contact.force, length=magnitude*forceScale;
-          // ArrowHelper snaps near-vertical vectors to its Y axis. Preserve shear.
-          v.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(x,up,-y).normalize());
-          v.setLength(length,Math.min(.068,length*.25),Math.min(.038,length*.17));
+          v.direction.set(x,up,-y).normalize();
+          v.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.direction);
+          sizeRibbon(v.shell,length,.010,0);
+          sizeRibbon(v.ink,length,.010,.0028);
         }
         const ring=rings[side];
         ring.position.set(shin.x1,shin.z1,z);
@@ -381,11 +455,17 @@ window.ReGainLab = (() => {
         tag.textContent=side+" · "+(magnitude==null?"—":magnitude.toFixed(1)+" N");
         if(side==="left"||frame.two) tag.textContent+=" · "+stateText(state);
         tag.dataset.state=state || "";
+        const footTag=footTags[side];
+        footTag.firstChild.textContent=side[0].toUpperCase()+" · "+(magnitude==null?"—":magnitude.toFixed(1)+" N");
+        footTag.lastChild.textContent=(side==="left" || frame.two) ?
+          ({APPROVED:"Approved",DEGRADED_APPROVED:"Degraded",STOP:"Stopped"}[state] || "Awaiting decision") : "Biological side";
         shadows[side].position.set((foot.x1+foot.x2)/2,.0023,z);
       }
       const waist=bones.torso.g.localToWorld(new T.Vector3(0,bones.torso.end[1]*.23,0));
-      const force=frame.support, tension=Number.isFinite(force), endX=force<0?-1.36:1.36;
-      tether.visible=tension;
+      const force=frame.support, tension=Number.isFinite(force), endX=force<0?rearX:frontX;
+      tether.visible=guide.visible=tension;
+      guide.position.set(endX,(waist.y+trackY)/2,0);
+      guide.scale.y=trackY-waist.y;
       if(tension) {
         const attr=tether.geometry.attributes.position, slack=.12/(1+Math.abs(force)*.35);
         for(let i=0;i<attr.count;i++) {
@@ -395,7 +475,7 @@ window.ReGainLab = (() => {
         attr.needsUpdate=true;
       }
       waistAt.set(waist.x+(endX-waist.x)*.45,waist.y+.02,waist.z);
-      supportTag.textContent=tension ? "Harness · "+(force>0?"+":"")+force.toFixed(1)+" N" : "Harness · awaiting support";
+      supportTag.textContent=tension ? (force===0 ? "Harness slack · " : "Harness pulls "+(force<0?"back ":"forward "))+Math.abs(force).toFixed(1)+" N" : "Harness · awaiting support";
       const first=frame.first, span=frame.last-first;
       strip.hidden=!enabled || !(span>0);
       progress.style.width=(span>0?100*(frame.seq-first)/span:0)+"%";
@@ -414,16 +494,83 @@ window.ReGainLab = (() => {
       const forces={};
       for (const [side,v] of Object.entries(arrow)) {
         if (!v.userData.newtons) {forces[side]={point:null, force:[0,0,0]};continue;}
-        const tip=new T.Vector3(0,0,0); v.cone.localToWorld(tip);
+        const tip=new T.Vector3().fromBufferAttribute(v.shell.geometry.attributes.position,4); v.shell.localToWorld(tip);
         tip.sub(v.position).divideScalar(forceScale);
         forces[side]={point:[v.position.x,v.position.y],force:[tip.x,-tip.z,tip.y]};
       }
       return {endpoints,forces};
     }
+    // Used only by the visibility gate. Cast through the rendered meshes with
+    // the active camera. Depth-independent annotations are drawn in the final
+    // transparent pass, after opaque anatomy and transparent floor shadows.
+    function readVisibility() {
+      if (!frame || !enabled) return null;
+      scene.updateMatrixWorld(true); camera.updateMatrixWorld();
+      const ray=new T.Raycaster(), bounds=canvas.getBoundingClientRect();
+      const ndc=new T.Vector3(), behind=new T.Vector3(), blockers=[rails,gantry];
+      const out={camera:presetSelect.value,seq:frame.seq,sides:{}};
+      const dom=[...stage.querySelectorAll(".lab-tag,.lab-source,.lab-fault,.lab-foot-tag")]
+        .filter(el=>el.getClientRects().length);
+      const overlayMeshes=sides.flatMap(side=>[rings[side],arrow[side].shell,arrow[side].ink])
+        .filter(mesh=>mesh.visible && mesh.parent.visible);
+      function aim(point) {
+        ndc.copy(point).project(camera); ray.far=Infinity; ray.setFromCamera(ndc,camera);
+        return {x:bounds.left+(1+ndc.x)*bounds.width/2,y:bounds.top+(1-ndc.y)*bounds.height/2};
+      }
+      function contains(rect,x,y) {return rect.left<x && x<rect.right && rect.top<y && y<rect.bottom;}
+      function sceneSample(point,targets) {
+        const {x,y}=aim(point);
+        const hits=ray.intersectObjects(overlayMeshes,false);
+        const drawn=hits.sort((a,b)=>b.object.renderOrder-a.object.renderOrder || a.distance-b.distance)[0]?.object;
+        // Report physical intersections separately from the visible annotation.
+        ray.far=camera.position.distanceTo(point)-.001;
+        const solid=ray.intersectObjects([body,...blockers],true).length>0;
+        const clear=drawn && targets.includes(drawn) && drawn.material.transparent &&
+          !drawn.material.depthTest && !drawn.material.depthWrite && drawn.renderOrder>floorShade.renderOrder;
+        return {solid_in_front:solid,visible:Boolean(clear && contains(bounds,x,y) &&
+          !dom.some(el=>contains(el.getBoundingClientRect(),x,y)))};
+      }
+      function tagSample(tag) {
+        const r=tag.getBoundingClientRect(), x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;
+        ndc.set((x-bounds.left)/bounds.width*2-1,1-(y-bounds.top)/bounds.height*2,0);
+        ray.far=Infinity; ray.setFromCamera(ndc,camera);
+        const hits=ray.intersectObjects([room,body,...blockers],true);
+        const overlap=dom.some(el=>{
+          if(el===tag) return false;
+          const b=el.getBoundingClientRect();
+          return b.left<r.right && r.left<b.right && b.top<r.bottom && r.top<b.bottom;
+        });
+        return {text:tag.innerText,ray_scene_hits:hits.length,visible:hits.length>0 && !overlap &&
+          r.left>=bounds.left && r.right<=bounds.right && r.top>=bounds.top && r.bottom<=bounds.bottom};
+      }
+      for (const side of sides) {
+        const v=arrow[side],ring=rings[side], shell=v.shell;
+        const force=[.16,.50,.81].map(y=>sceneSample(shell.localToWorld(new T.Vector3(0,y,0)),[shell,v.ink]));
+        const rim=Array.from({length:8},(_,i)=>{
+          const a=(i+.5)*Math.PI/4;
+          return sceneSample(ring.localToWorld(new T.Vector3(Math.cos(a),Math.sin(a),0)),[ring]);
+        });
+        const obstructions=[];
+        for (const name of ["_thigh","_leg","_foot"]) {
+          const {g,end}=bones[side+name];
+          for (const t of [0,.25,.5,.75,1]) {
+            const p=g.localToWorld(new T.Vector3(...end).multiplyScalar(t));
+            for (const dx of [-.033,0,.033]) {
+              const sample=behind.copy(p); sample.z+=dx;
+              aim(sample); ray.far=camera.position.distanceTo(sample)-.001;
+              if(ray.intersectObjects(blockers,true).length) obstructions.push([name,t,dx]);
+            }
+          }
+        }
+        out.sides[side]={tag:tagSample(footTags[side]),ring_radius_m:ring.scale.x,force,rim,obstructions};
+      }
+      return out;
+    }
+    host.readSceneVisibility=readVisibility;
     host.readSceneGeometry=readback;
     chooseCamera();
     new ResizeObserver(()=>{invalid=true;schedule();}).observe(stage);
-    return {update, setPlaying(value) {playing=value;stamp=0;if(value) schedule();}};
+    return {update, setPlaying(value) {if(playing!==value) stamp=0;playing=value;if(value) schedule();}};
   }
   return {mount};
 })();

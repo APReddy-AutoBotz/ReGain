@@ -24,7 +24,7 @@ DOWNLOADS = {p: EVIDENCE / p for p in (
     "matched/requests.jsonl.gz", "matched/states.jsonl.gz", "paced/summary.json")}
 MIME = {"index.html": "text/html; charset=utf-8", "app.js": "text/javascript; charset=utf-8",
         "style.css": "text/css; charset=utf-8", "lab.css": "text/css; charset=utf-8",
-        "lab.js": "text/javascript; charset=utf-8", "vendor/three.min.js": "text/javascript; charset=utf-8",
+        "lab.js": "text/javascript; charset=utf-8", "vendor/three.module.js": "text/javascript; charset=utf-8",
         "vendor/three-LICENSE.txt": "text/plain; charset=utf-8"}
 
 

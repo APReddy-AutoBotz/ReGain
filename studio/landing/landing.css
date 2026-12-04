@@ -21,7 +21,7 @@ nav a { text-decoration: none; font-size: .9rem }
 .intro { max-width: 62ch; font-size: clamp(1.05rem, 2vw, 1.3rem); margin: 1.7rem 0 1.3rem; color: #486159 }
 h1, h2, h3, p { margin: 0 }
 h1, h2, h3 { line-height: 1.1; text-wrap: balance }
-h1 { font-size: clamp(2.75rem, 6vw, 5rem); font-weight: 620; letter-spacing: -.065em; margin-bottom: 1.25rem }
+h1 { font-size: clamp(2rem, 3.8vw, 3.5rem); font-weight: 620; letter-spacing: -.05em; margin-bottom: 1.25rem }
 h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.045em }
 h3 { font-size: 1.22rem; letter-spacing: -.025em }
 .result-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(245px, .42fr); grid-template-rows: auto 1fr; grid-template-areas: "recording summary" "recording finding"; background: #fff; border: 1px solid #bfcdc4; border-radius: 12px; overflow: hidden }
@@ -30,10 +30,11 @@ iframe { grid-area: recording; display: block; width: 100%; height: 34rem; min-w
 .summary { grid-area: summary; padding-bottom: 0 }
 .finding { grid-area: finding; padding-top: 0 }
 .provenance { font-weight: 700; color: #356656; font-size: .86rem }
-.metric { font-size: clamp(2.9rem, 5.5vw, 5rem); line-height: 1.1; margin-top: 1.4rem; letter-spacing: -.065em; font-weight: 630; color: #125447 }
+.metric { display: block; font-size: clamp(2.9rem, 5.5vw, 5rem); line-height: 1.1; margin-top: 1rem; letter-spacing: -.065em; font-weight: 630; color: #125447 }
 .metric span { font-size: .52em; letter-spacing: -.045em }
-.metric-label { max-width: 22ch; font-weight: 650; line-height: 1.25; margin-top: .35rem }
-.finding dl { margin: 1.3rem 0 1rem }
+.metric-label { display: block; font-weight: 650; line-height: 1.25; margin-top: .35rem }
+.measure-name { font-weight: 650; margin-top: 1rem; font-size: .88rem }
+.finding dl { margin: .2rem 0 1rem }
 .finding dl div { display: flex; justify-content: space-between; gap: .6rem; padding: .4rem 0; border-bottom: 1px solid #c8d5cd; font-size: .9rem }
 .finding dd { margin: 0; font-weight: 680; white-space: nowrap }
 .finding > a { display: inline-block; margin-top: 1rem }
@@ -56,12 +57,18 @@ footer a { margin-top: .7rem }
   .result-grid, .cards { grid-template-columns: 1fr }
   .result-grid { grid-template-areas: "summary" "recording" "finding"; grid-template-rows: auto auto auto }
   .intro { margin: 1.1rem 0 .8rem }
-  .summary { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .22rem 1rem; padding: .75rem; border-left: 0; border-bottom: 1px solid #c8d5cd }
-  .provenance { grid-column: 1/-1 }
+  .summary { padding: .75rem; border-left: 0; border-bottom: 1px solid #c8d5cd }
+  .load-change { display: flex; align-items: center; gap: .85rem; margin-top: .25rem }
   .finding { border-left: 0; border-top: 1px solid #c8d5cd }
   .metric { margin: 0; font-size: 2.8rem; white-space: nowrap }
   .metric-label { max-width: 20ch; margin: 0; font-size: .96rem }
   .try { align-items: flex-start; flex-direction: column }
   .cards { gap: .6rem }
 }
-@media (max-width: 420px) { .brand { flex-basis: 100% } }
+@media (max-width: 420px) {
+  nav { min-height: 3.2rem; padding: .4rem 0; gap: .7rem }
+  .brand { font-size: 1.45rem; line-height: 1 }
+  .brand span { display: block; border: 0; padding: 0; margin: .2rem 0 0; font-size: .65rem }
+  .intro { font-size: .97rem; line-height: 1.4; margin: .85rem 0 .65rem }
+  h1 { margin-bottom: .85rem }
+}

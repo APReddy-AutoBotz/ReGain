@@ -52,4 +52,5 @@ a { color: #095e58 }
 .headline article>.meta{display:none}
 .headline .scrub{padding:.35rem .8rem}
 .headline .lab-stage{height:clamp(280px,55vh,440px)}
+@media (max-width: 500px) { .headline .lab-stage{height:clamp(235px,67vw,305px)} }
 @media print{.transport,.lab-tools{display:none}}

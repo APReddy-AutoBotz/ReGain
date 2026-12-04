@@ -1,0 +1,10 @@
+{
+  "source": "sim/third_party/dm_control/walker.xml",
+  "sha256": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+  "mujoco": "3.3.7",
+  "model": {
+    "mass_kg": 28.540322060312082,
+    "gravity_m_s2": 9.81,
+    "weight_n": 279.98055941166155
+  }
+}

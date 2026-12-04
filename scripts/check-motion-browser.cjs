@@ -12,7 +12,11 @@ async function main() {
     const page = await browser.newPage({viewport:{width:1152,height:850}, reducedMotion:"reduce"});
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
-    page.on("console", m => {if (m.type()==="error") errors.push(m.text());});
+    const warnings = [];
+    page.on("console", m => {
+      if (m.type()==="error") errors.push(m.text());
+      if (m.type()==="warning") warnings.push(m.text());
+    });
     const ready = async () => {
       await page.waitForFunction(() => document.querySelector("#play")?.disabled === false ||
         document.querySelector("#status")?.textContent.includes("could not"));
@@ -24,18 +28,39 @@ async function main() {
     };
     const readings = () => page.locator("#readouts tr").evaluateAll(rows =>
       rows.map(r => Array.from(r.querySelectorAll("td"),td => td.textContent)));
-    const scene = () => page.locator("#trial-view").evaluate(c => c.toDataURL());
+    const scene = async () => {
+      const view = page.locator('#browser-lab[data-mode="3d"] canvas');
+      if (await view.isVisible()) return (await view.screenshot()).toString("base64");
+      return page.locator("#trial-view").evaluate(c => c.toDataURL());
+    };
     await page.goto(url);
-    assert.equal(await page.locator("h1").innerText(),"Left policy killed");
+    assert.equal(await page.locator("h1").innerText(),"When one ankle's controller fails, the other foot takes the load.");
     assert.equal(await page.locator(".provenance").innerText(),"Recorded native QNX 8.0 run");
     assert.equal(await page.locator(".metric").innerText(),"+35.0 N");
+    assert.equal((await page.locator(".load-change").innerText()).replace(/\s+/g," "),
+      "+35.0 N under the right foot, about 12.5% of body weight.");
+    assert.equal(await page.locator(".finding dt").last().innerText(),"Left ankle controller stopped");
     assert.equal(await page.locator(".runtime").innerText(),
       "Runs in your browser. Same portable policies and guards; not the QNX kernel; MuJoCo 3.6.1 here, 3.3.7 in the native runs.");
     assert.equal(await page.locator("#qnx article").count(),3);
+    const checkRecordingFit=async () => {
+      await page.waitForFunction(() => {
+        const frame=document.querySelector("#recording").contentWindow;
+        const doc=frame.document.documentElement, control=frame.document.querySelector("#cycle");
+        return control && control.getBoundingClientRect().bottom<=frame.innerHeight &&
+          doc.scrollHeight<=frame.innerHeight+1 && doc.scrollWidth<=frame.innerWidth+1;
+      });
+    };
+    await checkRecordingFit();
     await page.setViewportSize({width:390,height:844});
     const mobileSummary=await page.locator(".summary").boundingBox(), mobileView=await page.locator("#recording").boundingBox();
     assert.ok(mobileSummary.y+mobileSummary.height <= mobileView.y+1 && mobileView.y<844);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await checkRecordingFit();
+    const scope=page.frameLocator("#recording").locator(".lab-scope");
+    await scope.getByText(/28\.5 kg \(280 N\)/).waitFor();
+    const mobileScope=await scope.boundingBox();
+    assert.ok(mobileScope.y+mobileScope.height<=844,"The mass label below both plates must fit on the first mobile screen");
     await page.setViewportSize({width:1152,height:850});
     await page.getByRole("link",{name:"Open the interactive transfer"}).click();await ready();
     assert.equal(await page.locator("#play").innerText(),"Play transfer");
@@ -91,6 +116,9 @@ async function main() {
     if (out) await page.screenshot({path:path.join(out,"motion-mobile.png"),fullPage:true});
     await page.getByRole("link",{name:"Recorded QNX runs"}).click();
     await page.locator("#peaks").filter({hasText:" N"}).waitFor();
+    assert.equal(await page.locator("#preset option:checked").innerText(),"Left ankle controller stopped");
+    assert.equal(await page.locator("#difference").innerText(),"+35.0 N under the right foot, about 12.5% of body weight.");
+    assert.match(await page.locator("#explanation").innerText(),/policy process/);
     assert.match(await page.locator("#peaks").innerText(),/234\.8 N → 269\.8 N/);
     const angles=page.locator("#ankle-poses");
     const initial=await angles.textContent();
@@ -448,9 +476,10 @@ async function main() {
       }
     }
     assert.deepEqual(errors,[]);
+    assert.deepEqual(warnings.filter(message => /three(?:\.js|\b)|content security policy/i.test(message)),[]);
     console.log(JSON.stringify({browser:browser.version(),status:"PASS",oldLinks,at_s:0.84,
       left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,shapePeaks,
-      midpointPeaks,halfwayCapacity:midpointRows.at(-1),quarterPeaks,quarterCapacities,lateQuarterPeaks,shortestRise,errors},null,2));
+      midpointPeaks,halfwayCapacity:midpointRows.at(-1),quarterPeaks,quarterCapacities,lateQuarterPeaks,shortestRise,errors,warnings},null,2));
   } finally { await browser.close(); }
 }
 main().catch(e => {console.error(e);process.exitCode=1;});

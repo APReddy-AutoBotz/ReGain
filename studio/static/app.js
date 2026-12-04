@@ -1,4 +1,4 @@
-"use strict";
+import {ReGainLab} from "./lab.js";
 const $ = id => document.getElementById(id);
 const fmt = (v, n = 1, suffix = "") => Number.isFinite(v) ? v.toFixed(n) + suffix : "—";
 const active = s => s === "running" || s === "starting";
@@ -62,7 +62,7 @@ function model() {
         states:{left:sample?.joints?.left_ankle?.status || sample?.decision, right:sample?.joints?.right_ankle?.status},
         seq:sample?.seq, first:last[0]?.seq, last:live.manifest?.requested_intervals, fault:fault?.seq,
         session:live.id || JSON.stringify([twoMode(),$("offset").value,$("direction").value]),
-        initialPose:preview?.pose
+        initialPose:preview?.pose, model:sample ? live.model : preview?.model
     });
     lab.setPlaying(!feedLost && live.status === "running");
     const area = box("model");
@@ -217,7 +217,7 @@ function render() {
     txt("driver-description", two ? "Both ankles take approved commands. The hip and knee drivers stay fixed." : "The right-side posture driver stays fixed across controllers.");
     if (view === "live") {
         txt("view-label", two ? "Two prostheses (preview)" : "Native control experiment");
-        txt("intro", two ? "Inspect both virtual ankle commands during a supported transfer." : "Inspect a planar Walker as the QNX controller drives its virtual left ankle.");
+        txt("intro", two ? "Inspect both virtual ankle commands during the weight shift." : "Inspect the weight shift as the QNX controller drives the virtual left ankle.");
     }
     $("start").disabled = !!s.id || busy || !targetOnline || feedLost;
     $("stop").disabled = !running || busy;
@@ -438,8 +438,8 @@ function selectView() {
     $("nav-compare").removeAttribute("aria-current");
     $("nav-" + view).setAttribute("aria-current", "page");
     txt("view-label", isLive ? "Native control experiment" : "Frozen G3 study");
-    txt("title", isLive ? "Supported transfer" : "Controller comparison");
-    txt("intro", isLive ? "Inspect a planar Walker as the QNX controller drives its virtual left ankle." : "Compare measured transfers from matched starting states across six native controllers.");
+    txt("title", isLive ? "Weight shift" : "Controller comparison");
+    txt("intro", isLive ? "Inspect the weight shift as the QNX controller drives the virtual left ankle." : "Compare measured transfers from matched starting states across six native controllers.");
     if (isLive) {
         render();
     }

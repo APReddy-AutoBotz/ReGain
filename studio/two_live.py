@@ -12,7 +12,7 @@ from experiments import authority_v2, two_matched
 from protocol.host_gate import GateStopped
 from protocol.two_guest import open_pair, verify_freeze
 from studio.live import LiveRuns, DISPLAY_PERIOD_S, INTERVALS, MATRIX, ROOT, _blank, _sample, _utc
-from studio.scene_pose import scene_contacts, scene_frame
+from studio.scene_pose import model_scale, scene_contacts, scene_frame
 
 
 MATCHED = ROOT/"evidence/v2/20261201-stage-c/matched"
@@ -35,7 +35,7 @@ def preview(direction, offset):
     plant=authority_v2.plant()
     mujoco.mj_setState(plant.model,plant.data,state,mujoco.mjtState.mjSTATE_INTEGRATION)
     mujoco.mj_forward(plant.model,plant.data)
-    return {**scene_frame(plant),"source":"Recorded two-prosthesis host-only conditioning",
+    return {**scene_frame(plant),"model":model_scale(plant),"source":"Recorded two-prosthesis host-only conditioning",
             "state_sha256":two_matched.digest(state)}
 
 
@@ -84,6 +84,7 @@ class WorkbenchRuns(LiveRuns):
         # Collect its extra display fields while that sample still owns the plant.
         with self._lock:
             self._state["samples"] = _ContactSamples(plant)
+            self._state["model"] = model_scale(plant)
         try:
             super()._transfer(plant, peer, session)
         finally:
@@ -153,12 +154,13 @@ class WorkbenchRuns(LiveRuns):
             cfg,matrix=two_matched.config()
             direction,offset=selected["direction"],selected["offset"]
             state=starting_state(direction,offset)
-            weight=float(authority_v2.plant().weight_n)
+            model=model_scale(authority_v2.plant())
+            weight=model["weight_n"]
             identity=dict(session_id=session,arm=selected["arm"],direction=direction,offset_m_s=offset,repeat=1)
             with self._lock:
                 if self._state["status"]!="starting":
                     return
-                self._state.update(weight_n=weight,envelope_n=0.8*weight,manifest={
+                self._state.update(model=model,weight_n=weight,envelope_n=0.8*weight,manifest={
                     "roles":selected["roles"],"direction":direction,"mode":"LIVE NATIVE-QNX",
                     "production_elf_sha256":pins["guest_elf_sha256"]["regain-two-loop"],"transport":"stdio",
                     "initial_state_sha256":two_matched.digest(state),"conditioning_source":"Stage C HOST-ONLY, repeat 1",

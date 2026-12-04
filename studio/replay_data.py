@@ -24,9 +24,9 @@ SIDES = ("left", "right")
 PHYSICS_FIELDS = ("transfer_time_s", "left_fz_n", "right_fz_n", "support_x_n",
                   "left_resultant_n", "right_resultant_n")
 FAULT_LABELS = {
-    "kill-left": ("Left policy killed", "Left policy process killed"),
-    "kill-right": ("Right policy killed", "Right policy process killed"),
-    "kill-both": ("Both policies killed", "Both policy processes killed"),
+    "kill-left": ("Left ankle controller stopped", "Left policy process killed"),
+    "kill-right": ("Right ankle controller stopped", "Right policy process killed"),
+    "kill-both": ("Both ankle controllers stopped", "Both policy processes killed"),
 }
 
 
@@ -109,7 +109,7 @@ def extract_run(metrics, frames, rows, label, sources, window, envelope_fraction
             "completed": metrics["completed"], "termination": metrics["termination"],
             "step_count": metrics["steps"], "observed_window_steps":
             [scoring[0]["step"], scoring[-1]["step"]] if scoring else None,
-            "envelope_n": metrics["weight_n"] * envelope_fraction, "metrics": peaks,
+            "weight_n": metrics["weight_n"], "envelope_n": metrics["weight_n"] * envelope_fraction, "metrics": peaks,
             "support_reconstructed": reconstructed, "cycles": cycles, "sources": sources}
 
 
@@ -207,5 +207,12 @@ def build_replay(root: Path):
         sources[path] = {"sha256": hashlib.sha256(raw).hexdigest(),
                          "url": f"{REPOSITORY}/blob/{revision}/{path}"}
     pose_source = attach_poses(root, runs, sources)
+    scale = json_file(root, "evidence/final/20261204-polish/model-scale.json")
+    model = scale["model"]
+    xml = (root / scale["source"]).read_bytes().replace(b"\r\n", b"\n")
+    if (hashlib.sha256(xml).hexdigest() != scale["sha256"] or scale["mujoco"] != pose_source["mujoco"]
+            or model["mass_kg"] * model["gravity_m_s2"] != model["weight_n"]
+            or any(r["weight_n"] != model["weight_n"] for r in runs.values())):
+        raise ValueError("Model scale does not match the native runs and reconstructed poses")
     return {"runs": runs, "presets": presets, "sources": sources, "window_steps": window,
-            "pose_source": pose_source}
+            "pose_source": pose_source, "model": model}

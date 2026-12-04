@@ -1,23 +1,25 @@
 import loadMuJoCo from "./mujoco.js";
 import {Walker, presetMidpoints} from "./solver.js";
+import {ViewWalker} from "./view-walker.js";
 
 async function checked(path) {
   const response = await fetch(path);
   if (!response.ok) throw Error("Could not load " + path);
   return response;
 }
-async function initialize() {
+async function initialize(Plant) {
   const [mj, control, input] = await Promise.all([
     loadMuJoCo(), checked("./controller.wasm").then(r => r.arrayBuffer()).then(bytes => WebAssembly.instantiate(bytes)),
     checked("./walker.json").then(r => r.json())
   ]);
-  return new Walker(mj, control.instance.exports, input);
+  return new Plant(mj, control.instance.exports, input);
 }
-let ready;
+const plants = {};
 let baselineDirection, baseline;
 self.onmessage = async ({data:{id, direction, stops, device}}) => {
   try {
-    const plant = await (ready ??= initialize());
+    const mode = device ? "exploratory" : "transfer";
+    const plant = await (plants[mode] ??= initialize(device ? Walker : ViewWalker));
     if (device) {
       const {lossCycle, loadN, brakeNm, delayMs=0, riseMs=0, profile="linear", brakeReference="off"} = device;
       if (!Number.isInteger(lossCycle) || lossCycle < 20 || lossCycle > 210 || ![0,25,50].includes(loadN))

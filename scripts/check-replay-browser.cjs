@@ -12,22 +12,31 @@ async function run() {
   try {
     const context = await browser.newContext({viewport:{width:1152,height:840}});
     const page = await context.newPage();
-    const errors = [];
+    const errors = [], warnings = [];
     page.on("pageerror", error => errors.push(error.message));
-    page.on("console", line => { if (line.type() === "error") errors.push(line.text()); });
+    page.on("console", line => {
+      if (line.type() === "error") errors.push(line.text());
+      if (line.type() === "warning") warnings.push(line.text());
+    });
+    const scope="Simulated planar model, 28.5 kg (280 N). Body shape and sideways spacing are illustrative. Support shown as a harness.";
     await page.goto(server);
+    assert.equal(await page.locator("#title").innerText(),"Weight shift");
+    assert.equal(await page.locator(".viewport h2").innerText(),"Weight shift");
+    await page.locator("#live-lab .lab-scope").getByText(scope,{exact:true}).waitFor();
     await page.getByRole("link", {name:"Compare a failure"}).click();
     assert.equal(new URL(page.url()).pathname, "/replay");
     await page.locator("#peaks").waitFor();
     assert.match(await page.locator("#peaks").innerText(), /234\.8 N → 269\.8 N/);
     await page.getByRole("link",{name:"Return to workbench"}).waitFor();
-    // Workbench health checks are independent of the recorded offline page.
-    errors.length=0;
+    await page.locator("#recorded-lab .lab-scope").getByText(scope,{exact:true}).waitFor();
     const requests=[];
     page.on("request", req => {if (/^https?:/i.test(req.url())) requests.push(req.url());});
     await context.setOffline(true);
     await page.goto(pathToFileURL(path.resolve(__dirname,"../site/index.html")).href);
     await page.locator("#charts svg").first().waitFor();
+    assert.equal(await page.locator("#title").innerText(),"Left ankle controller stopped");
+    assert.equal(await page.locator("#difference").innerText(),"+35.0 N under the right foot, about 12.5% of body weight.");
+    assert.equal(await page.locator("#recorded-lab .lab-scope").innerText(),scope);
     const choices=await page.locator("#preset option").evaluateAll(options=>options.map(o=>o.value));
     assert.equal(choices.length,4);
     await fs.mkdir(out,{recursive:true});
@@ -61,9 +70,10 @@ async function run() {
     assert.ok(pdf.length>1000 && pdf.toString("ascii",0,4)==="%PDF");
     assert.deepEqual(requests,[]);
     assert.deepEqual(errors,[]);
+    assert.deepEqual(warnings.filter(message=>/three(?:\.js|\b)|content security policy/i.test(message)),[]);
     console.log(JSON.stringify({status:"PASS",browser:browser.version(),presets:choices,offline_http_requests:requests.length,
       keyboard:["Home","ArrowRight","End","ArrowLeft"],mobile_width_px:390,printed_pdf_bytes:pdf.length,
-      workbench_route:"/replay",browser_errors:errors},null,2));
+      workbench_route:"/replay",scope,browser_errors:errors,browser_warnings:warnings},null,2));
   } finally { await browser.close(); }
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
