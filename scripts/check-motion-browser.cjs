@@ -14,8 +14,8 @@ async function main() {
     page.on("pageerror", e => errors.push(e.message));
     page.on("console", m => {if (m.type()==="error") errors.push(m.text());});
     const ready = async () => {
-      await page.waitForFunction(() => !document.querySelector("#play").disabled ||
-        document.querySelector("#status").textContent.includes("could not"));
+      await page.waitForFunction(() => document.querySelector("#play")?.disabled === false ||
+        document.querySelector("#status")?.textContent.includes("could not"));
       assert.ok(await page.locator("#play").isEnabled(), errors.join("\n") || "Physics failed to load");
     };
     const jump = async (value) => {
@@ -25,7 +25,19 @@ async function main() {
     const readings = () => page.locator("#readouts tr").evaluateAll(rows =>
       rows.map(r => Array.from(r.querySelectorAll("td"),td => td.textContent)));
     const scene = () => page.locator("#trial-view").evaluate(c => c.toDataURL());
-    await page.goto(url);await ready();
+    await page.goto(url);
+    assert.equal(await page.locator("h1").innerText(),"Left policy killed");
+    assert.equal(await page.locator(".provenance").innerText(),"Recorded native QNX 8.0 run");
+    assert.equal(await page.locator(".metric").innerText(),"+35.0 N");
+    assert.equal(await page.locator(".runtime").innerText(),
+      "Runs in your browser. Same portable policies and guards; not the QNX kernel; MuJoCo 3.6.1 here, 3.3.7 in the native runs.");
+    assert.equal(await page.locator("#qnx article").count(),3);
+    await page.setViewportSize({width:390,height:844});
+    const mobileSummary=await page.locator(".summary").boundingBox(), mobileView=await page.locator("#recording").boundingBox();
+    assert.ok(mobileSummary.y+mobileSummary.height <= mobileView.y+1 && mobileView.y<844);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await page.setViewportSize({width:1152,height:850});
+    await page.getByRole("link",{name:"Open the interactive transfer"}).click();await ready();
     assert.equal(await page.locator("#play").innerText(),"Play transfer");
     await jump(35);
     assert.ok((await readings()).every(([a,b]) => a===b));
@@ -89,7 +101,7 @@ async function main() {
     assert.match(await angles.innerText(),/Local control/);
     await page.getByRole("link",{name:"Interactive simulation"}).click();
     await ready();
-    await page.getByRole("link",{name:"Ankle sensor loss"}).click();
+    await page.getByRole("link",{name:"Ankle sensor loss and passive brake"}).click();
     await ready();
     const sensorLoss = {
       load: await page.locator("#load-detail").innerText(),
@@ -136,7 +148,8 @@ async function main() {
     await page.locator("#interrupt").click();await ready();
     assert.equal(await page.locator("#when-value").textContent(),"0.60 s");
     assert.equal(await page.locator("#timeline").getAttribute("max"),"110");
-    await page.getByRole("link",{name:"Ankle brake",exact:true}).click();await ready();
+    await page.getByLabel("Exploratory comparison").selectOption("ankle-brake");await ready();
+    assert.equal(await page.locator("#advanced").getAttribute("open"),null);
     const peakPair = () => page.locator("#brake-stats dd").allTextContents();
     const brakePeaks = await peakPair();
     assert.deepEqual(brakePeaks,["2.35°","1.87°","-0.48°"]);
@@ -175,6 +188,8 @@ async function main() {
     assert.deepEqual(await peakPair(),["7.49°","6.09°","-1.39°"]);
     assert.match(await page.locator("#load-detail").innerText(),/244\.8 N vertically/);
     await page.goto(new URL("?experiment=ankle-brake&delay=200",url).href);await ready();
+    assert.equal(new URL(page.url()).pathname,new URL("exploratory.html",url).pathname);
+    assert.ok(await page.locator("#advanced").evaluate(details=>details.open));
     const delay = async ms => {
       await page.locator("#brake-delay").fill(String(ms));
       await page.waitForFunction(value=>document.querySelector("#trial-title").textContent===value+" ms delay" &&
@@ -256,7 +271,7 @@ async function main() {
     assert.match(await page.locator("#delay-detail").innerText(),/same delay.*2\.01°.*\+0\.18°/);
     await page.locator("#brake-limit").selectOption("0");await ready();
     assert.deepEqual(await peakPair(),["2.35°","2.35°","0.00°"]);
-    await page.getByRole("link",{name:"Brake profiles",exact:true}).click();await ready();
+    await page.getByLabel("Brake comparison preset").selectOption("profiles");await ready();
     assert.equal(await page.locator("#brake-profile").inputValue(),"early");
     assert.equal(await page.locator("#brake-reference").inputValue(),"late");
     const shapePeaks = await peakPair();
@@ -345,7 +360,7 @@ async function main() {
     await page.locator("#brake-profile").selectOption("custom");await ready();
     assert.equal(await page.locator("#brake-reference").inputValue(),"linear");
     assert.equal((await peakPair())[2],"0.00°");
-    await page.getByRole("link",{name:"Quarter-rise comparison"}).click();await ready();
+    await page.getByLabel("Brake comparison preset").selectOption("quarters");await ready();
     assert.ok(await page.getByRole("slider",{name:"At 25% of the rise Selected"}).isEnabled());
     const quarterPeaks=await peakPair();
     assert.deepEqual(quarterPeaks,["2.11°","2.09°","-0.02°"]);
@@ -418,8 +433,22 @@ async function main() {
     assert.deepEqual(shortestRise.reference,[2.4,2.4,2.4,8]);
     assert.ok(Math.abs(shortestRise.peakDeg-0.51824446)<0.0001);
     assert.ok(Math.abs(shortestRise.referencePeakDeg-0.50423547)<0.0001);
+    const archiveText=await fs.readFile(path.join(__dirname,"../docs/24-exploratory-ankle-brake.md"),"utf8");
+    const oldLinks=[...archiveText.matchAll(/\]\(https:\/\/apreddy-autobotz\.github\.io\/ReGain\/(\?[^)]+)\)/g)].map(match=>match[1]);
+    assert.equal(new Set(oldLinks).size,7);
+    for (const search of oldLinks) {
+      await page.goto(new URL(search,url).href);await ready();
+      const resolved=new URL(page.url()), params=resolved.searchParams;
+      assert.equal(resolved.pathname,new URL("exploratory.html",url).pathname);
+      assert.equal(resolved.search,search);
+      assert.equal(await page.locator("#device-comparison").inputValue(),params.get("experiment"));
+      for (const [key,control] of [["delay","brake-delay"],["rise","brake-rise"],["profile","brake-profile"],
+        ["against","brake-reference"],["mid","brake-midpoint"],["refmid","reference-midpoint"],["shape","rise-preset"]]) {
+        if (params.has(key)) assert.equal(await page.locator("#"+control).inputValue(),params.get(key));
+      }
+    }
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({browser:browser.version(),status:"PASS",at_s:0.84,
+    console.log(JSON.stringify({browser:browser.version(),status:"PASS",oldLinks,at_s:0.84,
       left_angle_deg:interrupted[0],right_resultant:interrupted[3],sensorLoss,brakePeaks,delayPeaks,risePeaks,shapePeaks,
       midpointPeaks,halfwayCapacity:midpointRows.at(-1),quarterPeaks,quarterCapacities,lateQuarterPeaks,shortestRise,errors},null,2));
   } finally { await browser.close(); }

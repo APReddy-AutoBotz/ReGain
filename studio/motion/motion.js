@@ -17,13 +17,16 @@ const profileNames = {linear:"Even rise",early:"Faster at the start",late:"Faste
 const midpointParam = key => /^[1-9]\d?$/.test(query.get(key)) ? Number(query.get(key)) : null;
 const selectedMid = midpointParam("mid"), referenceMid = midpointParam("refmid");
 const profilePreset = compareBrake && (Object.hasOwn(profileNames,query.get("profile")) || selectedMid!==null || referenceMid!==null);
-const sensorLoss = compareBrake || experiment === "sensor-loss";
-const activeLink = quarterMode ? "quarters-link" : profilePreset ? "profiles-link" : compareBrake ? "brake-link" : sensorLoss ? "loss-link" : "control-link";
-el(activeLink).setAttribute("aria-current","page");
+const sensorLoss = location.pathname.endsWith("/exploratory.html");
+el(sensorLoss ? "exploratory-link" : "control-link").setAttribute("aria-current","page");
 if (sensorLoss) {
-  document.title="Ankle sensor loss · ReGain Research Studio";
-  el("heading").textContent="Ankle sensor loss";
+  el("heading").textContent="Ankle sensor loss and passive brake";
+  document.title=el("heading").textContent+" · ReGain Research Studio";
   el("question").textContent="How far does the loaded left ankle rotate if its sensor goes silent?";
+  el("device-comparison").value=compareBrake ? "ankle-brake" : "sensor-loss";
+  el("device-comparison").onchange=event => {
+    location.assign("./exploratory.html?experiment="+event.target.value);
+  };
   el("controller-settings").hidden=true; el("device-settings").hidden=false;
   el("loss-summary").hidden=false;
   el("pose-deltas").hidden=false;
@@ -33,8 +36,17 @@ if (sensorLoss) {
   Object.assign(el("when"),{min:"20",max:"210",value:"120"});
 }
 if (compareBrake) {
-  document.title="Ankle brake · ReGain Research Studio";
-  el("heading").textContent="Ankle brake";
+  const advanced=el("advanced");
+  advanced.open=["delay","rise","profile","against","mid","refmid","shape"].some(key => query.has(key));
+  el("rise-preset").value=quarterMode ? "quarters" : profilePreset ? "profiles" : "basic";
+  el("rise-preset").onchange=event => {
+    const presets={
+      basic:"experiment=ankle-brake",
+      profiles:"experiment=ankle-brake&delay=100&rise=200&profile=early&against=late",
+      quarters:"experiment=ankle-brake&shape=quarters&delay=100&rise=200"
+    };
+    location.assign("./exploratory.html?"+presets[event.target.value]);
+  };
   el("question").textContent="How far does the loaded ankle rotate while its brake builds strength?";
   if (quarterMode) {el("brake-delay").value=100;el("brake-rise").value=200;}
   for (const [key,reference] of [["delay","immediate"],["rise","step"]]) {
@@ -45,8 +57,6 @@ if (compareBrake) {
     }
   }
   if (quarterMode) {
-    document.title="Quarter-rise comparison · ReGain Research Studio";
-    el("heading").textContent="Quarter-rise comparison";
     el("question").textContent="With halfway strength held fixed, how much does changing the brake earlier or later affect ankle rotation?";
     el("profile-settings").hidden=true;el("quarter-settings").hidden=false;
     el("shared-mid").value=selectedMid ?? 50;
@@ -56,8 +66,6 @@ if (compareBrake) {
       if (percent!==null) el(id).value=percent;
     }
   } else if (profilePreset) {
-    document.title="Brake profiles · ReGain Research Studio";
-    el("heading").textContent="Brake profiles";
     el("question").textContent="With the same load and timing, does building brake strength earlier change ankle rotation?";
     el("brake-profile").value=Object.hasOwn(profileNames,query.get("profile")) ? query.get("profile") : "linear";
     el("brake-reference").value=Object.hasOwn(profileNames,query.get("against")) ? query.get("against") : "linear";
