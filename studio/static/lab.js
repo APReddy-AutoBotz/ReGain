@@ -34,6 +34,7 @@ window.ReGainLab = (() => {
       stage.hidden = toolbar.hidden = true;
       fallback.hidden = false;
       fallbackLabel.hidden = false;
+      host.dispatchEvent(new Event("planarview"));
     };
     host.classList.add("regain-lab");
     stage.append(canvas,source);
@@ -50,9 +51,6 @@ window.ReGainLab = (() => {
     canvas.addEventListener("webglcontextlost", event => {event.preventDefault(); keepFallback();});
     // The 2D view stays available for the rest of the session after a lost context.
     renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
-    renderer.shadowMap.enabled=true;
-    renderer.shadowMap.type=T.PCFSoftShadowMap;
-    renderer.shadowMap.autoUpdate=false;
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(33, 1, .02, 30);
     Object.defineProperty(host,"renderCount",{get:()=>renderer.info.render.frame});
     scene.background = new T.Color(0xe4eae7);
@@ -60,9 +58,6 @@ window.ReGainLab = (() => {
     scene.add(new T.HemisphereLight(0xfffaf3, 0xb7c9c1, 1.75));
     const sun = new T.DirectionalLight(0xfff4e4, 2.25);
     sun.position.set(1.4, 4, -2.4);
-    sun.castShadow=true;
-    Object.assign(sun.shadow.camera,{left:-2.7,right:2.7,top:2.4,bottom:-2.4,near:.2,far:9});
-    sun.shadow.mapSize.set(512,512); sun.shadow.normalBias=.012;
     scene.add(sun);
     const fill = new T.DirectionalLight(0xcadfe6, .9);
     fill.position.set(-2, 1.8, 3);
@@ -107,6 +102,7 @@ window.ReGainLab = (() => {
     }
     rod(room,[-3,.9,3.11],[4,.9,3.11],.032,0xad896b);
     // Rail supports sit outside the plates. Nothing on the mannequin grips them.
+    const railStart=room.children.length;
     for (const z of [-.54,.54]) {
       for (const x of [-.9,.9]) {
         shape(room,"box",[x,.008,z],[.19,.025,.13],0x767f7c,.35);
@@ -121,6 +117,31 @@ window.ReGainLab = (() => {
       rod(room,[x,2.25,0],[x,.82,0],.014,0x879996,.55);
     }
     rod(room,[-1.36,2.25,.71],[1.36,2.25,.71],.026,0x8da09c,.58);
+    // Project the fixed rails onto the floor once in world coordinates. This
+    // texture is produced locally from those primitives and the key light.
+    const shadowCanvas=document.createElement("canvas");
+    shadowCanvas.width=shadowCanvas.height=512;
+    const ctx=shadowCanvas.getContext("2d"), shadowSpan=5;
+    const toPixel=n=>(.5+n/shadowSpan)*shadowCanvas.width;
+    const project=p=>[toPixel(p.x-p.y*sun.position.x/sun.position.y),toPixel(p.z-p.y*sun.position.z/sun.position.y)];
+    ctx.strokeStyle="#384737";ctx.fillStyle="#384737";ctx.lineCap="round";ctx.filter="blur(1.8px)";
+    for(const mesh of room.children.slice(railStart)) {
+      mesh.updateMatrix();
+      const end=n=>project(new T.Vector3(0,n,0).applyMatrix4(mesh.matrix));
+      const a=end(-.5),b=end(.5);
+      if(mesh.geometry===shapes.tube) {
+        ctx.lineWidth=Math.max(1,2*mesh.scale.x*512/shadowSpan);
+        ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke();
+      } else {
+        ctx.fillRect(a[0]-mesh.scale.x*256/shadowSpan,a[1]-mesh.scale.z*256/shadowSpan,
+          mesh.scale.x*512/shadowSpan,mesh.scale.z*512/shadowSpan);
+      }
+    }
+    const floorShade=new T.Mesh(new T.PlaneGeometry(shadowSpan,shadowSpan),new T.MeshBasicMaterial({
+      map:new T.CanvasTexture(shadowCanvas),transparent:true,opacity:.21,depthWrite:false
+    }));
+    floorShade.rotation.x=-Math.PI/2;floorShade.position.y=-.011;
+    scene.add(floorShade);
     const plates = {};
     for (const side of sides) {
       const plate = plates[side] = new T.Group(); scene.add(plate);
@@ -133,7 +154,9 @@ window.ReGainLab = (() => {
     // Bake primitive transforms and colours once per rigid assembly. Each segment
     // then needs one draw call regardless of the number of parts attached to it.
     const bakedPaint=new T.MeshLambertMaterial({vertexColors:true});
-    function batch(group) {
+    const fixedPaint=new T.MeshBasicMaterial({vertexColors:true});
+    const keyDirection=sun.position.clone().normalize(), fillDirection=fill.position.clone().normalize();
+    function batch(group, fixed=false) {
       const positions=[], normals=[], colors=[], indices=[];
       const point=new T.Vector3(), normal=new T.Matrix3();
       for (const mesh of [...group.children]) {
@@ -145,7 +168,8 @@ window.ReGainLab = (() => {
           positions.push(point.x,point.y,point.z);
           point.fromBufferAttribute(geometry.attributes.normal,i).applyNormalMatrix(normal);
           normals.push(point.x,point.y,point.z);
-          colors.push(color.r,color.g,color.b);
+          const light=fixed ? .62+.22*point.y+.38*Math.max(0,point.dot(keyDirection))+.12*Math.max(0,point.dot(fillDirection)) : 1;
+          colors.push(color.r*light,color.g*light,color.b*light);
         }
         for(const index of geometry.index.array) indices.push(base+index);
         group.remove(mesh);
@@ -155,12 +179,9 @@ window.ReGainLab = (() => {
       geometry.setAttribute("normal",new T.Float32BufferAttribute(normals,3));
       geometry.setAttribute("color",new T.Float32BufferAttribute(colors,3));
       geometry.setIndex(indices);
-      group.add(new T.Mesh(geometry,bakedPaint));
+      group.add(new T.Mesh(geometry,fixed?fixedPaint:bakedPaint));
     }
-    batch(room); Object.values(plates).forEach(batch);
-    for (const group of [room,...Object.values(plates)]) group.traverse(mesh=>{
-      if(mesh.isMesh){mesh.receiveShadow=true;mesh.castShadow=true;}
-    });
+    batch(room,true); Object.values(plates).forEach(plate=>batch(plate,true));
     const bones = {}, rings = {}, shadows = {}, arrow = {}, badges = {};
     const skin = 0xc1a491, top = 0x31695f, shorts = 0x354348, sock = 0xdde0d7;
     const body = new T.Group(); scene.add(body);
@@ -339,9 +360,6 @@ window.ReGainLab = (() => {
           plates[side].position.set((foot.x1+foot.x2)/2,0,lateral(side));
         }
         anchorX=(plates.left.position.x+plates.right.position.x)/2;
-        // Rails and floor plates are fixed during a run. Only their shadow map is
-        // cached. Foot-contact shadows follow each incoming measured position.
-        renderer.shadowMap.needsUpdate=true;
         plateKey=frame.session;
       }
       for (const side of sides) {

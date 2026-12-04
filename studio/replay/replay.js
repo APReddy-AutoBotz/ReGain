@@ -24,6 +24,14 @@ function item(tag, content) {
   return el;
 }
 const presets = byId("preset"), slider = byId("cycle");
+const valueCells=measures.map(([,label,unit])=>{
+  const tr=document.createElement("tr"), th=item("th",label+(unit ? " ("+unit+")" : ""));
+  th.scope="row";
+  const cells=[item("td",""),item("td","")];
+  tr.append(th,...cells); byId("values").append(tr);
+  return cells;
+});
+const planarCards=[];
 const headline = new URLSearchParams(location.search).get("view") === "headline";
 document.body.classList.toggle("headline", headline);
 const lab = ReGainLab.mount(byId("recorded-lab"),byId("replay-planar"));
@@ -169,8 +177,7 @@ function inspect() {
   });
   byId("position").textContent=selected+" · "+pretty(t,3)+" s";
   slider.setAttribute("aria-valuetext","Cycle "+selected+", "+pretty(t,3)+" seconds");
-  const views = [];
-  for (const [index,run] of runs.entries()) {
+  if(!byId("replay-planar").hidden) for (const [index,run] of runs.entries()) {
     const sample=samples[index].get(selected);
     const card=item("section","");
     card.append(item("strong",run.label));
@@ -186,24 +193,21 @@ function inspect() {
       });
       card.append(image);
     } else card.append(item("p","No observation at this cycle."));
-    views.push(card);
+    if (planarCards[index]) planarCards[index].replaceWith(card);
+    else byId("ankle-poses").append(card);
+    planarCards[index]=card;
   }
-  byId("ankle-poses").replaceChildren(...views);
   for (const [line,x] of cursorLines) {
     line.setAttribute("x1",x(t)); line.setAttribute("x2",x(t));
   }
-  const rows=measures.map(([key,label,unit])=>{
-    const tr=document.createElement("tr"), th=item("th",label+(unit ? " ("+unit+")" : ""));
-    th.scope="row";tr.append(th);
-    for (const run of samples) {
+  measures.forEach(([key],m)=>{
+    for (const [index,run] of samples.entries()) {
       const value=run.get(selected)?.[key];
-      const td=item("td",value == null ? "—" : typeof value === "number" ? pretty(value,4) : value);
-      if (value != null) td.title=String(value);
-      tr.append(td);
+      const td=valueCells[m][index], content=value == null ? "—" : typeof value==="number" ? pretty(value,4) : value;
+      if(td.textContent!==content) td.textContent=content;
+      td.title=value == null ? "" : String(value);
     }
-    return tr;
   });
-  byId("values").replaceChildren(...rows);
 }
 function selectPreset() {
   pause();
@@ -238,6 +242,7 @@ function selectPreset() {
   draw();
 }
 slider.addEventListener("input",()=>{pause();inspect();});
+byId("recorded-lab").addEventListener("planarview",inspect);
 presets.addEventListener("change",selectPreset);
 if (location.pathname==="/replay") byId("back").hidden=false;
 if (location.pathname.endsWith("/compare.html") && location.protocol!=="file:") {
