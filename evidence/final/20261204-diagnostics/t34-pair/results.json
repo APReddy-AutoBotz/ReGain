@@ -1,0 +1,14 @@
+{
+  "test": "T34",
+  "mode": "pair",
+  "session": "final-t34-pair",
+  "status": "PASS",
+  "supervisor_pid": 9670686,
+  "supervisor_sha256": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+  "physics_steps": 32,
+  "last_approved_seq": 8,
+  "last_approved_guest_ns": 55192167044673,
+  "fresh": "session=final-t34-pair generation=1 seq=8 left_state=ACTIVE left_reason=0 right_state=ACTIVE right_reason=0",
+  "supervisor_sigkill_exit": 0,
+  "stale": "session=final-t34-pair state=STALE left_age_ns=1614849578 right_age_ns=1614849578"
+}

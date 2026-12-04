@@ -25,6 +25,17 @@ The first command should return `online: true`, `QNX`, version `8.0.0` and the v
 
 ### Commands for the recorded shots
 
+Use the following camera settings after owner visual review. Leave the engineering overlay on for both sources. Keep the feet on the plates in frame during the staggered-stance weight shift. If the visual gate selects the planar fallback, record the existing sagittal live viewport and recorded ankle drawings.
+
+| Take | View and camera |
+| --- | --- |
+| 0:00–0:15 | Live QNX workbench, **Three-quarter**, Cinematic off. Include both plates, rails, harness and live source label. |
+| 0:15–0:40 | **Side**, Cinematic off. Hold on the supported stance while describing the motivation. |
+| 0:40–1:30 | Live QNX workbench, **Feet close-up**, Cinematic off. Show the two ankle state labels and force vectors alongside the telemetry. |
+| 1:30–2:00 | Recorded **Left policy killed**, **Three-quarter** at cycle 1. Scrub to cycle 41, switch to **Feet close-up**, then advance at **¼×** to show the command ramp. Keep the full-run peak summary distinct from the forces at the cursor. |
+| 2:00–2:25 | Recorded **Lower peak, more support**, **Side**, at **½×**. Keep the signed harness reading and the two run-level support summaries in view. |
+| 2:25–2:48 | Switch to the recorded trace and device reads, then the public landing page. Keep the QNX recording label visible on the end card. |
+
 From the checkout root in PowerShell, open the offline page using `Start-Process (Resolve-Path .\site\index.html).Path`. Both recorded shots use the same self-contained file. The fixed scoring window captures the peak of the total contact force, which can differ from an individual normal-force reading at the cursor. [Scoring protocol](../experiments/v2-matched-protocol.md)
 
 For the trade-off take, show the two original trial records with their full precision if needed.

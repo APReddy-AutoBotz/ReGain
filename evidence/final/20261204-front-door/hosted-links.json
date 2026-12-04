@@ -1,0 +1,66 @@
+[
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/",
+    "status": 200
+  },
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/?experiment=ankle-brake",
+    "status": 200
+  },
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/?experiment=ankle-brake&delay=100&rise=200",
+    "status": 200
+  },
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/?experiment=ankle-brake&delay=100&rise=200&mid=65&refmid=35",
+    "status": 200
+  },
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/?experiment=ankle-brake&delay=100&rise=200&profile=early&against=late",
+    "status": 200
+  },
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/?experiment=ankle-brake&delay=200",
+    "status": 200
+  },
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/?experiment=ankle-brake&shape=quarters&delay=100&rise=200",
+    "status": 200
+  },
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/?experiment=sensor-loss",
+    "status": 200
+  },
+  {
+    "url": "https://apreddy-autobotz.github.io/ReGain/compare.html",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/APReddy-AutoBotz/ReGain/blob/c64fe1f6d9f238ba928fffc48aedf69e66e56b84/controller/qnx/two_loop.cpp#L274",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/APReddy-AutoBotz/ReGain/blob/c64fe1f6d9f238ba928fffc48aedf69e66e56b84/controller/qnx/two_service.cpp",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/APReddy-AutoBotz/ReGain/blob/c64fe1f6d9f238ba928fffc48aedf69e66e56b84/controller/qnx/two_service.cpp#L203",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/APReddy-AutoBotz/ReGain/blob/c64fe1f6d9f238ba928fffc48aedf69e66e56b84/docs/model-provenance.md",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/APReddy-AutoBotz/ReGain/blob/c64fe1f6d9f238ba928fffc48aedf69e66e56b84/evidence/sprint/20261203-pair-console/trace-excerpt.txt",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/APReddy-AutoBotz/ReGain/blob/c64fe1f6d9f238ba928fffc48aedf69e66e56b84/evidence/v2/20261201-stage-d/faults/physical-outcomes.md",
+    "status": 200
+  },
+  {
+    "url": "https://github.com/APReddy-AutoBotz/ReGain/blob/c64fe1f6d9f238ba928fffc48aedf69e66e56b84/evidence/v2/20261201-stage-d/matched-results.md",
+    "status": 200
+  }
+]

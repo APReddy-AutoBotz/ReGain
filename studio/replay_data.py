@@ -14,6 +14,8 @@ DERIVED = "evidence/sprint/20261203-replay"
 MATRIX = "experiments/matched-host-v1.json"
 CONFIG = "experiments/authority-v1.json"
 STATE = f"{MATCHED}/states/right-to-left-2-1.npy"
+POSE_DIR = "evidence/final/20261204-poses"
+POSE_ARCHIVE = f"{POSE_DIR}/poses.json.gz"
 REPORT = f"{FAULTS}/physical-outcomes.md"
 NATIVE_REVISION = "399fa824c392b0d982774f7af1fd89c42f5cc645"
 DERIVED_REVISION = "59579e64754ad778ba050117d628c21c2eb33e9a"
@@ -123,23 +125,52 @@ def comparison(runs, identifier, label, baseline, candidate, fault_label=None, a
             "sources": sorted(set(source["sources"] + target["sources"]))}
 
 
+def selected_trials(root):
+    trials = [t for t in json_file(root, f"{MATCHED}/results.json")["trials"] if t["repeat"] == 1 and
+              t["direction"] == "right-to-left" and t["offset_m_s"] == 0 and t["arm"] in ("X2", "L2")]
+    if len(trials) != 2 or {t["arm"] for t in trials} != {"X2", "L2"}:
+        raise ValueError("Expected one reference and one X2 in the same zero-offset block")
+    return trials
+
+
+def matched_frames(root, sessions):
+    frames = {session: [] for session in sessions}
+    for frame in frames_in(root / MATCHED / "cycles.jsonl.gz"):
+        if frame["session_id"] in frames:
+            frames[frame["session_id"]].append(frame)
+    return frames
+
+
+def attach_poses(root, runs, sources):
+    raw = (root / POSE_ARCHIVE).read_bytes()
+    archive = json.loads(gzip.decompress(raw))
+    if archive["mujoco"] != "3.3.7" or archive["runs"].keys() != runs.keys():
+        raise ValueError("Pose archive engine or sessions differ")
+    for path, expected in archive["native_sha256"].items():
+        if sources[path]["sha256"] != expected:
+            raise ValueError(f"Pose archive refers to a different native artifact: {path}")
+    for session, run in runs.items():
+        for cycle, frame in zip(run["cycles"], archive["runs"][session], strict=True):
+            if cycle["seq"] != frame["seq"] or cycle["support_x_n"] != frame["support"]:
+                raise ValueError(f"{session}: pose and recorded cycle differ at {cycle['seq']}")
+            for side in SIDES:
+                if frame["contacts"][side]["force"][2] != cycle[side + "_normal_n"]:
+                    raise ValueError(f"{session}: pose and {side} contact differ at {cycle['seq']}")
+            cycle.update(pose=frame["pose"], contacts=frame["contacts"])
+    return {"mujoco": archive["mujoco"], "source": POSE_ARCHIVE, "sha256": hashlib.sha256(raw).hexdigest()}
+
+
 def build_replay(root: Path):
     root = Path(root)
     window = json_file(root, CONFIG)["window_steps_inclusive"]
     fraction = json_file(root, MATRIX)["right_normal_envelope_fraction"]["restricted"]
     trial_file = f"{MATCHED}/results.json"
-    trials = [t for t in json_file(root, trial_file)["trials"] if t["repeat"] == 1 and
-              t["direction"] == "right-to-left" and t["offset_m_s"] == 0 and t["arm"] in ("X2", "L2")]
-    if len(trials) != 2 or {t["arm"] for t in trials} != {"X2", "L2"}:
-        raise ValueError("Expected one reference and one X2 in the same zero-offset block")
+    trials = selected_trials(root)
     ids = {t["arm"]: t["session_id"] for t in trials}
     frame_file = f"{MATCHED}/cycles.jsonl.gz"
     row_file = f"{MATCHED}/substeps.csv.gz"
-    frames = {session: [] for session in ids.values()}
+    frames = matched_frames(root, ids.values())
     rows = {session: [] for session in ids.values()}
-    for frame in frames_in(root / frame_file):
-        if frame["session_id"] in frames:
-            frames[frame["session_id"]].append(frame)
     for session, row in physics_in(root / row_file):
         if session in rows:
             rows[session].append(row)
@@ -175,4 +206,6 @@ def build_replay(root: Path):
         revision = DERIVED_REVISION if path.startswith(DERIVED + "/") else NATIVE_REVISION
         sources[path] = {"sha256": hashlib.sha256(raw).hexdigest(),
                          "url": f"{REPOSITORY}/blob/{revision}/{path}"}
-    return {"runs": runs, "presets": presets, "sources": sources, "window_steps": window}
+    pose_source = attach_poses(root, runs, sources)
+    return {"runs": runs, "presets": presets, "sources": sources, "window_steps": window,
+            "pose_source": pose_source}

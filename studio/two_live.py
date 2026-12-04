@@ -11,7 +11,8 @@ from controller.supervision.two_portable import ARMS, DIRECTIONS
 from experiments import authority_v2, two_matched
 from protocol.host_gate import GateStopped
 from protocol.two_guest import open_pair, verify_freeze
-from studio.live import LiveRuns, DISPLAY_PERIOD_S, INTERVALS, MATRIX, ROOT, _blank, _pose, _sample, _utc
+from studio.live import LiveRuns, DISPLAY_PERIOD_S, INTERVALS, MATRIX, ROOT, _blank, _sample, _utc
+from studio.scene_pose import scene_contacts, scene_frame
 
 
 MATCHED = ROOT/"evidence/v2/20261201-stage-c/matched"
@@ -34,7 +35,7 @@ def preview(direction, offset):
     plant=authority_v2.plant()
     mujoco.mj_setState(plant.model,plant.data,state,mujoco.mjtState.mjSTATE_INTEGRATION)
     mujoco.mj_forward(plant.model,plant.data)
-    return {"pose":_pose(plant),"source":"Recorded two-prosthesis host-only conditioning",
+    return {**scene_frame(plant),"source":"Recorded two-prosthesis host-only conditioning",
             "state_sha256":two_matched.digest(state)}
 
 
@@ -67,7 +68,28 @@ class DisplayPeer:
         self.peer.close()
 
 
+class _ContactSamples(list):
+    """Observe the plant at the frozen one-limb loop's post-command display callback (append)."""
+    def __init__(self, plant):
+        super().__init__()
+        self.plant = plant
+
+    def append(self, sample):
+        super().append({**sample, "contacts": scene_contacts(self.plant)})
+
+
 class WorkbenchRuns(LiveRuns):
+    def _transfer(self, plant, peer, session):
+        # The legacy loop holds its lock while publishing each display sample.
+        # Collect its extra display fields while that sample still owns the plant.
+        with self._lock:
+            self._state["samples"] = _ContactSamples(plant)
+        try:
+            super()._transfer(plant, peer, session)
+        finally:
+            with self._lock:
+                self._state["samples"] = list(self._state["samples"])
+
     def export(self):
         evidence = super().export()
         if evidence["config"].get("roles") == "two-prosthesis":
@@ -140,7 +162,8 @@ class WorkbenchRuns(LiveRuns):
                     "roles":selected["roles"],"direction":direction,"mode":"LIVE NATIVE-QNX",
                     "production_elf_sha256":pins["guest_elf_sha256"]["regain-two-loop"],"transport":"stdio",
                     "initial_state_sha256":two_matched.digest(state),"conditioning_source":"Stage C HOST-ONLY, repeat 1",
-                    "steps_per_interval":4,"physics_timestep_s":cfg["step_s"],"host_gate_timeout_ns":1_000_000_000,
+                    "steps_per_interval":4,"requested_intervals":INTERVALS,
+                    "physics_timestep_s":cfg["step_s"],"host_gate_timeout_ns":1_000_000_000,
                     "guest_watchdog_ns":250_000_000,"policy_budget_ms":50 if selected["degraded"] else None})
             peer=open_pair(session,selected["arm"],direction,weight,ROOT/"runs/studio-two",faults=True,degraded=selected["degraded"],diagnostic=True)
             wrapped=DisplayPeer(peer,self)
@@ -192,7 +215,7 @@ class WorkbenchRuns(LiveRuns):
                     decision = "DEGRADED_APPROVED" if degraded else "APPROVED"
                 after=plant.observation(session,e["seq"],time.monotonic_ns())
                 sample=_sample(plant,after,origin,applied[0] if applied else None,decision,None)
-                sample.update(right_command=applied[1] if applied else None,joints=joints,
+                sample.update(contacts=scene_contacts(plant, after), right_command=applied[1] if applied else None,joints=joints,
                               physics_steps=e["last_step"]-e["first_step"]+1,
                               host_rtt_ms=(wrapped.approved_ns-wrapped.start_ns)/1e6 if applied else None,
                               guest_service_ms=(int(packet["decided_ns"])-int(packet["received_ns"]))/1e6 if joints else None)

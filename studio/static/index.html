@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><title>ReGain · Research Studio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<meta name="color-scheme" content="light"><title>ReGain · Research Studio</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/lab.css"><script defer src="/vendor/three.min.js"></script><script defer src="/lab.js"></script><script defer src="/app.js"></script></head>
 <body><a class="skip" href="#workspace">Skip to workspace</a>
 <header class="top"><div class="top-inner"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>ReGain</div><span class="divider"></span><span class="studio">Research Studio</span>
 <nav aria-label="Workbench views"><button id="nav-live" aria-current="page" aria-controls="live">Live experiment</button><button id="nav-compare" aria-controls="compare">G3 comparison</button><a href="/replay" class="replay-link">Compare a failure</a></nav>
@@ -9,7 +9,7 @@
 <div id="notice" role="alert" hidden></div>
 <section id="live" aria-label="Live experiment"><div class="layout"><div class="maincol">
 <article class="viewport"><div class="view-head"><div><p class="eyebrow">Model viewport</p><h2>Planar Walker</h2></div><span class="mode" id="scene-mode">Waiting for model</span></div>
-<div class="world"><canvas id="model" role="img" aria-label="Measured sagittal Walker pose and foot contact forces"></canvas><div class="world-note"><span class="axis">Z ↑ &nbsp; X →</span><span>Sagittal plane</span></div><div class="world-time"><span>SIM TIME</span><b id="clock">—</b></div></div>
+<div id="live-lab"></div><div class="world" id="live-planar"><canvas id="model" role="img" aria-label="Measured sagittal Walker pose and foot contact forces"></canvas><div class="world-note"><span class="axis">Z ↑ &nbsp; X →</span><span>Sagittal plane</span></div><div class="world-time"><span>SIM TIME</span><b id="clock">—</b></div></div>
 <div class="view-foot"><span><i class="swatch mint"></i>Left · virtual ankle</span><span><i class="swatch sand"></i><span id="right-role">Right · biological driver</span></span><span class="sideview" id="frame-id">Side view</span></div></article>
 <article class="card signal-card"><div class="card-head"><div><p class="eyebrow">Measured telemetry</p><h2>Foot normal force</h2></div><span class="unit">Newtons · N</span></div>
 <div class="legend"><span><i class="swatch teal"></i>Left foot</span><span><i class="swatch gold"></i>Right foot</span><span><i class="dash"></i><span id="force-envelope">Right envelope</span></span></div><canvas id="forces" class="plot" role="img" aria-label="Left and right foot normal forces and synthetic right force limit over simulated time"></canvas>

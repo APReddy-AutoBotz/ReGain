@@ -23,7 +23,9 @@ DOWNLOADS = {p: EVIDENCE / p for p in (
     "matched/manifest.json", "matched/results.json", "matched/audit.json", "matched/physics.csv.gz",
     "matched/requests.jsonl.gz", "matched/states.jsonl.gz", "paced/summary.json")}
 MIME = {"index.html": "text/html; charset=utf-8", "app.js": "text/javascript; charset=utf-8",
-        "style.css": "text/css; charset=utf-8"}
+        "style.css": "text/css; charset=utf-8", "lab.css": "text/css; charset=utf-8",
+        "lab.js": "text/javascript; charset=utf-8", "vendor/three.min.js": "text/javascript; charset=utf-8",
+        "vendor/three-LICENSE.txt": "text/plain; charset=utf-8"}
 
 
 def encode(value):
@@ -150,8 +152,8 @@ class Handler(BaseHTTPRequestHandler):
                 if query.get("roles") == ["two-prosthesis"]:
                     from studio.two_live import preview
                     return self.reply(preview(query.get("direction", ["right-to-left"])[0], offset))
-                from studio.live import preview
-                return self.reply(preview(offset))
+                from studio.scene_pose import one_limb_preview
+                return self.reply(one_limb_preview(offset))
             if path in ("/api/comparison", "/export/comparison.json"):
                 from studio.comparison import comparison
                 data = encode(comparison(query.get("profile", ["restricted"])[0],

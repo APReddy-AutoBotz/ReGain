@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; frame-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./landing.css">
+  <title>ReGain Research Studio · Supported weight transfer</title>
+  <script src="./landing.js"></script>
+</head>
+<body>
+  <a class="skip" href="#result">Skip to the recorded result</a>
+  <header><nav aria-label="Site navigation">
+    <a class="brand" href="./">ReGain <span>Research Studio</span></a>
+    <a href="#qnx">How QNX works</a><a href="#sources">Scope &amp; sources</a>
+  </nav></header>
+  <main>
+    <p class="intro">ReGain uses QNX to measure how a virtual prosthetic ankle controller changes foot loads during a supported weight shift.</p>
+    <article id="result" aria-labelledby="result-title">
+      <h1 id="result-title">{{RESULT_TITLE}}</h1>
+      <div class="result-grid">
+        <div class="summary">
+          <p class="provenance">Recorded native QNX {{QNX_VERSION}} run</p>
+          <p class="metric">{{CHANGE_N}} <span>N</span></p>
+          <p class="metric-label">Change in right-foot peak resultant force</p>
+        </div>
+        <iframe id="recording" src="./compare.html?view=headline" title="Recorded native QNX weight shift, with playback and camera controls"></iframe>
+        <div class="finding">
+          <dl><div><dt>Both policies active</dt><dd>{{REFERENCE_N}} N</dd></div>
+          <div><dt>Left policy killed</dt><dd>{{KILLED_N}} N</dd></div></dl>
+          <p>The model shifted weight from right to left. When the left policy process stopped, its supervisor ramped the left command to zero. The right ankle kept receiving approvals.</p>
+          <a href="./compare.html">Inspect the recorded comparison <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </article>
+    <section class="try" aria-labelledby="try-title"><div>
+      <h2 id="try-title">Try it yourself</h2>
+      <p>Interrupt a virtual ankle during a weight shift and compare the forces under both feet.</p>
+      <p class="runtime">{{BROWSER_LABEL}}</p></div>
+      <a class="button" href="./transfer.html">Open the interactive transfer <span aria-hidden="true">→</span></a>
+    </section>
+    <section id="qnx" aria-labelledby="qnx-title"><h2 id="qnx-title">How QNX keeps each ankle in check</h2>
+      <div class="cards">
+        <article><h3>Separate processes per ankle</h3><p>Each ankle policy runs in its own process. The right policy kept running after the left process exited.</p>
+          <div><a href="{{SOURCE}}/controller/qnx/two_loop.cpp#L274">Launcher code</a><a href="{{TRACE}}">Kernel trace</a></div></article>
+        <article><h3>Supervisor arbitration</h3><p>The supervisor checks the proposals for both ankles before it releases the pair of commands to the simulation.</p>
+          <div><a href="{{SOURCE}}/controller/qnx/two_service.cpp#L203">Supervisor code</a><a href="{{TRACE}}">Kernel trace</a></div></article>
+        <article><h3>Kernel-visible failure</h3><p>QNX delivered a disconnect pulse between two decisions. The supervisor identified the lost policy and degraded that ankle.</p>
+          <div><a href="{{SOURCE}}/controller/qnx/two_service.cpp">Disconnect handling</a><a href="{{TRACE}}">Kernel trace</a></div></article>
+      </div>
+    </section>
+    <section class="explore"><h2>Exploratory</h2>
+      <a href="./exploratory.html">Ankle sensor loss and passive brake <span aria-hidden="true">→</span></a>
+    </section>
+    <footer id="sources"><h2>Scope and sources</h2>
+      <p>A planar model practices a staggered-stance weight shift with prescribed hips and knees. The harness represents external horizontal support. The measurements describe this simulation.</p>
+      <a href="{{SOURCE}}/docs/model-provenance.md">Model provenance</a>
+      <a href="{{SOURCE}}/evidence/v2/20261201-stage-d/faults/physical-outcomes.md">Native measurements</a>
+      <a href="{{SOURCE}}/evidence/v2/20261201-stage-d/matched-results.md">Matched results and failures</a>
+    </footer>
+  </main>
+</body></html>

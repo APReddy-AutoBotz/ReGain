@@ -1,0 +1,19 @@
+{
+  "guest_clock": "CLOCK_MONOTONIC",
+  "freshness_limit_ns": 500000000,
+  "qnx_target": "gcc_ntox86_64_cxx",
+  "compiler": "GCC 12.2.0",
+  "source_base": "c64fe1f6d9f238ba928fffc48aedf69e66e56b84",
+  "readers": {
+    "regain-diag": {
+      "source": "controller/qnx/diagnostics-v2/regain_diag.cpp",
+      "sha256": "4e8b5cfe853bf982faf4d025b54891bb424d129b86238b46eca943ebb6035b4a",
+      "previous_sha256": "80c2bcecf361a6b2db0c506876e2664b2d25e4f58bbd5fc3206f31de95ac1d5b"
+    },
+    "regain-two-diag": {
+      "source": "controller/qnx/diagnostics-v2/regain_pair_diag.cpp",
+      "sha256": "297899947bf93b4651c10373823567c37856a3b9227c3b3d6a8014ecfe6fd400",
+      "previous_sha256": "2dfb839d3ca14416e1dba0de0ed88e149da3e4e46d63bcb64acca3bb7f27fabc"
+    }
+  }
+}

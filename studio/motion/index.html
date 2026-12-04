@@ -7,10 +7,11 @@
   <title>Weight transfer · ReGain Research Studio</title>
 </head>
 <body>
-<header><nav><span class="brand">ReGain <small>Research Studio</small></span><a href="./compare.html">Recorded QNX runs <span aria-hidden="true">↗</span></a></nav></header>
+<header><nav><a class="brand" href="./">ReGain <small>Research Studio</small></a><a href="./compare.html">Recorded QNX runs <span aria-hidden="true">↗</span></a></nav></header>
 <main>
-  <div class="intro"><div class="experiments" aria-label="Experiments"><a id="control-link" href="./">Controller interruption</a><a id="loss-link" href="?experiment=sensor-loss">Ankle sensor loss</a><a id="brake-link" href="?experiment=ankle-brake">Ankle brake</a><a id="profiles-link" href="?experiment=ankle-brake&amp;delay=100&amp;rise=200&amp;profile=early&amp;against=late">Brake profiles</a><a id="quarters-link" href="?experiment=ankle-brake&amp;shape=quarters&amp;delay=100&amp;rise=200">Quarter-rise comparison</a></div>
-    <h1 id="heading">Weight transfer</h1><p id="question">What happens under the other foot when one prosthetic ankle loses its controller?</p></div>
+  <div class="intro"><div class="experiments"><a id="control-link" href="./transfer.html">Interactive transfer</a><a id="exploratory-link" href="./exploratory.html">Ankle sensor loss and passive brake</a></div>
+    <h1 id="heading">Weight transfer</h1><p id="question">What happens under the other foot when one prosthetic ankle loses its controller?</p>
+    <p class="runtime">{{BROWSER_LABEL}}</p></div>
   <section class="console" aria-label="Interactive weight transfer">
     <div class="stage">
       <div class="stage-head"><strong>Motion comparison</strong><span>Browser simulation · ¼ speed</span></div>
@@ -26,11 +27,16 @@
       <select id="direction"><option value="right-to-left">Right foot to left foot</option><option value="left-to-right">Left foot to right foot</option></select>
       <div id="controller-settings"><label for="fault">Controller interruption</label>
       <select id="fault"><option value="left">Stop left ankle</option><option value="right">Stop right ankle</option><option value="both">Stop both ankles</option><option value="none">Keep both active</option></select></div>
-      <div id="device-settings" hidden><label for="torso-load">Additional downward torso load</label>
+      <div id="device-settings" hidden><label for="device-comparison">Exploratory comparison</label>
+      <select id="device-comparison"><option value="sensor-loss">Ankle sensor loss</option><option value="ankle-brake">Passive brake after sensor loss</option></select>
+      <label for="torso-load">Additional downward torso load</label>
       <select id="torso-load"><option value="0">Model weight only</option><option value="25">Model weight + 25 N</option><option value="50">Model weight + 50 N</option></select></div>
       <div id="brake-settings" hidden><label for="brake-limit">Left brake torque limit</label>
       <select id="brake-limit"><option value="0">0 N·m (off)</option><option value="2">2 N·m</option><option value="4" selected>4 N·m</option><option value="8">8 N·m</option></select>
-      <div class="range-label"><label for="brake-delay">Brake engagement delay</label><output id="delay-value" for="brake-delay">0 ms</output></div>
+      <details id="advanced"><summary>Advanced</summary>
+      <label for="rise-preset">Brake comparison preset</label>
+      <select id="rise-preset"><option value="basic">Passive brake</option><option value="profiles">Brake profiles</option><option value="quarters">Quarter-rise comparison</option></select>
+      <div class="range-label"><label for="brake-delay">Brake engagement delay</label><output id="delay-value" for="brake-delay"></output></div>
       <input id="brake-delay" type="range" min="0" max="500" step="10" value="0">
       <div class="range-label"><label for="brake-rise">Time to full strength</label><output id="rise-value" for="brake-rise">0 ms</output></div>
       <input id="brake-rise" type="range" min="0" max="500" step="10" value="0">
@@ -60,7 +66,7 @@
           <div><label id="ref75-arm" for="ref75">Reference</label><output for="ref75" id="ref75-value"></output><input id="ref75" aria-labelledby="quarter-last-label ref75-arm" type="range" min="50" max="99" value="75"></div>
           <div><label id="q75-arm" for="q75">Selected</label><output for="q75" id="q75-value"></output><input id="q75" aria-labelledby="quarter-last-label q75-arm" type="range" min="50" max="99" value="75"></div>
         </div>
-      </div></div>
+      </div></details></div>
       <div class="range-label"><label id="when-label" for="when">Interrupt at</label><output id="when-value" for="when">0.40 s</output></div>
       <input id="when" type="range" min="0" max="259" value="40" step="1">
       <button type="button" id="interrupt">Interrupt at playhead</button>
@@ -90,7 +96,7 @@
     <table><thead><tr><th>Measurement</th><th id="base-column">Both active</th><th id="trial-column">Your experiment</th></tr></thead>
     <tbody id="readouts"></tbody></table>
   </section>
-  <footer><p>This model shifts weight with prescribed hip and knee motion and horizontal support. MuJoCo 3.6 runs the physics in your browser. The ankle policies and guards use ReGain’s portable C++ code. Native QNX runs were measured separately with MuJoCo 3.3.7.</p>
+  <footer><p>This planar model shifts weight with prescribed hip and knee motion and horizontal support.</p>
     <a href="./compare.html">Inspect the recorded QNX comparison →</a>
     <details><summary>Model and software credits</summary><p>Walker from DeepMind Control Suite 1.0.34. MuJoCo by Google DeepMind. Both use the Apache 2.0 license.</p><a href="./licenses/dm_control.txt">Walker license</a> · <a href="./licenses/mujoco.txt">MuJoCo license</a> · <a href="./licenses/mujoco-third-party.md">Third-party notices</a></details>
   </footer>
