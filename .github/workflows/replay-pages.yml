@@ -39,6 +39,20 @@ jobs:
           xvfb-run -a node scripts/check-motion-browser.cjs http://127.0.0.1:8772/
           xvfb-run -a node scripts/check-transfer-lab.cjs http://127.0.0.1:8772/
           xvfb-run -a node scripts/check-rehab-browser.cjs http://127.0.0.1:8772/ "$RUNNER_TEMP/rehab-check"
+          xvfb-run -a node scripts/check-fallback-media.cjs http://127.0.0.1:8772/ "$RUNNER_TEMP/replay.html"
+      - name: Verify independent VP9 renders
+        env:
+          REGAIN_BROWSER: chrome
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          export NODE_PATH="$RUNNER_TEMP/browser-check/node_modules"
+          for build in a b; do
+            xvfb-run -a python3 scripts/build-replay-site.py --render-fallback --media-dir "$RUNNER_TEMP/media-$build" --output "$RUNNER_TEMP/clip-$build.html"
+          done
+          python3 scripts/check-fallback-builds.py "$RUNNER_TEMP/media-a" "$RUNNER_TEMP/media-b" "$RUNNER_TEMP/clip-a.html"
       - uses: actions/upload-pages-artifact@v5.0.0
         if: github.ref == 'refs/heads/main'
         with:

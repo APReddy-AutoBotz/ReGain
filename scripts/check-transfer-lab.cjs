@@ -9,9 +9,9 @@ async function main() {
   const browser = await chromium.launch(options);
   try {
     const page = await browser.newPage({reducedMotion:"reduce", viewport:{width:1280,height:720}});
-    const errors = [];
+    const errors = [], consoleMessages = [];
     page.on("pageerror", e=>errors.push(e.message));
-    page.on("console", line=>{if (line.type()==="error") errors.push(line.text());});
+    page.on("console", line=>consoleMessages.push({type:line.type(),text:line.text(),location:line.location()}));
     await page.goto(url);
     await page.waitForFunction(()=>!document.querySelector("#timeline").disabled);
     const result = await page.evaluate(async () => {
@@ -44,7 +44,7 @@ async function main() {
             details.force_magnitude_n=Math.max(details.force_magnitude_n,Math.abs(Math.hypot(...shown.force)-frame.force[i]));
             details.force_vector_n=Math.max(details.force_vector_n,Math.hypot(...shown.force.map((f,k)=>f-ref.contacts[side].force[k])));
             details.vertical_force_n=Math.max(details.vertical_force_n,Math.abs(shown.force[2]-frame.normal[i]));
-            const state=host.querySelector(".lab-"+side).dataset.state;
+            const state=host.querySelector('.lab-foot-tag[data-side="'+side+'"]').dataset.state;
             if (state!==({2:"APPROVED",4:"STOP",5:"DEGRADED_APPROVED"})[frame.status[i]] && (state || frame.status[i]!==null))
               throw Error("Rendered status differs at "+index);
           }
@@ -76,7 +76,8 @@ async function main() {
       assert.match(await planar.locator("#status").innerText(),/Left controller interrupted/);
     } finally { await fallback.close(); }
     assert.deepEqual(errors,[]);
-    console.log(JSON.stringify({status:"PASS", browser:browser.version(), ...result, mobile_width_px:390, webgl_disabled:"planar", errors},null,2));
+    assert.deepEqual(consoleMessages,[]);
+    console.log(JSON.stringify({status:"PASS", browser:browser.version(), ...result, mobile_width_px:390, webgl_disabled:"planar", errors, consoleMessages},null,2));
   } finally { await browser.close(); }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

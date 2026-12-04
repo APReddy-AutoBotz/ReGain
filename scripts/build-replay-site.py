@@ -6,8 +6,10 @@ import io
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tarfile
+import tempfile
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,7 +63,7 @@ def inline_module(engine, lab, replay):
     return engine + "\n{\n" + shared + "\n" + replay + "\n}\n"
 
 
-def build(output, archive_path=None):
+def build(output, archive_path=None, *, media_dir=None, render_fallback=False, capture_source=False):
     assets = ROOT / "studio" / "replay"
     shared = ROOT / "studio/static"
     css = "\n".join(path.read_text(encoding="utf-8") for path in (assets / "replay.css", shared / "lab.css"))
@@ -80,13 +82,48 @@ def build(output, archive_path=None):
         if page.count(key) != 1:
             raise ValueError(f"expected one placeholder {key}")
         page = page.replace(key, value)
+    seed = page.replace("{{CLIP_VIDEO}}", "").replace("{{CLIP_POSTER}}", "").encode("utf-8")
+    if capture_source:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_bytes(seed)
+        return
+    media_dir = media_dir or assets / "media"
+    if render_fallback:
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "capture.html"
+            source.write_bytes(seed)
+            subprocess.run(["node", str(ROOT / "scripts/render-fallback.cjs"), str(source), str(media_dir)], check=True)
+    manifest = json.loads((media_dir / "manifest.json").read_bytes())
+    if manifest["capture_source_sha256"] != hashlib.sha256(seed).hexdigest():
+        raise ValueError("Fallback media predates this replay source. Rebuild with --render-fallback.")
+    video_bytes = 0
+    for token, filename, mime in (("{{CLIP_VIDEO}}", "left-controller.webm", "video/webm"),
+                                  ("{{CLIP_POSTER}}", "cycle-41.png", "image/png")):
+        raw = (media_dir / filename).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != manifest["sha256"][filename]:
+            raise ValueError(f"{filename}: fallback media checksum differs")
+        if mime == "video/webm":
+            video_bytes = len(raw)
+            if video_bytes >= 3_000_000:
+                raise ValueError("The recorded fallback must be under 3 MB")
+        if page.count(token) != 1:
+            raise ValueError(f"Expected one media placeholder {token}")
+        page = page.replace(token, f"data:{mime};base64," + base64.b64encode(raw).decode("ascii"))
+    page_bytes = page.encode("utf-8")
+    if len(page_bytes) + video_bytes >= 6_000_000:
+        raise ValueError("The offline page plus a separate source copy of the clip must be under 6 MB")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_bytes(page.encode("utf-8"))
+    output.write_bytes(page_bytes)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "site/index.html")
     parser.add_argument("--three-archive", type=Path, help="Cached copy of the pinned npm tarball")
+    parser.add_argument("--media-dir", type=Path, help="Directory containing the generated fallback assets")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--render-fallback", action="store_true", help="Render and encode fresh media before packaging")
+    mode.add_argument("--capture-source", action="store_true", help="Build an intermediate replay for headless capture")
     args = parser.parse_args()
-    build(args.output, args.three_archive)
+    build(args.output, args.three_archive, media_dir=args.media_dir, render_fallback=args.render_fallback,
+          capture_source=args.capture_source)

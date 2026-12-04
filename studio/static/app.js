@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const fmt = (v, n = 1, suffix = "") => Number.isFinite(v) ? v.toFixed(n) + suffix : "—";
 const active = s => s === "running" || s === "starting";
 const names = { A: "A · Local active", B: "B · Mirroring", C: "C · Bilateral", "C-ablation": "C-ablation", phase: "Phase reference", passive: "Passive" };
-const colors = { left: "#007e6e", right: "#ad691d", A: "#5274aa", B: "#b87821", C: "#008574" };
+const colors = { left: "#323a3f", right: "#626a70", A: "#444c51", B: "#687076", C: "#252c30" };
 let live = { id: null, status: "idle", samples: [] }, last = [], preview = null, comparison = null;
 let feedLost = false, targetOnline = false, busy = false, compareToken = 0, previewToken = 0, view = "", pollToken = 0;
 function txt(id, value) { $(id).textContent = value; }
@@ -88,7 +88,7 @@ function model() {
     const geo = Object.fromEntries(pose.map(p => [p.name, p]));
     for (const side of ["right", "torso", "left"]) {
         for (const p of pose.filter(g => g.name.startsWith(side))) {
-            const col = side === "left" ? "#66dbb6" : side === "right" ? "#eac086" : "#d0ddd8";
+            const col = "#cdd1d4";
             ctx.lineCap = "round";
             const width = Math.max(2, 2 * p.r * scale), ax = x(p.x1), ay = z(p.z1), bx = x(p.x2), by = z(p.z2);
             stroke(ctx, ax, ay, bx, by, "#172b2c", width + 2);
@@ -107,14 +107,15 @@ function model() {
         const p = geo[side + "_foot"];
         if (!p)
             continue;
-        const sign = side === "left" ? 1 : -1, col = side === "left" ? "#7aebc7" : "#f0c38e";
+        const sign = side === "left" ? 1 : -1, col = "#e1e4e6";
         const sx = x(p.x2), sy = z(p.z2), direction = sign * (roomy ? 1 : .64);
         const ex = w * .50 + direction * Math.min(w * .28, 192), ey = ground - (side === "left" ? h * .49 : h * .30);
         ctx.lineCap = "butt";
         stroke(ctx, sx, sy, sx + direction * 22, ey, col);
         stroke(ctx, sx + direction * 22, ey, ex, ey, col);
         const pointX = ex + (sign > 0 ? 1 : -1);
-        caption(ctx, twoMode() ? side.toUpperCase() + " VIRTUAL ANKLE" : side === "left" ? "VIRTUAL ANKLE" : "BIOLOGICAL SIDE", pointX, ey - 7, col, sign > 0 ? "right" : "left");
+        const role = twoMode() || side === "left" ? "VIRTUAL ANKLE" : "BIOLOGICAL SIDE";
+        caption(ctx, side[0].toUpperCase() + " · " + role, pointX, ey - 7, col, sign > 0 ? "right" : "left");
         if (current) {
             const label = current[side + "_contact"] ? "contact" : "no contact";
             caption(ctx, fmt(current[side], 1, " N") + " · " + label, pointX, ey + 15, "#c3dad0", sign > 0 ? "right" : "left");
@@ -205,7 +206,7 @@ function render() {
         $("profile").disabled = $("policy-budget").disabled = true;
     }
     if (two && targetOnline) txt("target-label", "QNX target online");
-    txt("right-role", two ? "Right · virtual ankle" : "Right · biological driver");
+    txt("right-role", two ? "R · virtual ankle" : "R · biological driver");
     $("commands").setAttribute("aria-label", two ? "Left and right approved virtual ankle commands over simulation time" : "Approved virtual ankle command over simulation time");
     $("forces").setAttribute("aria-label", two ? "Left and right foot normal forces with the common synthetic envelope" : "Left and right foot normal forces and the right foot envelope");
     updatePreviewStatus();
