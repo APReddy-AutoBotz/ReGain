@@ -80,3 +80,15 @@ The two-prosthesis preview completed T26 on both transports after every stage. I
 | T31 | Apply the same checks to the embedded dataset. Open the standalone page offline, operate the scrubber with the keyboard, inspect the mobile and print layouts, and compare independent builds byte for byte. | PASS |
 
 [Replay results and reproduction](../evidence/sprint/20261203-replay/report.md) · [Host-only interrupted-transfer decision](../evidence/sprint/20261203-interrupt/report.md)
+
+## Final sprint acceptance
+
+| Test | Procedure and acceptance | Sprint result |
+| --- | --- | --- |
+| T26 | On each transport, repeat the original native one-ankle commands and independently reintegrate the observations, solver steps and final states. | PASS on [SSH](../evidence/final/20261204-diagnostics/t26-stdio/equivalence.json) and [TCP](../evidence/final/20261204-diagnostics/t26-tcp/equivalence.json). |
+| T30–T31 | Compare original native metrics and cycle data with the generated and embedded page, reproduce the page on two hosts and use it offline. | PASS. [Build and host tests](../evidence/final/20261204-regression/report.md) · [Offline browser receipt](../evidence/final/20261204-replay/offline-results.json) |
+| T32 | For 50 frames per preset, compare rendered segment endpoints in the sagittal plane against MuJoCo body geometry within 1 mm. Read back each rendered arrow’s origin and world force vector. | PASS across all four presets. [Geometry and screenshots](../evidence/final/20261204-visual/report.md) |
+| T33 | Restore the retained initial integration state in MuJoCo 3.3.7 and apply each native-approved pair. Require exact agreement for every observation before accepting the pose sequence. | PASS across five distinct trajectories. [Reconstruction receipt](../evidence/final/20261204-poses/report.md) |
+| T34 | Read a fresh snapshot on QNX, kill its supervisor and read the same device after 500 ms. Require `STALE` with the measured guest age. | BLOCKED pending owner device registration. [Native reader procedure](../evidence/final/20261204-diagnostics/report.md) |
+
+The public browser gate covers deep links, keyboard use, the 390 px layout, replay with WebGL disabled and a 1280 × 720 playback check with a floor of 30 fps. The visual review uses the live workbench and images of the recorded fault in both camera presets. [Front door](../evidence/final/20261204-front-door/report.md) · [Visual measurements](../evidence/final/20261204-visual/report.md)

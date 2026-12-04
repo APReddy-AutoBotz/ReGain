@@ -44,3 +44,8 @@ NFR-03,P0,v2,T12,PASS / nine pinned wheels and five native executable digests re
 NFR-03,P0,v2,T26,PASS at each of five stages on both transports / 35200 original G3 commands and 140800 replayed substeps per check,evidence/v2/20261201-stage-e/report.md
 R-11,P0,Submission,T30,PASS four matched replay presets against native frames / real incomplete run and unequal-state coverage,evidence/sprint/20261203-replay/report.md
 NFR-03,P0,Submission,T31,PASS embedded offline replay / byte-identical Windows and Ubuntu builds / keyboard mobile and print checks,evidence/sprint/20261203-replay/report.md
+NFR-03,P0,Final,T26,PASS both transports / 35200 commands and 140800 reintegrated steps per transport,evidence/final/20261204-diagnostics/report.md
+R-11,P0,Final,T30;T31,PASS native replay fidelity and deterministic cross-host build / offline keyboard mobile and print checks,evidence/final/20261204-regression/report.md
+R-11,P0,Final,T32,PASS 50 frames per preset / rendered segment endpoints and force vectors,evidence/final/20261204-visual/browser-results.json
+NFR-03,P0,Final,T33,PASS all 1300 observations / all five terminal state digests,evidence/final/20261204-poses/report.md
+R-21,P1,Final,T34,BLOCKED pending owner device registration / both new readers built and staged,evidence/final/20261204-diagnostics/report.md

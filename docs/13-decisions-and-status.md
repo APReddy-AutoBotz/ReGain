@@ -105,3 +105,16 @@ The engineering release candidate is the PR #9 merge commit `2b929910f77bd0351a2
 | Paired QNX status device and trace | The owner armed the console. Independent device reads showed both policies active at cycle 35, then the left side degraded and the right side active at cycles 41 and 65. A four-second kernel capture was retrieved. | [Native console evidence](../evidence/sprint/20261203-pair-console/report.md) |
 | Interrupted-transfer probe | NO-GO. Every trial completed, 40 of 60 settled, and the late cue gave zero right-foot contrast. The additional native scenario is closed. | [Prospective protocol](../experiments/interrupt-probe-protocol.md) · [Measurements](../evidence/sprint/20261203-interrupt/report.md) |
 | Release materials | Devpost copy and a 2:48 recording script are ready for review. Repository settings were verified in GitHub Actions publishing mode. Deployment follows merge into main. | [Devpost draft](21-devpost-submission.md) · [Video shot list](22-video-shot-list.md) |
+
+### December 4 final sprint
+
+The public entry opens on the recorded left-policy loss and its matched right-foot peak-force comparison. The browser transfer and exploratory ankle-brake settings have separate entry points. The shared rehab lab displays the planar model with rigid attachments and illustrative sideways spacing. Recorded poses follow the retained native decisions. The existing measured scientific verdicts still apply.
+
+| Gate | Sprint checkpoint | Evidence |
+| --- | --- | --- |
+| Public entry, labels and compatible links | PASS. Seven legacy experiment links resolve to their settings. | [Link and browser checks](../evidence/final/20261204-front-door/report.md) |
+| Host release regression, T30 and T31 | PASS. 84 host tests, deterministic standalone replay and offline browser checks. | [Build and regression receipts](../evidence/final/20261204-regression/report.md) |
+| T32 and T33 | PASS. Rendered geometry checked at 200 frames. All 1,300 regenerated observations match. | [Viewport](../evidence/final/20261204-visual/report.md) · [Pose reconstruction](../evidence/final/20261204-poses/report.md) |
+| Native compatibility T26 | PASS on SSH and TCP. Each reproduced all 35,200 commands and 130 terminal states. | [Native receipts](../evidence/final/20261204-diagnostics/report.md) |
+| Fresh diagnostic snapshots T34 | BLOCKED pending owner device registration. Both reader builds and all four deployment digests verified. | [Freshness test](../evidence/final/20261204-diagnostics/report.md) |
+| Owner visual and merge review | NOT RUN. The owner selects the video view after reviewing the live and recorded captures. | [Screenshot index](../evidence/final/20261204-visual/report.md) · [Review PR](https://github.com/APReddy-AutoBotz/ReGain/pull/20) |

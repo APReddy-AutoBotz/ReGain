@@ -1,0 +1,6 @@
+verify	Verify browser controls and physical response	2026-12-04T06:03:03.3824304Z   "keyboard": "PASS",
+verify	Verify browser controls and physical response	2026-12-04T06:03:03.3825209Z     "frames": 67,
+verify	Verify browser controls and physical response	2026-12-04T06:03:03.3825660Z     "elapsed_ms": 1841.9000000000233,
+verify	Verify browser controls and physical response	2026-12-04T06:03:03.3826192Z     "fps": 36.3754818394045
+verify	Verify browser controls and physical response	2026-12-04T06:03:03.3827060Z   "page_bytes": 2657376,
+verify	Verify browser controls and physical response	2026-12-04T06:03:03.3827542Z   "fallback": "PASS"

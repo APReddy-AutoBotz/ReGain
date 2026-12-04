@@ -1,0 +1,9 @@
+test_real_terminal_stop_has_no_command_or_unobserved_peak (studio.test_recorded_replay.RecordedReplayTest.test_real_terminal_stop_has_no_command_or_unobserved_peak) ... ok
+test_t30_generated_replay_and_scoring_windows (studio.test_recorded_replay.RecordedReplayTest.test_t30_generated_replay_and_scoring_windows) ... ok
+test_t31_committed_page_against_native_frames (studio.test_recorded_replay.RecordedReplayTest.test_t31_committed_page_against_native_frames) ... ok
+test_unequal_initial_states_are_not_matched (studio.test_recorded_replay.RecordedReplayTest.test_unequal_initial_states_are_not_matched) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.830s
+
+OK

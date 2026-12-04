@@ -1,0 +1,52 @@
+{
+  "browser": "158.0.4370.45",
+  "viewport": [
+    1280,
+    720
+  ],
+  "presets": {
+    "kill-left": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.518280359883027e-16,
+      "max_force_error_n": 5.695433295429594e-14,
+      "max_contact_error_m": 0
+    },
+    "kill-right": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.506008925723787e-16,
+      "max_force_error_n": 5.695433295429594e-14,
+      "max_contact_error_m": 0
+    },
+    "kill-both": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.484587321511725e-16,
+      "max_force_error_n": 5.695433295429594e-14,
+      "max_contact_error_m": 0
+    },
+    "tradeoff": {
+      "frames": 50,
+      "max_endpoint_error_m": 3.348690356123522e-16,
+      "max_force_error_n": 1.1369030711563004e-13,
+      "max_contact_error_m": 0
+    }
+  },
+  "screenshots": [
+    "landing.png",
+    "mobile-390.png",
+    "left-1-default.png",
+    "left-41-default.png",
+    "left-260-default.png",
+    "left-1-feet.png",
+    "left-41-feet.png",
+    "left-260-feet.png",
+    "webgl-disabled.png"
+  ],
+  "keyboard": "PASS",
+  "performance": {
+    "frames": 108,
+    "elapsed_ms": 1810.9000000059605,
+    "fps": 59.63885360850656
+  },
+  "page_bytes": 2657376,
+  "fallback": "PASS"
+}
