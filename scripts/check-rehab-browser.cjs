@@ -169,7 +169,10 @@ async function run() {
       await new Promise(resolve=>setTimeout(resolve,1800));
       const elapsed=performance.now()-start, frames=view.renderCount-first;
       if(document.querySelector("#play").textContent.startsWith("Pause")) document.querySelector("#play").click();
-      return {frames,elapsed_ms:elapsed,fps:1000*frames/elapsed};
+      const canvas=view.querySelector("canvas"), gl=canvas.getContext("webgl2") || canvas.getContext("webgl");
+      const debug=gl.getExtension("WEBGL_debug_renderer_info");
+      return {frames,elapsed_ms:elapsed,fps:1000*frames/elapsed,canvas_px:[canvas.width,canvas.height],
+        renderer:debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)};
     });
     result.page_bytes=(await fs.stat(path.join(root,"site/index.html"))).size;
     assert.ok(result.page_bytes<6000000);
