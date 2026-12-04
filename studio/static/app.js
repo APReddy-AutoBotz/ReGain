@@ -60,7 +60,7 @@ function model() {
     lab.update(measured && {
         pose:measured.pose, contacts:measured.contacts, support:measured.support, two:twoMode(), source:$("scene-mode").textContent,
         states:{left:sample?.joints?.left_ankle?.status || sample?.decision, right:sample?.joints?.right_ankle?.status},
-        seq:sample?.seq, first:last[0]?.seq, last:sample?.seq, fault:fault?.seq,
+        seq:sample?.seq, first:last[0]?.seq, last:live.manifest?.requested_intervals, fault:fault?.seq,
         session:live.id || JSON.stringify([twoMode(),$("offset").value,$("direction").value]),
         initialPose:preview?.pose
     });

@@ -39,10 +39,10 @@ window.ReGainLab = (() => {
     stage.append(canvas,source);
     host.append(stage, note, toolbar, fallbackLabel);
     let gl;
-    try { gl = canvas.getContext("webgl2", {antialias:true, alpha:false})
-            || canvas.getContext("webgl", {antialias:true, alpha:false}); } catch { /* 2D below */ }
+    try { gl = canvas.getContext("webgl2", {antialias:false, alpha:false})
+            || canvas.getContext("webgl", {antialias:false, alpha:false}); } catch { /* 2D below */ }
     let renderer;
-    try { if (gl && T) renderer = new T.WebGLRenderer({canvas, context:gl, antialias:true}); } catch { /* 2D below */ }
+    try { if (gl && T) renderer = new T.WebGLRenderer({canvas, context:gl}); } catch { /* 2D below */ }
     if (!renderer) { keepFallback(); return {update() {}, setPlaying() {}}; }
     host.dataset.mode = "3d";
     fallbackLabel.hidden = true;
@@ -52,6 +52,7 @@ window.ReGainLab = (() => {
     renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
     renderer.shadowMap.enabled=true;
     renderer.shadowMap.type=T.PCFSoftShadowMap;
+    renderer.shadowMap.autoUpdate=false;
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(33, 1, .02, 30);
     Object.defineProperty(host,"renderCount",{get:()=>renderer.info.render.frame});
     scene.background = new T.Color(0xe4eae7);
@@ -74,7 +75,7 @@ window.ReGainLab = (() => {
     const paints = new Map();
     function paint(color, metal = 0) {
       const key = color + "/" + metal;
-      if (!paints.has(key)) paints.set(key, new T.MeshStandardMaterial({color, metalness:metal, roughness:metal ? .37 : .8}));
+      if (!paints.has(key)) paints.set(key, new T.MeshLambertMaterial({color}));
       return paints.get(key);
     }
     const room = new T.Group(); scene.add(room);
@@ -129,21 +130,32 @@ window.ReGainLab = (() => {
         shape(plate,"tube",[x,.002,z],[.004,.002,.004],0xaebbb7,.55);
       }
     }
-    // Batch stationary meshes by geometry and material to reduce draw calls.
+    // Bake primitive transforms and colours once per rigid assembly. Each segment
+    // then needs one draw call regardless of the number of parts attached to it.
+    const bakedPaint=new T.MeshLambertMaterial({vertexColors:true});
     function batch(group) {
-      const batches = new Map();
+      const positions=[], normals=[], colors=[], indices=[];
+      const point=new T.Vector3(), normal=new T.Matrix3();
       for (const mesh of [...group.children]) {
-        if (!mesh.isMesh) continue;
-        const key = mesh.geometry.uuid + mesh.material.uuid;
-        if (!batches.has(key)) batches.set(key, []);
-        batches.get(key).push(mesh);
+        const geometry=mesh.geometry, color=mesh.material.color, base=positions.length/3;
+        mesh.updateMatrix();
+        normal.getNormalMatrix(mesh.matrix);
+        for (let i=0;i<geometry.attributes.position.count;i++) {
+          point.fromBufferAttribute(geometry.attributes.position,i).applyMatrix4(mesh.matrix);
+          positions.push(point.x,point.y,point.z);
+          point.fromBufferAttribute(geometry.attributes.normal,i).applyNormalMatrix(normal);
+          normals.push(point.x,point.y,point.z);
+          colors.push(color.r,color.g,color.b);
+        }
+        for(const index of geometry.index.array) indices.push(base+index);
+        group.remove(mesh);
       }
-      for (const items of batches.values()) {
-        if (items.length < 2) continue;
-        const instance = new T.InstancedMesh(items[0].geometry, items[0].material, items.length);
-        items.forEach((obj,i) => { obj.updateMatrix(); instance.setMatrixAt(i,obj.matrix); group.remove(obj); });
-        group.add(instance);
-      }
+      const geometry = new T.BufferGeometry();
+      geometry.setAttribute("position",new T.Float32BufferAttribute(positions,3));
+      geometry.setAttribute("normal",new T.Float32BufferAttribute(normals,3));
+      geometry.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+      geometry.setIndex(indices);
+      group.add(new T.Mesh(geometry,bakedPaint));
     }
     batch(room); Object.values(plates).forEach(batch);
     for (const group of [room,...Object.values(plates)]) group.traverse(mesh=>{
@@ -203,7 +215,6 @@ window.ReGainLab = (() => {
         shape(g,"oval",[0,len*.14,0],[.042,len*.175,.04],sock);
       }
       batch(g);
-      g.traverse(mesh=>{if(mesh.isMesh) mesh.castShadow=true;});
     }
     const labelLayer = element("div","lab-labels");
     stage.append(labelLayer);
@@ -306,6 +317,7 @@ window.ReGainLab = (() => {
       source.textContent=frame.source+(frame.seq == null ? "" : " · Cycle "+frame.seq);
       const key = String(frame.two);
       if (buildKey!==key) {
+        body.traverse(mesh=>{if(mesh.isMesh) mesh.geometry.dispose();});
         body.clear();
         for (const p of frame.pose) segment(p,p.name.startsWith("left") || frame.two);
         buildKey=key;
@@ -327,6 +339,9 @@ window.ReGainLab = (() => {
           plates[side].position.set((foot.x1+foot.x2)/2,0,lateral(side));
         }
         anchorX=(plates.left.position.x+plates.right.position.x)/2;
+        // Rails and floor plates are fixed during a run. Only their shadow map is
+        // cached. Foot-contact shadows follow each incoming measured position.
+        renderer.shadowMap.needsUpdate=true;
         plateKey=frame.session;
       }
       for (const side of sides) {

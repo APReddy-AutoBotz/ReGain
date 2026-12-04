@@ -87,6 +87,26 @@ async function run() {
     assert.equal(await lab.locator(".lab-labels").isVisible(),false);
     await lab.getByLabel("Engineering overlay").check();
     await lab.getByLabel("Cinematic").check();
+    const camera=lab.getByLabel("Camera"), speed=page.locator("#speed");
+    await camera.focus();
+    await camera.press("End");
+    assert.equal(await camera.inputValue(),"Feet close-up");
+    await camera.press("Home");
+    await lab.locator("canvas").focus();
+    await lab.locator("canvas").press("ArrowLeft");
+    await speed.focus();
+    await speed.press("End");
+    assert.equal(await speed.inputValue(),"0.25");
+    await speed.press("ArrowUp");
+    assert.equal(await speed.inputValue(),"0.5");
+    await speed.press("Home");
+    await lab.getByLabel("Engineering overlay").press("Space");
+    assert.equal(await lab.locator(".lab-labels").isVisible(),false);
+    await lab.getByLabel("Engineering overlay").press("Space");
+    await page.locator("#play").press("Enter");
+    assert.equal(await page.locator("#play").textContent(),"Pause transfer");
+    await page.locator("#play").press("Enter");
+    result.keyboard="PASS";
     await page.locator("#cycle").press("Home");
     await lab.scrollIntoViewIfNeeded();
     // Count completed WebGL renders within real-time 1x playback, excluding startup and the terminal frame.

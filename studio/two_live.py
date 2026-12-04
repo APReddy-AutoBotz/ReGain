@@ -162,7 +162,8 @@ class WorkbenchRuns(LiveRuns):
                     "roles":selected["roles"],"direction":direction,"mode":"LIVE NATIVE-QNX",
                     "production_elf_sha256":pins["guest_elf_sha256"]["regain-two-loop"],"transport":"stdio",
                     "initial_state_sha256":two_matched.digest(state),"conditioning_source":"Stage C HOST-ONLY, repeat 1",
-                    "steps_per_interval":4,"physics_timestep_s":cfg["step_s"],"host_gate_timeout_ns":1_000_000_000,
+                    "steps_per_interval":4,"requested_intervals":INTERVALS,
+                    "physics_timestep_s":cfg["step_s"],"host_gate_timeout_ns":1_000_000_000,
                     "guest_watchdog_ns":250_000_000,"policy_budget_ms":50 if selected["degraded"] else None})
             peer=open_pair(session,selected["arm"],direction,weight,ROOT/"runs/studio-two",faults=True,degraded=selected["degraded"],diagnostic=True)
             wrapped=DisplayPeer(peer,self)
