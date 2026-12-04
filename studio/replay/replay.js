@@ -177,7 +177,7 @@ function inspect() {
   });
   byId("position").textContent=selected+" · "+pretty(t,3)+" s";
   slider.setAttribute("aria-valuetext","Cycle "+selected+", "+pretty(t,3)+" seconds");
-  if(!byId("replay-planar").hidden) for (const [index,run] of runs.entries()) {
+  if(!playback || !byId("replay-planar").hidden) for (const [index,run] of runs.entries()) {
     const sample=samples[index].get(selected);
     const card=item("section","");
     card.append(item("strong",run.label));

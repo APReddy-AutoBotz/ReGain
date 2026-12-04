@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oKoWW4a/Gfjbbz+nvakeXu6cC3pyHogIrudtn8WtNJI='; style-src 'sha256-FHCeidkItO2xOz59Ewdo28xewTzZdnbvHPMKxlyGAjE='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DRTp6DIAdHGB3b6oii6TXhuLTZBkq/fzkKreP8023Hc='; style-src 'sha256-FHCeidkItO2xOz59Ewdo28xewTzZdnbvHPMKxlyGAjE='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,"><title>Compare a failure · ReGain Research Studio</title>
@@ -765,7 +765,7 @@ function inspect() {
   });
   byId("position").textContent=selected+" · "+pretty(t,3)+" s";
   slider.setAttribute("aria-valuetext","Cycle "+selected+", "+pretty(t,3)+" seconds");
-  if(!byId("replay-planar").hidden) for (const [index,run] of runs.entries()) {
+  if(!playback || !byId("replay-planar").hidden) for (const [index,run] of runs.entries()) {
     const sample=samples[index].get(selected);
     const card=item("section","");
     card.append(item("strong",run.label));
