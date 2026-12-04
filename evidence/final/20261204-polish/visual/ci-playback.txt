@@ -1,0 +1,17 @@
+verify	Verify browser controls and physical response	2026-12-04T13:41:51.8888375Z   "errors": [],
+verify	Verify browser controls and physical response	2026-12-04T13:41:51.8888837Z   "warnings": [],
+verify	Verify browser controls and physical response	2026-12-04T13:41:51.8889313Z   "consoleMessages": []
+verify	Verify browser controls and physical response	2026-12-04T13:41:55.8758644Z   "errors": []
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2588373Z   "performance": {
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2588730Z     "frames": 55,
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2589095Z     "elapsed_ms": 1800.0999999999767,
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2589541Z     "fps": 30.553858118993784,
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2589984Z     "canvas_px": [
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2590331Z       945,
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2590689Z       460
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2591002Z     ],
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2591499Z     "renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL 4.5)"
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2592161Z   },
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2592591Z   "page_bytes": 3286236,
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2593065Z   "fallback": "PASS"
+verify	Verify browser controls and physical response	2026-12-04T13:42:10.2593422Z }

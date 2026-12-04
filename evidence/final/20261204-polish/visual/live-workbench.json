@@ -1,0 +1,42 @@
+{
+  "health": {
+    "app": "regain-studio-g4",
+    "online": true,
+    "os": "QNX",
+    "version": "8.0.0",
+    "digest": "cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+    "checking": false,
+    "detail": "Guest OS and controller digest verified."
+  },
+  "observed": {
+    "source": "LIVE · QNX TARGET",
+    "progress": "212 solver steps",
+    "left": "APPROVED · OK",
+    "right": "APPROVED · OK"
+  },
+  "id": "studio-two-e9435288cbb74370a5a9ca6928b04920",
+  "status": "completed",
+  "samples": 260,
+  "steps": 1040,
+  "last_decisions": {
+    "left_ankle": {
+      "status": "APPROVED",
+      "command": -0.06016320658747465,
+      "reason": "OK"
+    },
+    "right_ankle": {
+      "status": "APPROVED",
+      "command": -0.050417533823810715,
+      "reason": "OK"
+    }
+  },
+  "config": {
+    "roles": "two-prosthesis",
+    "arm": "X2",
+    "direction": "right-to-left",
+    "offset": 0,
+    "profile": "restricted",
+    "degraded": true,
+    "policy_budget_ms": 50
+  }
+}
