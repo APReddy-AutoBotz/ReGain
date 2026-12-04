@@ -43,3 +43,13 @@ a { color: #095e58 }
 #ankle-poses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:.6rem}
 #ankle-poses section{background:#f2f6f3;padding:.65rem;border-radius:5px}
 #ankle-poses svg{display:block;width:100%;max-height:100px}
+.transport{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;padding:.55rem .8rem;background:#f3f6f2}
+.transport button{background:#155648;color:white;font:600 .88rem system-ui;border:0;border-radius:4px;padding:.55rem .9rem;cursor:pointer}
+.transport label,.transport select{font-size:.86rem}
+.headline{background:#f8faf7}
+.headline .mast,.headline .lead,.headline article>h1,.headline .result,.headline #explanation,.headline .choice,.headline #pair,.headline #coverage,.headline section[aria-labelledby=scope],.headline #charts,.headline #values,.headline .table-wrap,.headline #sampling,.headline #timeline,.headline h2,.headline #keys,.headline #event{display:none}
+.headline .wrap,.headline article{margin:0;width:100%;max-width:none;border:0;padding:0}
+.headline article>.meta{display:none}
+.headline .scrub{padding:.35rem .8rem}
+.headline .lab-stage{height:clamp(280px,55vh,440px)}
+@media print{.transport,.lab-tools{display:none}}

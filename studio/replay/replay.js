@@ -24,6 +24,36 @@ function item(tag, content) {
   return el;
 }
 const presets = byId("preset"), slider = byId("cycle");
+const headline = new URLSearchParams(location.search).get("view") === "headline";
+document.body.classList.toggle("headline", headline);
+const lab = ReGainLab.mount(byId("recorded-lab"),byId("replay-planar"));
+let playback = null, animation = 0;
+function pause() {
+  cancelAnimationFrame(animation);
+  playback = null;
+  byId("play").textContent = "Play transfer";
+  lab.setPlaying(false);
+}
+function tick(now) {
+  if (!playback) return;
+  const elapsed = playback.startTime + (now-playback.wallTime)*.001*playback.rate;
+  let index = Number(slider.value);
+  while (index+1 < cycles.length && positions.get(cycles[index+1]) <= elapsed) index++;
+  if (Number(slider.value)!==index) { slider.value=index; inspect(); }
+  if (index===cycles.length-1) pause();
+  else animation=requestAnimationFrame(tick);
+}
+function play() {
+  if (Number(slider.value)===cycles.length-1) {slider.value=0;inspect();}
+  playback={startTime:positions.get(cycles[Number(slider.value)]),wallTime:performance.now(),rate:Number(byId("speed").value)};
+  byId("play").textContent="Pause transfer";
+  lab.setPlaying(true);
+  cancelAnimationFrame(animation);
+  animation=requestAnimationFrame(tick);
+}
+byId("play").addEventListener("click",()=>playback?pause():play());
+byId("speed").addEventListener("change",()=>{if(playback) play();});
+document.addEventListener("visibilitychange",()=>{if(document.hidden) pause();});
 for (const p of records.presets) presets.add(new Option(p.label, p.id));
 let pair, runs, cycles, samples, positions, selected, cursorLines = [];
 function series(keys) {
@@ -131,6 +161,12 @@ function draw() {
 function inspect() {
   selected=cycles[Number(slider.value)];
   const t=positions.get(selected);
+  const sample=samples[1].get(selected);
+  lab.update(sample && {
+    pose:sample.pose, contacts:sample.contacts, support:sample.support_x_n, two:true, source:"Recorded native QNX 8.0 run",
+    states:{left:sample.left_status, right:sample.right_status}, seq:selected, first:cycles[0],
+    last:cycles.at(-1), fault:pair.fault_cycle, session:pair.comparison, initialPose:runs[1].cycles[0].pose
+  });
   byId("position").textContent=selected+" · "+pretty(t,3)+" s";
   slider.setAttribute("aria-valuetext","Cycle "+selected+", "+pretty(t,3)+" seconds");
   const views = [];
@@ -170,6 +206,7 @@ function inspect() {
   byId("values").replaceChildren(...rows);
 }
 function selectPreset() {
+  pause();
   pair=records.presets.find(p=>p.id===presets.value);
   runs=[records.runs[pair.baseline],records.runs[pair.comparison]];
   samples=runs.map(run=>new Map(run.cycles.map(c=>[c.seq,c])));
@@ -200,10 +237,12 @@ function selectPreset() {
   slider.value=Math.max(0,cycles.indexOf(pair.fault_cycle));
   draw();
 }
-slider.addEventListener("input",inspect);
+slider.addEventListener("input",()=>{pause();inspect();});
 presets.addEventListener("change",selectPreset);
 if (location.pathname==="/replay") byId("back").hidden=false;
-if (location.pathname.endsWith("/compare.html") && location.protocol!=="file:") byId("motion-link").hidden=false;
+if (location.pathname.endsWith("/compare.html") && location.protocol!=="file:") {
+  byId("motion-link").href="./transfer.html"; byId("motion-link").hidden=false;
+}
 selectPreset();
 window.addEventListener("resize",draw);
 window.addEventListener("beforeprint",draw);

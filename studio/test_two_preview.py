@@ -4,10 +4,27 @@ import unittest
 from unittest.mock import patch
 
 from protocol.host_gate import GateStopped
+from studio import live
+from studio.scene_pose import one_limb_preview
+from studio.test_live import TestTransport, wait_for
 from studio.two_live import DisplayPeer, WorkbenchRuns, preview
 
 
 class PreviewTests(unittest.TestCase):
+    def test_scene_contacts_follow_post_command_one_limb_sample(self):
+        runs = WorkbenchRuns()
+        self.addCleanup(runs.close)
+        with (patch("studio.live.RecordingSession", TestTransport),
+              patch("studio.live.INTERVALS", 3), patch("studio.live.DISPLAY_PERIOD_S", 0)):
+            runs.start({"roles": "one-prosthesis"})
+            end = wait_for(lambda: runs.snapshot()["status"] == "completed" and runs.export())
+        for sample, following in zip(end["samples"], end["requests"][1:]):
+            for side, contact in sample["contacts"].items():
+                self.assertEqual(contact["force"], following["observed"][side]["ground_force_vector_n"])
+                self.assertEqual(contact["force"][2], sample[side])
+                self.assertEqual(contact["point"] is not None, sample[side] > 0)
+        self.assertEqual(one_limb_preview(0)["pose"], live.preview(0)["pose"])
+
     def test_preview_uses_each_measured_starting_pose(self):
         for direction in ("right-to-left", "left-to-right"):
             record = preview(direction, 0)

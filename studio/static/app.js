@@ -10,6 +10,7 @@ function txt(id, value) { $(id).textContent = value; }
 const oneArmOptions = Array.from($("arm").options, o => [o.value, o.textContent]);
 const twoArmOptions = [["X2","X2 · Opposite-foot load"],["L2","L2 · Local impedance"],["X2-ablation","X2-ablation"],["Passive","Passive"]];
 const twoMode = () => $("roles").value === "two-prosthesis";
+const lab = ReGainLab.mount($("live-lab"), $("live-planar"));
 function setArmChoices() {
     const options = twoMode() ? twoArmOptions : oneArmOptions;
     if ($("arm").options[0]?.value !== options[0][0])
@@ -53,6 +54,17 @@ function caption(ctx, text, x, y, color, align = "left") {
     ctx.fillText(text, x, y);
 }
 function model() {
+    const sample=last.at(-1), measured=(sample || preview);
+    const fault=last.find(r => r.decision==="STOP" || r.decision==="DEGRADED_APPROVED" ||
+        Object.values(r.joints || {}).some(j => j.status === "DEGRADED_APPROVED" || j.status === "STOP"));
+    lab.update(measured && {
+        pose:measured.pose, contacts:measured.contacts, support:measured.support, two:twoMode(), source:$("scene-mode").textContent,
+        states:{left:sample?.joints?.left_ankle?.status || sample?.decision, right:sample?.joints?.right_ankle?.status},
+        seq:sample?.seq, first:last[0]?.seq, last:sample?.seq, fault:fault?.seq,
+        session:live.id || JSON.stringify([twoMode(),$("offset").value,$("direction").value]),
+        initialPose:preview?.pose
+    });
+    lab.setPlaying(!feedLost && live.status === "running");
     const area = box("model");
     if (!area)
         return;
