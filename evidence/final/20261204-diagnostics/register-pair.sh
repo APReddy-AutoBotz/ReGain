@@ -4,7 +4,7 @@
   test "$(id -u)" = 0 || fail "Open the QNX guest root console first."
   test "$(uname -s)" = QNX && test "$(uname -r)" = 8.0.0 || fail "Expected the local QNX 8.0.0 guest."
   umask 077
-  dir=/tmp/regain-final-t34-$$-$(date +%s)
+  dir=/tmp/regain-final-t34-$$
   mkdir "$dir" || fail "The private staging path already exists or could not be created."
   cp /tmp/regain-20261128/regain-two-diag-297899947bf93b46 "$dir/paired"
   chmod 500 "$dir/paired"

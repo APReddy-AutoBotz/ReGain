@@ -33,7 +33,15 @@ The read-only target check reported QNX 8.0.0 and production controller SHA-256 
 
 The owner registers one reader at a time on the guest root console. Stop the previous diagnostic reader serving `/dev/regain/status` after verifying its PID and executable. Copy the desired digest-named binary into a fresh private root-owned directory, hash the copy against the table, then execute the verified copy with a fresh session argument, for example `final-t34-pair`. Registration drops to the simulation account. The paired and single readers use the same device path.
 
-For this checkout's recorded existing registration, the owner can paste the guarded shell block directly into the QNX root console. It verifies the target OS, UID, new ELF digest and previous process identity, and then leaves the sprint reader in the foreground. [Paired reader registration block](register-pair.sh)
+For this guest, the corrected registration helper is staged under its digest name. The owner copies it into the root-owned home directory, verifies the digest and starts it on the QNX root console. It checks the target OS, UID, reader digest and previous process identity before registering the new reader in the foreground. [Paired reader registration helper](register-pair.sh)
+
+```sh
+s=/root/t34-9df27657cd85.sh; umask 077; cp /tmp/regain-20261128/t34-9df27657cd85.sh "$s"
+r=$(openssl dgst -sha256 "$s"); echo "${r##* }"
+test "${r##* }" = 9df27657cd859613c214006d5ef06828951eef24f4fca30d8bc57c1382405e8f && /bin/sh "$s"
+```
+
+The first registration block failed on the owner's console with `-bash: date: command not found`. The corrected helper creates an exclusive private directory using its shell PID. On the installed guest, `/bin/sh -n` and `openssl dgst -sha256` on the staged script both exited 0. The original diagnostic manager was still serving the node after the initial failure.
 
 Run the matching test from the checkout using the prepared Windows Python environment, the existing authenticated loopback session and a new output directory.
 
@@ -62,6 +70,12 @@ An earlier invocation exited 1 during input verification, before creating its ou
 python -B -m experiments.role_equivalence evidence/final/20261204-diagnostics/t26-tcp --transport tcp --owner-condition "Owner opened the QNX sign-in. Native checks run serially during sprint development. Other host load unmeasured."
 ```
 
-## T34 registration checkpoint
+## T34 on the paired QNX reader
 
-**BLOCKED** pending owner root-console registration of the sprint reader. After the TCP matrix, the guest reported `1208350 /tmp/regain-root-sprint3/diag two-diag-v2` from `pidin arguments` (exit 0). The existing reader owns `/dev/regain/status`; both freshness-aware binaries are staged under the digest names above. The T34 fixture has passed its CLI import check. Fresh and stale device observations require the owner-registered reader.
+**PASS**, exit 0. The owner registered reader PID 9568289 with session `final-t34-pair` on the QNX root console. From the regular simulation account, the fixture observed eight approved command pairs and 32 MuJoCo substeps. At cycle 8, `/dev/regain/status` reported `left_state=ACTIVE` and `right_state=ACTIVE`. The fixture verified and killed its own native supervisor PID 9670686 (signal command exit 0). Reopening the same endpoint produced `state=STALE left_age_ns=1614849578 right_age_ns=1614849578`. [Raw guest observations and supervisor identity](t34-pair/results.json)
+
+```powershell
+python -B evidence/final/20261204-diagnostics/t34.py pair final-t34-pair evidence/final/20261204-diagnostics/t34-pair
+```
+
+The single-ankle sprint reader was cross-built, provisioned and verified by digest. Its separate device-node freshness test was not run at this checkpoint.

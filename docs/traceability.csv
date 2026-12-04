@@ -48,4 +48,4 @@ NFR-03,P0,Final,T26,PASS both transports / 35200 commands and 140800 reintegrate
 R-11,P0,Final,T30;T31,PASS native replay fidelity and deterministic cross-host build / offline keyboard mobile and print checks,evidence/final/20261204-regression/report.md
 R-11,P0,Final,T32,PASS 50 frames per preset / rendered segment endpoints and force vectors,evidence/final/20261204-visual/browser-results.json
 NFR-03,P0,Final,T33,PASS all 1300 observations / all five terminal state digests,evidence/final/20261204-poses/report.md
-R-21,P1,Final,T34,BLOCKED pending owner device registration / both new readers built and staged,evidence/final/20261204-diagnostics/report.md
+R-21,P1,Final,T34,PASS paired guest read ACTIVE at cycle 8 then STALE at 1614849578 ns after supervisor loss,evidence/final/20261204-diagnostics/t34-pair/results.json
