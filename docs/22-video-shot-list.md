@@ -29,14 +29,16 @@ Use the following camera settings after owner visual review. Leave the engineeri
 
 | Take | View and camera |
 | --- | --- |
-| 0:00–0:15 | Live **Weight shift** viewport, **Three-quarter**, Cinematic off. Include both plates, rails, harness and live source label. |
-| 0:15–0:40 | **Side**, Cinematic off. Hold on the supported stance while describing the motivation. |
-| 0:40–1:30 | Live **Weight shift** viewport, **Feet close-up**, Cinematic off. Show the two ankle state labels and force vectors alongside the telemetry. |
-| 1:30–2:00 | Recorded **Left ankle controller stopped**, **Three-quarter** at cycle 1. Scrub to cycle 41, switch to **Feet close-up**, then advance at **¼×** to show the command ramp. Keep the full-run peak summary distinct from the forces at the cursor. |
+| 0:00–0:15 | Live **Weight shift** viewport, **Three-quarter**, Cinematic off. This default camera views the stance at 45° from the side. Include both plates, rails, harness and live source label. |
+| 0:15–0:40 | **Side**, Cinematic off. Hold the straight transverse view on the supported stance. Its section plane cuts through the near rail so the legs remain visible. |
+| 0:40–1:30 | Live **Weight shift** viewport, **Feet close-up**, Cinematic off. Keep both force arrows, the L and R foot tags and their supervisor state words visible alongside the telemetry. |
+| 1:30–2:00 | Recorded **Left ankle controller stopped**. Begin at cycle 1 in **Three-quarter**. Select **Feet close-up** and scrub to cycle 41 for the fault caption. Advance at **¼×** through the ramp, then show cycle 260 in **Three-quarter**. The summary gives full-run peaks. Each foot tag gives the force at the selected cycle. |
 | 2:00–2:25 | Recorded **Lower peak, more support**, **Side**, at **½×**. Keep the harness pull direction and magnitude and the two run-level support summaries in view. |
 | 2:25–2:48 | Switch to the recorded trace and device reads, then the public landing page. Keep the QNX recording label visible on the end card. |
 
 From the checkout root in PowerShell, open the offline page using `Start-Process (Resolve-Path .\site\index.html).Path`. Both recorded shots use the same self-contained file. The fixed scoring window captures the peak of the total contact force, which can differ from an individual normal-force reading at the cursor. [Scoring protocol](../experiments/v2-matched-protocol.md)
+
+The [Devpost stills](devpost-images/) show cycle 1 in **Three-quarter**, cycle 41 in **Feet close-up**, cycle 260 in **Three-quarter**, and the four recorded comparison charts. The chart cursor is at cycle 55 so the dotted fault marker at cycle 41 stays visible. To reproduce the 1600 × 900 PNGs from the self-contained player with the project's Playwright installation, run `node scripts/export-devpost-images.cjs site/index.html docs/devpost-images`.
 
 For the trade-off take, show the two original trial records with their full precision if needed.
 

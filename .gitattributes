@@ -8,6 +8,8 @@
 *.jsonl text eol=lf
 *.csv text eol=lf
 studio/replay/* text eol=lf
+studio/replay/media/*.webm binary
+studio/replay/media/*.png binary
 # Include upstream Three.js shader text verbatim in the generated offline page.
 site/index.html text eol=lf whitespace=-space-before-tab
 studio/static/vendor/three.module.js text eol=lf whitespace=-space-before-tab

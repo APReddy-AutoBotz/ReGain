@@ -1,7 +1,6 @@
 import {presetMidpoints} from "./solver.js";
 
 const el = id => document.getElementById(id);
-const palette = ["#71e1c0","#f8bb79"];
 const sides = ["Left","Right"];
 const radiansToDegrees = 180 / Math.PI;
 const deg = value => (value*radiansToDegrees).toFixed(2)+"°";
@@ -127,7 +126,7 @@ function draw(canvas, frame) {
   stroke(...torso.map(project),"#92a4a6",scale*.13);
   for (const side of [0,1]) {
     const [hip,knee,ankle,heel,toe] = legs[side].map(project);
-    const color=palette[side];
+    const color="#d6dade";
     stroke(hip,knee,"#162e32",scale*.095);
     stroke(hip,knee,color,scale*.073);
     stroke(knee,ankle,"#142b2f",scale*.08);
@@ -136,6 +135,11 @@ function draw(canvas, frame) {
     stroke(heel,toe,color,scale*.075);
     joint(knee,scale*.036,"#233d41",color);
     joint(ankle,scale*.030,color,"#153237");
+    ctx.font="bold 12px system-ui";
+    ctx.fillStyle="#fff";
+    ctx.textAlign=side===0 ? "right" : "left";
+    ctx.fillText(side===0 ? "L" : "R",ankle[0]+(side===0 ? -9 : 9),ankle[1]-7);
+    ctx.textAlign="start";
     if (frame.status[side] === 5 || (side===0 && frame.silent)) {
       ctx.beginPath();ctx.setLineDash([3,3]);ctx.strokeStyle="#fff";ctx.lineWidth=2;
       ctx.arc(...ankle,scale*.08,0,2*Math.PI);ctx.stroke();ctx.setLineDash([]);
@@ -192,14 +196,14 @@ function drawHistory(reference, trial, m, at, capacity=false) {
   ctx.font="11px system-ui";ctx.fillStyle="#3b5450";
   if (m.brakeNm>0 && m.riseMs>0 && m.delayMs<500) {
     const start=x(m.delayMs/2.5), end=x(Math.min(500,m.delayMs+m.riseMs)/2.5);
-    ctx.fillStyle="#e4eff6";ctx.fillRect(start,9,end-start,h-32);
-    ctx.strokeStyle="#527387";ctx.beginPath();ctx.moveTo(end,9);ctx.lineTo(end,h-23);ctx.stroke();
+    ctx.fillStyle="#dde1e3";ctx.fillRect(start,9,end-start,h-32);
+    ctx.strokeStyle="#525a5f";ctx.beginPath();ctx.moveTo(end,9);ctx.lineTo(end,h-23);ctx.stroke();
     ctx.fillStyle="#3b5450";
   }
   if (m.brakeNm>0 && m.delayMs>0) {
     const edge=x(m.delayMs/2.5);
-    ctx.fillStyle="#fbefd9";ctx.fillRect(x(0),9,edge-x(0),h-32);
-    ctx.strokeStyle="#88642d";ctx.beginPath();ctx.moveTo(edge,9);ctx.lineTo(edge,h-23);ctx.stroke();
+    ctx.fillStyle="#edf0f1";ctx.fillRect(x(0),9,edge-x(0),h-32);
+    ctx.strokeStyle="#60686d";ctx.beginPath();ctx.moveTo(edge,9);ctx.lineTo(edge,h-23);ctx.stroke();
     ctx.fillStyle="#3b5450";
   }
   for (const tick of new Set([low,0,high])) {
@@ -208,7 +212,7 @@ function drawHistory(reference, trial, m, at, capacity=false) {
   }
   ctx.fillText("Loss",x(0),h-4);ctx.fillText("+0.50 s",w-49,h-4);
   lines.forEach((points,i) => {
-    ctx.strokeStyle=i ? "#13785f" : "#596b6a";ctx.lineWidth=2;ctx.setLineDash(i ? [] : [5,4]);
+    ctx.strokeStyle=i ? "#353d43" : "#596b6a";ctx.lineWidth=2;ctx.setLineDash(i ? [] : [5,4]);
     ctx.beginPath();points.forEach((v,j) => {
       if (!j) ctx.moveTo(x(j),y(v));
       else {
@@ -224,7 +228,7 @@ function drawHistory(reference, trial, m, at, capacity=false) {
       const j=(m.delayMs+m.riseMs*fraction)/2.5;
       if (j>200) continue;
       ctx.strokeStyle="#596b6a";ctx.beginPath();ctx.arc(x(j),y(lines[0][j]),5,0,2*Math.PI);ctx.stroke();
-      ctx.fillStyle="#13785f";ctx.beginPath();ctx.arc(x(j),y(lines[1][j]),3,0,2*Math.PI);ctx.fill();
+      ctx.fillStyle="#353d43";ctx.beginPath();ctx.arc(x(j),y(lines[1][j]),3,0,2*Math.PI);ctx.fill();
     }
   }
   if (at>=m.lossCycle) {
@@ -259,7 +263,7 @@ function describeBrakes(m) {
   const change=m.excursion-m.referenceExcursion;
   el("brake-change").textContent=m.quarters && change!==0 && Math.abs(change*radiansToDegrees)<0.01 ?
     "<0.01° "+(change<0 ? "less" : "more") : signedDeg(change);
-  const key="solid green = "+trial.toLowerCase()+", dashed gray = "+base.toLowerCase();
+  const key="solid = "+trial.toLowerCase()+", dashed = "+base.toLowerCase();
   el("capacity-figure").hidden=!m.matchedProfiles;
   if (m.matchedProfiles) {
     let caption="Available brake capacity (N·m) · "+key+".";
@@ -323,7 +327,7 @@ function renderYield(at, frame, m) {
     ctx.beginPath();ctx.moveTo(x-12*Math.cos(angle),y+12*Math.sin(angle));
     ctx.lineTo(x+length*Math.cos(angle),y-length*Math.sin(angle));ctx.stroke();
   }
-  foot(frame.angles[0],"#13785f",[],7);
+  foot(frame.angles[0],"#353d43",[],7);
   if (compareBrake) foot(result.baseline[at].angles[0],"#465855",[4,4],2);
   else if (after) foot(m.angleAtLoss,"#65706f",[4,4],2);
   ctx.setLineDash([]);ctx.beginPath();ctx.arc(x,y,4.5,0,Math.PI*2);ctx.fillStyle="#183c36";ctx.fill();

@@ -1,0 +1,7 @@
+two-q-right-to-left-2-1-L2: 260 exact observations, 1040 substeps, final 2d7e504800f9198fd3c16ddbafe05b1be5df3fc939e487726ec03ac43a2fdeb4
+two-q-right-to-left-2-1-X2: 260 exact observations, 1040 substeps, final 20a431a1274042ec32627de192ca19069f790a20f99bb24bb3715e262a4488ef
+two-f-kill-left-1: 260 exact observations, 1040 substeps, final 1c906d81fe817a4d80b1ec3ae47908200ebe61dcc8824fbc2d3e1cb6d57d6fb9
+two-f-kill-right-1: 260 exact observations, 1040 substeps, final 3cb78e5dd232011757ed18b5ae4dc6cbf5974acbda935b694294ae3c51181390
+two-f-kill-both-1: 260 exact observations, 1040 substeps, final a61c05a23e70d5a21a5075395b8cc0959e73448a525a88d2ce2ad12f98a9ed0f
+poses.json.gz sha256 030a409c7743886450410953083543b1bffde7663a885ef4403b5b35cf1c0e53
+t32-reference.json.gz sha256 82ba3959f5dc2c4f6058dc20758626997e6c39aa30a3562f4565daac605d1044

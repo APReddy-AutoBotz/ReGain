@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "run": "two-f-kill-left-1",
+  "camera": "Three-quarter",
+  "codec": "vp9",
+  "width": 1280,
+  "height": 720,
+  "frames_per_second": 25,
+  "frames": 66,
+  "duration_seconds": 2.64,
+  "first_and_last_cycle": [
+    1,
+    260
+  ],
+  "poster_cycle": 41,
+  "poster_frame_index": 10,
+  "decoded_frame_hashes_identical": true,
+  "poster_hashes_identical": true,
+  "decoded_hashes_list_sha256": "8186b67bd8acd366446e266d6928601e019cd7c1e9d3764ad954ea3f4312512a",
+  "first_media_sha256": {
+    "left-controller.webm": "a9479649cde246b4d4874019e49fcf9faedb41b63ab3f1a906efde7a7d7e45d2",
+    "cycle-41.png": "0b858e30d8cedcc47278006d248373f98ad810c4f09f96e62249d14ca72b8487"
+  },
+  "second_media_sha256": {
+    "left-controller.webm": "a9479649cde246b4d4874019e49fcf9faedb41b63ab3f1a906efde7a7d7e45d2",
+    "cycle-41.png": "0b858e30d8cedcc47278006d248373f98ad810c4f09f96e62249d14ca72b8487"
+  },
+  "first_capture_source_sha256": "c1ba42dbd0b3d112db93fab8fa3cea4b10bee31d36c7a0e137bcb539fdfe829b",
+  "second_capture_source_sha256": "c1ba42dbd0b3d112db93fab8fa3cea4b10bee31d36c7a0e137bcb539fdfe829b",
+  "clip_bytes": 213201,
+  "poster_bytes": 108379,
+  "self_contained_page_including_clip_and_poster_bytes": 3720513,
+  "self_contained_page_sha256": "345b9420726d9c35959bc8818d483dd0650af3ddce3f3698b7f545c5cf5baad6",
+  "page_plus_separate_source_clip_bytes": 3933714
+}

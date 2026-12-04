@@ -1,0 +1,83 @@
+{
+  "checked_at_utc": "2026-12-04T14:53:34.857620+00:00",
+  "matrices": {
+    "t26-stdio": {
+      "status": "INCOMPLETE initial matrix; calculated hashes only",
+      "git_sha": "568e7c7abc048d0adaaa6693c1efa5978a81dcb8",
+      "files": {
+        "states.jsonl.gz": {
+          "bytes": 724,
+          "sha256": "7076bc8b466c5278fc691244a82fc6f492d414780c502690fdb7521d133eb7f7"
+        },
+        "physics.csv.gz": {
+          "bytes": 12935384,
+          "sha256": "edda6f6886effec850a21e1fc00b6534e7584ef604d24e86518b41764450ab75"
+        },
+        "requests.jsonl.gz": {
+          "bytes": 5168297,
+          "sha256": "bca0d459ec796b81f905af35c0ee3f81791389f65a86be63a1cdfb537505d8e2"
+        }
+      }
+    },
+    "t26-tcp": {
+      "status": "PASS",
+      "git_sha": "9cc25eb51341d6a416fc02b1ce912d6c20a0d704",
+      "files": {
+        "states.jsonl.gz": {
+          "bytes": 901,
+          "sha256": "ba7214ec63196e7412447fd0cd09c5dad09ef9eccfc7dbc569e402f1a27f35d1",
+          "manifest_sha256": "ba7214ec63196e7412447fd0cd09c5dad09ef9eccfc7dbc569e402f1a27f35d1",
+          "matches": true
+        },
+        "physics.csv.gz": {
+          "bytes": 23873851,
+          "sha256": "ca6a415516f4ba525831d9d4c9375808a2375ae4da4814b87ef522ffed55480f",
+          "manifest_sha256": "ca6a415516f4ba525831d9d4c9375808a2375ae4da4814b87ef522ffed55480f",
+          "matches": true
+        },
+        "requests.jsonl.gz": {
+          "bytes": 9523557,
+          "sha256": "362b73aba63e4ece74ea7a69a41f86e32369a008772f29e6b041641113514dbd",
+          "manifest_sha256": "362b73aba63e4ece74ea7a69a41f86e32369a008772f29e6b041641113514dbd",
+          "matches": true
+        },
+        "results.json": {
+          "bytes": 397824,
+          "sha256": "d6e73f1d079156185385bc307d67e5f5d7ecac5ebe2a1c3646a87c9bdefe1742",
+          "manifest_sha256": "d6e73f1d079156185385bc307d67e5f5d7ecac5ebe2a1c3646a87c9bdefe1742",
+          "matches": true
+        }
+      }
+    },
+    "t26-stdio-retry": {
+      "status": "PASS",
+      "git_sha": "706e4fb9ae23ff0f4fd0e84520a81efcb85e2cf6",
+      "files": {
+        "states.jsonl.gz": {
+          "bytes": 900,
+          "sha256": "288a5bb7f496d83a1b0b8c6de7fa8d048d34ed465417fecc4b3fad79b7dc8ebc",
+          "manifest_sha256": "288a5bb7f496d83a1b0b8c6de7fa8d048d34ed465417fecc4b3fad79b7dc8ebc",
+          "matches": true
+        },
+        "physics.csv.gz": {
+          "bytes": 23873125,
+          "sha256": "4b7b0d697581aff8eccd63c9b6c6cf42115d084e962c20a71dcf2240f9f6f4d7",
+          "manifest_sha256": "4b7b0d697581aff8eccd63c9b6c6cf42115d084e962c20a71dcf2240f9f6f4d7",
+          "matches": true
+        },
+        "requests.jsonl.gz": {
+          "bytes": 9548034,
+          "sha256": "280367821d76ca223301782df3320a906438ef5930decce147ab50449ab953df",
+          "manifest_sha256": "280367821d76ca223301782df3320a906438ef5930decce147ab50449ab953df",
+          "matches": true
+        },
+        "results.json": {
+          "bytes": 397824,
+          "sha256": "b63488c630d7fe98c80296b456f586961dde33e6151981f4a8dd93a0875a914a",
+          "manifest_sha256": "b63488c630d7fe98c80296b456f586961dde33e6151981f4a8dd93a0875a914a",
+          "matches": true
+        }
+      }
+    }
+  }
+}

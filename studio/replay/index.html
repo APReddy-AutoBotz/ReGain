@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{JS_HASH}}'; style-src 'sha256-{{CSS_HASH}}'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{JS_HASH}}'; style-src 'sha256-{{CSS_HASH}}'; media-src data:; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,"><title>Compare a failure · ReGain Research Studio</title>
@@ -17,6 +17,10 @@
 <div class="choice"><label for="preset">Recorded comparison</label><select id="preset"></select></div>
 <p id="pair"></p><p id="coverage"></p>
 <div id="recorded-lab"></div>
+<figure id="recorded-clip" hidden>
+  <figcaption><strong id="clip-run"></strong><span>Pre-rendered from the recorded QNX run</span></figcaption>
+  <video controls playsinline preload="none" aria-labelledby="clip-run" data-poster="{{CLIP_POSTER}}" data-src="{{CLIP_VIDEO}}"></video>
+</figure>
 <div class="transport"><button type="button" id="play">Play transfer</button>
 <label for="speed">Playback speed</label><select id="speed"><option value="1">1×</option><option value="0.5">½×</option><option value="0.25">¼×</option></select></div>
 <section aria-labelledby="timeline"><h2 id="timeline">Transfer timeline</h2>

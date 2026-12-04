@@ -1,0 +1,17 @@
+[
+  {
+    "file": "site/index.html",
+    "bytes": 3720513,
+    "sha256": "345b9420726d9c35959bc8818d483dd0650af3ddce3f3698b7f545c5cf5baad6"
+  },
+  {
+    "file": "runs/last-polish-windows.html",
+    "bytes": 3720513,
+    "sha256": "345b9420726d9c35959bc8818d483dd0650af3ddce3f3698b7f545c5cf5baad6"
+  },
+  {
+    "file": "runs/last-polish-linux.html",
+    "bytes": 3720513,
+    "sha256": "345b9420726d9c35959bc8818d483dd0650af3ddce3f3698b7f545c5cf5baad6"
+  }
+]

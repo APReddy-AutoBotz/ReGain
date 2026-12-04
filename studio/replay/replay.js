@@ -2,7 +2,7 @@
 const records = JSON.parse(document.getElementById("replay-data").textContent);
 const byId = id => document.getElementById(id);
 const svgNS = "http://www.w3.org/2000/svg";
-const colors = ["#136457", "#283d6a", "#a34a2b", "#582c56", "#46545a"];
+const colors = ["#272d31", "#626a70", "#464e53", "#343a3f", "#687076"];
 const dashes = ["none", "8 3", "2 3", "9 3 2 3", "12 4 3 4 3 4"];
 const measures = [
   ["left_normal_n", "Left foot normal force", "N"], ["right_normal_n", "Right foot normal force", "N"],
@@ -34,7 +34,20 @@ const valueCells=measures.map(([,label,unit])=>{
 const planarCards=[];
 const headline = new URLSearchParams(location.search).get("view") === "headline";
 document.body.classList.toggle("headline", headline);
+document.body.classList.toggle("capture-clip", new URLSearchParams(location.search).get("view") === "capture");
+document.body.classList.toggle("capture-charts", new URLSearchParams(location.search).get("view") === "charts");
 const lab = ReGainLab.mount(byId("recorded-lab"),byId("replay-planar"));
+function showRecordedClip() {
+  if (byId("recorded-lab").dataset.mode !== "planar") return;
+  const figure = byId("recorded-clip"), video = figure.querySelector("video");
+  if (!video.dataset.src) return;
+  byId("clip-run").textContent = records.presets.find(p=>p.id==="kill-left").label;
+  video.poster = video.dataset.poster;
+  video.src = video.dataset.src;
+  figure.hidden = false;
+}
+showRecordedClip();
+byId("recorded-lab").addEventListener("planarview", showRecordedClip);
 let playback = null, animation = 0;
 function pause() {
   cancelAnimationFrame(animation);
@@ -116,7 +129,7 @@ function marks(graph, {x,left,right}, top, bottom) {
   const stamp = seq => positions.get(seq);
   if (pair.fault_cycle != null) {
     const fx = x(stamp(pair.fault_cycle));
-    graph.append(svg("line", {x1:fx,x2:fx,y1:top,y2:bottom,stroke:"#85410f","stroke-width":2,"stroke-dasharray":"3 2"}));
+    graph.append(svg("line", {x1:fx,x2:fx,y1:top,y2:bottom,stroke:"#30363a","stroke-width":2,"stroke-dasharray":"3 2"}));
   }
   const cursor = svg("line", {y1:top,y2:bottom,stroke:"#172e32","stroke-width":1.5});
   graph.append(cursor);
@@ -129,7 +142,7 @@ function statusBands(axes) {
   const [,graph] = panel("Supervisor status by ankle");
   const {width,x} = axes;
   graph.setAttribute("viewBox","0 0 "+width+" 146");
-  const background = {APPROVED:"#e4ede8",DEGRADED_APPROVED:"#e2c6a9",STOP:"#bdc4ca"};
+  const background = {APPROVED:"#e1e4e6",DEGRADED_APPROVED:"#db920d",STOP:"#c42d36"};
   let row = 0;
   for (const [i,run] of runs.entries()) {
     for (const leg of ["left","right"]) {
@@ -145,7 +158,7 @@ function statusBands(axes) {
         rect.append(svg("title",{},run.label+" · "+leg+" · "+state+" · cycles "+first.seq+"–"+run.cycles[end-1].seq));
         graph.append(rect);
         const label = x2-x1 > state.length * 6.5 ? state : state.charAt(0);
-        if (x2-x1 > 10) graph.append(svg("text",{x:x1+2,y:y+12,"font-size":10},label));
+        if (x2-x1 > 10) graph.append(svg("text",{x:x1+2,y:y+12,"font-size":10,fill:state==="STOP" ? "#fff" : "#1c2226"},label));
         start=end;
       }
     }
@@ -154,8 +167,10 @@ function statusBands(axes) {
   byId("charts").lastChild.append(item("small","A = "+runs[0].label+" · B = "+runs[1].label+". Full status names appear in the cycle table."));
 }
 function draw() {
-  byId("charts").replaceChildren(); cursorLines=[];
-  const width = Math.max(260,Math.round(byId("charts").getBoundingClientRect().width));
+  const charts = byId("charts");
+  charts.replaceChildren(); cursorLines=[];
+  const column = parseFloat(getComputedStyle(charts).gridTemplateColumns);
+  const width = Math.max(260, Math.round(column || charts.getBoundingClientRect().width));
   const left=46,right=width-6,t0=positions.get(cycles[0]),span=positions.get(cycles.at(-1))-t0 || 1;
   const axes={width,left,right,x:t=>left+(t-t0)/span*(right-left)};
   const normals=series([["left_normal_n","left"],["right_normal_n","right"]]);
@@ -188,7 +203,7 @@ function inspect() {
         image.append(svg("path",{d:"M"+x+" 9 v34",stroke:"#526668","stroke-width":7}));
         image.append(svg("path",{d:"M"+(x-12)+" 43 h54",stroke:"#526668","stroke-dasharray":"3 2"}));
         image.append(svg("path",{d:"M"+(x-10)+" 43 h47",transform:"rotate("+(-deg)+" "+x+" 43)",
-          stroke:i ? "#a3581f":"#136457","stroke-width":7,"stroke-linecap":"round"}));
+          stroke:"#3f484e","stroke-width":7,"stroke-linecap":"round"}));
         image.append(svg("text",{x:x-18,y:77,"font-size":13},side+" "+pretty(deg,2)+"°"));
       });
       card.append(image);

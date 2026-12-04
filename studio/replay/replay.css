@@ -24,7 +24,7 @@ select { font: inherit; padding: .35rem; max-width: 100%; color: var(--ink); bac
 input[type=range] { width: 100%; accent-color: var(--brand); margin: .5rem 0 0; height: 1.5rem }
 :focus-visible { outline: .2rem solid #1b6ba4; outline-offset: .18rem }
 #keys { margin: 0 }
-#event { font-weight: 650; color: #794011 }
+#event { font-weight: 650; color: #3c454a }
 .plot { border-top: 1px solid var(--line); padding: .65rem 0; break-inside: avoid }
 .plot svg { width: 100%; height: auto; display: block }
 .legend { display: flex; flex-wrap: wrap; gap: .25rem .95rem }
@@ -54,3 +54,25 @@ a { color: #095e58 }
 .headline .lab-stage{height:clamp(280px,55vh,440px)}
 @media (max-width: 500px) { .headline .lab-stage{height:clamp(235px,67vw,305px)} }
 @media print{.transport,.lab-tools{display:none}}
+#recorded-clip {margin:0 0 1rem;background:#edf2ef}
+#recorded-clip figcaption {display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem 1rem;padding:.55rem .8rem;font-size:.88rem}
+#recorded-clip video {display:block;width:100%;aspect-ratio:16/9;background:#1c2929}
+.capture-clip #recorded-lab {position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;overflow:hidden}
+.capture-clip #recorded-lab .lab-stage {height:auto;min-height:0;flex:1}
+.capture-clip #recorded-lab .lab-tools {display:none}
+.capture-charts {background:#fff}
+.capture-charts .wrap {width:calc(100% - 7rem);max-width:none}
+.capture-charts main {padding:1.5rem 0}
+.capture-charts article {border:0;padding:0}
+.capture-charts .lead,.capture-charts #back,.capture-charts #motion-link,.capture-charts .choice,
+.capture-charts #coverage,.capture-charts #recorded-lab,.capture-charts .transport,.capture-charts .scrub,
+.capture-charts #timeline,.capture-charts #replay-planar,.capture-charts #sampling,.capture-charts .table-wrap,
+.capture-charts section[aria-labelledby=scope],.capture-charts section[aria-labelledby=timeline]>h2 {display:none}
+.capture-charts h1 {font-size:2.65rem;margin:.2rem 0 .8rem}
+.capture-charts .result {display:flex;align-items:baseline;gap:1.4rem}
+.capture-charts #explanation,.capture-charts #pair,.capture-charts #event {margin:.5rem 0}
+.capture-charts #event {margin-top:1rem}
+.capture-charts #charts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2.5rem}
+.capture-charts .plot {padding:.8rem 0}
+.capture-charts .plot h3 {font-size:1.3rem}
+.capture-charts .plot>svg {margin:.35rem 0}

@@ -1,0 +1,27 @@
+{
+  "checked_utc": "2026-12-04T13:58:17.474173+00:00",
+  "guest": "QNX 8.0.0",
+  "status": "PASS",
+  "programs": [
+    {
+      "freeze": "experiments/v2-runtime-v1.json",
+      "program": "/tmp/regain-20261128/regain-loop-cf126f7f5da7f77c",
+      "command": "openssl dgst -sha256 /tmp/regain-20261128/regain-loop-cf126f7f5da7f77c",
+      "exit": 0,
+      "expected_sha256": "cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+      "guest_sha256": "cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+      "guest_stdout": "SHA2-256(/tmp/regain-20261128/regain-loop-cf126f7f5da7f77c)= cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+      "matches": true
+    },
+    {
+      "freeze": "experiments/two-native-v1.json",
+      "program": "/tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6",
+      "command": "openssl dgst -sha256 /tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6",
+      "exit": 0,
+      "expected_sha256": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+      "guest_sha256": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+      "guest_stdout": "SHA2-256(/tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6)= feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+      "matches": true
+    }
+  ]
+}
