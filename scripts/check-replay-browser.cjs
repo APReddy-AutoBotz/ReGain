@@ -4,12 +4,12 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
+const browserOptions = require("./browser-options.cjs");
 
 async function run() {
   const [server, out] = process.argv.slice(2);
   if (!server || !out) throw Error("Usage: node check-replay-browser.cjs WORKBENCH_URL OUTPUT_DIR");
-  const browser = await chromium.launch({channel: process.env.REGAIN_BROWSER || "msedge", headless: true,
-    args:process.platform==="linux" ? ["--enable-unsafe-swiftshader"] : []});
+  const browser = await chromium.launch(browserOptions);
   try {
     const context = await browser.newContext({viewport:{width:1152,height:840}});
     const page = await context.newPage();

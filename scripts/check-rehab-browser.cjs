@@ -4,13 +4,14 @@ const fs = require("node:fs/promises");
 const path = require("node:path");
 const {gunzipSync} = require("node:zlib");
 const {chromium} = require("playwright");
+const browserOptions = require("./browser-options.cjs");
 const root = path.resolve(__dirname, "..");
 async function run() {
   const [url, directory] = process.argv.slice(2);
   if (!url || !directory) throw Error("Usage: node check-rehab-browser.cjs PUBLIC_URL OUTPUT_DIR");
   await fs.mkdir(directory,{recursive:true});
   const qa = JSON.parse(gunzipSync(await fs.readFile(path.join(root,"evidence/final/20261204-poses/t32-reference.json.gz"))));
-  const options = {channel:process.env.REGAIN_BROWSER || "msedge",headless:true};
+  const options = browserOptions;
   const browser = await chromium.launch(options);
   const result = {browser:browser.version(),viewport:[1280,720],presets:{},screenshots:[]};
   async function shot(page,name) {

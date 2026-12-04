@@ -1,10 +1,11 @@
 // Verify the browser viewport against the pre-existing solver's joints and loads.
 const assert = require("node:assert/strict");
 const {chromium} = require("playwright");
+const browserOptions = require("./browser-options.cjs");
 
 async function main() {
   const url = new URL("transfer.html", process.argv[2]).href;
-  const options = {channel:process.env.REGAIN_BROWSER || "msedge"};
+  const options = browserOptions;
   const browser = await chromium.launch(options);
   try {
     const page = await browser.newPage({reducedMotion:"reduce", viewport:{width:1280,height:720}});

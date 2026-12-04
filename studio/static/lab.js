@@ -75,7 +75,7 @@ export const ReGainLab = (() => {
     const shapes = {
       box:new T.BoxGeometry(), oval:new T.SphereGeometry(1, 18, 12),
       tube:new T.CylinderGeometry(1, 1, 1, 16), cone:new T.CylinderGeometry(.78, 1, 1, 18),
-      ring:new T.TorusGeometry(1, .105, 8, 32)
+      ring:new T.TorusGeometry(1, .16, 8, 32)
     };
     const paints = new Map();
     function paint(color, metal = 0) {
@@ -97,7 +97,6 @@ export const ReGainLab = (() => {
       mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0), end.sub(start).normalize());
       return mesh;
     }
-    shape(room,"box",[0,-.071,0],[18,.11,16],0xc4c3ba);
     shape(room,"box",[-3.5,1.65,0],[.12,3.35,14],0xe4e7e6);
     shape(room,"box",[0,1.65,4.0],[14,3.35,.12],0xe0e5e5);
     for (const z of [-.56,.56]) {
@@ -137,10 +136,13 @@ export const ReGainLab = (() => {
           mesh.scale.x*512/shadowSpan,mesh.scale.z*512/shadowSpan);
       }
     }
-    const floorShade=new T.Mesh(new T.PlaneGeometry(shadowSpan,shadowSpan),new T.MeshBasicMaterial({
-      map:new T.CanvasTexture(shadowCanvas)
-    }));
-    floorShade.material.map.colorSpace=T.SRGBColorSpace;
+    const floorMap=new T.CanvasTexture(shadowCanvas);
+    floorMap.colorSpace=T.SRGBColorSpace;
+    // Clamp the outer texels across the rest of the floor. A single opaque
+    // surface carries both the plain finish and the fixed equipment shadows.
+    floorMap.repeat.set(18/shadowSpan,16/shadowSpan);
+    floorMap.offset.set((1-floorMap.repeat.x)/2,(1-floorMap.repeat.y)/2);
+    const floorShade=new T.Mesh(new T.PlaneGeometry(18,16),new T.MeshBasicMaterial({map:floorMap}));
     floorShade.rotation.x=-Math.PI/2;floorShade.position.y=-.011;
     scene.add(floorShade);
     const plates = {};
@@ -221,6 +223,8 @@ export const ReGainLab = (() => {
         shape(g,"oval",[len*.51,-p.r*.72,0],[len*.74,p.r*.25,p.r*1.08],0x334445);
         if (!prosthetic) shape(g,"oval",[len*.27,p.r*.45,0],[.053,.043,.045],sock);
       } else if (prosthetic) {
+        const outer=p.name.startsWith("left")?-1:1;
+        shape(g,"tube",[0,0,outer*.035],[.023,.070,.023],0x647478).rotation.x=Math.PI/2;
         shape(g,"tube",[0,len*.33,0],[.018,len*.57,.018],0x263438,.26);
         shape(g,"tube",[0,len*.18,0],[.023,.038,.023],0xa4b1b0,.7);
         shape(g,"cone",[0,len*.73,0],[len*.115,len*.43,len*.12],0xf0f2ee,.22).rotation.z=Math.PI;
@@ -550,7 +554,7 @@ export const ReGainLab = (() => {
         const r=tag.getBoundingClientRect(), x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;
         ndc.set((x-bounds.left)/bounds.width*2-1,1-(y-bounds.top)/bounds.height*2,0);
         ray.far=Infinity; ray.setFromCamera(ndc,camera);
-        const hits=ray.intersectObjects([room,body,...blockers],true);
+        const hits=ray.intersectObjects([floorShade,room,body,...blockers],true);
         const overlap=dom.some(el=>{
           if(el===tag) return false;
           const b=el.getBoundingClientRect();

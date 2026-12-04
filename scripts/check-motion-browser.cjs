@@ -4,11 +4,11 @@ const path = require("node:path");
 const fs = require("node:fs/promises");
 const {gunzipSync} = require("node:zlib");
 const {chromium} = require("playwright");
+const browserOptions = require("./browser-options.cjs");
 
 async function main() {
   const [url, out] = process.argv.slice(2);
-  const browser = await chromium.launch({channel:process.env.REGAIN_BROWSER || "msedge",
-    args:process.platform==="linux" ? ["--enable-unsafe-swiftshader"] : []});
+  const browser = await chromium.launch(browserOptions);
   try {
     const page = await browser.newPage({viewport:{width:1152,height:850}, reducedMotion:"reduce"});
     const errors = [];
