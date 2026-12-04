@@ -5,6 +5,12 @@ import numpy as np
 from studio.live import _config, _pose, _restore
 
 
+def model_scale(plant):
+    """Body mass and downward gravity from the compiled model that supplied the pose."""
+    return {"mass_kg": float(mujoco.mj_getTotalmass(plant.model)),
+            "gravity_m_s2": float(-plant.model.opt.gravity[2]), "weight_n": float(plant.weight_n)}
+
+
 def scene_contacts(plant, observation=None):
     """Place each net foot reaction at the normal-force-weighted floor contact point."""
     weighted = {side: np.zeros(2) for side in ("left", "right")}
@@ -35,4 +41,5 @@ def scene_frame(plant, observation=None):
 
 def one_limb_preview(offset):
     plant, receipt = _restore(_config({"offset": offset})["offset"])
-    return {**scene_frame(plant), "source": "Recorded G3 conditioned starting pose", **receipt}
+    return {**scene_frame(plant), "model": model_scale(plant),
+            "source": "Recorded G3 conditioned starting pose", **receipt}

@@ -18,17 +18,17 @@
   <main>
     <p class="intro">ReGain uses QNX to measure how a virtual prosthetic ankle controller changes foot loads during a supported weight shift.</p>
     <article id="result" aria-labelledby="result-title">
-      <h1 id="result-title">{{RESULT_TITLE}}</h1>
+      <h1 id="result-title">When one ankle's controller fails, the other foot takes the load.</h1>
       <div class="result-grid">
         <div class="summary">
           <p class="provenance">Recorded native QNX {{QNX_VERSION}} run</p>
-          <p class="metric">{{CHANGE_N}} <span>N</span></p>
-          <p class="metric-label">Change in right-foot peak resultant force</p>
+          <p class="load-change"><strong class="metric">{{CHANGE_N}} <span>N</span></strong> <span class="metric-label">under the right foot, about {{CHANGE_PERCENT}}% of body weight.</span></p>
         </div>
         <iframe id="recording" src="./compare.html?view=headline" title="Recorded native QNX weight shift, with playback and camera controls"></iframe>
         <div class="finding">
-          <dl><div><dt>Both policies active</dt><dd>{{REFERENCE_N}} N</dd></div>
-          <div><dt>Left policy killed</dt><dd>{{KILLED_N}} N</dd></div></dl>
+          <p class="measure-name">Peak right-foot resultant force in the scoring window</p>
+          <dl><div><dt>Both controllers active</dt><dd>{{REFERENCE_N}} N</dd></div>
+          <div><dt>{{RESULT_TITLE}}</dt><dd>{{KILLED_N}} N</dd></div></dl>
           <p>The model shifted weight from right to left. When the left policy process stopped, its supervisor ramped the left command to zero. The right ankle kept receiving approvals.</p>
           <a href="./compare.html">Inspect the recorded comparison <span aria-hidden="true">→</span></a>
         </div>

@@ -4,7 +4,7 @@ ReGain uses QNX to measure how a virtual prosthetic ankle controller changes foo
 
 ## The 20-second result
 
-In a supported transfer from right to left, we stopped the left ankle’s policy process. The QNX supervisor reduced that ankle’s command to zero while the right policy kept receiving approvals. The **right foot’s peak resultant force rose from 234.8 N to 269.8 N (+35.0 N)** in the scoring window. Open **Left policy killed** and move the cursor through the fault. The replay opens without the guest or SDK. [Open the recorded QNX result](https://apreddy-autobotz.github.io/ReGain/) · [Full recorded comparison](https://apreddy-autobotz.github.io/ReGain/compare.html) · [Offline copy to open from your checkout](site/index.html) · [Original measurements](evidence/v2/20261201-stage-d/faults/physical-outcomes.md)
+In a supported transfer from right to left, we stopped the left ankle’s policy process. The QNX supervisor reduced that ankle’s command to zero while the right policy kept receiving approvals. The **right foot’s peak resultant force rose from 234.8 N to 269.8 N (+35.0 N)** in the scoring window. Open **Left ankle controller stopped** and move the cursor through the fault. The replay opens without the guest or SDK. [Open the recorded QNX result](https://apreddy-autobotz.github.io/ReGain/) · [Full recorded comparison](https://apreddy-autobotz.github.io/ReGain/compare.html) · [Offline copy to open from your checkout](site/index.html) · [Original measurements](evidence/v2/20261201-stage-d/faults/physical-outcomes.md)
 
 ## How ReGain uses QNX
 

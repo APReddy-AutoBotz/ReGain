@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import tarfile
 from urllib.request import urlopen
@@ -34,10 +35,30 @@ def three_engine(archive_path):
     vendor = ROOT / "studio/static/vendor"
     vendor.mkdir(exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(package), mode="r:gz") as archive:
-        for member, dest in [("build/three.min.js", "three.min.js"), ("LICENSE", "three-LICENSE.txt")]:
+        for member, dest in [("build/three.module.js", "three.module.js"), ("LICENSE", "three-LICENSE.txt")]:
             raw = archive.extractfile("package/" + member).read()
             (vendor / dest).write_bytes(raw)
-    return (vendor / "three.min.js").read_text(encoding="utf-8")
+    return (vendor / "three.module.js").read_text(encoding="utf-8")
+
+
+def inline_module(engine, lab, replay):
+    """Link the pinned standalone ES module into one hash-authorized file:// script."""
+    # The upstream module has one final named export list. Resolve its public names
+    # to local bindings, including aliases, without changing any upstream code.
+    exports = re.search(r"^export \{ ([^}]+) \};\s*\Z", engine, re.M)
+    if not exports:
+        raise ValueError("Unexpected Three.js module export format")
+    bindings = {}
+    for specifier in exports[1].split(", "):
+        local, _, public = specifier.partition(" as ")
+        bindings[public or local] = local
+    namespace = ",".join(f"{public}:{local}" for public, local in bindings.items())
+    source_import = 'import * as THREE from "./vendor/three.module.js";'
+    if lab.count(source_import) != 1 or lab.count("export const ReGainLab =") != 1:
+        raise ValueError("Unexpected shared lab module interface")
+    shared = lab.replace(source_import, f"const THREE=Object.freeze({{{namespace}}});")
+    shared = shared.replace("export const ReGainLab =", "const ReGainLab =")
+    return engine + "\n{\n" + shared + "\n" + replay + "\n}\n"
 
 
 def build(output, archive_path=None):
@@ -47,8 +68,8 @@ def build(output, archive_path=None):
     # Keep the recorded page self-contained, including the engine licence.
     engine = three_engine(archive_path)
     licence = (shared / "vendor/three-LICENSE.txt").read_text(encoding="utf-8")
-    js = "\n;\n".join([f"/* {licence} */", engine, (shared / "lab.js").read_text(encoding="utf-8"),
-                        (assets / "replay.js").read_text(encoding="utf-8")])
+    js = f"/* {licence} */\n" + inline_module(
+        engine, (shared / "lab.js").read_text(encoding="utf-8"), (assets / "replay.js").read_text(encoding="utf-8"))
     data = json.dumps(build_replay(ROOT), separators=(",", ":"), sort_keys=True, allow_nan=False)
     pieces = {
         "{{CSS_HASH}}": digest(css), "{{JS_HASH}}": digest(js),

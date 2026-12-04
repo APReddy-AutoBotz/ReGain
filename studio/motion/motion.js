@@ -18,6 +18,19 @@ const midpointParam = key => /^[1-9]\d?$/.test(query.get(key)) ? Number(query.ge
 const selectedMid = midpointParam("mid"), referenceMid = midpointParam("refmid");
 const profilePreset = compareBrake && (Object.hasOwn(profileNames,query.get("profile")) || selectedMid!==null || referenceMid!==null);
 const sensorLoss = location.pathname.endsWith("/exploratory.html");
+let lab;
+if (!sensorLoss) {
+  const {ReGainLab} = await import("./lab.js");
+  const host = el("browser-lab");
+  host.hidden = false;
+  lab = ReGainLab.mount(host, el("motion-planar"));
+  el("scene-choice").hidden = host.dataset.mode !== "3d";
+  el("scene-arm").addEventListener("change", () => render());
+  host.addEventListener("planarview", () => {
+    el("scene-choice").hidden = true;
+    render();
+  });
+}
 el(sensorLoss ? "exploratory-link" : "control-link").setAttribute("aria-current","page");
 if (sensorLoss) {
   el("heading").textContent="Ankle sensor loss and passive brake";
@@ -321,7 +334,18 @@ function renderYield(at, frame, m) {
 function render() {
   if (!result) return;
   const at = Math.round(position), a = result.baseline[at], b = result.trial[at];
-  draw(el("base-view"),a); draw(el("trial-view"),b);
+  if (lab) {
+    const arm = el("scene-arm").value, frames = result[arm], current = frames[at];
+    const status = value => ({2:"APPROVED", 4:"STOP", 5:"DEGRADED_APPROVED"})[value];
+    lab.update({session:result.id+arm, pose:current.pose.segments, initialPose:frames[0].pose.segments,
+      model:current.pose.model, contacts:current.pose.contacts, support:current.support, two:true,
+      source:"Browser simulation", seq:at, first:0, last:frames.length-1,
+      fault:arm==="trial" ? result.faultCycle : null,
+      states:{left:status(current.status[0]), right:status(current.status[1])}});
+  }
+  if (!el("motion-planar").hidden) {
+    draw(el("base-view"),a); draw(el("trial-view"),b);
+  }
   el("timeline").value=at; el("clock").textContent=seconds(at);
   el("timeline").setAttribute("aria-valuetext",seconds(at));
   rows.forEach(({format,cells}) => {cells[0].textContent=format(a);cells[1].textContent=format(b);});
@@ -353,6 +377,7 @@ function render() {
 function setPlaying(on) {
   cancelAnimationFrame(request);
   playing=on;lastTime=undefined;
+  lab?.setPlaying(on);
   el("play").textContent=on ? "Pause" : result && position >= result.trial.length-1 ? "Replay transfer" : "Play transfer";
   if (on) request=requestAnimationFrame(tick);
 }
@@ -440,6 +465,10 @@ function receive({data}) {
   if (data.error) {console.error(data.error);fail();return;}
   const first=!result;
   result=data;pending=false;
+  if (lab) {
+    const faultCycle=result.trial.findIndex(frame=>frame.status.includes(5));
+    result.faultCycle=faultCycle<0 ? null : faultCycle;
+  }
   if (compareBrake) describeBrakes(data.measurement);
   el("settings").disabled=el("timeline").disabled=el("play").disabled=false;
   el("timeline").max=result.trial.length-1;

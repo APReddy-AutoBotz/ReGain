@@ -1,0 +1,107 @@
+{
+  "mode": "NATIVE QNX LOCKSTEP",
+  "study": "One-prosthesis role equivalence to G3",
+  "test_ids": [
+    "T26"
+  ],
+  "git_sha": "5f3925d50f4543d2d6a2022514d4a0e6b4d25069",
+  "branch": "codex/visual-polish",
+  "started_utc": "2026-12-04T13:11:58.282537+00:00",
+  "freeze": "experiments/v2-runtime-v1.json",
+  "input_sha256": {
+    "experiments/matched_native.py": "0d979978dbf44014af907695a84ab7cea023d48db57115eba9ef6600e10008bf",
+    "experiments/audit_matched_native.py": "0116d47abf408a9b43199874ce92b63a401e5f5f8a5d271363cfeed64b2d85e4",
+    "experiments/g3_transport.py": "c29e403b8e16b3fc4b9ec63c4a7f30f8a38d02ee754bd8b75293524fd2cb5ef4",
+    "experiments/matched_host.py": "dc4f7cddfa8d35e4d52f77ea3fed6a25af4a24fafa439837a68482f24a94a3a2",
+    "experiments/matched-host-v1.json": "b9b3e637e92a52a1b6399607e3251e2a7198fd55a0003736afb3d870034f084d",
+    "experiments/matched-host-protocol.md": "b8ac793a31e3a04131da2503125e40ec1dfb1d6791e629430eed70a132c6b39e",
+    "experiments/authority.py": "24111c577b4fb774ccd1079a1f37d9fe89afec72f441f0846e2701018e5da2be",
+    "experiments/authority-v1.json": "24774ad52586c37207cc85808e91bb220ed449e4dae967606f07dae98875f0c4",
+    "experiments/free-pitch-v1.json": "38062f5cf48e566914c4773e5327a9e970b7ee8ea291ffa978f2ee334df26120",
+    "experiments/transfer.py": "bb3a0b38aff6acf23914abeb7837131d84271fefa7e862229b8e1d5605557be4",
+    "sim/g0_probe.py": "32b29bf8089dfd8a36bcc04d347efaff191ad34a15e138c048aeca539621fc2d",
+    "sim/walker.py": "301ffd111a66bf65e6588ff3b08f799c86872f02a465fe525e561467cad2ad8b",
+    "protocol/native_loop.py": "a0d28b9a2172a16cde40d1660e327b4fb7ef41232c9140fa990c90619d0cd09a",
+    "protocol/host_gate.py": "160b498600153701e2f7898bb8fe811f17cc7bb86727337b1f55fae7f9996824",
+    "protocol/observation.py": "2b3a4be1dfc299e1ea593a7e6483152708a8defd369876851744a377057721b9",
+    "controller/qnx/native_loop.cpp": "de35bcbec035e5e61887e61a70bace5b670b2afd1a970b1bbcaf1338bea71552",
+    "controller/qnx/supervisor_service.cpp": "71af9058ee2f8511d21ade5cdf3994e34734089c455abfdb42e6e11ef963c826",
+    "controller/core/policy.cpp": "d9482b184db306cb274a05a8860c9ca060059b9584dda8783e4bd3a658deed85",
+    "controller/supervision/guard.cpp": "a6324b8bf362133b0da17a27318850602c1ccda7a56bddfae3b2847e8d74a777",
+    "experiments/g3-runtime-v1.json": "3f51112f0f01f4ac39a7cd1ebd964127516a5419ab3259100fe2ac0b6bc01751",
+    "protocol/qnx_ssh_session.py": "e4f8c511a0274c7b2118e5646bc3db2c8f5f681c00b448383547a15dadebe40f",
+    "sim/third_party/dm_control/walker.xml": "e8b6dd3bb40826dffed0faed978d9c5dd0aead7efaa28c27c4bb2df663af874c",
+    "sim/third_party/dm_control/common/materials.xml": "83ee4f7d3f0c9b3003ad121c2c35169a32a922c437321278f27db60d577ccfac",
+    "sim/third_party/dm_control/common/skybox.xml": "71db77c7c88dd4e1b54eb394deecfba673bbf539d110de68aa229dee00abf107",
+    "sim/third_party/dm_control/common/visual.xml": "1e338ca511de35b902c4ca944d857c23fe4e7a5aea46a475cdc317dd454245b0",
+    "experiments/v2-runtime-v1.json": "ff93cf5d18658188abefb905d0144778f09040fbfea9d75ddc97bae550e4cca5"
+  },
+  "source_hash_encoding": "file bytes with CRLF normalized to LF",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.9",
+    "numpy": "2.5.5",
+    "mujoco": "3.3.7"
+  },
+  "physics_step_s": 0.0025,
+  "control_period_s": 0.01,
+  "host_interval_timeout_ns": 1000000000,
+  "host_startup_timeout_s": 20,
+  "host_clock": "time.perf_counter_ns",
+  "guest_clock": "QNX CLOCK_MONOTONIC",
+  "matrix": {
+    "id": "walker-free-pitch-host-matched-v1",
+    "arms": [
+      "A",
+      "B",
+      "C",
+      "C-ablation",
+      "phase",
+      "passive"
+    ],
+    "right_normal_envelope_fraction": {
+      "nominal": 1.0,
+      "restricted": 0.8
+    },
+    "root_x_velocity_offsets_m_s": [
+      -0.025,
+      -0.0125,
+      0.0,
+      0.0125,
+      0.025
+    ],
+    "repeats": 2,
+    "physics_steps_per_control": 4,
+    "host_watchdog_ns": 1000000000,
+    "max_abs_command": 0.5,
+    "slew_limit_per_s": 2.0,
+    "comparison_baselines": [
+      "A",
+      "B",
+      "C-ablation",
+      "phase"
+    ],
+    "repeat_tolerance_si": 1e-08,
+    "peak_effect_fraction_weight": 0.02
+  },
+  "model_weight_n": 279.98055941166155,
+  "native_elf_sha256": "cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+  "ordering": "offset, independent repeat, envelope, controller arm",
+  "transport": "stdio",
+  "roles": "one-prosthesis",
+  "host_conditions": {
+    "owner_report": "Owner opened the existing guest sign-in. Native tests ran sequentially during visual-polish development. Other host load unmeasured.",
+    "recorded_at_utc": "2026-12-04T13:11:57.982436+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "logical_processors": 16,
+    "python": "3.12.9",
+    "other_project_measurements": "none scheduled concurrently"
+  },
+  "ended_utc": "2026-12-04T13:18:40.229980+00:00",
+  "artifact_sha256": {
+    "states.jsonl.gz": "fa64a2217b1368fe0044eae4b81f442b523a77d9fbd60330150da085f4828740",
+    "physics.csv.gz": "c7b7a323828b3fcc9ed3cd9b5b81bf568916ca01b3759a5f157886457a235369",
+    "requests.jsonl.gz": "bd706b775c820357254d4bcde366356909af5d5b99705eb1de129de0dfc13b2e",
+    "results.json": "fa9791b177c9ebd45c31bc6289e49ea485a5addf6297a1dba6d1c8ec1022e77e"
+  }
+}

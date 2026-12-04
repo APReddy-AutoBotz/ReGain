@@ -69,7 +69,8 @@ def public_pages(out):
              f"MuJoCo {MUJOCO_VERSION} here, {native_version} in the native runs.")
     values = {
         "RESULT_TITLE": preset["label"], "REFERENCE_N": f"{before:.1f}", "KILLED_N": f"{after:.1f}",
-        "CHANGE_N": f"{after - before:+.1f}", "QNX_VERSION": qnx_version, "BROWSER_LABEL": label,
+        "CHANGE_N": f"{after - before:+.1f}", "CHANGE_PERCENT": f"{100 * (after - before) / reference['weight_n']:.1f}",
+        "QNX_VERSION": qnx_version, "BROWSER_LABEL": label,
         "SOURCE": SOURCE, "TRACE": SOURCE + "/evidence/sprint/20261203-pair-console/trace-excerpt.txt",
     }
     landing = ROOT / "studio/landing"
@@ -81,8 +82,12 @@ def public_pages(out):
     motion = (APP / "index.html").read_text(encoding="utf-8").replace("{{BROWSER_LABEL}}", escape(label))
     for name in ("transfer.html", "exploratory.html"):
         (out / name).write_text(motion, encoding="utf-8")
-    for name in ("motion.css", "motion.js", "solver.js", "worker.js"):
+    for name in ("motion.css", "motion.js", "solver.js", "worker.js", "view-walker.js"):
         shutil.copyfile(APP / name, out / name)
+    shared = ROOT / "studio/static"
+    for name in ("lab.css", "lab.js"):
+        shutil.copyfile(shared / name, out / name)
+    shutil.copytree(shared / "vendor", out / "vendor", dirs_exist_ok=True)
 
 
 def build(args):

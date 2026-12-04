@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <link rel="icon" href="data:,"><link rel="stylesheet" href="./motion.css">
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./motion.css"><link rel="stylesheet" href="./lab.css">
   <title>Weight transfer · ReGain Research Studio</title>
 </head>
 <body>
@@ -14,13 +14,16 @@
     <p class="runtime">{{BROWSER_LABEL}}</p></div>
   <section class="console" aria-label="Interactive weight transfer">
     <div class="stage">
-      <div class="stage-head"><strong>Motion comparison</strong><span>Browser simulation · ¼ speed</span></div>
+      <div class="stage-head"><strong>Motion comparison</strong><label id="scene-choice" hidden>Show <select id="scene-arm"><option value="trial">Your experiment</option><option value="baseline">Both ankles active</option></select></label><span>Browser simulation · ¼ speed</span></div>
+      <div id="browser-lab" hidden></div>
+      <div id="motion-planar">
       <div class="views">
         <figure><figcaption id="base-title">Both ankles active</figcaption><canvas id="base-view" width="360" height="345" aria-label="Reference model pose. Joint angles are listed below."></canvas><div id="base-load" class="loads"></div></figure>
         <figure><figcaption id="trial-title">Your experiment</figcaption><canvas id="trial-view" width="360" height="345" aria-label="Experiment model pose. Joint angles are listed below."></canvas><div id="trial-load" class="loads"></div></figure>
       </div>
       <div class="pose-deltas" id="pose-deltas" hidden><span id="base-delta"></span><span id="trial-delta"></span></div>
       <div class="stage-foot"><span><i class="left-key"></i>Left leg</span><span><i class="right-key"></i>Right leg</span><span class="view-note">Oblique view · same scale</span></div>
+      </div>
     </div>
     <fieldset class="settings" id="settings" disabled><legend>Experiment controls</legend>
       <label for="direction">Transfer direction</label>

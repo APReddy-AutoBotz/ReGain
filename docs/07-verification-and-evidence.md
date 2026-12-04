@@ -92,3 +92,9 @@ The two-prosthesis preview completed T26 on both transports after every stage. I
 | T34 | Read a fresh snapshot on QNX, kill its supervisor and read the same device after 500 ms. Require `STALE` with the measured guest age. | PASS on the paired reader. Both ankles were ACTIVE at cycle 8. After supervisor loss the device reported STALE and an age of 1,614,849,578 ns for each ankle. [Guest readback](../evidence/final/20261204-diagnostics/t34-pair/results.json) |
 
 The public browser gate covers deep links, keyboard use, the 390 px layout, replay with WebGL disabled and a 1280 × 720 playback check with a floor of 30 fps. The visual review uses the live workbench and images of the recorded fault in both camera presets. [Front door](../evidence/final/20261204-front-door/report.md) · [Visual measurements](../evidence/final/20261204-visual/report.md)
+
+## Visual polish acceptance
+
+T35 checks all four recorded comparisons at cycles 1, 41 and 260 from the fixed Three-quarter and Feet close-up cameras. Each camera ray must reach the displayed arrow or ankle ring in its actual rendering pass. Each foot tag must be within the viewport and clear of the other labels. Separate scene rays check the rail and frame geometry along both thighs, shins and feet. The acceptance set includes a screenshot of every combination. [24 camera observations](../evidence/final/20261204-polish/visual/t35-visibility.json) · [Owner screenshot index](../evidence/final/20261204-polish/report.md)
+
+T26 passed on SSH and TCP. T30–T33 passed against the existing native data. T34's original guest receipt and log passed the source-integrity check. T35 passed on all 24 views, and both tested interactive runs reproduced the browser worker's forces and joint status. [Native receipts](../evidence/final/20261204-polish/native/report.md) · [Replay and interactive verification](../evidence/final/20261204-polish/regression/report.md)

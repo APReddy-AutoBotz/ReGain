@@ -1,0 +1,198 @@
+{
+  "browser": "158.0.4370.45",
+  "viewport": [
+    1280,
+    720
+  ],
+  "presets": {
+    "kill-left": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.518280359883027e-16,
+      "max_force_error_n": 5.695433295429594e-14,
+      "max_contact_error_m": 0
+    },
+    "kill-right": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.506008925723787e-16,
+      "max_force_error_n": 5.695433295429594e-14,
+      "max_contact_error_m": 0
+    },
+    "kill-both": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.484587321511725e-16,
+      "max_force_error_n": 5.695433295429594e-14,
+      "max_contact_error_m": 0
+    },
+    "tradeoff": {
+      "frames": 50,
+      "max_endpoint_error_m": 3.348690356123522e-16,
+      "max_force_error_n": 1.1369030711563004e-13,
+      "max_contact_error_m": 0
+    }
+  },
+  "screenshots": [
+    "landing.png",
+    "mobile-390.png",
+    "kill-left-001-default.png",
+    "kill-left-041-default.png",
+    "kill-left-260-default.png",
+    "kill-left-001-feet.png",
+    "kill-left-041-feet.png",
+    "kill-left-260-feet.png",
+    "kill-right-001-default.png",
+    "kill-right-041-default.png",
+    "kill-right-260-default.png",
+    "kill-right-001-feet.png",
+    "kill-right-041-feet.png",
+    "kill-right-260-feet.png",
+    "kill-both-001-default.png",
+    "kill-both-041-default.png",
+    "kill-both-260-default.png",
+    "kill-both-001-feet.png",
+    "kill-both-041-feet.png",
+    "kill-both-260-feet.png",
+    "tradeoff-001-default.png",
+    "tradeoff-041-default.png",
+    "tradeoff-260-default.png",
+    "tradeoff-001-feet.png",
+    "tradeoff-041-feet.png",
+    "tradeoff-260-feet.png",
+    "webgl-disabled.png"
+  ],
+  "fault_pulse": {
+    "before": {
+      "left": 0.033,
+      "right": 0.033
+    },
+    "samples": [
+      {
+        "ms": 101.30000001192093,
+        "caption": true,
+        "left": 0.03783203131974055,
+        "right": 0.033
+      },
+      {
+        "ms": 235.4000000357628,
+        "caption": true,
+        "left": 0.04285638075475501,
+        "right": 0.033
+      },
+      {
+        "ms": 354.10000002384186,
+        "caption": true,
+        "left": 0.044872992732935026,
+        "right": 0.033
+      },
+      {
+        "ms": 471,
+        "caption": true,
+        "left": 0.04367403490360916,
+        "right": 0.033
+      },
+      {
+        "ms": 587.5,
+        "caption": true,
+        "left": 0.03997886228742047,
+        "right": 0.033
+      },
+      {
+        "ms": 704.3000000119209,
+        "caption": true,
+        "left": 0.03465173380532038,
+        "right": 0.033
+      },
+      {
+        "ms": 820.6000000238419,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 938.1000000238419,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 1055.4000000357628,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 1171.300000011921,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 1288.2000000476837,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 1416.4000000357628,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 1538.300000011921,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 1670.9000000357628,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 1801.300000011921,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 1938.2000000476837,
+        "caption": true,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 2066.300000011921,
+        "caption": false,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 2185.600000023842,
+        "caption": false,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 2303.600000023842,
+        "caption": false,
+        "left": 0.033,
+        "right": 0.033
+      },
+      {
+        "ms": 2436,
+        "caption": false,
+        "left": 0.033,
+        "right": 0.033
+      }
+    ]
+  },
+  "keyboard": "PASS",
+  "performance": {
+    "frames": 108,
+    "elapsed_ms": 1800.1000000238419,
+    "fps": 59.996666851046925
+  },
+  "page_bytes": 3286236,
+  "fallback": "PASS"
+}

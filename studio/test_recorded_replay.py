@@ -87,6 +87,8 @@ class RecordedReplayTest(unittest.TestCase):
             self.assertEqual(run["initial_state_sha256"], initial)
             matrix = json.loads((ROOT / "experiments/matched-host-v1.json").read_bytes())
             self.assertEqual(run["envelope_n"], saved["weight_n"] * matrix["right_normal_envelope_fraction"]["restricted"])
+            self.assertEqual(run["weight_n"], saved["weight_n"])
+            self.assertEqual(self.generated["model"]["weight_n"], saved["weight_n"])
             self.assertEqual((run["completed"], run["step_count"], run["termination"]),
                              (saved["completed"], saved["steps"], saved["termination"]))
             for side in ("left", "right"):

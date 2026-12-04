@@ -171,7 +171,7 @@ function inspect() {
   const t=positions.get(selected);
   const sample=samples[1].get(selected);
   lab.update(sample && {
-    pose:sample.pose, contacts:sample.contacts, support:sample.support_x_n, two:true, source:"Recorded native QNX 8.0 run",
+    pose:sample.pose, contacts:sample.contacts, support:sample.support_x_n, two:true, model:records.model, source:"Recorded native QNX 8.0 run",
     states:{left:sample.left_status, right:sample.right_status}, seq:selected, first:cycles[0],
     last:cycles.at(-1), fault:pair.fault_cycle, session:pair.comparison, initialPose:runs[1].cycles[0].pose
   });
@@ -222,7 +222,13 @@ function selectPreset() {
   const peakText=value=>value == null ? "No observations" : pretty(value,1)+" N";
   byId("metric").textContent=incomplete ? "Right foot · peak over each observed part of the scoring window" : "Right foot · peak resultant force in the scoring window";
   byId("peaks").textContent=peakText(a)+" → "+peakText(b);
-  byId("difference").textContent=incomplete || a == null || b == null ? "See the observed intervals below." : signed(b-a,1)+" N versus "+runs[0].label;
+  let difference="See the observed intervals below.";
+  if (!incomplete && a != null && b != null) {
+    difference=pair.id==="kill-left"
+      ? signed(b-a,1)+" N under the right foot, about "+pretty(100*(b-a)/runs[0].weight_n,1)+"% of body weight."
+      : signed(b-a,1)+" N versus "+runs[0].label;
+  }
+  byId("difference").textContent=difference;
   const [s0,s1]=runs.map(r=>r.metrics.rms_support_x_n);
   byId("explanation").textContent=trade
     ? "The coordinated controller lowered the initially loaded foot’s peak force. RMS horizontal support rose from "+pretty(s0,3)+" N to "+pretty(s1,3)+" N. This pair failed the combined criterion."

@@ -1,0 +1,103 @@
+{
+  "browser": "158.0.4370.45",
+  "status": "PASS",
+  "oldLinks": [
+    "?experiment=sensor-loss",
+    "?experiment=ankle-brake",
+    "?experiment=ankle-brake&delay=200",
+    "?experiment=ankle-brake&delay=100&rise=200",
+    "?experiment=ankle-brake&delay=100&rise=200&profile=early&against=late",
+    "?experiment=ankle-brake&delay=100&rise=200&mid=65&refmid=35",
+    "?experiment=ankle-brake&shape=quarters&delay=100&rise=200"
+  ],
+  "at_s": 0.84,
+  "left_angle_deg": [
+    "9.41°",
+    "10.29°"
+  ],
+  "right_resultant": [
+    "72.5 N",
+    "93.0 N"
+  ],
+  "sensorLoss": {
+    "load": "At signal loss, the left foot carried 262.5 N vertically. Model weight 280.0 N · additional torso load 0 N.",
+    "peakRotation": "2.35°",
+    "peakDifference": "0.45°"
+  },
+  "brakePeaks": [
+    "2.35°",
+    "1.87°",
+    "-0.48°"
+  ],
+  "delayPeaks": [
+    "1.87°",
+    "2.18°",
+    "+0.31°"
+  ],
+  "risePeaks": [
+    "2.01°",
+    "2.11°",
+    "+0.10°"
+  ],
+  "shapePeaks": [
+    "2.17°",
+    "2.07°",
+    "-0.10°"
+  ],
+  "midpointPeaks": [
+    "2.14°",
+    "2.08°",
+    "-0.06°"
+  ],
+  "halfwayCapacity": [
+    "1.4 N·m",
+    "2.6 N·m"
+  ],
+  "quarterPeaks": [
+    "2.11°",
+    "2.09°",
+    "-0.02°"
+  ],
+  "quarterCapacities": [
+    [
+      "1 N·m",
+      "1.6 N·m"
+    ],
+    [
+      "2 N·m",
+      "2 N·m"
+    ],
+    [
+      "3 N·m",
+      "3 N·m"
+    ],
+    [
+      "4 N·m",
+      "4 N·m"
+    ]
+  ],
+  "lateQuarterPeaks": [
+    "2.11°",
+    "2.11°",
+    "<0.01° less"
+  ],
+  "shortestRise": {
+    "selected": [
+      0.08,
+      2.4,
+      7.92,
+      8
+    ],
+    "reference": [
+      2.4,
+      2.4,
+      2.4,
+      8
+    ],
+    "peakDeg": 0.5182444618994283,
+    "referencePeakDeg": 0.5042354675118691
+  },
+  "errors": [],
+  "warnings": [],
+  "consoleMessages": []
+}

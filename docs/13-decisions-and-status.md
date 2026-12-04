@@ -119,3 +119,17 @@ The public entry opens on the recorded left-policy loss and its matched right-fo
 | Fresh diagnostic snapshots T34 | PASS on the owner-registered paired reader. Both ankles read ACTIVE at cycle 8, then STALE at a guest age of 1.615 s after supervisor loss. Both reader builds and all four deployment digests verified. | [Freshness test](../evidence/final/20261204-diagnostics/report.md) |
 | Browser performance and fallback | PASS. The hosted Ubuntu browser rendered 36.4 fps at 1280 × 720. The 2.66 MB standalone replay also worked with WebGL disabled. | [CI and screenshots](../evidence/final/20261204-visual/report.md) |
 | Owner visual and merge review | NOT RUN. The owner selects the video view after reviewing the live and recorded captures. | [Screenshot index](../evidence/final/20261204-visual/report.md) · [Review PR](https://github.com/APReddy-AutoBotz/ReGain/pull/20) |
+
+### December 4 visual polish
+
+PR #20 merged with both parents at `5f3925d`. The visual-polish branch uses the existing simulation and recordings. The headline now gives the load change as 12.5% of model weight, and the two force arrows and status labels remain visible at the feet. The live workbench, recorded comparison and interactive transfer use the shared lab view. [Measured weight and peak contrast](../evidence/final/20261204-polish/wording-metrics.json)
+
+| Gate | Outcome | Evidence |
+| --- | --- | --- |
+| T26 | PASS on SSH and TCP. Each reproduced 35,200 commands and 130 final states. | [Native verification](../evidence/final/20261204-polish/native/report.md) |
+| T30–T33 | PASS. Replay fidelity and offline delivery passed, including 200 rendered frames and 1,300 reconstructed native observations. | [Host and browser receipts](../evidence/final/20261204-polish/report.md#verification) |
+| T34 | PASS for the original device test and this sprint's receipt-integrity check. | [Paired receipt and log hashes](../evidence/final/20261204-polish/native/t34-checksums.json) |
+| T35 | PASS. All 24 views passed the annotation and rail-clearance checks. | [Ray tests](../evidence/final/20261204-polish/visual/t35-visibility.json) · [Review images](../evidence/final/20261204-polish/report.md#owner-screenshots) |
+| Browser and delivery | Desktop and mobile layout, silent local console, interactive WebGL and planar fallback PASS. | [Public browser](../evidence/final/20261204-polish/browser-motion.json) · [Offline browser](../evidence/final/20261204-polish/browser-offline.json) |
+| Hosted playback | PASS. At 1280 × 720 the Ubuntu runner rendered 30.55 fps. The standalone replay occupies 3,286,236 bytes. | [CI playback](../evidence/final/20261204-polish/visual/ci-playback.txt) · [Hosted run](https://github.com/APReddy-AutoBotz/ReGain/actions/runs/47346088223) |
+| Owner visual review | NOT RUN. PR #21 is open for review of the cameras, labels and final footage. | [Review PR](https://github.com/APReddy-AutoBotz/ReGain/pull/21) · [Shot list](22-video-shot-list.md) |

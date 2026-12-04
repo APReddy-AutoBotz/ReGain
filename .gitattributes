@@ -8,7 +8,10 @@
 *.jsonl text eol=lf
 *.csv text eol=lf
 studio/replay/* text eol=lf
-site/index.html text eol=lf
+# Include upstream Three.js shader text verbatim in the generated offline page.
+site/index.html text eol=lf whitespace=-space-before-tab
+studio/static/vendor/three.module.js text eol=lf whitespace=-space-before-tab
+studio/static/vendor/three-LICENSE.txt text eol=lf
 experiments/*.md text eol=lf
 
 # Retain the exact recorded bytes of the G2 transcripts across checkout platforms.
