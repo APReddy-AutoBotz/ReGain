@@ -6,6 +6,42 @@ const {gunzipSync} = require("node:zlib");
 const {chromium} = require("playwright");
 const browserOptions = require("./browser-options.cjs");
 const root = path.resolve(__dirname, "..");
+async function checkRecordedStop(page,base) {
+  // The four advertised comparisons include degradation, but none ends in STOP.
+  // The default-off trial shares their initial state and X2 history up to cycle 41.
+  const name="evidence/v2/20261201-stage-d/faults/two-f-default-off-1.jsonl.gz";
+  const bytes=await fs.readFile(path.join(root,name));
+  const last=JSON.parse(gunzipSync(bytes).toString("utf8").trimEnd().split("\n").at(-1));
+  assert.equal(last.applied,null);
+  const frame=await page.evaluate(seq=>{
+    const records=JSON.parse(document.querySelector("#replay-data").textContent);
+    const pair=records.presets.find(p=>p.id==="kill-left"), samples=records.runs[pair.baseline].cycles;
+    const sample=samples.find(c=>c.seq===seq);
+    return {seq,pose:sample.pose,contacts:sample.contacts,support:sample.support_x_n,
+      initialPose:samples[0].pose,model:records.model,two:true,first:1,last:seq};
+  },last.seq);
+  frame.states={};
+  for(const side of ["left","right"]) {
+    assert.deepEqual(frame.contacts[side].force,last.observation[side].ground_force_vector_n);
+    frame.states[side]=last.decision.joints[side+"_ankle"].status;
+    assert.equal(frame.states[side],"STOP");
+  }
+  const fixture=new URL("state-cue-check.html",base).href;
+  await page.route(fixture,route=>route.fulfill({contentType:"text/html",
+    body:'<link rel="stylesheet" href="lab.css"><main></main><div id="planar"></div>'}));
+  await page.goto(fixture);
+  const drawn=await page.evaluate(async f=>{
+    const {ReGainLab}=await import("./lab.js");
+    const host=document.querySelector("main");
+    ReGainLab.mount(host,document.querySelector("#planar")).update(f);
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    return Object.fromEntries(Object.entries(host.readSceneVisibility().sides).map(([s,v])=>
+      [s,{ring:v.ring_color,bar:v.tag_bar,word:v.tag.text.split("\n").at(-1)}]));
+  },{...frame,session:last.session_id,source:"Recorded QNX STOP"});
+  for(const side of ["left","right"]) assert.deepEqual(drawn[side],
+    {ring:"#c42d36",bar:"rgb(196, 45, 54)",word:"Stopped"});
+  return {source:name,cycle:last.seq,drawn};
+}
 async function run() {
   const [url, directory] = process.argv.slice(2);
   if (!url || !directory) throw Error("Usage: node check-rehab-browser.cjs PUBLIC_URL OUTPUT_DIR");
@@ -25,7 +61,7 @@ async function run() {
     await page.goto(base.href);
     const embedded = page.frameLocator("#recording");
     await embedded.locator('#recorded-lab[data-mode="3d"] canvas').waitFor();
-    await embedded.locator(".lab-left").getByText(/N/).waitFor();
+    await embedded.locator('.lab-foot-tag[data-side="left"]').getByText(/N/).waitFor();
     await shot(page,"landing");
     await page.setViewportSize({width:390,height:844});
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -71,30 +107,42 @@ async function run() {
     }
     const lab=page.locator("#recorded-lab");
     const visibility={cases:[],failures:[]};
+    const colors={APPROVED:["#e1e4e6","rgb(225, 228, 230)","Approved"],
+      DEGRADED_APPROVED:["#db920d","rgb(219, 146, 13)","Degraded"],STOP:["#c42d36","rgb(196, 45, 54)","Stopped"]};
     for (const preset of combos) {
       await page.selectOption("#preset",preset);
-      for (const camera of ["Three-quarter","Feet close-up"]) {
+      for (const camera of ["Three-quarter","Feet close-up","Side"]) {
         await lab.getByLabel("Camera").selectOption(camera);
         for (const seq of [1,41,260]) {
-          const name=preset+"-"+String(seq).padStart(3,"0")+"-"+(camera==="Three-quarter"?"default":"feet")+".png";
-          await page.evaluate(({preset,seq})=>{
+          const name=preset+"-"+String(seq).padStart(3,"0")+"-"+({"Three-quarter":"default","Feet close-up":"feet","Side":"side"}[camera])+".png";
+          const status=await page.evaluate(({preset,seq})=>{
             const data=JSON.parse(document.querySelector("#replay-data").textContent);
             const id=data.presets.find(p=>p.id===preset).comparison;
             const i=data.runs[id].cycles.findIndex(s=>s.seq===seq);
             if(i<0) throw Error("Cycle absent: "+seq);
             const input=document.querySelector("#cycle");
             input.value=i; input.dispatchEvent(new Event("input"));
+            const c=data.runs[id].cycles[i];return {left:c.left_status,right:c.right_status};
           },{preset,seq});
           await lab.scrollIntoViewIfNeeded();
           await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
           const read=await lab.evaluate(el=>el.readSceneVisibility());
           assert.equal(read.seq,seq);assert.equal(read.camera,camera);
+          if(camera==="Three-quarter") assert.equal(read.azimuth_deg,45);
+          if(camera==="Side") {
+            assert.equal(read.azimuth_deg,0);
+            assert.equal(read.elevation_deg,0);
+          }
+          assert.equal(await lab.locator(".lab-corners").count(),0);
           const fault=lab.locator(".lab-fault");
           assert.equal(await fault.isVisible(),seq===41 && preset!=="tradeoff");
           if(seq===41 && preset==="kill-left") assert.equal(await fault.innerText(),"Left ankle controller stopped. Supervisor takes over.");
           const row={preset,screenshot:name,...read};
           for(const [side,part] of Object.entries(row.sides)) {
-            const issues=[];
+            const issues=[], [ring,bar,word]=colors[status[side]];
+            part.recorded_state=status[side];
+            if(part.ring_color!==ring || part.tag_bar!==bar || !part.tag.text.endsWith(word)) issues.push("state cue");
+            if(part.arrow_color!=="#f9fafb" || part.arrow_outline!=="#22272a") issues.push("force arrow palette");
             if(!part.tag.visible) issues.push("foot tag");
             if(!part.force.every(x=>x.visible)) issues.push("force arrow");
             if(!part.rim.every(x=>x.visible)) issues.push("ankle ring");
@@ -108,7 +156,7 @@ async function run() {
       }
     }
     await fs.writeFile(path.join(directory,"t35-visibility.json"),JSON.stringify(visibility,null,2)+"\n");
-    assert.equal(visibility.cases.length,24);
+    assert.equal(visibility.cases.length,36);
     assert.deepEqual(visibility.failures,[]);
     await page.selectOption("#preset","kill-left");
     // At quarter speed the transfer lasts long enough to observe all two seconds.
@@ -176,6 +224,7 @@ async function run() {
     });
     result.page_bytes=(await fs.stat(path.join(root,"site/index.html"))).size;
     assert.ok(result.page_bytes<6000000);
+    result.recorded_stop=await checkRecordedStop(page,base);
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
   const fallback=await chromium.launch({...options,args:["--disable-webgl"]});
@@ -189,6 +238,9 @@ async function run() {
     assert.match(await page.locator(".lab-scope").innerText(),/28\.5 kg \(280 N\)/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     await shot(page,"webgl-disabled");
+    await page.goto(url);
+    await page.frameLocator("#recording").locator('#recorded-lab[data-mode="planar"]').waitFor();
+    await shot(page,"webgl-disabled-landing");
     result.fallback="PASS";
   } finally { await fallback.close(); }
   console.log(JSON.stringify(result,null,2));

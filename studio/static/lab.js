@@ -6,13 +6,15 @@ export const ReGainLab = (() => {
   const halfHip = .115, forceScale = .0018;
   const scopeDetails = "Body shape and sideways spacing are illustrative. Support shown as a harness.";
   const cameras = {
-    "Three-quarter": [1.29, .19, 3.52, .79],
+    "Three-quarter": [Math.PI/4, .18, 3.52, .79],
     "Front": [Math.PI / 2, 0.12, 3.3, 0.86],
-    "Side": [0, 0.12, 3.1, 0.86],
+    "Side": [0, 0, 3.4, .79],
     "Feet close-up": [1.32, .30, 1.65, .295]
   };
   const lateral = name => name.startsWith("left") ? -halfHip : name.startsWith("right") ? halfHip : 0;
-  const stateText = state => ({APPROVED:"APPROVED", DEGRADED_APPROVED:"DEGRADED · policy lost", STOP:"STOP"})[state] || "Awaiting decision";
+  const stateColors={APPROVED:0xe1e4e6, DEGRADED_APPROVED:0xdb920d, STOP:0xc42d36};
+  const stateWords={APPROVED:"Approved", DEGRADED_APPROVED:"Degraded", STOP:"Stopped"};
+  const neutral=0x7c8488;
   function element(tag, cls, label) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -33,20 +35,20 @@ export const ReGainLab = (() => {
       if (note.textContent!==label) note.textContent=label;
     }
     scopeFor(null);
-    const meta=element("div","lab-meta"), corners=element("div","lab-corners");
+    const meta=element("div","lab-meta");
     const source = element("div", "lab-source");
     const toolbar = element("div", "lab-tools");
     const fallbackLabel = element("p", "lab-fallback", "Planar view · WebGL unavailable");
     const keepFallback = () => {
       host.dataset.mode = "planar";
-      stage.hidden = toolbar.hidden = meta.hidden = corners.hidden = true;
+      stage.hidden = toolbar.hidden = meta.hidden = true;
       fallback.hidden = false;
       fallbackLabel.hidden = false;
       host.dispatchEvent(new Event("planarview"));
     };
     host.classList.add("regain-lab");
     meta.append(source); stage.append(canvas);
-    host.append(meta, stage, corners, note, toolbar, fallbackLabel);
+    host.append(meta, stage, note, toolbar, fallbackLabel);
     let gl;
     // The opaque model has smooth vertex normals. Single-sample rendering also
     // keeps the software WebGL path usable on machines without a discrete GPU.
@@ -99,12 +101,12 @@ export const ReGainLab = (() => {
     }
     shape(room,"box",[-3.5,1.65,0],[.12,3.35,14],0xe4e7e6);
     shape(room,"box",[0,1.65,4.0],[14,3.35,.12],0xe0e5e5);
-    for (const z of [-.56,.56]) {
-      for (const x of [-.90,.90]) {
+    for (const z of [-.73,.73]) {
+      for (const x of [-.67,.28]) {
         shape(rails,"box",[x,.008,z],[.15,.022,.11],0x899694);
         rod(rails,[x,.02,z],[x,.91,z],.018,0x99a7a8);
       }
-      rod(rails,[-1.08,.91,z],[1.08,.91,z],.025,0x9d856e);
+      rod(rails,[-.79,.91,z],[.40,.91,z],.025,0x9d856e);
     }
     // The overhead track sits on one portal behind the plates. Its travelling
     // attachment makes the direction of the horizontal waist tether visible.
@@ -185,7 +187,7 @@ export const ReGainLab = (() => {
       group.add(new T.Mesh(geometry,fixed?fixedPaint:bakedPaint));
     }
     batch(room,true); batch(rails,true); batch(gantry,true); Object.values(plates).forEach(plate=>batch(plate,true));
-    const bones = {}, rings = {}, shadows = {}, arrow = {}, badges = {}, footTags = {};
+    const bones = {}, rings = {}, shadows = {}, arrow = {}, footTags = {};
     const mannequin = 0x94a7ae, top = 0x577880, shorts = 0x455361, sock = 0xb7c3c6;
     const body = new T.Group(); scene.add(body);
     function segment(p, prosthetic) {
@@ -277,26 +279,33 @@ export const ReGainLab = (() => {
     }
     for (const side of sides) {
       const vector=arrow[side]=new T.Group();
-      vector.shell=ribbon(vector,0x173031,30);
-      vector.ink=ribbon(vector,side==="left"?0x52d6c1:0xffb56a,31);
+      vector.shell=ribbon(vector,0x22272a,30);
+      vector.ink=ribbon(vector,0xf9fafb,31);
       vector.direction=new T.Vector3(0,1,0);
       scene.add(vector);
-      const ring=rings[side]=new T.Mesh(shapes.ring,overlay(0x116b59));
-      ring.renderOrder=25; scene.add(ring);
-      badges[side] = element("span","lab-tag lab-"+side);
+      const ring=rings[side]=new T.Mesh(shapes.ring,overlay(neutral));
+      ring.userData.anchor=new T.Vector3(); ring.renderOrder=25; scene.add(ring);
+
       const tag=footTags[side]=element("span","lab-foot-tag");
       tag.dataset.side=side;
       tag.append(element("strong"),element("span","lab-state"));
-      corners.append(badges[side]); labelLayer.append(tag);
+      labelLayer.append(tag);
       // Soft translucent contact shadow attached to the measured foot's projection.
       const shadow=shadows[side]=new T.Mesh(footprint,contactPaint);
       shadow.rotation.x=-Math.PI/2; scene.add(shadow);
     }
+    // A short leader preserves the physical joint anchor when annotations
+    // coincide in projection, especially in a true sagittal elevation.
+    const anchors=new T.BufferAttribute(new Float32Array(12),3);
+    const leaders=new T.LineSegments(new T.BufferGeometry().setAttribute("position",anchors),
+      new T.LineBasicMaterial({color:0x394145,transparent:true,depthTest:false,depthWrite:false}));
+    leaders.renderOrder=23; leaders.frustumCulled=false; scene.add(leaders);
     const tether = new T.Line(new T.BufferGeometry().setAttribute("position",new T.BufferAttribute(new Float32Array(17*3),3)),
       new T.LineBasicMaterial({color:0x293c39}));
     tether.frustumCulled=false; scene.add(tether);
     const guide=shape(scene,"tube",[0,0,0],[.003,1,.003],0x7d9093);
     let frame=null, playing=false, moving=false, cinematic=false, enabled=true, invalid=true;
+    let sideSection=false;
     let azimuth, elevation, distance, targetY, drag, anchorX=0, plateKey, buildKey;
     const presetSelect = element("select","lab-camera");
     for (const key of Object.keys(cameras)) presetSelect.add(new Option(key,key));
@@ -312,12 +321,13 @@ export const ReGainLab = (() => {
     strip.append(progress,marker); stage.append(strip);
     function chooseCamera() {
       [azimuth,elevation,distance,targetY] = cameras[presetSelect.value];
+      sideSection=presetSelect.value==="Side";
       schedule();
     }
     presetSelect.addEventListener("change", chooseCamera);
     canvas.tabIndex=0;
     canvas.setAttribute("aria-description","Drag or use the arrow keys to orbit. Camera presets are available below.");
-    function orbit(dx,dy) { azimuth+=dx; elevation=Math.max(.04,Math.min(.9,elevation+dy)); schedule(); }
+    function orbit(dx,dy) { sideSection=false; azimuth+=dx; elevation=Math.max(.04,Math.min(.9,elevation+dy)); schedule(); }
     canvas.addEventListener("keydown", e=>{
       const steps={ArrowLeft:[-.12,0], ArrowRight:[.12,0], ArrowUp:[0,.06], ArrowDown:[0,-.06]};
       if (steps[e.key]) { e.preventDefault(); orbit(...steps[e.key]); }
@@ -332,6 +342,44 @@ export const ReGainLab = (() => {
     }
     const waistAt=new T.Vector3(), sideAxis=new T.Vector3(), faceAxis=new T.Vector3(), basis=new T.Matrix4();
     let stamp=0, pulseMs=0, pulseSides=[];
+    function positionRings(w,h) {
+      const screenRight=new T.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
+      const focal=h/(2*Math.tan(T.MathUtils.degToRad(camera.fov)/2));
+      const inView=p=>{
+        const projected=p.clone().project(camera);
+        return {x:projected.x*w/2,y:projected.y*h/2};
+      };
+      const starts=sides.map(side=>inView(rings[side].userData.anchor));
+      const middle=(starts[0].x+starts[1].x)/2;
+      const spans=[];
+      for (const side of sides) {
+        const v=arrow[side];
+        if (!v.visible) continue;
+        const vertices=v.shell.geometry.attributes.position, outline=[];
+        for (let i=0;i<vertices.count;i++) {
+          outline.push(inView(v.shell.localToWorld(new T.Vector3().fromBufferAttribute(vertices,i))));
+        }
+        spans.push({lo:Math.min(...outline.map(p=>p.x)),hi:Math.max(...outline.map(p=>p.x)),
+          bottom:Math.min(...outline.map(p=>p.y)),top:Math.max(...outline.map(p=>p.y))});
+      }
+      for (const [i,side] of sides.entries()) {
+        const ring=rings[side], anchor=ring.userData.anchor, start=starts[i];
+        const pixelsPerMetre=focal/-anchor.clone().applyMatrix4(camera.matrixWorldInverse).z;
+        const clear=ring.scale.x*1.16*pixelsPerMetre+2;
+        const outward=(starts[0].x<=starts[1].x)===(i===0) ? -1 : 1;
+        let x=outward<0 ? Math.min(start.x,middle-clear) : Math.max(start.x,middle+clear);
+        // Walk the two projected silhouettes from the inside out.
+        for(const span of spans.slice().sort((a,b)=>outward*(a.lo-b.lo))) {
+          if(start.y+clear<span.bottom || start.y-clear>span.top) continue;
+          if(x>span.lo-clear && x<span.hi+clear) x=outward<0?span.lo-clear:span.hi+clear;
+        }
+        ring.position.copy(anchor).addScaledVector(screenRight,(x-start.x)/pixelsPerMetre);
+        const end=ring.visible?ring.position:anchor;
+        anchors.setXYZ(2*i,anchor.x,anchor.y,anchor.z);
+        anchors.setXYZ(2*i+1,end.x,end.y,end.z);
+      }
+      anchors.needsUpdate=true;
+    }
     function positionTags(w,h,dimensions) {
       const left=rings.left.position.clone().project(camera), right=rings.right.position.clone().project(camera);
       for (const side of sides) {
@@ -376,6 +424,10 @@ export const ReGainLab = (() => {
       }
       const framing = distance * Math.max(1, .91/camera.aspect);
       camera.position.set(anchorX+Math.sin(azimuth)*Math.cos(elevation)*framing,targetY+Math.sin(elevation)*framing,-Math.cos(azimuth)*Math.cos(elevation)*framing);
+      // The Side elevation uses a section plane just inside the near rail.
+      // Keep both rails in the room and restore the full depth for free orbit.
+      const near=sideSection && !(cinematic && playing) ? framing-.40 : .02;
+      if (near!==camera.near) {camera.near=near;camera.updateProjectionMatrix();}
       camera.lookAt(anchorX,targetY,0); camera.updateMatrixWorld();
       if(frame && enabled) {
         // Read layout together before writing the new projected positions.
@@ -386,7 +438,7 @@ export const ReGainLab = (() => {
         const gap=Math.min(w*.23,125);
         const x=(waistScreen.x*.5+.5)*w+(waistScreen.x>=0?gap:-gap);
         supportTag.style.left=Math.max(supportHalf+4,Math.min(w-supportHalf-4,x))+"px";
-        positionTags(w,h,dimensions);
+
         for (const side of sides) {
           const v=arrow[side], ring=rings[side];
           sideAxis.copy(camera.position).sub(v.position).cross(v.direction).normalize();
@@ -399,6 +451,8 @@ export const ReGainLab = (() => {
           const radius=.033*(1+.36*wave);
           ring.scale.set(radius,radius*.57,radius);
         }
+        positionRings(w,h);
+        positionTags(w,h,dimensions);
       }
       renderer.render(scene,camera);
       if (playing && (cinematic || pulseMs)) schedule();
@@ -407,7 +461,7 @@ export const ReGainLab = (() => {
       if (!moving) { moving=true; requestAnimationFrame(draw); }
     }
     function present() {
-      corners.hidden=labelLayer.hidden=strip.hidden=!enabled;
+      labelLayer.hidden=strip.hidden=!enabled; leaders.visible=enabled;
       for (const side of sides) {
         arrow[side].visible=Boolean(enabled && frame?.contacts?.[side]?.point && arrow[side].userData.newtons);
         rings[side].visible=Boolean(enabled && frame && (side==="left" || frame.two));
@@ -421,7 +475,7 @@ export const ReGainLab = (() => {
       frame=f?.pose?.length ? f : null;
       body.visible=tether.visible=guide.visible=!!frame;
       if (!frame) {
-        stage.hidden=toolbar.hidden=meta.hidden=corners.hidden=true; fallback.hidden=false; return;
+        stage.hidden=toolbar.hidden=meta.hidden=true; fallback.hidden=false; return;
       }
       updateFault(previous,frame);
       stage.hidden=toolbar.hidden=meta.hidden=false; fallback.hidden=true;
@@ -469,16 +523,15 @@ export const ReGainLab = (() => {
         // Attach the status ring to the outer face of the ankle. The
         // measured ground reaction can then pass the pylon without cutting
         // across the ring. This lateral placement is illustrative.
-        ring.position.set(shin.x1,shin.z1,z+(side==="left"?-.064:.064));
-        ring.material.color.setHex(state==="STOP"?0x8b2f30:state==="DEGRADED_APPROVED"?0xba651d:state==="APPROVED"?0x096e5c:0x657575);
-        const tag=badges[side];
-        tag.textContent=side+" · "+(magnitude==null?"—":magnitude.toFixed(1)+" N");
-        if(side==="left"||frame.two) tag.textContent+=" · "+stateText(state);
-        tag.dataset.state=state || "";
+        ring.userData.anchor.set(shin.x1,shin.z1,z+(side==="left"?-.064:.064));
+        const color=stateColors[state] ?? neutral;
+        ring.material.color.setHex(color);
         const footTag=footTags[side];
+        footTag.dataset.state=state || "";
+        footTag.style.setProperty("--state-color","#"+color.toString(16).padStart(6,"0"));
         footTag.firstChild.textContent=side[0].toUpperCase()+" · "+(magnitude==null?"—":magnitude.toFixed(1)+" N");
         footTag.lastChild.textContent=(side==="left" || frame.two) ?
-          ({APPROVED:"Approved",DEGRADED_APPROVED:"Degraded",STOP:"Stopped"}[state] || "Awaiting decision") : "Biological side";
+          (stateWords[state] || "Awaiting decision") : "Biological side";
         shadows[side].position.set((foot.x1+foot.x2)/2,.0023,z);
       }
       const waist=bones.torso.g.localToWorld(new T.Vector3(0,bones.torso.end[1]*.23,0));
@@ -528,13 +581,19 @@ export const ReGainLab = (() => {
       scene.updateMatrixWorld(true); camera.updateMatrixWorld();
       const ray=new T.Raycaster(), bounds=canvas.getBoundingClientRect();
       const ndc=new T.Vector3(), behind=new T.Vector3(), blockers=[rails,gantry];
-      const out={camera:presetSelect.value,seq:frame.seq,sides:{}};
+      const out={camera:presetSelect.value,azimuth_deg:T.MathUtils.radToDeg(azimuth),elevation_deg:T.MathUtils.radToDeg(elevation),seq:frame.seq,sides:{}};
       const dom=[...stage.querySelectorAll(".lab-tag,.lab-source,.lab-fault,.lab-foot-tag")]
         .filter(el=>el.getClientRects().length);
       const overlayMeshes=sides.flatMap(side=>[rings[side],arrow[side].shell,arrow[side].ink])
         .filter(mesh=>mesh.visible && mesh.parent.visible);
+      function setRay() {
+        ray.far=Infinity;
+        ray.setFromCamera(ndc,camera);
+        // Perspective near distance is measured along the viewing axis.
+        ray.near=camera.near/ray.ray.direction.dot(camera.getWorldDirection(new T.Vector3()));
+      }
       function aim(point) {
-        ndc.copy(point).project(camera); ray.far=Infinity; ray.setFromCamera(ndc,camera);
+        ndc.copy(point).project(camera); setRay();
         return {x:bounds.left+(1+ndc.x)*bounds.width/2,y:bounds.top+(1-ndc.y)*bounds.height/2};
       }
       function contains(rect,x,y) {return rect.left<x && x<rect.right && rect.top<y && y<rect.bottom;}
@@ -553,7 +612,7 @@ export const ReGainLab = (() => {
       function tagSample(tag) {
         const r=tag.getBoundingClientRect(), x=(r.left+r.right)/2,y=(r.top+r.bottom)/2;
         ndc.set((x-bounds.left)/bounds.width*2-1,1-(y-bounds.top)/bounds.height*2,0);
-        ray.far=Infinity; ray.setFromCamera(ndc,camera);
+        setRay();
         const hits=ray.intersectObjects([floorShade,room,body,...blockers],true);
         const overlap=dom.some(el=>{
           if(el===tag) return false;
@@ -583,7 +642,9 @@ export const ReGainLab = (() => {
             }
           }
         }
-        out.sides[side]={tag:tagSample(footTags[side]),ring_radius_m:ring.scale.x,force,rim,obstructions};
+        out.sides[side]={tag:tagSample(footTags[side]),ring_color:"#"+ring.material.color.getHexString(),
+          arrow_color:"#"+v.ink.material.color.getHexString(),arrow_outline:"#"+v.shell.material.color.getHexString(),
+          tag_bar:getComputedStyle(footTags[side],"::before").backgroundColor,ring_radius_m:ring.scale.x,force,rim,obstructions};
       }
       return out;
     }
