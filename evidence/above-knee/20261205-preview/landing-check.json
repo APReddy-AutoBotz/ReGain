@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "browser": "158.0.4370.45",
+  "playback": {
+    "seconds": 48,
+    "width": 1120,
+    "height": 630,
+    "decoded_frame_seconds": [
+      4.82,
+      16.82,
+      28.82,
+      40.82,
+      47.8
+    ]
+  },
+  "console": [],
+  "errors": [],
+  "assets_bytes": {
+    "/": 7008,
+    "/landing.css": 5516,
+    "/landing.js": 926,
+    "/compare.html": 3721939,
+    "/above-knee-poster.png": 64715,
+    "/above-knee.webm": 2328604
+  },
+  "total_bytes": 6128708,
+  "budget_bytes": 8000000,
+  "mobile_width": 390
+}
