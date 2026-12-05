@@ -1,0 +1,125 @@
+{
+  "variant": "baseline",
+  "launcher": "one",
+  "uid_domain_fields": "real, effective, saved",
+  "guest_argv": [
+    "/tmp/regain-20261128/regain-loop-cf126f7f5da7f77c",
+    "two-q-right-to-left-0-1-L2",
+    "A",
+    "285",
+    "0.8"
+  ],
+  "sha256_guest": "cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+  "exit": 0,
+  "stderr": [
+    "role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0",
+    "role=policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0",
+    "role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0",
+    "role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0",
+    "service_decision seq=1 channel=fixed assigned=10 effective=10"
+  ],
+  "frames": [
+    {
+      "type": "READY",
+      "version": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "generation": 1,
+      "arm": "A"
+    },
+    {
+      "type": "DECISION",
+      "version": 1,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 1,
+      "host_sent_monotonic_ns": "19871968000000",
+      "status": "APPROVED",
+      "ankle_ctrl": -0.02,
+      "phase": "unknown",
+      "phase_source": "policy",
+      "reason": "OK",
+      "received_ns": "179450365025377",
+      "decided_ns": "179450365125551"
+    },
+    {
+      "type": "DECISION",
+      "version": 1,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 2,
+      "host_sent_monotonic_ns": "19871984000000",
+      "status": "APPROVED",
+      "ankle_ctrl": -0.04,
+      "phase": "right-support",
+      "phase_source": "policy",
+      "reason": "OK",
+      "received_ns": "179450366433613",
+      "decided_ns": "179450366516286"
+    },
+    {
+      "type": "DECISION",
+      "version": 1,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 3,
+      "host_sent_monotonic_ns": "19871984000000",
+      "status": "APPROVED",
+      "ankle_ctrl": -0.04908541692972389,
+      "phase": "right-support",
+      "phase_source": "policy",
+      "reason": "OK",
+      "received_ns": "179450366747150",
+      "decided_ns": "179450366827113"
+    },
+    {
+      "type": "DECISION",
+      "version": 1,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 4,
+      "host_sent_monotonic_ns": "19871984000000",
+      "status": "APPROVED",
+      "ankle_ctrl": -0.04949851606226808,
+      "phase": "right-support",
+      "phase_source": "policy",
+      "reason": "OK",
+      "received_ns": "179450367075964",
+      "decided_ns": "179450367221630"
+    }
+  ],
+  "processes": [
+    {
+      "pid": 32546846,
+      "ppid": 32509974,
+      "priority": 10,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    },
+    {
+      "pid": 32555041,
+      "ppid": 32546846,
+      "priority": 8,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    },
+    {
+      "pid": 32555042,
+      "ppid": 32546846,
+      "priority": 9,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    }
+  ]
+}
