@@ -39,6 +39,7 @@ jobs:
           xvfb-run -a node scripts/check-motion-browser.cjs http://127.0.0.1:8772/
           xvfb-run -a node scripts/check-transfer-lab.cjs http://127.0.0.1:8772/
           xvfb-run -a node scripts/check-rehab-browser.cjs http://127.0.0.1:8772/ "$RUNNER_TEMP/rehab-check"
+          xvfb-run -a node scripts/check-knee-preview.cjs http://127.0.0.1:8772/ "$RUNNER_TEMP/knee-check"
           xvfb-run -a node scripts/check-fallback-media.cjs http://127.0.0.1:8772/ "$RUNNER_TEMP/replay.html"
       - name: Verify independent VP9 renders
         env:

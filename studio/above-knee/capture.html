@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../static/lab.css">
+<title>Above-knee research preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:18px/1.4 "Segoe UI",Arial,sans-serif;color:#173e36;background:#f7f8f2}
+header,footer{padding:0 30px;display:flex;align-items:center;justify-content:space-between}
+header{height:80px;background:#133c35;color:white}header strong{font-size:27px;font-weight:600}
+header span{font-size:17px;color:#d6e8dd}main{display:grid;grid-template-columns:70% 30%;height:494px}
+#lab{min-width:0}.lab-stage{height:100%}.lab-canvas{cursor:default}.lab-tools,.lab-meta,.lab-scope,.lab-strip{display:none!important}
+.lab-foot-tag,.lab-tag{font-size:13px}.lab-knee{transform:translate(20px,-68%);border:1px solid #315f56;background:#f5faf6}
+.lab-knee::before{content:"";position:absolute;right:100%;top:68%;width:20px;border-top:1px solid #34564c}
+aside{padding:28px 22px 20px 26px;border-left:1px solid #bccbc2;display:flex;flex-direction:column}
+h1{font-size:30px;line-height:1.12;letter-spacing:-.04em;margin:0 0 16px;font-weight:650}
+#fault{color:#71431b;font-weight:650}#cue{margin:0;color:#49675d}dl{margin:auto 0 0}dl div{border-top:1px solid #b9c9bd;padding:10px 0}
+dt{font-size:14px;color:#47675b}dd{margin:0;font-size:21px;font-weight:600;font-variant-numeric:tabular-nums}
+footer{height:56px;background:#e4ece4;border-top:1px solid #bdcdc1;font-size:17px;font-weight:600}
+</style></head><body>
+<header><strong>Above-knee research preview</strong><span>Right-to-left transfer · Side camera</span></header>
+<main><div id="lab"></div><div id="fallback" hidden></div>
+<aside><h1 id="title"></h1><p id="cue"></p><p id="fault"></p>
+<dl><div><dt>Recorded transfer time</dt><dd id="time"></dd></div>
+<div><dt>Control cycle</dt><dd id="cycle"></dd></div><div><dt>Left knee angle</dt><dd id="angle"></dd></div></dl></aside></main>
+<footer>Host simulation research preview. Not run on QNX. Fixed brake: recorded NO-GO.</footer>
+<script type="module">
+import {ReGainLab} from "../static/lab.js";
+const host=document.querySelector("#lab"), lab=ReGainLab.mount(host,document.querySelector("#fallback"));
+const camera=host.querySelector(".lab-camera"); camera.value="Side"; camera.dispatchEvent(new Event("change"));
+const titles={"K1":"Active knee","K2":"Knee controller lost, no fallback","K3-1.0-0":"Fixed brake","K3-1.5-0":"Stronger fixed brake"};
+window.showPose=(arm,step,cue)=>{
+  const run=window.recording.arms[arm], s=run.frames[step], cycle=Math.min(260,1+Math.floor(step/4));
+  const angleDeg=s.knee_rad*180/Math.PI, lost=arm!=="K1" && step>=328;
+  const brakeState=!run.capacity_nm ? "" : !lost ? "standby" : s.slip_rad>1e-12 ? "slipping" :
+    s.torque_nm>=run.capacity_nm-1e-8 ? "at capacity" : s.torque_nm>1e-8 ? "holding" : "unloaded";
+  const atLimit=run.capacity_nm>0 && s.torque_nm>=run.capacity_nm-1e-8;
+  const knee={angleDeg,brakeState:brakeState==="slipping" && atLimit ? "slipping · at capacity" : brakeState};
+  lab.update({...s,session:arm,seq:cycle,model:window.recording.model,first:1,last:260,
+    two:false,source:"Recorded host transfer",initialPose:run.frames[0].pose,knee});
+  document.querySelector("#title").textContent=titles[arm];
+  document.querySelector("#cue").textContent=cue;
+  document.querySelector("#fault").textContent=lost ? "Knee controller lost" : "";
+  document.querySelector("#time").textContent=(step*window.recording.step_s).toFixed(3)+" s";
+  document.querySelector("#cycle").textContent=cycle;
+  document.querySelector("#angle").textContent=angleDeg.toFixed(1)+"°";
+  return {step,cycle,brakeState,lost};
+};
+</script></body></html>

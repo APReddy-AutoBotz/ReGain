@@ -50,7 +50,13 @@ iframe { grid-area: recording; display: block; width: 100%; height: 34rem; min-w
 .cards a, footer a { display: inline-block; margin-right: .8rem; font-size: .88rem }
 .explore { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.5rem; border-block: 1px solid #ccd6cf; padding: 1.4rem 0 }
 footer a { margin-top: .7rem }
+#above-knee-preview { border-top: 1px solid #bdcdc2; padding: 2rem 0 3rem }
+.knee-preview-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: start; gap: 1.5rem; margin: 1.3rem 0 .75rem }
+.knee-preview-grid video { display: block; width: 100%; height: auto; border: 1px solid #bfcdc4; border-radius: .45rem; background: #133c35 }
+.knee-preview-grid p { margin-bottom: .65rem }
+.knee-scope { font-size: .86rem; color: #38594c }
 @media (max-width: 720px) {
+  .knee-preview-grid { grid-template-columns: 1fr; gap: 1rem }
   nav, main { width: calc(100% - 1.5rem) }
   nav { gap: .5rem .8rem; padding: .65rem 0 }
   nav a { font-size: .78rem }

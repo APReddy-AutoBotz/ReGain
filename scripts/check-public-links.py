@@ -9,6 +9,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = "https://apreddy-autobotz.github.io/ReGain/"
 SOURCE = "https://github.com/APReddy-AutoBotz/ReGain/blob/c64fe1f6d9f238ba928fffc48aedf69e66e56b84/"
+KNEE_SOURCE = "https://github.com/APReddy-AutoBotz/ReGain/blob/5f414dc32110d11f01a299624637e75c054136b7/"
 
 
 class PageLinks(HTMLParser):
@@ -21,7 +22,9 @@ class PageLinks(HTMLParser):
         attrs = dict(attributes)
         if "id" in attrs:
             self.ids.add(attrs["id"])
-        if tag in {"a", "iframe", "link", "script"}:
+        if tag == "video" and attrs.get("poster"):
+            self.targets.append(attrs["poster"])
+        if tag in {"a", "iframe", "link", "script", "video", "source"}:
             url = attrs.get("src") or attrs.get("href")
             if url and not url.startswith("data:"):
                 self.targets.append(url)
@@ -56,6 +59,8 @@ def audit(site):
             base, relative = site / "index.html", url.removeprefix(PAGES) or "index.html"
         elif url.startswith(SOURCE):
             base, relative = ROOT / "README.md", url.removeprefix(SOURCE)
+        elif url.startswith(KNEE_SOURCE):
+            base, relative = ROOT / "README.md", url.removeprefix(KNEE_SOURCE)
         else:
             relative = url
         parsed = urlsplit(relative)

@@ -190,7 +190,7 @@ export const ReGainLab = (() => {
     const bones = {}, rings = {}, shadows = {}, arrow = {}, footTags = {};
     const mannequin = 0x94a7ae, top = 0x577880, shorts = 0x455361, sock = 0xb7c3c6;
     const body = new T.Group(); scene.add(body);
-    function segment(p, prosthetic) {
+    function segment(p, prosthetic, kneeUnit) {
       const g = new T.Group(); body.add(g);
       const foot = p.name.endsWith("_foot"), torso = p.name === "torso";
       const len = Math.hypot(p.x2-p.x1,p.z2-p.z1), end = foot ? [len,0,0] : [0,len,0];
@@ -215,6 +215,18 @@ export const ReGainLab = (() => {
         }
         shape(g,"oval",[.005,len*.235,0],[len*.21,len*.084,len*.282],0x354448);
         shape(g,"box",[len*.20,len*.24,0],[.014,.045,.058],0xb8c1bc,.6);
+      } else if (kneeUnit && p.name === "left_thigh") {
+        shape(g,"oval",[0,len*.79,0],[len*.193,len*.36,len*.18],shorts);
+        shape(g,"cone",[0,len*.43,0],[.072,len*.56,.068],0xe0e7e4).rotation.z=Math.PI;
+        shape(g,"tube",[0,len*.68,0],[.074,.018,.069],0x394f50);
+        shape(g,"box",[0,len*.12,0],[.068,len*.19,.070],0x43565a);
+        shape(g,"tube",[0,0,0],[.043,.106,.043],0x37484e).rotation.x=Math.PI/2;
+        shape(g,"tube",[0,0,-.055],[.022,.009,.022],0xc1c9c4).rotation.x=Math.PI/2;
+      } else if (kneeUnit && p.name === "left_leg") {
+        shape(g,"box",[0,len*.91,0],[.054,len*.16,.061],0x607479);
+        shape(g,"tube",[0,len*.47,0],[.017,len*.78,.017],0x45575c);
+        for (const y of [.12,.79]) shape(g,"tube",[0,len*y,0],[.024,.032,.024],0xb9c8c5);
+        shape(g,"oval",[0,len*.04,0],[.029,.034,.028],0x3b5051);
       } else if (p.name.endsWith("_thigh")) {
         shape(g,"oval",[0,len*.47,0],[len*.16,len*.54,len*.145],mannequin);
         shape(g,"oval",[0,len*.79,0],[len*.193,len*.36,len*.18],shorts);
@@ -242,6 +254,7 @@ export const ReGainLab = (() => {
     stage.append(labelLayer);
     const supportTag = element("span","lab-tag lab-support");
     labelLayer.append(supportTag);
+    let kneeTag;
     const contactCanvas=document.createElement("canvas");
     contactCanvas.width=contactCanvas.height=64;
     const contactCtx=contactCanvas.getContext("2d"), gradient=contactCtx.createRadialGradient(32,32,0,32,32,32);
@@ -434,6 +447,7 @@ export const ReGainLab = (() => {
         const dimensions=Object.fromEntries(sides.map(s=>[s,[footTags[s].offsetWidth,footTags[s].offsetHeight]]));
         const supportHalf=supportTag.offsetWidth/2;
         place(supportTag,waistAt);
+        if (frame.knee && kneeTag) place(kneeTag,bones.left_thigh.g.position);
         const waistScreen=waistAt.clone().project(camera);
         const gap=Math.min(w*.23,125);
         const x=(waistScreen.x*.5+.5)*w+(waistScreen.x>=0?gap:-gap);
@@ -480,11 +494,11 @@ export const ReGainLab = (() => {
       updateFault(previous,frame);
       stage.hidden=toolbar.hidden=meta.hidden=false; fallback.hidden=true;
       source.textContent=frame.source+(frame.seq == null ? "" : " · Cycle "+frame.seq);
-      const key = String(frame.two);
+      const key = frame.knee ? "left-above-knee" : String(frame.two);
       if (buildKey!==key) {
         body.traverse(mesh=>{if(mesh.isMesh) mesh.geometry.dispose();});
         body.clear();
-        for (const p of frame.pose) segment(p,p.name.startsWith("left") || frame.two);
+        for (const p of frame.pose) segment(p,p.name.startsWith("left") || frame.two,Boolean(frame.knee));
         buildKey=key;
       }
       const geo = {};
@@ -496,6 +510,15 @@ export const ReGainLab = (() => {
         g.rotation.z=angle-(foot?0:Math.PI/2);
         g.updateMatrixWorld(true);
       }
+      if (frame.knee) {
+        if (!kneeTag) {
+          kneeTag=element("span","lab-tag lab-knee");
+          labelLayer.append(kneeTag);
+        }
+        kneeTag.textContent="Left knee · "+frame.knee.angleDeg.toFixed(1)+"°"+
+          (frame.knee.brakeState ? " · "+frame.knee.brakeState : "");
+      }
+      if (kneeTag) kneeTag.hidden=!frame.knee;
       if (plateKey!==frame.session) {
         // A plate stays fixed to the floor throughout a run, including while scrubbing.
         const initial=frame.initialPose || frame.pose;
@@ -531,7 +554,7 @@ export const ReGainLab = (() => {
         footTag.style.setProperty("--state-color","#"+color.toString(16).padStart(6,"0"));
         footTag.firstChild.textContent=side[0].toUpperCase()+" · "+(magnitude==null?"—":magnitude.toFixed(1)+" N");
         footTag.lastChild.textContent=(side==="left" || frame.two) ?
-          (stateWords[state] || "Awaiting decision") : "Biological side";
+          (frame.knee && side==="left" ? "Local ankle control" : stateWords[state] || "Awaiting decision") : "Biological side";
         shadows[side].position.set((foot.x1+foot.x2)/2,.0023,z);
       }
       const waist=bones.torso.g.localToWorld(new T.Vector3(0,bones.torso.end[1]*.23,0));
