@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "unique_cells": 384,
+  "recorded_steps": 424320,
+  "half_step_metric_comparisons": 936,
+  "go_relevant_half_step_comparisons": 120,
+  "markdown_file_links_verified": 28,
+  "trace_sha256": {
+    "steps-1-left-to-right-41.csv.gz": "625078c10f365bf96ca366795f1f8297c282ee0bddaf07db7ed0abf958df3719",
+    "steps-1-left-to-right-83.csv.gz": "c117fcbd71a05653f33daba6ac9e691a955a03c093814bd99ccf68dc037a7b71",
+    "steps-1-right-to-left-41.csv.gz": "5563d5c99124f3c6942d60c20eb2a346640794bdd3d940412356a16ca23370d0",
+    "steps-1-right-to-left-83.csv.gz": "bb6bb6bb79d7633fc6ac6c60be9539a61abb0a16b4517c89c43c0005a0a44e4d",
+    "steps-2-left-to-right-41.csv.gz": "80f7c1e35c58fc9ece6761e2dafd7179bd0f66d0385603af3e46ce34b5128be4",
+    "steps-2-left-to-right-83.csv.gz": "bb95a5ae1af638ad82cfee585e129bdb5b3871ee087c3aa80c0f6cfb3fec7aa3",
+    "steps-2-right-to-left-41.csv.gz": "bf8022e126af3d39f19dc2af86dcaa951c4fd3e9df9703d25791b22f8d2d8f1f",
+    "steps-2-right-to-left-83.csv.gz": "2eb8558e10ac73aa211bf5c4e7c5cbec0346821f3321e4866ebed6e0787d0511"
+  }
+}
