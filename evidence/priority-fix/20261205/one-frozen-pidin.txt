@@ -1,0 +1,22 @@
+QNX 8.0.0 x86pc
+SHA2-256(/tmp/regain-20261128/regain-loop-cf126f7f5da7f77c)= cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264
+pidin -p regain-loop-cf126f7f5da7f77c -F '%a %e %b %p %U %W %Y'
+     pid    ppid tid prio        uid       euid       suid
+36667422 36392982   1  10f       1000       1000       1000
+36675616 36667422   1   8f       1000       1000       1000
+36675617 36667422   1   9f       1000       1000       1000
+pidin -p 36667422 -F '%k' (priority ability)
+               priority  R---
+pidin -p 36667422 arguments
+     pid Arguments
+36667422 /tmp/regain-20261128/regain-loop-cf126f7f5da7f77c studio-89c3eaa968d24c429ab347dea196725f C 279.98055941166155 0.80000000000000004 fault-panel
+pidin -p 36675616 -F '%k' (priority ability)
+               priority  R---
+pidin -p 36675616 arguments
+     pid Arguments
+36675616 /tmp/regain-20261128/regain-loop-cf126f7f5da7f77c studio-89c3eaa968d24c429ab347dea196725f C 279.98055941166155 0.80000000000000004 fault-panel
+pidin -p 36675617 -F '%k' (priority ability)
+               priority  R---
+pidin -p 36675617 arguments
+     pid Arguments
+36675617 /tmp/regain-20261128/regain-loop-cf126f7f5da7f77c studio-89c3eaa968d24c429ab347dea196725f C 279.98055941166155 0.80000000000000004 fault-panel
