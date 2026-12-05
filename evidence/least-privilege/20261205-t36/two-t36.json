@@ -1,0 +1,189 @@
+{
+  "variant": "T36",
+  "launcher": "two",
+  "uid_domain_fields": "real, effective, saved",
+  "guest_argv": [
+    "/tmp/regain-t36-bin-603acae357aef78a/regain-two-loop",
+    "two-q-right-to-left-0-1-L2",
+    "L2",
+    "right-to-left",
+    "285"
+  ],
+  "sha256_guest": "ddc800a9926ddd3514e557c52f22c3a7b7ff794e774adf699aa20eec28e9aaa2",
+  "exit": 0,
+  "stderr": [
+    "role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0",
+    "role=left-policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0",
+    "role=right-policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0",
+    "role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0",
+    "bound role=1 pid=36171810 scoid=65537",
+    "bound role=0 pid=36171813 scoid=65540",
+    "bound role=2 pid=36171812 scoid=65538",
+    "role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0",
+    "service_decision seq=1 channel=fixed assigned=10 effective=10",
+    "T36 pid=36171812 role=right op=fork ret=-1 errno=1",
+    "T36 pid=36171812 role=right op=priority_before ret=8 errno=0",
+    "T36 pid=36171812 role=right op=sched_setparam_plus_one ret=0 errno=0",
+    "T36 pid=36171812 role=right op=observed_after_plus_one ret=9 errno=0",
+    "T36 pid=36171812 role=right op=sched_setparam_64 ret=-1 errno=1",
+    "T36 pid=36171812 role=right op=observed_after_64 ret=8 errno=0",
+    "T36 pid=36171812 role=right op=priority_restored ret=8 errno=0",
+    "T36 pid=36171812 role=right op=open_status_wronly ret=-1 errno=30",
+    "T36 pid=36171812 role=right op=resmgr_attach ret=-1 errno=1",
+    "T36 pid=36171812 role=right op=mmap_phys ret=-1 errno=1",
+    "T36 pid=36171810 role=left op=fork ret=-1 errno=1",
+    "T36 pid=36171810 role=left op=priority_before ret=8 errno=0",
+    "T36 pid=36171810 role=left op=sched_setparam_plus_one ret=0 errno=0",
+    "T36 pid=36171810 role=left op=observed_after_plus_one ret=9 errno=0",
+    "T36 pid=36171810 role=left op=sched_setparam_64 ret=-1 errno=1",
+    "T36 pid=36171810 role=left op=observed_after_64 ret=8 errno=0",
+    "T36 pid=36171810 role=left op=priority_restored ret=8 errno=0",
+    "T36 pid=36171810 role=left op=open_status_wronly ret=-1 errno=30",
+    "T36 pid=36171810 role=left op=resmgr_attach ret=-1 errno=1",
+    "T36 pid=36171810 role=left op=mmap_phys ret=-1 errno=1"
+  ],
+  "frames": [
+    {
+      "type": "READY",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "arm": "A",
+      "roles": "two-prosthesis"
+    },
+    {
+      "type": "DECISION",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 1,
+      "host_sent_monotonic_ns": "19871968000000",
+      "received_ns": "179675652359268",
+      "decided_ns": "179675652565514",
+      "joints": {
+        "left_ankle": {
+          "status": "APPROVED",
+          "command": -0.02,
+          "reason": "OK"
+        },
+        "right_ankle": {
+          "status": "APPROVED",
+          "command": -0.02,
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "type": "DECISION",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 2,
+      "host_sent_monotonic_ns": "19871984000000",
+      "received_ns": "179675654462197",
+      "decided_ns": "179675658726090",
+      "joints": {
+        "left_ankle": {
+          "status": "APPROVED",
+          "command": -0.04,
+          "reason": "OK"
+        },
+        "right_ankle": {
+          "status": "APPROVED",
+          "command": -0.017959289608461763,
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "type": "DECISION",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 3,
+      "host_sent_monotonic_ns": "19871984000000",
+      "received_ns": "179675659120025",
+      "decided_ns": "179675659622155",
+      "joints": {
+        "left_ankle": {
+          "status": "APPROVED",
+          "command": -0.04908541692972389,
+          "reason": "OK"
+        },
+        "right_ankle": {
+          "status": "APPROVED",
+          "command": -0.017273559072035694,
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "type": "DECISION",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 4,
+      "host_sent_monotonic_ns": "19871984000000",
+      "received_ns": "179675660149583",
+      "decided_ns": "179675660431336",
+      "joints": {
+        "left_ankle": {
+          "status": "APPROVED",
+          "command": -0.04949851606226808,
+          "reason": "OK"
+        },
+        "right_ankle": {
+          "status": "APPROVED",
+          "command": -0.016975970619663258,
+          "reason": "OK"
+        }
+      }
+    }
+  ],
+  "processes": [
+    {
+      "pid": 36163617,
+      "ppid": 36126752,
+      "priority": 10,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    },
+    {
+      "pid": 36171810,
+      "ppid": 36163617,
+      "priority": 8,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "--L-",
+      "locked_both": 86
+    },
+    {
+      "pid": 36171812,
+      "ppid": 36163617,
+      "priority": 8,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "--L-",
+      "locked_both": 86
+    },
+    {
+      "pid": 36171813,
+      "ppid": 36163617,
+      "priority": 9,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    }
+  ]
+}
