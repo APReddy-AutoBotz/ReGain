@@ -1,0 +1,388 @@
+{
+  "block": "A",
+  "protocol_commit": "b9599919ae712bfceaf30bd67e7edf0714936d3c",
+  "started_utc": "2026-12-05T01:46:22.115584+00:00",
+  "local_time": "2026-12-05T07:16:22.115584+05:30",
+  "timezone_note": "Local time from Windows; UTC independently included.",
+  "linux_memory": {
+    "command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu",
+      "--exec",
+      "awk",
+      "/^(MemTotal|MemFree|MemAvailable|SwapTotal|SwapFree):/ {print}",
+      "/proc/meminfo"
+    ],
+    "started_utc": "2026-12-05T01:46:22.115584+00:00",
+    "ended_utc": "2026-12-05T01:46:22.432232+00:00",
+    "exit": 0,
+    "stdout": "MemTotal:        7975100 kB\nMemFree:         6291160 kB\nMemAvailable:    6983216 kB\nSwapTotal:       2097152 kB\nSwapFree:        2097152 kB",
+    "stderr": ""
+  },
+  "linux_used_excluding_available_bytes": 1015689216,
+  "guest_uptime": {
+    "command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu",
+      "--exec",
+      "sh",
+      "-c",
+      "exec ssh -F /dev/null -T -S \"$HOME/.local/state/regain/qsti-20261128-a/session-ssh.sock\" -o ControlMaster=no -o BatchMode=yes -o ProxyCommand=/bin/false -o ClearAllForwardings=yes -p 45222 qnxuser@127.0.0.1 \"$1\"",
+      "sh",
+      "if command -v uptime >/dev/null 2>&1; then uptime; else pidin info; bash -c 'printf \"guest_current_epoch=%(%s)T\\n\" -1'; fi"
+    ],
+    "started_utc": "2026-12-05T01:46:22.433411+00:00",
+    "ended_utc": "2026-12-05T01:46:22.903346+00:00",
+    "exit": 0,
+    "stdout": "CPU:X86_64 Release:8.0.0  FreeMem:2751MB/3071MB BootTime:Dec 03 14:47:24 UTC 2026\nProcesses: 4, Threads: 4\nProcessor1: 721582 Intel 686 F6M186S2 2925MHz FPU \nProcessor2: 721582 Intel 686 F6M186S2 2925MHz FPU \nProcessor3: 721582 Intel 686 F6M186S2 2925MHz FPU \nProcessor4: 721582 Intel 686 F6M186S2 2925MHz FPU \nguest_current_epoch=1796434884",
+    "stderr": ""
+  },
+  "power_scheme": {
+    "command": [
+      "powercfg.exe",
+      "/getactivescheme"
+    ],
+    "started_utc": "2026-12-05T01:46:22.903346+00:00",
+    "ended_utc": "2026-12-05T01:46:22.949708+00:00",
+    "exit": 0,
+    "stdout": "Power Scheme GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (Balanced)",
+    "stderr": ""
+  },
+  "effective_power_overlay": {
+    "windows_return": 0,
+    "guid": "ded574b5-45a0-4f42-8737-46345c09c238"
+  },
+  "cpu_start_utc": "2026-12-05T01:46:22.954165+00:00",
+  "cpu_end_utc": "2026-12-05T01:46:52.958830+00:00",
+  "cpu_elapsed_s": 30.0,
+  "cpu_busy_percent": 23.38593974175036,
+  "cpu_samples": [
+    {
+      "elapsed_s": 1.0,
+      "idle_ticks": 120468750,
+      "kernel_ticks": 138281250,
+      "user_ticks": 6875000,
+      "busy_pct": 17.007534983853606
+    },
+    {
+      "elapsed_s": 2.0,
+      "idle_ticks": 142031250,
+      "kernel_ticks": 156406250,
+      "user_ticks": 3125000,
+      "busy_pct": 10.969637610186092
+    },
+    {
+      "elapsed_s": 3.0,
+      "idle_ticks": 128125000,
+      "kernel_ticks": 142031250,
+      "user_ticks": 5000000,
+      "busy_pct": 12.858660998937301
+    },
+    {
+      "elapsed_s": 4.0,
+      "idle_ticks": 98281250,
+      "kernel_ticks": 105937500,
+      "user_ticks": 7031250,
+      "busy_pct": 13.001383125864454
+    },
+    {
+      "elapsed_s": 5.0,
+      "idle_ticks": 214218750,
+      "kernel_ticks": 225625000,
+      "user_ticks": 4687500,
+      "busy_pct": 6.987788331071913
+    },
+    {
+      "elapsed_s": 6.0,
+      "idle_ticks": 121250000,
+      "kernel_ticks": 136093750,
+      "user_ticks": 3593750,
+      "busy_pct": 13.19910514541387
+    },
+    {
+      "elapsed_s": 7.0,
+      "idle_ticks": 135468750,
+      "kernel_ticks": 148906250,
+      "user_ticks": 6875000,
+      "busy_pct": 13.039117352056168
+    },
+    {
+      "elapsed_s": 8.0,
+      "idle_ticks": 150312500,
+      "kernel_ticks": 164062500,
+      "user_ticks": 5468750,
+      "busy_pct": 11.336405529953916
+    },
+    {
+      "elapsed_s": 9.0,
+      "idle_ticks": 164062500,
+      "kernel_ticks": 176875000,
+      "user_ticks": 4687500,
+      "busy_pct": 9.63855421686747
+    },
+    {
+      "elapsed_s": 10.0,
+      "idle_ticks": 128281250,
+      "kernel_ticks": 140000000,
+      "user_ticks": 5625000,
+      "busy_pct": 11.909871244635193
+    },
+    {
+      "elapsed_s": 11.0,
+      "idle_ticks": 121718750,
+      "kernel_ticks": 138593750,
+      "user_ticks": 9531250,
+      "busy_pct": 17.827004219409282
+    },
+    {
+      "elapsed_s": 12.0,
+      "idle_ticks": 162968750,
+      "kernel_ticks": 180468750,
+      "user_ticks": 10468750,
+      "busy_pct": 14.6481178396072
+    },
+    {
+      "elapsed_s": 13.01600000000326,
+      "idle_ticks": 82031250,
+      "kernel_ticks": 130000000,
+      "user_ticks": 26875000,
+      "busy_pct": 47.70916334661354
+    },
+    {
+      "elapsed_s": 14.0,
+      "idle_ticks": 56718750,
+      "kernel_ticks": 109531250,
+      "user_ticks": 53125000,
+      "busy_pct": 65.12968299711815
+    },
+    {
+      "elapsed_s": 15.0,
+      "idle_ticks": 46718750,
+      "kernel_ticks": 100468750,
+      "user_ticks": 53437500,
+      "busy_pct": 69.64467005076142
+    },
+    {
+      "elapsed_s": 16.0,
+      "idle_ticks": 58125000,
+      "kernel_ticks": 111093750,
+      "user_ticks": 55468750,
+      "busy_pct": 65.10318949343339
+    },
+    {
+      "elapsed_s": 17.0,
+      "idle_ticks": 109531250,
+      "kernel_ticks": 127500000,
+      "user_ticks": 12968750,
+      "busy_pct": 22.024471635150167
+    },
+    {
+      "elapsed_s": 18.0,
+      "idle_ticks": 132500000,
+      "kernel_ticks": 162031250,
+      "user_ticks": 17656250,
+      "busy_pct": 26.26086956521739
+    },
+    {
+      "elapsed_s": 19.0,
+      "idle_ticks": 77656250,
+      "kernel_ticks": 130000000,
+      "user_ticks": 28437500,
+      "busy_pct": 50.9861932938856
+    },
+    {
+      "elapsed_s": 20.0,
+      "idle_ticks": 102812500,
+      "kernel_ticks": 139843750,
+      "user_ticks": 17968750,
+      "busy_pct": 34.851485148514854
+    },
+    {
+      "elapsed_s": 21.0,
+      "idle_ticks": 104062500,
+      "kernel_ticks": 140312500,
+      "user_ticks": 15468750,
+      "busy_pct": 33.19959879638917
+    },
+    {
+      "elapsed_s": 22.0,
+      "idle_ticks": 109375000,
+      "kernel_ticks": 136406250,
+      "user_ticks": 12031250,
+      "busy_pct": 26.31578947368421
+    },
+    {
+      "elapsed_s": 23.0,
+      "idle_ticks": 115156250,
+      "kernel_ticks": 134375000,
+      "user_ticks": 7031250,
+      "busy_pct": 18.56353591160221
+    },
+    {
+      "elapsed_s": 24.0,
+      "idle_ticks": 143906250,
+      "kernel_ticks": 159218750,
+      "user_ticks": 6718750,
+      "busy_pct": 13.27683615819209
+    },
+    {
+      "elapsed_s": 25.0,
+      "idle_ticks": 159062500,
+      "kernel_ticks": 169843750,
+      "user_ticks": 4062500,
+      "busy_pct": 8.53548966756514
+    },
+    {
+      "elapsed_s": 26.0,
+      "idle_ticks": 107656250,
+      "kernel_ticks": 121718750,
+      "user_ticks": 5312500,
+      "busy_pct": 15.252152521525215
+    },
+    {
+      "elapsed_s": 27.0,
+      "idle_ticks": 168281250,
+      "kernel_ticks": 188125000,
+      "user_ticks": 11406250,
+      "busy_pct": 15.661707126076742
+    },
+    {
+      "elapsed_s": 28.0,
+      "idle_ticks": 132500000,
+      "kernel_ticks": 151562500,
+      "user_ticks": 11093750,
+      "busy_pct": 18.539865513928916
+    },
+    {
+      "elapsed_s": 29.0,
+      "idle_ticks": 144687500,
+      "kernel_ticks": 159218750,
+      "user_ticks": 6406250,
+      "busy_pct": 12.641509433962264
+    },
+    {
+      "elapsed_s": 30.0,
+      "idle_ticks": 133281250,
+      "kernel_ticks": 145937500,
+      "user_ticks": 2968750,
+      "busy_pct": 10.49317943336831
+    }
+  ],
+  "physical_memory": {
+    "timestamp_utc": "2026-12-05T01:46:52.958830+00:00",
+    "available_bytes": 4925206528,
+    "total_bytes": 16857817088,
+    "available_percent": 29.21615830976087
+  },
+  "process_snapshot": {
+    "command": [
+      "powershell.exe",
+      "-NoLogo",
+      "-NoProfile",
+      "-NonInteractive",
+      "-Command",
+      "$p = @(Get-Process); [pscustomobject]@{wsl=@($p | Where-Object { $_.ProcessName -match '^vmmem(WSL)?$' } | Select-Object ProcessName,Id,WorkingSet64); top=@($p | Sort-Object WorkingSet64 -Descending | Select-Object -First 15 ProcessName,Id,WorkingSet64)} | ConvertTo-Json -Depth 4 -Compress"
+    ],
+    "started_utc": "2026-12-05T01:46:52.958830+00:00",
+    "ended_utc": "2026-12-05T01:46:54.370144+00:00",
+    "exit": 0,
+    "stderr": ""
+  },
+  "wsl_vm_processes": [
+    {
+      "ProcessName": "vmmemWSL",
+      "Id": 732,
+      "WorkingSet64": 437915648
+    }
+  ],
+  "top_15_working_sets": [
+    {
+      "ProcessName": "Memory Compression",
+      "Id": 4196,
+      "WorkingSet64": 711409664
+    },
+    {
+      "ProcessName": "codex",
+      "Id": 26392,
+      "WorkingSet64": 638210048
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 28900,
+      "WorkingSet64": 578953216
+    },
+    {
+      "ProcessName": "vmmemWSL",
+      "Id": 732,
+      "WorkingSet64": 437915648
+    },
+    {
+      "ProcessName": "SearchIndexer",
+      "Id": 8392,
+      "WorkingSet64": 409247744
+    },
+    {
+      "ProcessName": "explorer",
+      "Id": 21196,
+      "WorkingSet64": 344518656
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 11532,
+      "WorkingSet64": 305643520
+    },
+    {
+      "ProcessName": "Malwarebytes",
+      "Id": 30784,
+      "WorkingSet64": 227627008
+    },
+    {
+      "ProcessName": "MBAMService",
+      "Id": 22004,
+      "WorkingSet64": 209764352
+    },
+    {
+      "ProcessName": "ChatGPT",
+      "Id": 3572,
+      "WorkingSet64": 202883072
+    },
+    {
+      "ProcessName": "SearchHost",
+      "Id": 36728,
+      "WorkingSet64": 136708096
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 39488,
+      "WorkingSet64": 134295552
+    },
+    {
+      "ProcessName": "OneDrive",
+      "Id": 38872,
+      "WorkingSet64": 128385024
+    },
+    {
+      "ProcessName": "Microsoft.AAD.BrokerPlugin",
+      "Id": 24880,
+      "WorkingSet64": 121266176
+    },
+    {
+      "ProcessName": "msedgewebview2",
+      "Id": 33040,
+      "WorkingSet64": 114880512
+    }
+  ],
+  "checks": {
+    "cpu_under_20_percent": false,
+    "physical_memory_at_least_30_percent_available": false,
+    "thirty_seconds": true,
+    "top_15": true,
+    "power": true,
+    "wsl_memory": true,
+    "guest_uptime": true
+  },
+  "status": "FAIL",
+  "ended_utc": "2026-12-05T01:46:54.371144+00:00"
+}
