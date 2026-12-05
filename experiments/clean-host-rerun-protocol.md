@@ -47,3 +47,17 @@ The frozen paired workbench records `transport="stdio"` in its manifest; `protoc
 On a startup failure before READY, immediately capture the current Windows process list and memory, guest `slog2info` and `pidin` process list, runner stderr and the latest host and guest message timestamps available from the logs. Collect these before sign-in checks, analysis, advancing to another slot or other diagnostics. Preserve each command, time, exit and capture error. Identify the clock and precision for each timestamp. If the frozen path did not emit a guest message time, record it as unavailable. Never equate a host file modification time with a guest timestamp.
 
 Use the P1.1 failure classes: sign-in unavailable/expired, startup before READY, host deadline, guest-reported error, transport error, physics abort, other. Give counts and the observed symptom, distinguishing the class from its cause. For a blocked block keep the denominator at zero attempted. Report gate conditions, exits, passes, failure counts and limitations for A, B and C. Compare the initial last-polish SSH interruption and 0.602 s T34 first read with this session only where there is a measured outcome. Add one linked entry in the gate ledger and open one evidence-only PR for owner review.
+
+## Amendment · recording-conditions T26 · 5 December 2026
+
+The owner authorized one prospective T26 SSH stdio run on the recording workstation as currently configured. The four clean-host admissions above retain their original criteria and results. Store this run separately in `evidence/final/20261205-recording-t26/`. This amendment applies only to the new T26 run. It schedules no T34 or video-path soak.
+
+Verify ordinary QNX sign-in and the pinned controller digest before the attempt. Leave the host as the owner configured it. Record the start and end time of one 30-second Windows CPU sample and the available and total physical bytes at its end, using the same GetSystemTimes and GlobalMemoryStatusEx definitions as the clean-host protocol. Record percentages at full precision. CPU and memory are descriptive observations with no admission thresholds. If sampling fails, preserve the error and proceed with the single native attempt. Do not add a synthetic recording workload or close other applications. Report whether active video capture was verified.
+
+Run exactly once, in the frozen order, with no concurrent ReGain build, browser suite or host test:
+
+```powershell
+D:\ReGain\.venv\Scripts\python.exe -B -m experiments.role_equivalence evidence/final/20261205-recording-t26/A/t26-stdio --transport stdio --owner-condition "Recording workstation as configured by owner. CPU and available memory recorded in host-conditions.json. No resource admission thresholds."
+```
+
+Use the existing frozen native controller, startup and per-command deadlines, interruption behavior, and independent offline command and physics checks. PASS requires runner exit 0, all 10 conditioning and 120 scored sessions complete, both equivalence checks PASS, 35,200 matching approvals, 140,800 substeps and 130 matching final states. Preserve stdout, stderr, receipts, start/end times, exit and failure captures as specified above. On failure report the class, attempted and unstarted counts, and available timing evidence. No retry. One run describes this execution only. Publish the amendment and outcome on PR #23.
