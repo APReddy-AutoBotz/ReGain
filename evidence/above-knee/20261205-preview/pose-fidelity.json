@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "runs": {
+    "K1": {
+      "session": "ak-110",
+      "initial_state": "3be6d90205508001a53cac414664344cbe4b1848aa6b2b8db6e241789a6beea3",
+      "final_state": "cd8c924d4cd88b36989503b1b5a22e9ad76b453075d30e9a3e7a15a008da989b",
+      "substep_rows_exact": 1041,
+      "csv_fields_exact": 47,
+      "reference_frames": 50
+    },
+    "K2": {
+      "session": "ak-111",
+      "initial_state": "3be6d90205508001a53cac414664344cbe4b1848aa6b2b8db6e241789a6beea3",
+      "final_state": "587d9cab60f6bc32195eb1cc5fa2155b484b5004f979924ac4be7789559e3092",
+      "substep_rows_exact": 1041,
+      "csv_fields_exact": 47,
+      "reference_frames": 50
+    },
+    "K3-1.0-0": {
+      "session": "ak-114",
+      "initial_state": "3be6d90205508001a53cac414664344cbe4b1848aa6b2b8db6e241789a6beea3",
+      "final_state": "8ac8ecb10216d10eddd48fec2f6fe9e480dbaaacee17920b31fc1196bb1b8e46",
+      "substep_rows_exact": 1041,
+      "csv_fields_exact": 47,
+      "reference_frames": 50
+    },
+    "K3-1.5-0": {
+      "session": "ak-116",
+      "initial_state": "3be6d90205508001a53cac414664344cbe4b1848aa6b2b8db6e241789a6beea3",
+      "final_state": "6d7b05cdf96cce280a76f916bfd7df06173c6bef8d983a23672303603161cbc8",
+      "substep_rows_exact": 1041,
+      "csv_fields_exact": 47,
+      "reference_frames": 50
+    }
+  },
+  "poses_sha256": "2d7be010e75f1f082a2dcd6c87ca9a1b007f10770261300b2740e972ccad336d"
+}

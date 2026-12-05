@@ -87,6 +87,10 @@ The QNX ingress sends typed requests to `serve_supervisor`, which receives obser
 - Evidence worksheets: [QNX API/build reference](docs/qnx8-api-ref.md), [model provenance](docs/model-provenance.md), [experiment protocol](docs/experiment-protocol.md).
 - [Traceability](docs/traceability.csv), [evidence templates](evidence/README.md).
 
+## What's next
+
+The host-only above-knee study recorded a NO-GO for the fixed brake. [Full feasibility report](evidence/above-knee/20261205-feasibility/report.md)
+
 ## License
 
 Original project materials use the [MIT license](LICENSE). External SDKs, model assets and dependencies retain their own terms.

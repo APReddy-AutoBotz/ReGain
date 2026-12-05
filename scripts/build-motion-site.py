@@ -77,7 +77,7 @@ def public_pages(out):
     template = (landing / "index.html").read_text(encoding="utf-8")
     html = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: escape(values[m[1]]), template)
     (out / "index.html").write_text(html, encoding="utf-8")
-    for name in ("landing.css", "landing.js"):
+    for name in ("landing.css", "landing.js", "above-knee-poster.png", "above-knee.webm"):
         shutil.copyfile(landing / name, out / name)
     motion = (APP / "index.html").read_text(encoding="utf-8").replace("{{BROWSER_LABEL}}", escape(label))
     for name in ("transfer.html", "exploratory.html"):

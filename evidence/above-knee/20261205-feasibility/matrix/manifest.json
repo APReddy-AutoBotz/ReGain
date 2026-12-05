@@ -1,0 +1,23 @@
+{
+  "mode": "HOST-ONLY",
+  "version": "above-knee-preview-v1.0",
+  "branch": "codex/above-knee",
+  "sha": "48444673bab9211709c85c981fd45a0dcdf33478",
+  "protocol_sha": "533da74c2e211a5cf7decbd3ba3bf5a0de477c81",
+  "started_utc": "2026-12-05T04:32:17.306806+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.9",
+  "numpy": "2.5.5",
+  "mujoco": "3.3.7",
+  "weight_n": 279.98055941166155,
+  "driver_capacity_nm": {
+    "left_hip": 100.0,
+    "right_hip": 100.0,
+    "right_knee": 50.0,
+    "right_ankle": 20.0
+  },
+  "host_libraries_sha256": {
+    "policy": "b6c649f1f14b8436215867a7d19905acc9ef470ee92e3d908256a93d2a183ac1",
+    "guard": "542cec1f8644e62624f3a6fa4db379711fe366139f491124f3898d1642c041b9"
+  }
+}

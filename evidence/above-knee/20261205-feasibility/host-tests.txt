@@ -1,0 +1,18 @@
+test_holds_at_rest_yields_and_unloads (experiments.test_above_knee.KneeTest.test_holds_at_rest_yields_and_unloads) ... ok
+test_motor_lag_and_disconnection (experiments.test_above_knee.KneeTest.test_motor_lag_and_disconnection) ... ok
+test_separate_control_ownership_and_atomic_range_rejection (sim.test_walker.WalkerChecks.test_separate_control_ownership_and_atomic_range_rejection) ... ok
+test_solver_observation_passes_host_codec (sim.test_walker.WalkerChecks.test_solver_observation_passes_host_codec) ... ok
+test_vendored_files_match_upstream_hashes (sim.test_walker.WalkerChecks.test_vendored_files_match_upstream_hashes) ... ok
+test_world_force_matches_independent_body_force_with_shear (sim.test_walker.WalkerChecks.test_world_force_matches_independent_body_force_with_shear) ... ok
+test_command_window_and_reference_endpoints (experiments.test_authority.TestAuthority.test_command_window_and_reference_endpoints) ... ok
+test_free_pitch_changes_only_external_pitch_moment (experiments.test_authority.TestAuthority.test_free_pitch_changes_only_external_pitch_moment) ... ok
+test_scorer_rejects_relief_from_higher_support_or_aborts (experiments.test_authority.TestAuthority.test_scorer_rejects_relief_from_higher_support_or_aborts) ... ok
+test_abort_or_unmatched_state_cannot_score_a_benefit (experiments.test_matched_host.MatchedStudyTests.test_abort_or_unmatched_state_cannot_score_a_benefit) ... ok
+test_gated_conditioning_and_single_development_passive (experiments.test_matched_host.MatchedStudyTests.test_gated_conditioning_and_single_development_passive) ... ok
+test_missing_or_duplicate_trial_is_detected (experiments.test_matched_host.MatchedStudyTests.test_missing_or_duplicate_trial_is_detected) ... ok
+test_peak_relief_cannot_override_longer_exposure_or_higher_support (experiments.test_matched_host.MatchedStudyTests.test_peak_relief_cannot_override_longer_exposure_or_higher_support) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.158s
+
+OK

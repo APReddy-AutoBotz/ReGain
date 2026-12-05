@@ -1,0 +1,80 @@
+{
+  "browser": "158.0.4370.45",
+  "camera": "Side",
+  "arms": [
+    "K1",
+    "K2",
+    "K3-1.0-0",
+    "K3-1.5-0"
+  ],
+  "geometry": {
+    "K1": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.510489533138448e-16,
+      "max_contact_error_m": 0,
+      "max_force_error_n": 1.1381166927749112e-13
+    },
+    "K2": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.510489533138448e-16,
+      "max_contact_error_m": 0,
+      "max_force_error_n": 5.687116766346677e-14
+    },
+    "K3-1.0-0": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.531581184534698e-16,
+      "max_contact_error_m": 0,
+      "max_force_error_n": 5.709267256288867e-14
+    },
+    "K3-1.5-0": {
+      "frames": 50,
+      "max_endpoint_error_m": 4.510489533138448e-16,
+      "max_contact_error_m": 0,
+      "max_force_error_n": 1.139086659085919e-13
+    }
+  },
+  "screenshots": {
+    "k2-cycle-83": {
+      "arm": "K2",
+      "step": 328,
+      "cycle": 83,
+      "knee": "Left knee · -18.2°"
+    },
+    "k2-final": {
+      "arm": "K2",
+      "step": 1040,
+      "cycle": 260,
+      "knee": "Left knee · -39.2°"
+    },
+    "k3-slip": {
+      "arm": "K3-1.0-0",
+      "step": 616,
+      "cycle": 155,
+      "knee": "Left knee · -18.8° · slipping · at capacity"
+    }
+  },
+  "console": [],
+  "poses_sha256": "2d7be010e75f1f082a2dcd6c87ca9a1b007f10770261300b2740e972ccad336d",
+  "clip_sha256": "a76a309ee0a99c8a32774bc61e35a456b918fbb6ac32e4cf2b413de885e36275",
+  "probe": {
+    "streams": [
+      {
+        "codec_name": "vp9",
+        "width": 1120,
+        "height": 630,
+        "r_frame_rate": "50/1",
+        "nb_read_frames": "2400"
+      }
+    ],
+    "format": {
+      "duration": "48.000000",
+      "size": "2328604"
+    }
+  },
+  "seconds_per_arm": {
+    "starting_pose_hold": 4,
+    "motion_at_1x": 2.6,
+    "final_pose_hold": 5.4
+  },
+  "fault_step": 328
+}

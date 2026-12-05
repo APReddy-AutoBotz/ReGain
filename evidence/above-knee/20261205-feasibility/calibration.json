@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "model_weight_n": 279.98055941166155,
+  "threshold_n": 139.99027970583077,
+  "repeats": [
+    {
+      "session_id": "g3-6e607a2de7c9-2-1-nominal-A",
+      "final_state_sha256": "875b180dd97e98f5bfc25345d95f31997c4af12a6119213d3aed6c4f07b2307c",
+      "peak": {
+        "holding_nm": 17.73592314979192,
+        "step": 369,
+        "cycle": 93,
+        "left_normal_n": 294.2895044592608
+      },
+      "loaded_cycle": 83,
+      "crossing_normal_n": 215.8328337704317,
+      "prior_normal_n": 37.029940280747255
+    },
+    {
+      "session_id": "g3-6e607a2de7c9-2-2-nominal-A",
+      "final_state_sha256": "875b180dd97e98f5bfc25345d95f31997c4af12a6119213d3aed6c4f07b2307c",
+      "peak": {
+        "holding_nm": 17.73592314979192,
+        "step": 369,
+        "cycle": 93,
+        "left_normal_n": 294.2895044592608
+      },
+      "loaded_cycle": 83,
+      "crossing_normal_n": 215.8328337704317,
+      "prior_normal_n": 37.029940280747255
+    }
+  ],
+  "capacities_nm": [
+    8.86796157489596,
+    17.73592314979192,
+    26.60388472468788
+  ],
+  "loaded_cycle": 83,
+  "g3_artifact_sha256": {
+    "states.jsonl.gz": "ad0cf82df0d394e73ab21e2c3bf9faefd7b2029bdf477bcd0b3802f318cc80ff",
+    "physics.csv.gz": "6147b2bf9a62c9a55610e69ba6fe490908437e7015bb704a2a23a83d588bb164",
+    "requests.jsonl.gz": "cf2c00169697cf945541081394553f70ae5481ab89dadb4b01c00982b9f90a39",
+    "results.json": "d736201722a67b1a8e8d477592f26e375b6425a5aaaf5bc7027197a223fda7f2"
+  }
+}

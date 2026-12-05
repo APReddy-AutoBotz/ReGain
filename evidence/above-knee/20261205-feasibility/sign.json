@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "range_deg": [
+    -150.0,
+    0.0
+  ],
+  "angles_deg": [
+    0,
+    -30
+  ],
+  "hip_to_ankle_m": [
+    0.95,
+    0.9177207809039725
+  ],
+  "applied_nm": [
+    -1.0,
+    0.0,
+    1.0
+  ],
+  "acceleration_rad_s2": [
+    -7.575089944190297,
+    0.0,
+    7.575089944190297
+  ],
+  "test": "Airborne at rest with gravity off, then +/-1 Nm at -30 deg"
+}
