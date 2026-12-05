@@ -44,3 +44,4 @@ runs/
 *.mov
 .DS_Store
 Thumbs.db
+video/
