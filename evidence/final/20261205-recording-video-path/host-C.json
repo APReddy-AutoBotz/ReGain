@@ -1,0 +1,197 @@
+{
+  "amendment": "5254f140912f922b2f5189db7ee57951d84ea2be",
+  "mode": "descriptive recording conditions",
+  "started_utc": "2026-12-05T02:31:25.837532+00:00",
+  "local_time": "2026-12-05T08:01:25.837532+05:30",
+  "cpu_samples": [
+    {
+      "elapsed_s": 1.0,
+      "idle_ticks": 77500000,
+      "kernel_ticks": 117500000,
+      "user_ticks": 25156250
+    },
+    {
+      "elapsed_s": 2.0,
+      "idle_ticks": 114218750,
+      "kernel_ticks": 152968750,
+      "user_ticks": 24218750
+    },
+    {
+      "elapsed_s": 3.0,
+      "idle_ticks": 91250000,
+      "kernel_ticks": 133125000,
+      "user_ticks": 26718750
+    },
+    {
+      "elapsed_s": 4.0,
+      "idle_ticks": 87656250,
+      "kernel_ticks": 126250000,
+      "user_ticks": 30156250
+    },
+    {
+      "elapsed_s": 5.0,
+      "idle_ticks": 105625000,
+      "kernel_ticks": 135156250,
+      "user_ticks": 24531250
+    },
+    {
+      "elapsed_s": 6.0,
+      "idle_ticks": 99218750,
+      "kernel_ticks": 140000000,
+      "user_ticks": 24218750
+    },
+    {
+      "elapsed_s": 7.0,
+      "idle_ticks": 83750000,
+      "kernel_ticks": 124531250,
+      "user_ticks": 29531250
+    },
+    {
+      "elapsed_s": 8.0,
+      "idle_ticks": 99218750,
+      "kernel_ticks": 137187500,
+      "user_ticks": 26718750
+    },
+    {
+      "elapsed_s": 9.0,
+      "idle_ticks": 76093750,
+      "kernel_ticks": 130156250,
+      "user_ticks": 32343750
+    },
+    {
+      "elapsed_s": 10.01500000001397,
+      "idle_ticks": 60468750,
+      "kernel_ticks": 115312500,
+      "user_ticks": 43750000
+    },
+    {
+      "elapsed_s": 11.0,
+      "idle_ticks": 79531250,
+      "kernel_ticks": 120156250,
+      "user_ticks": 31718750
+    },
+    {
+      "elapsed_s": 12.0,
+      "idle_ticks": 95312500,
+      "kernel_ticks": 128906250,
+      "user_ticks": 29218750
+    },
+    {
+      "elapsed_s": 13.0,
+      "idle_ticks": 103125000,
+      "kernel_ticks": 140000000,
+      "user_ticks": 28125000
+    },
+    {
+      "elapsed_s": 14.0,
+      "idle_ticks": 98906250,
+      "kernel_ticks": 129062500,
+      "user_ticks": 28593750
+    },
+    {
+      "elapsed_s": 15.0,
+      "idle_ticks": 112343750,
+      "kernel_ticks": 141250000,
+      "user_ticks": 22500000
+    },
+    {
+      "elapsed_s": 16.0,
+      "idle_ticks": 94062500,
+      "kernel_ticks": 127656250,
+      "user_ticks": 29843750
+    },
+    {
+      "elapsed_s": 17.0,
+      "idle_ticks": 44375000,
+      "kernel_ticks": 110156250,
+      "user_ticks": 54218750
+    },
+    {
+      "elapsed_s": 18.0,
+      "idle_ticks": 33593750,
+      "kernel_ticks": 102343750,
+      "user_ticks": 57656250
+    },
+    {
+      "elapsed_s": 19.01500000001397,
+      "idle_ticks": 7343750,
+      "kernel_ticks": 87656250,
+      "user_ticks": 73906250
+    },
+    {
+      "elapsed_s": 20.01500000001397,
+      "idle_ticks": 4375000,
+      "kernel_ticks": 97343750,
+      "user_ticks": 63593750
+    },
+    {
+      "elapsed_s": 21.0,
+      "idle_ticks": 34687500,
+      "kernel_ticks": 101875000,
+      "user_ticks": 55468750
+    },
+    {
+      "elapsed_s": 22.0,
+      "idle_ticks": 74218750,
+      "kernel_ticks": 123750000,
+      "user_ticks": 34843750
+    },
+    {
+      "elapsed_s": 23.0,
+      "idle_ticks": 87968750,
+      "kernel_ticks": 127031250,
+      "user_ticks": 32656250
+    },
+    {
+      "elapsed_s": 24.0,
+      "idle_ticks": 86718750,
+      "kernel_ticks": 131562500,
+      "user_ticks": 29375000
+    },
+    {
+      "elapsed_s": 25.0,
+      "idle_ticks": 90781250,
+      "kernel_ticks": 132656250,
+      "user_ticks": 25156250
+    },
+    {
+      "elapsed_s": 26.0,
+      "idle_ticks": 82031250,
+      "kernel_ticks": 121093750,
+      "user_ticks": 27343750
+    },
+    {
+      "elapsed_s": 27.0,
+      "idle_ticks": 107343750,
+      "kernel_ticks": 146250000,
+      "user_ticks": 26250000
+    },
+    {
+      "elapsed_s": 28.0,
+      "idle_ticks": 89687500,
+      "kernel_ticks": 134843750,
+      "user_ticks": 27343750
+    },
+    {
+      "elapsed_s": 29.0,
+      "idle_ticks": 63437500,
+      "kernel_ticks": 121250000,
+      "user_ticks": 38750000
+    },
+    {
+      "elapsed_s": 30.0,
+      "idle_ticks": 80781250,
+      "kernel_ticks": 122656250,
+      "user_ticks": 33125000
+    }
+  ],
+  "elapsed_s": 30.0,
+  "cpu_busy_percent": 50.6824326525294,
+  "physical_memory": {
+    "utc": "2026-12-05T02:31:55.849917+00:00",
+    "available_bytes": 3782193152,
+    "total_bytes": 16857817088,
+    "available_percent": 22.435841676632624
+  },
+  "ended_utc": "2026-12-05T02:31:55.849917+00:00"
+}

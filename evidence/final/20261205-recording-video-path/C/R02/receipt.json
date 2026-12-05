@@ -1,0 +1,20 @@
+{
+  "slot": "R02",
+  "verdict": "PASS",
+  "id": "studio-two-0fcb163a55b540549d00f2e2a0a498ad",
+  "attempted": 1,
+  "failure_class": null,
+  "reason": null,
+  "started_utc": "2026-12-05T02:32:21.103606+00:00",
+  "ended_utc": "2026-12-05T02:33:27.612610+00:00",
+  "outer_elapsed_s": 66.5,
+  "command": [
+    "D:\\ReGain\\.venv\\Scripts\\python.exe",
+    "-B",
+    "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+    "R02"
+  ],
+  "exit": 0,
+  "failure_capture": false,
+  "closed": true
+}
