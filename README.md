@@ -48,7 +48,7 @@ Exploratory browser and host simulations are documented in [Ankle sensor loss an
 
 The planar model uses external horizontal support and prescribed hip and knee motion. The studies examine weight transfer with one or two virtual ankles. Walking confidence and independence motivate the research. These experiments contain no device or human measurements. [Model and scope](docs/19-two-prosthesis-preview.md#scope-of-the-measurements)
 
-**Scheduling limitation.** Both ankle policies share CPUs with the supervisor and can raise their FIFO priority to match or exceed ingress (9) and the supervisor (10). The least-privilege trial was not adopted. [Guest readback and trial disposition](docs/07-verification-and-evidence.md#least-privilege-trial-not-adopted)
+**Scheduling limitation.** Both ankle policies share CPUs with the supervisor and can raise their FIFO priority to match or exceed ingress (9) and the supervisor (10). The least-privilege trial was not adopted. Fixing this needs the supervisor to be granted QNX's priority ability (planned: a security policy). [Guest readback and trial disposition](docs/07-verification-and-evidence.md#least-privilege-trial-not-adopted)
 
 The P1.1 release reproduced all 35,200 G3 command bit patterns over each of SSH stdio and TCP. Independent replay verified 140,800 solver steps per transport. Guest-service p99 was 0.376 ms idle and 4.660 ms with equal-priority load. Idle, lower-priority and equal-priority conditions completed 779, 774 and 742 of 780 releases on time, respectively. [Equivalence](evidence/p1-1/20261201-t22/report.md) · [Timing measurements](evidence/p1-1/20261201-preemption/paced-01/report.md)
 
