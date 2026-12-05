@@ -1,0 +1,6 @@
+uname -srm && openssl dgst -sha256 /tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6 && pidin -p 1 arguments
+
+QNX 8.0.0 x86pc
+SHA2-256(/tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6)= feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35
+     pid Arguments
+       1 procnto-smp-instr -mr -d 022 -u 066 -F 2000

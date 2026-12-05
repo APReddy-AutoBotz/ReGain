@@ -1,0 +1,27 @@
+pidin -p 36495390 -F '%a %e %b %p %i'
+     pid    ppid tid prio
+36495390 36392982   1  10f
+	Runmask     : 0x0000000f
+	Inherit Mask: 0x0000000f
+
+pidin -p 36503586 -F '%a %e %b %p %i'
+     pid    ppid tid prio
+36503586 36495390   1   9f
+	Runmask     : 0x0000000f
+	Inherit Mask: 0x0000000f
+
+pidin -p 36503584 -F '%a %e %b %p %i'
+     pid    ppid tid prio
+36503584 36495390   1   8f
+	Runmask     : 0x0000000f
+	Inherit Mask: 0x0000000f
+
+pidin -p 36503585 -F '%a %e %b %p %i'
+     pid    ppid tid prio
+36503585 36495390   1   8f
+	Runmask     : 0x0000000f
+	Inherit Mask: 0x0000000f
+
+pidin -p 36495390 arguments
+     pid Arguments
+36495390 /tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6 studio-two-a489ec8672f34fefa0f85fc224a274a3 X2 right-to-left 279.98055941166155 fault-panel diag
