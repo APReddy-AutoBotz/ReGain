@@ -1,5 +1,5 @@
 {
-  "status": "Production edit. Original owner opening required before the final assembly.",
+  "status": "Owner-selected photograph and nine narration blocks in the creator's saved voice.",
   "width": 1920,
   "height": 1080,
   "fps": 30,
@@ -8,21 +8,16 @@
     {
       "id": "opening",
       "label": null,
-      "audio": "original",
+      "audio": "out/audio/opening.mp3",
       "claims": [
         "O1"
       ],
       "shots": [
         {
-          "file": "out/owner/opening.mp4",
+          "file": "out/owner/opening.jpg",
           "in": 0,
-          "out": null,
-          "audio": "original",
-          "original": true,
-          "photo_and_recording": {
-            "file": "out/owner/opening.jpg",
-            "audio": "out/owner/opening.wav"
-          }
+          "out": 16.2,
+          "still": true
         }
       ]
     },

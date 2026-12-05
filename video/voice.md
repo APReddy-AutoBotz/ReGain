@@ -1,13 +1,14 @@
 # Narration
 
-The owner selected their existing clone in this chat on December 5, 2026: “I have my own clone voice in Elevenlabs and it is connected with you, the voice name is "APReddy"”. The connected workspace lists **Ap Reddy**, voice ID `JjU2qkQtVPvw5W0Ljiov`. This production used that existing voice. The opening requires the owner's own original recording.
+The owner selected their existing clone in this chat on December 5, 2026: “I have my own clone voice in Elevenlabs and it is connected with you, the voice name is "APReddy"”. The connected workspace lists **Ap Reddy**, voice ID `JjU2qkQtVPvw5W0Ljiov`. This production used that existing voice. The owner subsequently asked to use this same clone throughout the demo, including the personal opening. All nine blocks use the saved voice.
 
-The owner authorised up to **3,000 existing credits**. Eight single-variation generations used **1,981 TTS credits**. Each word-timed transcription was estimated at 0 credits. The connector supplied no separate final transcription price. No retries were required.
+The owner authorised up to **3,000 existing credits**. Nine single-variation generations used **2,224 TTS credits**. The opening cost 243 credits. Each word-timed transcription was estimated at 0 credits. The connector supplied no separate final transcription price. No retries were required.
 
 Model `eleven_v4`; independent recognizer `eleven_scribe_v1`. Stability, similarity and style were provider defaults: the speech connector exposes no numeric controls or effective values for these settings. Pronunciation used Q-N-X and numbers written out in full. [Exact synthesis inputs, independent transcripts, timings and generation IDs](narration-check.json)
 
 | Block | Seconds (ffprobe) | Local MP3 SHA-256 |
 | --- | ---: | --- |
+| opening | 15.600000 | `8f326b5604b51edb292333b3da9f1844ebe12b234ac95d9eca74bebdce9948fe` |
 | research | 28.960000 | `22f17b877b8447f4bb1bb075bcf8eb9eb00169ce57b7af1f4a0a2d46542abbe5` |
 | question | 9.600000 | `f73fccea137e81eb2001b47e458163fb9e1bc289c08b628352d0eb8d5eecce61` |
 | live | 23.920000 | `5425f559d16283121cf9136ad5a0f764c8a5d607f0c7e8a75505812c31a7ab74` |
@@ -18,6 +19,10 @@ Model `eleven_v4`; independent recognizer `eleven_scribe_v1`. Stability, similar
 | end | 8.320000 | `814edfb6b5698da4c25e8cf22ee1d9f3062cdb6cd715f4f110657ba7a09067f9` |
 
 ## Synthesis inputs
+
+**opening**
+
+I wear an above-knee prosthesis on my left leg, and my right leg is injured too. Right now I walk with a walker. Every time I shift my weight, I'm trusting my prosthesis, and trusting that my other leg can take whatever the prosthesis doesn't.
 
 **research**
 

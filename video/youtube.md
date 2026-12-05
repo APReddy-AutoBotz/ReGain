@@ -4,23 +4,21 @@ What happens to the other leg when a virtual ankle loses its controller? ReGain 
 
 Simulation only. No device was worn.
 
-Narration partly generated with ElevenLabs from the creator's own voice.
+All narration was generated with ElevenLabs using the creator's own cloned voice.
 
 [Replay the measured results](https://apreddy-autobotz.github.io/ReGain/) · [Source code and evidence](https://github.com/APReddy-AutoBotz/ReGain)
 
 ## Chapters
 
-Draft times assume an 18-second opening. Replace them with the first frame of each section after the original opening and final audio are locked.
-
 - 00:00 Why I built ReGain
-- 00:18 Falls, weight shifts and software
-- 00:48 The simulation question
-- 00:58 Live QNX experiment
-- 01:22 The other foot after the failure
-- 01:38 Lower peak, more support
-- 01:57 Inside the supervisor
-- 02:11 Above-knee host research
-- 02:29 Simulation only
+- 00:16 Falls, weight shifts and software
+- 00:46 The simulation question
+- 00:56 Live QNX experiment
+- 01:20 The other foot after the failure
+- 01:36 Lower peak, more support
+- 01:55 Inside the supervisor
+- 02:09 Above-knee host research
+- 02:26 Simulation only
 
 ## Sources
 

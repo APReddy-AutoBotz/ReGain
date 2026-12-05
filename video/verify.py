@@ -1,6 +1,7 @@
 """Verify the final audio, make timed captions, inspect every shot and run frame OCR."""
 import argparse
 import csv
+import difflib
 import json
 import math
 import re
@@ -24,15 +25,26 @@ def captions(words):
     def flush():
         if chunk:
             text=" ".join(w["text"] for w in chunk)
+            lines=textwrap.wrap(text,42)
+            if len(lines)==2:
+                parts=text.split()
+                splits=[(" ".join(parts[:i])," ".join(parts[i:])) for i in range(1,len(parts))]
+                fits=[pair for pair in splits if max(map(len,pair))<=42]
+                def break_cost(pair):
+                    continuation=pair[1].lower().startswith(("on ","and ","but ","from ","when ","before ","in "))
+                    return abs(len(pair[0])-len(pair[1])) - 14*continuation
+                if fits: lines=min(fits,key=break_cost)
             cues.append(f"{len(cues)+1}\n{stamp(chunk[0]['start'])} --> {stamp(chunk[-1]['end'])}\n"+
-                        "\n".join(textwrap.wrap(text,42))+"\n")
+                        "\n".join(lines)+"\n")
             chunk.clear()
     for w in words:
         if chunk and (w["end"]-chunk[0]["start"]>4.4 or
                       len(" ".join(x["text"] for x in [*chunk,w]))>78):
             flush()
         chunk.append(w)
-        if w["text"].endswith((".","?","!")): flush()
+        if w["text"].endswith((".","?","!")) or (
+                w["text"].endswith(",") and len(chunk) >= 4 and w["end"]-chunk[0]["start"] >= 1.2):
+            flush()
     flush()
     return "\n".join(cues)
 
@@ -66,6 +78,25 @@ def match_final(transcript, claims):
     if any(r["verified"]!="yes" for r in claims):
         raise ValueError("Unverified claim still present")
     time_claims(words, claims)
+
+
+def check_mix_readback(transcript, srt, review):
+    """Require a complete independent reading and review any disagreement with the timed captions."""
+    audio = json.loads(transcript.read_bytes())
+    assert audio["movie_sha256"] == digest(OUT / "regain-demo.mp4")
+    expected = normalize(" ".join(w["text"] for w in audio["words"]))
+    lines = srt.read_text(encoding="utf-8-sig").splitlines()
+    actual = normalize(" ".join(s for s in lines if s.strip() and not s.strip().isdigit() and "-->" not in s))
+    matcher = difflib.SequenceMatcher(a=expected, b=actual, autojunk=False)
+    differences = [{"at_expected_word":i, "caption":" ".join(expected[i:j]), "recognized":" ".join(actual[k:l])}
+                   for kind,i,j,k,l in matcher.get_opcodes() if kind != "equal"]
+    result = {"raw_asr_sha256":digest(srt), "movie_sha256":audio["movie_sha256"],
+              "expected_words":len(expected), "recognized_words":len(actual), "differences":differences}
+    (OUT/"final-asr-diff.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    if differences:
+        reviewed = json.loads(review.read_bytes())
+        if any(reviewed.get(k) != v for k,v in result.items()) or not reviewed.get("review"):
+            raise ValueError("The final-mix ASR differences require review against the measured source audio")
 
 
 def inspect_pictures(movie, check, timeline, claims, *, prefix=""):
@@ -105,7 +136,9 @@ def inspect_pictures(movie, check, timeline, claims, *, prefix=""):
         artifacts.append(OUT/"edit"/(scene["id"]+"-section.mkv"))
         for i in range(len(scene["shots"])):
             artifacts.append(OUT/"edit"/f"{scene['id']}-{i}.mp4")
-    if not prefix: artifacts.append(VIDEO/"captions.en.srt")
+    if not prefix:
+        artifacts.extend([VIDEO/"captions.en.srt",OUT/"owner/opening.jpg",
+                          OUT/"aligned-words.json",OUT/"final-asr-diff.json"])
     hashes={p.relative_to(VIDEO).as_posix():digest(p) for p in sorted(artifacts)}
     (VIDEO/(prefix+"output-hashes.json")).write_text(json.dumps(hashes,indent=2)+"\n",encoding="utf-8")
 
@@ -127,6 +160,7 @@ def screen_flags(ocr):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("transcript",type=Path,nargs="?",help="Independent final-mix STT with word start/end seconds")
+    parser.add_argument("--asr-srt",type=Path,help="Unprompted transcription of the decoded final mix")
     parser.add_argument("--check-body",action="store_true",help="Inspect the narrator sections before the opening is available")
     args=parser.parse_args()
     if bool(args.transcript) == args.check_body:
@@ -151,6 +185,9 @@ def main():
         time_claims(words,claims)
         inspect_pictures(movie,check,timeline,claims,prefix=prefix)
         return
+    if args.asr_srt is None:
+        parser.error("Supply --asr-srt from the decoded final audio for full-cut verification")
+    check_mix_readback(args.transcript,args.asr_srt,VIDEO/"final-audio-review.json")
     match_final(args.transcript,claims)
     timeline=json.loads((OUT/"timeline.json").read_bytes())
     inspect_pictures(movie,check,timeline,claims)

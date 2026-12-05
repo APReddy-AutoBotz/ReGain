@@ -96,15 +96,9 @@ Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 
 def render_scene(scene):
     parts, timeline, frame_count = [], [], 0
-    audio = VIDEO / scene["audio"] if scene["audio"] != "original" else None
+    audio = VIDEO / scene["audio"]
     for i, shot in enumerate(scene["shots"]):
         s = dict(shot)
-        if "photo_and_recording" in s and not (VIDEO/s["file"]).exists():
-            pair=s["photo_and_recording"]
-            if not all((VIDEO/pair[k]).is_file() for k in ("file","audio")):
-                raise ValueError("Original owner opening required: opening.mp4 or opening.jpg and opening.wav in video/out/owner")
-            s["file"],s["still"]=pair["file"],True
-            audio=VIDEO/pair["audio"]
         if s.get("selection"):
             selected = json.loads((VIDEO/s["selection"]).read_bytes())
             take = VIDEO/selected["file"]
@@ -120,8 +114,6 @@ def render_scene(scene):
         media = VIDEO/name
         if not panel and not media.is_file():
             raise FileNotFoundError(media)
-        if not audio:
-            audio = media
         end = s["out"] if s["out"] is not None else float(probe(audio)["format"]["duration"])
         frames = round((end-s["in"])*FPS)
         if frames <= 0:
@@ -143,7 +135,8 @@ def render_scene(scene):
             inputs=["-ss",str(s["in"]),"-i",media]
         filters=f"ass=out/edit/{prefix}.ass"
         if scene["id"]=="opening":
-            filters="scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30"
+            filters=("scale=1920:1080:force_original_aspect_ratio=decrease:out_range=tv,"
+                     "format=yuv420p,setparams=range=limited,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30")
         part=OUT/"edit"/(prefix+".mp4")
         ff("-v","error",*inputs,"-frames:v",frames,"-an","-vf",filters,"-c:v","libx264","-preset","veryfast",
            "-threads","4","-profile:v","high","-crf","17","-pix_fmt","yuv420p",part)
@@ -199,7 +192,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     group=ap.add_mutually_exclusive_group()
     group.add_argument("--scenes",nargs="+",help="Render only the specified sections for internal checks")
-    group.add_argument("--check-body",action="store_true",help="Measure the eight locally rendered sections while the original opening is pending")
+    group.add_argument("--check-body",action="store_true",help="Measure the eight locally rendered sections after the opening")
     args=ap.parse_args()
     edl=json.loads((VIDEO/"edl.json").read_bytes())
     (OUT/"edit").mkdir(exist_ok=True,parents=True)
