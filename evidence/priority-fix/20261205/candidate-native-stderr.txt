@@ -1,0 +1,1 @@
+role=supervisor fifo=1 scheduler=2 requested=65 assigned=10 effective=10 set_error=1 get_error=0

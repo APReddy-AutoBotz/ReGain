@@ -1,0 +1,33 @@
+{
+  "id": "studio-two-36d0933a4f1741c4b19c78e71ef5eded",
+  "started_utc": "2026-12-05T17:21:03.281666+00:00",
+  "ended_utc": "2026-12-05T17:21:23.583030+00:00",
+  "status": "completed",
+  "steps": 1040,
+  "reason": null,
+  "config": {
+    "roles": "two-prosthesis",
+    "arm": "X2",
+    "direction": "right-to-left",
+    "offset": 0.0,
+    "profile": "restricted",
+    "degraded": false,
+    "policy_budget_ms": 50
+  },
+  "before_readback": {
+    "id": "studio-two-36d0933a4f1741c4b19c78e71ef5eded",
+    "utc": "2026-12-05T17:21:04.897243+00:00",
+    "steps": 8,
+    "status": "running"
+  },
+  "after_readback": {
+    "id": "studio-two-36d0933a4f1741c4b19c78e71ef5eded",
+    "utc": "2026-12-05T17:21:06.267011+00:00",
+    "steps": 76,
+    "status": "running"
+  },
+  "channel_exit": 0,
+  "decision_counts": {
+    "APPROVED": 260
+  }
+}
