@@ -1,0 +1,133 @@
+{
+  "take": "take-04",
+  "started_utc": "2026-12-05T07:24:37.866Z",
+  "status": "CAPTURED",
+  "events": [
+    {
+      "action": "capture-ready",
+      "recorded_frame": 28,
+      "wall_utc": "2026-12-05T07:25:01.938Z"
+    },
+    {
+      "action": "start-click",
+      "recorded_frame": 154,
+      "wall_utc": "2026-12-05T07:25:06.282Z"
+    },
+    {
+      "action": "stop-left-click",
+      "recorded_frame": 212,
+      "wall_utc": "2026-12-05T07:25:08.281Z"
+    },
+    {
+      "action": "feet-camera",
+      "recorded_frame": 212,
+      "wall_utc": "2026-12-05T07:25:08.303Z"
+    },
+    {
+      "action": "completed",
+      "recorded_frame": 824,
+      "wall_utc": "2026-12-05T07:25:31.152Z"
+    }
+  ],
+  "host": {
+    "cpu_percent": 19,
+    "free_kib": 2386712,
+    "total_kib": 16462712
+  },
+  "browser_dimensions": {
+    "inner": [
+      1454,
+      1018
+    ],
+    "outer": [
+      1470,
+      1102
+    ],
+    "dpr": 1
+  },
+  "session": "studio-two-9d822451124c451f93328baf609c7c10",
+  "terminal": "completed",
+  "manifest": {
+    "roles": "two-prosthesis",
+    "direction": "right-to-left",
+    "mode": "LIVE NATIVE-QNX",
+    "production_elf_sha256": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+    "transport": "stdio",
+    "initial_state_sha256": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+    "conditioning_source": "Stage C HOST-ONLY, repeat 1",
+    "steps_per_interval": 4,
+    "requested_intervals": 260,
+    "physics_timestep_s": 0.0025,
+    "host_gate_timeout_ns": 1000000000,
+    "guest_watchdog_ns": 250000000,
+    "policy_budget_ms": 50,
+    "result": {
+      "session_id": "studio-two-9d822451124c451f93328baf609c7c10",
+      "arm": "X2",
+      "direction": "right-to-left",
+      "offset_m_s": 0,
+      "repeat": 1,
+      "completed": true,
+      "termination": "completed",
+      "samples": 1041,
+      "window_samples": 321,
+      "weight_n": 279.98055941166155,
+      "peak_abs_pitch_rad": 0.021115471542760934,
+      "min_com_z_m": 0.7634502187512512,
+      "normal_excess_peak_n": 46.647065430439284,
+      "normal_excess_duration_s": 0.41000000000000003,
+      "normal_excess_integral_n_s": 18.363743422542225,
+      "peak_abs_support_x_n": 11.855472729413538,
+      "rms_support_x_n": 8.779650365514225,
+      "peak_abs_support_y_nm": 0,
+      "rms_support_y_nm": 0,
+      "peak_abs_support_z_n": 0,
+      "rms_support_z_n": 0,
+      "loaded_peak_resultant_n": 270.6587400030546,
+      "loaded_peak_normal_n": 270.63151295976854,
+      "left_peak_resultant_n": 264.1231271684425,
+      "left_peak_normal_n": 263.9860508759545,
+      "left_command_total_variation": 0.10255924657865802,
+      "left_peak_slew_per_s": 2,
+      "left_peak_abs_command": 0.051067356420424606,
+      "right_peak_resultant_n": 270.6587400030546,
+      "right_peak_normal_n": 270.63151295976854,
+      "right_command_total_variation": 0.3566796630845123,
+      "right_peak_slew_per_s": 2,
+      "right_peak_abs_command": 0.20122657138418804,
+      "peak_abs_pitch_rate_rad_s": 0.0780485695062971,
+      "initial_state_sha256": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state_sha256": "9cf6de27929b171b557d0737b459fcfeb5774c468441e7d903207e210b7652fb",
+      "attempted": 260,
+      "approved": 260,
+      "steps": 1040
+    },
+    "channel_exit": 0
+  },
+  "steps": 1040,
+  "native_events": [
+    {
+      "kind": "policy_killed",
+      "utc": "2026-12-05T07:25:08.299973+00:00",
+      "host_monotonic_ns": "337664328000000",
+      "joint": "left",
+      "before_seq": 9
+    }
+  ],
+  "raw_sha256": "f762a7e86af26b2fe062b6906885c27d31c0d84a1211a9a8f7d2638ed39ccb94",
+  "export_sha256": "837434fd9e1bd4a5201a82558e3d78beeec263db8b0c986a85836209d99fff82",
+  "ffprobe": {
+    "streams": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "1049"
+      }
+    ],
+    "format": {
+      "duration": "34.966000"
+    }
+  },
+  "ended_utc": "2026-12-05T07:25:39.566Z"
+}

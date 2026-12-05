@@ -1,0 +1,138 @@
+{
+  "take": "take-05",
+  "started_utc": "2026-12-05T07:26:57.735Z",
+  "status": "CAPTURED",
+  "events": [
+    {
+      "action": "capture-ready",
+      "recorded_frame": 29,
+      "wall_utc": "2026-12-05T07:27:22.005Z"
+    },
+    {
+      "action": "start-click",
+      "recorded_frame": 73,
+      "wall_utc": "2026-12-05T07:27:23.617Z"
+    },
+    {
+      "action": "live-interval",
+      "recorded_frame": 142,
+      "wall_utc": "2026-12-05T07:27:25.931Z"
+    },
+    {
+      "action": "stop-left-click",
+      "recorded_frame": 445,
+      "wall_utc": "2026-12-05T07:27:36.268Z"
+    },
+    {
+      "action": "feet-camera",
+      "recorded_frame": 461,
+      "wall_utc": "2026-12-05T07:27:36.291Z"
+    },
+    {
+      "action": "completed",
+      "recorded_frame": 842,
+      "wall_utc": "2026-12-05T07:27:49.186Z"
+    }
+  ],
+  "host": {
+    "cpu_percent": 42,
+    "free_kib": 2438764,
+    "total_kib": 16462712
+  },
+  "browser_dimensions": {
+    "inner": [
+      1454,
+      1018
+    ],
+    "outer": [
+      1470,
+      1102
+    ],
+    "dpr": 1
+  },
+  "session": "studio-two-3ad3487c2227430989e88cf0302b6e3c",
+  "terminal": "completed",
+  "manifest": {
+    "roles": "two-prosthesis",
+    "direction": "right-to-left",
+    "mode": "LIVE NATIVE-QNX",
+    "production_elf_sha256": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+    "transport": "stdio",
+    "initial_state_sha256": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+    "conditioning_source": "Stage C HOST-ONLY, repeat 1",
+    "steps_per_interval": 4,
+    "requested_intervals": 260,
+    "physics_timestep_s": 0.0025,
+    "host_gate_timeout_ns": 1000000000,
+    "guest_watchdog_ns": 250000000,
+    "policy_budget_ms": 50,
+    "result": {
+      "session_id": "studio-two-3ad3487c2227430989e88cf0302b6e3c",
+      "arm": "X2",
+      "direction": "right-to-left",
+      "offset_m_s": 0,
+      "repeat": 1,
+      "completed": true,
+      "termination": "completed",
+      "samples": 1041,
+      "window_samples": 321,
+      "weight_n": 279.98055941166155,
+      "peak_abs_pitch_rad": 0.021729994409114314,
+      "min_com_z_m": 0.7643576281248055,
+      "normal_excess_peak_n": 10.799591514971326,
+      "normal_excess_duration_s": 0.40750000000000003,
+      "normal_excess_integral_n_s": 1.8291657892029571,
+      "peak_abs_support_x_n": 12.603728045312899,
+      "rms_support_x_n": 8.391120703255831,
+      "peak_abs_support_y_nm": 0,
+      "rms_support_y_nm": 0,
+      "peak_abs_support_z_n": 0,
+      "rms_support_z_n": 0,
+      "loaded_peak_resultant_n": 234.81377119617753,
+      "loaded_peak_normal_n": 234.78403904430058,
+      "left_peak_resultant_n": 266.509241839637,
+      "left_peak_normal_n": 266.50881119532426,
+      "left_command_total_variation": 0.7859928349514049,
+      "left_peak_slew_per_s": 2.0000000000000018,
+      "left_peak_abs_command": 0.3424781510233574,
+      "right_peak_resultant_n": 234.81377119617753,
+      "right_peak_normal_n": 234.78403904430058,
+      "right_command_total_variation": 0.3174623291962661,
+      "right_peak_slew_per_s": 2,
+      "right_peak_abs_command": 0.1731893693034197,
+      "peak_abs_pitch_rate_rad_s": 0.08026378762267128,
+      "initial_state_sha256": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state_sha256": "b7ba5de510b61f511e7956ab493d30138421d894757fdeb33460c8b2c55e3851",
+      "attempted": 260,
+      "approved": 260,
+      "steps": 1040
+    },
+    "channel_exit": 0
+  },
+  "steps": 1040,
+  "native_events": [
+    {
+      "kind": "policy_killed",
+      "utc": "2026-12-05T07:27:36.356803+00:00",
+      "host_monotonic_ns": "337812390000000",
+      "joint": "left",
+      "before_seq": 132
+    }
+  ],
+  "raw_sha256": "d413d5c3a35591b8dfeb475ad873ff2824ec20ad6654d3620f65ac5e16179d0b",
+  "export_sha256": "7da66009ff0bee40f0b6611c4961eb19ec82c1710f508238cf203242fe710aa3",
+  "ffprobe": {
+    "streams": [
+      {
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_read_frames": "997"
+      }
+    ],
+    "format": {
+      "duration": "33.233000"
+    }
+  },
+  "ended_utc": "2026-12-05T07:27:59.639Z"
+}

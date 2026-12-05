@@ -1,0 +1,123 @@
+{
+  "raw_asr_sha256": "b0314f203c6ab3cf02bc4233ecca2ff59333f88049c52bdd93c874aa3cc1a818",
+  "movie_sha256": "d1d07231eff49856088b8114a06ae682fd263bbe726f972048282d0abba279da",
+  "expected_words": 380,
+  "recognized_words": 377,
+  "differences": [
+    {
+      "at_expected_word": 153,
+      "caption": "qnx eight",
+      "recognized": "qnx8 eat"
+    },
+    {
+      "at_expected_word": 226,
+      "caption": "the",
+      "recognized": ""
+    },
+    {
+      "at_expected_word": 237,
+      "caption": "twelve and a half percent",
+      "recognized": "12 5"
+    },
+    {
+      "at_expected_word": 246,
+      "caption": "regain",
+      "recognized": "regang"
+    },
+    {
+      "at_expected_word": 285,
+      "caption": "regain",
+      "recognized": "regang"
+    },
+    {
+      "at_expected_word": 324,
+      "caption": "host",
+      "recognized": "horse"
+    },
+    {
+      "at_expected_word": 346,
+      "caption": "brake",
+      "recognized": "greek"
+    },
+    {
+      "at_expected_word": 360,
+      "caption": "regain",
+      "recognized": "regang"
+    },
+    {
+      "at_expected_word": 368,
+      "caption": "",
+      "recognized": "neck"
+    }
+  ],
+  "review": {
+    "153": "The raw recognition spells QNX8, then adds Eat at the 60-second window boundary immediately before Each. The uninterrupted source transcription reads Q-N-X eight. Each. The live waveform matches the transcribed source. The second mix readback gives QNX8 followed by Each across this boundary.",
+    "226": "The whole-mix recognizer drops the article before right foot's. The separate recording transcription includes The, and the full force section matches it at zero offset. The second mix readback recovered The right foot’s peak load rises.",
+    "237": "The raw SRT writes 12.5%. This is the spoken twelve and a half percent. Punctuation stripping accounts for the displayed tokens 12 5.",
+    "246": "The recognizer renders the project name Regang at the opening of the trade-off. ReGain is the spelling in the original, independently transcribed and waveform-matched source.",
+    "285": "Same project-name transcription on reports it. The trade-off finishes with the matching source waveform.",
+    "324": "The uninterrupted large-model check on the actual knee and closing sections reads host simulation. The block transcription agrees.",
+    "346": "The second check reads break slipped, a homophone. The frozen report, on-screen fixed brake and source transcription establish the spelling brake.",
+    "360": "The large-model closing check reads Regain. Captions use the project's capitalisation.",
+    "368": "The small recognizer repeats an incomplete next as neck at a 30-second window boundary. The continuous large-model readback gives The knee is next once."
+  },
+  "recognizer": "Unprompted local whisper.cpp small.en (q5_1) on decoded 48 kHz final stereo PCM, 30-second windows. Follow-up unprompted large-v3-turbo (q5_0) on the knee and closing excerpt. Also checked the start of the live section and the force claim from the delivered MP4 using the large model.",
+  "pcm_s16le_sha256": "7a96a4e7d4e5c6e15914d83831359380f47dd462ec007ea099262d9a1f2cf27a",
+  "block_alignment": {
+    "opening": {
+      "source_sha256": "8f326b5604b51edb292333b3da9f1844ebe12b234ac95d9eca74bebdce9948fe",
+      "lag_ms": 0.0,
+      "voiced_windows": 56,
+      "minimum_correlation": 0.99186
+    },
+    "research": {
+      "source_sha256": "22f17b877b8447f4bb1bb075bcf8eb9eb00169ce57b7af1f4a0a2d46542abbe5",
+      "lag_ms": 0.0,
+      "voiced_windows": 109,
+      "minimum_correlation": 0.96886
+    },
+    "question": {
+      "source_sha256": "f73fccea137e81eb2001b47e458163fb9e1bc289c08b628352d0eb8d5eecce61",
+      "lag_ms": 0.0,
+      "voiced_windows": 35,
+      "minimum_correlation": 0.98501
+    },
+    "live": {
+      "source_sha256": "5425f559d16283121cf9136ad5a0f764c8a5d607f0c7e8a75505812c31a7ab74",
+      "lag_ms": 0.0,
+      "voiced_windows": 84,
+      "minimum_correlation": 0.95323
+    },
+    "failure": {
+      "source_sha256": "a9b3b693ece11e88198a9bc9f99a133e044eab0411dc172b5fe72506ee3de336",
+      "lag_ms": 0.0,
+      "voiced_windows": 51,
+      "minimum_correlation": 0.94981
+    },
+    "tradeoff": {
+      "source_sha256": "d89b272c536c73f1cf3bec8f9c1fa9996429499577664c0105c81c0aeb96dc0e",
+      "lag_ms": 0.0,
+      "voiced_windows": 56,
+      "minimum_correlation": 0.94282
+    },
+    "diagnostics": {
+      "source_sha256": "b47c2dc5b076eeeba009f661632f465dab753b55baa1fabd669c0c7142ffcc19",
+      "lag_ms": 0.0,
+      "voiced_windows": 48,
+      "minimum_correlation": 0.98466
+    },
+    "knee": {
+      "source_sha256": "29c1f6b417dd2356827aa9e7d045b407aaf4fad278733665f537b4608303fa69",
+      "lag_ms": 0.0,
+      "voiced_windows": 61,
+      "minimum_correlation": 0.9679
+    },
+    "end": {
+      "source_sha256": "814edfb6b5698da4c25e8cf22ee1d9f3062cdb6cd715f4f110657ba7a09067f9",
+      "lag_ms": 0.0,
+      "voiced_windows": 28,
+      "minimum_correlation": 0.99587
+    }
+  },
+  "unexplained_differences": []
+}

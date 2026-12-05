@@ -1,0 +1,253 @@
+{
+  "status": "Owner-selected photograph and nine narration blocks in the creator's saved voice.",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "scope": "Simulation only",
+  "scenes": [
+    {
+      "id": "opening",
+      "label": null,
+      "audio": "out/audio/opening.mp3",
+      "claims": [
+        "O1"
+      ],
+      "shots": [
+        {
+          "file": "out/owner/opening.jpg",
+          "in": 0,
+          "out": 16.2,
+          "still": true
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Published research",
+      "audio": "out/audio/research.mp3",
+      "claims": [
+        "R1",
+        "R2",
+        "R3",
+        "R4"
+      ],
+      "shots": [
+        {
+          "file": "out/shots/rehab.mp4",
+          "in": 0,
+          "out": 2.6,
+          "label": "Recorded native QNX 8.0 run"
+        },
+        {
+          "file": "card",
+          "in": 0,
+          "out": 5.3,
+          "still": true,
+          "caption": "52.4% reported a fall in the past year.\nMiller et al. · Arch Phys Med Rehabil · 2001"
+        },
+        {
+          "file": "card",
+          "in": 0,
+          "out": 6.1,
+          "still": true,
+          "caption": "Weight shifts during transfers were the most frequent fall pattern.\nAnderson et al. · PM&R · 2021"
+        },
+        {
+          "file": "card",
+          "in": 0,
+          "out": 9.3,
+          "still": true,
+          "caption": "Two knee models had fewer injurious falls than a published benchmark.\nCampbell et al. · J Rehabil Assist Technol Eng · 2020"
+        },
+        {
+          "file": "card",
+          "in": 0,
+          "out": 6.5,
+          "still": true,
+          "caption": "Firmware could trigger shutdown and a fall.\nFDA · Class 2 recall Z-1789-2024 · 2024"
+        }
+      ]
+    },
+    {
+      "id": "question",
+      "label": "Recorded native QNX 8.0 run",
+      "audio": "out/audio/question.mp3",
+      "claims": [
+        "Q1"
+      ],
+      "shots": [
+        {
+          "file": "out/shots/rehab.mp4",
+          "in": 0,
+          "out": 2.6
+        },
+        {
+          "file": "out/shots/rehab-end.png",
+          "in": 0,
+          "out": 8,
+          "still": true,
+          "caption": "Recorded end pose"
+        }
+      ]
+    },
+    {
+      "id": "live",
+      "label": "LIVE · QNX 8.0 target",
+      "audio": "out/audio/live.mp3",
+      "claims": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "shots": [
+        {
+          "file": "takes/take-06/raw.mkv",
+          "in": 4.4,
+          "out": 28.4,
+          "selection": "takes/selected.json",
+          "same_take": true,
+          "original": true
+        }
+      ]
+    },
+    {
+      "id": "failure",
+      "label": "Recorded native QNX 8.0 run",
+      "audio": "out/audio/failure.mp3",
+      "claims": [
+        "F1",
+        "F2"
+      ],
+      "shots": [
+        {
+          "file": "out/shots/left-feet.mp4",
+          "in": 0,
+          "out": 2.6
+        },
+        {
+          "file": "out/shots/fault-41.png",
+          "in": 0,
+          "out": 5.4,
+          "still": true,
+          "caption": "Cycle 41 · recorded fault frame"
+        },
+        {
+          "file": "out/shots/end-260.png",
+          "in": 0,
+          "out": 8,
+          "still": true,
+          "caption": "Cycle 260 · end pose\nRight-foot peak   234.8 → 269.8 N   |   +35.0 N"
+        }
+      ]
+    },
+    {
+      "id": "tradeoff",
+      "label": "Recorded native QNX 8.0 run",
+      "audio": "out/audio/tradeoff.mp3",
+      "claims": [
+        "T1",
+        "T2"
+      ],
+      "shots": [
+        {
+          "file": "out/shots/trade-side.mp4",
+          "in": 0,
+          "out": 2.6
+        },
+        {
+          "file": "out/shots/trade-end.png",
+          "in": 0,
+          "out": 16,
+          "still": true,
+          "caption": "Right-foot peak   258.6 → 234.8 N\nRMS harness force   7.2931 → 7.3242 N   |   Combined criterion: FAIL"
+        }
+      ]
+    },
+    {
+      "id": "diagnostics",
+      "label": "Recorded native QNX 8.0 run",
+      "audio": "out/audio/diagnostics.mp3",
+      "claims": [
+        "D1"
+      ],
+      "shots": [
+        {
+          "file": "methods",
+          "in": 0,
+          "out": 3.5,
+          "still": true
+        },
+        {
+          "file": "trace",
+          "in": 0,
+          "out": 4,
+          "still": true
+        },
+        {
+          "file": "device",
+          "in": 0,
+          "out": 6.5,
+          "still": true
+        }
+      ]
+    },
+    {
+      "id": "knee",
+      "label": "Host simulation research preview · not run on QNX",
+      "audio": "out/audio/knee.mp3",
+      "claims": [
+        "K1",
+        "K2",
+        "K3"
+      ],
+      "shots": [
+        {
+          "file": "out/shots/k2.mp4",
+          "in": 0,
+          "out": 2.6
+        },
+        {
+          "file": "out/shots/k2-end.png",
+          "in": 0,
+          "out": 7.8,
+          "still": true,
+          "caption": "K2 · about 40° additional flexion"
+        },
+        {
+          "file": "out/shots/k3-fixed.mp4",
+          "in": 0,
+          "out": 2.6
+        },
+        {
+          "file": "out/shots/k3-strong.mp4",
+          "in": 0,
+          "out": 2.6
+        },
+        {
+          "file": "out/shots/k3-strong-end.png",
+          "in": 0,
+          "out": 1.9,
+          "still": true,
+          "caption": "Stronger fixed brake · greater harness support"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "label": "Recorded native QNX 8.0 run",
+      "audio": "out/audio/end.mp3",
+      "claims": [
+        "E1"
+      ],
+      "shots": [
+        {
+          "file": "out/shots/rehab-end.png",
+          "in": 0,
+          "out": 9.5,
+          "still": true,
+          "caption": "Simulation only\ngithub.com/APReddy-AutoBotz/ReGain\napreddy-autobotz.github.io/ReGain/"
+        }
+      ]
+    }
+  ]
+}

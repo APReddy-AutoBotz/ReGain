@@ -1,0 +1,10 @@
+{
+  "command": "uname -srm",
+  "exit": 0,
+  "stdout": [
+    "+ uname -srm",
+    "QNX 8.0.0 x86pc"
+  ],
+  "hwnd": 1642248,
+  "pid": 11764
+}
