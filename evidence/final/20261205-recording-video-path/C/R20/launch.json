@@ -1,0 +1,16 @@
+{
+  "slot": "R20",
+  "id": "studio-two-5d323d1c596e490186cf640eb928cf37",
+  "config": {
+    "roles": "two-prosthesis",
+    "arm": "X2",
+    "direction": "right-to-left",
+    "offset": 0,
+    "profile": "restricted",
+    "degraded": true,
+    "policy_budget_ms": 50
+  },
+  "transport": "stdio",
+  "started_utc": "2026-12-05T02:40:11.615519+00:00",
+  "native_request_utc": "2026-12-05T02:40:11.630408+00:00"
+}

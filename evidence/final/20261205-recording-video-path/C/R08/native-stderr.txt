@@ -1,0 +1,9 @@
+role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0
+role=left-policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=right-policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0
+role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+bound role=0 pid=26120226 scoid=65539
+bound role=2 pid=26120225 scoid=65537
+bound role=1 pid=26120224 scoid=65538
+role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0
+service_decision seq=1 channel=fixed assigned=10 effective=10

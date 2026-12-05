@@ -1,0 +1,45 @@
+{
+  "before": {
+    "command": "pidin -F '%a %e %A'",
+    "started_utc": "2026-12-05T02:31:04.699758+00:00",
+    "ended_utc": "2026-12-05T02:31:05.578546+00:00",
+    "exit": 0,
+    "stderr": "",
+    "regain_processes": [
+      {
+        "pid": 25735198,
+        "ppid": "8011807",
+        "program": "/tmp/regain-final-t34-9564192/paired",
+        "arguments": [
+          "final-t34-recording"
+        ]
+      }
+    ],
+    "paired_controllers": []
+  },
+  "release": {
+    "command": "set -- $(pidin -p 25735198 arguments | tail -n 1); test \"$1\" = 25735198 && test \"$2\" = /tmp/regain-final-t34-9564192/paired && test \"$3\" = final-t34-recording && kill \"$1\"",
+    "started_utc": "2026-12-05T02:31:05.580580+00:00",
+    "ended_utc": "2026-12-05T02:31:06.348907+00:00",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "after": {
+    "command": "pidin -F '%a %e %A'",
+    "started_utc": "2026-12-05T02:31:06.856003+00:00",
+    "ended_utc": "2026-12-05T02:31:07.293963+00:00",
+    "exit": 0,
+    "stderr": "",
+    "regain_processes": [],
+    "paired_controllers": []
+  },
+  "node_released": {
+    "command": "test ! -e /dev/regain/status",
+    "started_utc": "2026-12-05T02:31:07.293963+00:00",
+    "ended_utc": "2026-12-05T02:31:07.768204+00:00",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "digests": {
+    "command": "openssl dgst -sha256 /tmp/regain-20261128/regain-two-diag-297899947bf93b46 /tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6",
+    "started_utc": "2026-12-05T02:24:49.601681+00:00",
+    "ended_utc": "2026-12-05T02:24:50.035090+00:00",
+    "exit": 0,
+    "stdout": "SHA2-256(/tmp/regain-20261128/regain-two-diag-297899947bf93b46)= 297899947bf93b4651c10373823567c37856a3b9227c3b3d6a8014ecfe6fd400\nSHA2-256(/tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6)= feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+    "stderr": ""
+  },
+  "regain_processes": {
+    "command": "pidin -F '%a %e %A'",
+    "started_utc": "2026-12-05T02:24:50.035090+00:00",
+    "ended_utc": "2026-12-05T02:24:50.435553+00:00",
+    "exit": 0,
+    "stderr": "",
+    "regain_processes": [
+      {
+        "pid": 16998430,
+        "ppid": "8011807",
+        "program": "/tmp/regain-final-t34-9564192/paired",
+        "arguments": [
+          "final-t34-lastpolish"
+        ]
+      }
+    ],
+    "paired_controllers": []
+  },
+  "existing_device": {
+    "command": "if test -e /dev/regain/status; then cat /dev/regain/status; else echo DEVICE_FREE; fi",
+    "started_utc": "2026-12-05T02:24:50.436557+00:00",
+    "ended_utc": "2026-12-05T02:24:50.842746+00:00",
+    "exit": 0,
+    "stdout": "session=final-t34-lastpolish state=STALE left_age_ns=43495773028750 right_age_ns=43495773028750",
+    "stderr": ""
+  },
+  "expected_reader": "297899947bf93b4651c10373823567c37856a3b9227c3b3d6a8014ecfe6fd400",
+  "expected_supervisor": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35"
+}
