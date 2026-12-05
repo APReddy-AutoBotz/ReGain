@@ -40,6 +40,9 @@ local/
 private/
 # Raw run output (publish reviewed evidence selectively)
 runs/
+video/out/
+video/takes/*/raw*
+video/takes/*/*.zip
 *.mp4
 *.mov
 .DS_Store

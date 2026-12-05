@@ -1,0 +1,14 @@
+{
+  "a2e8ca053cb239ec0f44c70a717613171d5ca1669cdd91161cfb6f2893f7a386": {
+    "tokens": ["I.ee"],
+    "reading": "Frame 1308 of the body edit. The horizontal support field reads 1.00 N."
+  },
+  "b8707a4a769073a1cd7a3389304a14eeb22e96cb8819dd23433fbf6d34e63434": {
+    "tokens": ["le.ee"],
+    "reading": "Frame 1580 of the body edit. The horizontal support field reads −10.00 N."
+  },
+  "4d9c37c96003104ba2a8717b202e0630d548573102413759ced7e2f6e6e1ffb8": {
+    "tokens": ["le.ge"],
+    "reading": "Frame 1800 of the body edit. The horizontal support field reads −10.90 N."
+  }
+}

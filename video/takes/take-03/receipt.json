@@ -1,0 +1,24 @@
+{
+  "take": "take-03",
+  "started_utc": "2026-12-05T07:20:50.243Z",
+  "status": "FAIL",
+  "events": [],
+  "host": {
+    "cpu_percent": 34,
+    "free_kib": 2481584,
+    "total_kib": 16462712
+  },
+  "browser_dimensions": {
+    "inner": [
+      1454,
+      1018
+    ],
+    "outer": [
+      1470,
+      1102
+    ],
+    "dpr": 1
+  },
+  "error": "No frames from both application windows:  000002beffb54b00] Error configuring filter graph: Generic error in an external library\r\n[fc#0 @ 000002beffb54b00] Task finished with error: Generic error in an external library\r\n[vost#0:0/libx264 @ 000002beffc02180] [enc:libx264 @ 000002beffb5afc0] Could not open encoder before EOF\r\n[vost#0:0/libx264 @ 000002beffc02180] Task finished with error: Invalid argument\r\n[vost#0:0/libx264 @ 000002beffc02180] Terminating thread with error: Invalid argument\r\n[fc#0 @ 000002beffb54b00] Terminating thread with error: Generic error in an external library\r\n[out#0/matroska @ 000002beffbfd540] Nothing was written into output file, because at least one of its streams received no packets.\r\nframe=    0 fps=0.0 q=0.0 Lsize=       0KiB time=N/A bitrate=N/A speed=N/A elapsed=0:00:01.01    \r\nConversion failed!\r\n",
+  "ended_utc": "2026-12-05T07:21:08.884Z"
+}

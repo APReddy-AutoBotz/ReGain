@@ -1,0 +1,24 @@
+{
+  "take": "take-02",
+  "started_utc": "2026-12-05T07:19:24.550Z",
+  "status": "FAIL",
+  "events": [],
+  "host": {
+    "cpu_percent": 42,
+    "free_kib": 2202892,
+    "total_kib": 16462712
+  },
+  "browser_dimensions": {
+    "inner": [
+      1454,
+      1018
+    ],
+    "outer": [
+      1470,
+      1102
+    ],
+    "dpr": 1
+  },
+  "error": "No frames from both application windows: Failed to set value '.25' for option 'stats_period': Invalid argument\r\nError parsing global options: Invalid argument\r\n",
+  "ended_utc": "2026-12-05T07:19:53.762Z"
+}
