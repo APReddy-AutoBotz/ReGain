@@ -1,0 +1,85 @@
+{
+  "slot": "R19",
+  "verdict": "PASS",
+  "id": "studio-two-c690c509217c488587a244d90a3e9f1b",
+  "config": {
+    "roles": "two-prosthesis",
+    "arm": "X2",
+    "direction": "right-to-left",
+    "offset": 0,
+    "profile": "restricted",
+    "degraded": true,
+    "policy_budget_ms": 50
+  },
+  "started_utc": "2026-12-05T02:39:50.155447+00:00",
+  "ended_utc": "2026-12-05T02:40:09.145997+00:00",
+  "elapsed_to_close_s": 19.15600000001723,
+  "reason": null,
+  "last_decision": {
+    "type": "DECISION",
+    "version": 2,
+    "generation": 1,
+    "session_id": "studio-two-c690c509217c488587a244d90a3e9f1b",
+    "seq": 260,
+    "host_sent_monotonic_ns": "320565015000000",
+    "received_ns": "128858500346828",
+    "decided_ns": "128858500499876",
+    "joints": {
+      "left_ankle": {
+        "status": "DEGRADED_APPROVED",
+        "command": 0,
+        "reason": "DISCONNECTED"
+      },
+      "right_ankle": {
+        "status": "APPROVED",
+        "command": -0.05574075199878836,
+        "reason": "OK"
+      }
+    }
+  },
+  "audit": {
+    "checks": {
+      "ready": true,
+      "status_completed": true,
+      "true_stdio": true,
+      "channel_exit_zero": true,
+      "steps": true,
+      "ordered_fresh_approved_pairs": true,
+      "correct_joint_sequence": true,
+      "kill_request": true,
+      "kill_ack": true,
+      "closed": true,
+      "frozen_config": true,
+      "worker_exception_absent": true
+    },
+    "observed_intervals": 260,
+    "last_step": 1040,
+    "joint_status_counts": {
+      "left_ankle": {
+        "APPROVED": 40,
+        "DEGRADED_APPROVED": 220
+      },
+      "right_ankle": {
+        "APPROVED": 260
+      }
+    },
+    "invalid_steps": 0,
+    "bad_interval_sequences": [],
+    "unexpected_status_sequences": [],
+    "kill_requests": [
+      [
+        "left",
+        160
+      ]
+    ],
+    "kill_receipts": [
+      [
+        "left",
+        41
+      ]
+    ],
+    "channel_exit": 0,
+    "ready": true,
+    "status": "completed"
+  }
+}

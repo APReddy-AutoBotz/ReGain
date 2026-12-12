@@ -1,0 +1,29 @@
+{
+  "host": {
+    "started_utc": "2026-12-05T02:40:31.614249+00:00",
+    "ended_utc": "2026-12-05T02:40:35.597474+00:00",
+    "process_query_exit": 0,
+    "query_error": "",
+    "identified_jobs": [],
+    "checked_loopback_ports": [
+      8765,
+      8772,
+      8773,
+      8798,
+      8799,
+      8803,
+      8810,
+      8811
+    ],
+    "listening_ports": []
+  },
+  "guest": {
+    "command": "pidin -F '%a %e %A'",
+    "started_utc": "2026-12-05T02:40:35.598709+00:00",
+    "ended_utc": "2026-12-05T02:40:35.915047+00:00",
+    "exit": 0,
+    "stderr": "",
+    "regain_processes": [],
+    "paired_controllers": []
+  }
+}

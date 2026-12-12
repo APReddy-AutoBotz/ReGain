@@ -1,0 +1,19 @@
+{
+  "block": "B",
+  "attempted": 1,
+  "verdict": "PASS",
+  "failure_class": null,
+  "reason": "",
+  "command": [
+    "D:\\ReGain\\.venv\\Scripts\\python.exe",
+    "-B",
+    "evidence/final/20261204-diagnostics/t34.py",
+    "pair",
+    "final-t34-recording",
+    "evidence/final/20261205-recording-video-path/B/t34-pair"
+  ],
+  "started_utc": "2026-12-05T02:30:39.285678+00:00",
+  "ended_utc": "2026-12-05T02:30:46.587246+00:00",
+  "elapsed_s": 7.313000000023749,
+  "exit": 0
+}

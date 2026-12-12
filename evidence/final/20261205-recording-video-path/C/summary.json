@@ -1,0 +1,410 @@
+{
+  "attempted": 20,
+  "passed": 20,
+  "failed": 0,
+  "failure_classes": {},
+  "unique_nonempty_session_ids": 20,
+  "all_closed": true,
+  "rows": [
+    {
+      "slot": "R01",
+      "verdict": "PASS",
+      "id": "studio-two-26763267241d4c0f9c49a72c1cceb048",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:31:55.854197+00:00",
+      "ended_utc": "2026-12-05T02:32:21.101530+00:00",
+      "outer_elapsed_s": 25.25,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R01"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R02",
+      "verdict": "PASS",
+      "id": "studio-two-0fcb163a55b540549d00f2e2a0a498ad",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:32:21.103606+00:00",
+      "ended_utc": "2026-12-05T02:33:27.612610+00:00",
+      "outer_elapsed_s": 66.5,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R02"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R03",
+      "verdict": "PASS",
+      "id": "studio-two-6eac818af3dd491f8d43805b807d918e",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:33:27.612610+00:00",
+      "ended_utc": "2026-12-05T02:33:52.769460+00:00",
+      "outer_elapsed_s": 25.155999999959022,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R03"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R04",
+      "verdict": "PASS",
+      "id": "studio-two-6480a6752c794925ad6d1dd5620ee951",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:33:52.773577+00:00",
+      "ended_utc": "2026-12-05T02:34:18.180294+00:00",
+      "outer_elapsed_s": 25.40600000001723,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R04"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R05",
+      "verdict": "PASS",
+      "id": "studio-two-e64b458617c142eba18fd848ae585fea",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:34:18.183283+00:00",
+      "ended_utc": "2026-12-05T02:34:41.926406+00:00",
+      "outer_elapsed_s": 23.73499999998603,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R05"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R06",
+      "verdict": "PASS",
+      "id": "studio-two-2d5e66c7e01f494c8467af6faace8643",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:34:41.931100+00:00",
+      "ended_utc": "2026-12-05T02:35:07.622785+00:00",
+      "outer_elapsed_s": 25.68800000002375,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R06"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R07",
+      "verdict": "PASS",
+      "id": "studio-two-e79cfe8a6c4e4eb796d4e9065509ccec",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:35:07.639307+00:00",
+      "ended_utc": "2026-12-05T02:35:33.357986+00:00",
+      "outer_elapsed_s": 25.719000000040978,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R07"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R08",
+      "verdict": "PASS",
+      "id": "studio-two-b7c374502222481a8b33f6a7e6a765e5",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:35:33.367383+00:00",
+      "ended_utc": "2026-12-05T02:35:58.435307+00:00",
+      "outer_elapsed_s": 25.06199999997625,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R08"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R09",
+      "verdict": "PASS",
+      "id": "studio-two-e277a76434624097afa2f96926c3d511",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:35:58.440460+00:00",
+      "ended_utc": "2026-12-05T02:36:29.339298+00:00",
+      "outer_elapsed_s": 30.90700000000652,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R09"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R10",
+      "verdict": "PASS",
+      "id": "studio-two-f455d233f3ab4c5e9fdd0eef4b2b1d01",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:36:29.342520+00:00",
+      "ended_utc": "2026-12-05T02:36:51.253213+00:00",
+      "outer_elapsed_s": 21.90600000001723,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R10"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R11",
+      "verdict": "PASS",
+      "id": "studio-two-3787b451d3ce4af9879b5acd2895ece0",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:36:51.253213+00:00",
+      "ended_utc": "2026-12-05T02:37:13.169445+00:00",
+      "outer_elapsed_s": 21.92199999996228,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R11"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R12",
+      "verdict": "PASS",
+      "id": "studio-two-839272844fda43adbe5bbd50821a0ae8",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:37:13.169445+00:00",
+      "ended_utc": "2026-12-05T02:37:37.135332+00:00",
+      "outer_elapsed_s": 23.96799999999348,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R12"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R13",
+      "verdict": "PASS",
+      "id": "studio-two-849b88674208408298e229d4881ba7f4",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:37:37.141208+00:00",
+      "ended_utc": "2026-12-05T02:37:58.351348+00:00",
+      "outer_elapsed_s": 21.219000000040978,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R13"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R14",
+      "verdict": "PASS",
+      "id": "studio-two-d6801d38d495464d88a040a25da8b1d4",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:37:58.351348+00:00",
+      "ended_utc": "2026-12-05T02:38:19.251016+00:00",
+      "outer_elapsed_s": 20.89100000000326,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R14"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R15",
+      "verdict": "PASS",
+      "id": "studio-two-a5c6c6c0f7b6461b93afbae6bc1be0bd",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:38:19.251016+00:00",
+      "ended_utc": "2026-12-05T02:38:40.250892+00:00",
+      "outer_elapsed_s": 21.0,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R15"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R16",
+      "verdict": "PASS",
+      "id": "studio-two-9a63c7d82e194d3ab9f5c766ced5c2f7",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:38:40.250892+00:00",
+      "ended_utc": "2026-12-05T02:39:04.482659+00:00",
+      "outer_elapsed_s": 24.23399999999674,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R16"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R17",
+      "verdict": "PASS",
+      "id": "studio-two-78b2e5ea2dcd4260a2294e16e8c1a59f",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:39:04.485525+00:00",
+      "ended_utc": "2026-12-05T02:39:27.249447+00:00",
+      "outer_elapsed_s": 22.76600000000326,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R17"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R18",
+      "verdict": "PASS",
+      "id": "studio-two-3680bb683114498587cf3ea5356c3a0e",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:39:27.249447+00:00",
+      "ended_utc": "2026-12-05T02:39:48.682770+00:00",
+      "outer_elapsed_s": 21.43699999997625,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R18"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R19",
+      "verdict": "PASS",
+      "id": "studio-two-c690c509217c488587a244d90a3e9f1b",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:39:48.698332+00:00",
+      "ended_utc": "2026-12-05T02:40:09.405141+00:00",
+      "outer_elapsed_s": 20.70299999997951,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R19"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    },
+    {
+      "slot": "R20",
+      "verdict": "PASS",
+      "id": "studio-two-5d323d1c596e490186cf640eb928cf37",
+      "attempted": 1,
+      "failure_class": null,
+      "reason": null,
+      "started_utc": "2026-12-05T02:40:09.405141+00:00",
+      "ended_utc": "2026-12-05T02:40:31.604619+00:00",
+      "outer_elapsed_s": 22.20300000003772,
+      "command": [
+        "D:\\ReGain\\.venv\\Scripts\\python.exe",
+        "-B",
+        "D:\\ReGain\\final-sprint\\runs\\recording-video-path-observer\\c.py",
+        "R20"
+      ],
+      "exit": 0,
+      "failure_capture": false,
+      "closed": true
+    }
+  ]
+}

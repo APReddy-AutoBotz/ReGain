@@ -1,0 +1,74 @@
+{
+  "slot": "R05",
+  "verdict": "PASS",
+  "id": "studio-two-e64b458617c142eba18fd848ae585fea",
+  "config": {
+    "roles": "two-prosthesis",
+    "arm": "X2",
+    "direction": "right-to-left",
+    "offset": 0,
+    "profile": "restricted",
+    "degraded": false,
+    "policy_budget_ms": 50
+  },
+  "started_utc": "2026-12-05T02:34:20.700939+00:00",
+  "ended_utc": "2026-12-05T02:34:41.648446+00:00",
+  "elapsed_to_close_s": 21.125,
+  "reason": null,
+  "last_decision": {
+    "type": "DECISION",
+    "version": 2,
+    "generation": 1,
+    "session_id": "studio-two-e64b458617c142eba18fd848ae585fea",
+    "seq": 260,
+    "host_sent_monotonic_ns": "320237468000000",
+    "received_ns": "128531739022082",
+    "decided_ns": "128531739477395",
+    "joints": {
+      "left_ankle": {
+        "status": "APPROVED",
+        "command": -0.06016320658747465,
+        "reason": "OK"
+      },
+      "right_ankle": {
+        "status": "APPROVED",
+        "command": -0.050417533823810715,
+        "reason": "OK"
+      }
+    }
+  },
+  "audit": {
+    "checks": {
+      "ready": true,
+      "status_completed": true,
+      "true_stdio": true,
+      "channel_exit_zero": true,
+      "steps": true,
+      "ordered_fresh_approved_pairs": true,
+      "correct_joint_sequence": true,
+      "kill_request": true,
+      "kill_ack": true,
+      "closed": true,
+      "frozen_config": true,
+      "worker_exception_absent": true
+    },
+    "observed_intervals": 260,
+    "last_step": 1040,
+    "joint_status_counts": {
+      "left_ankle": {
+        "APPROVED": 260
+      },
+      "right_ankle": {
+        "APPROVED": 260
+      }
+    },
+    "invalid_steps": 0,
+    "bad_interval_sequences": [],
+    "unexpected_status_sequences": [],
+    "kill_requests": [],
+    "kill_receipts": [],
+    "channel_exit": 0,
+    "ready": true,
+    "status": "completed"
+  }
+}

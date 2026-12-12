@@ -1,0 +1,18 @@
+{
+  "process": {
+    "pid": 25735198,
+    "ppid": "8011807",
+    "program": "/tmp/regain-final-t34-9564192/paired",
+    "arguments": [
+      "final-t34-recording"
+    ]
+  },
+  "device": {
+    "command": "test -e /dev/regain/status",
+    "started_utc": "2026-12-05T02:30:08.595305+00:00",
+    "ended_utc": "2026-12-05T02:30:09.212272+00:00",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

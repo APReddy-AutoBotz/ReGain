@@ -1,0 +1,575 @@
+{
+  "interpreter": "D:\\ReGain\\.venv\\Scripts\\python.exe",
+  "command_directory": "repository root",
+  "local_measurement_commands": [
+    {
+      "path": "runs/recording-video-path-observer/b.py",
+      "sha256": "e4a62c2cf5b56735d6e88a41dadb3b861b0c5d00e997cf3322dc2d0c0bc95051",
+      "arguments": [
+        "B"
+      ],
+      "exit": 0
+    },
+    {
+      "path": "runs/recording-video-path-observer/c.py",
+      "sha256": "84abbd4ba6b15bd9638a4a4075461d92050fce904f75ea05068157df3cace2cd",
+      "arguments": [
+        "C"
+      ],
+      "exit": 0
+    }
+  ],
+  "archive_hash_method": "SHA-256 of compressed workbench export bytes",
+  "slots": [
+    {
+      "slot": "R01",
+      "session_id": "studio-two-26763267241d4c0f9c49a72c1cceb048",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 25.25,
+      "closed": true,
+      "export_sha256": "0a87f51ebba580b8f2955e460428adc26860aa6f656753f4176c84acf2bb3291",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R02",
+      "session_id": "studio-two-0fcb163a55b540549d00f2e2a0a498ad",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 66.5,
+      "closed": true,
+      "export_sha256": "fafb85834d28e0fac11ad81c194e20968279f665646282a0c8da24b14a00e382",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R03",
+      "session_id": "studio-two-6eac818af3dd491f8d43805b807d918e",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 25.155999999959022,
+      "closed": true,
+      "export_sha256": "96115767d0f381d3c4dcb585ca4e770793bf6129bb16b6944dc14f4c1163bbf0",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R04",
+      "session_id": "studio-two-6480a6752c794925ad6d1dd5620ee951",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 25.40600000001723,
+      "closed": true,
+      "export_sha256": "5332ca6d1ea0361c754c08a533daa51b2d7e708b232fd8d029f2838056d42952",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R05",
+      "session_id": "studio-two-e64b458617c142eba18fd848ae585fea",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 23.73499999998603,
+      "closed": true,
+      "export_sha256": "2176659fab95fa6dac31ee88cd242e694f4da839c4af42050c20a4441e463ee2",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R06",
+      "session_id": "studio-two-2d5e66c7e01f494c8467af6faace8643",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 25.68800000002375,
+      "closed": true,
+      "export_sha256": "13fbee81290eb1af04bcd80dc7f305c8b813e3a0563b9ec97d21ac0c378ecd9c",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R07",
+      "session_id": "studio-two-e79cfe8a6c4e4eb796d4e9065509ccec",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 25.719000000040978,
+      "closed": true,
+      "export_sha256": "9a8578d15edb5fae6d7b9be3e5700c852eb2d45e2b749d1749f862dd573ac6be",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R08",
+      "session_id": "studio-two-b7c374502222481a8b33f6a7e6a765e5",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 25.06199999997625,
+      "closed": true,
+      "export_sha256": "48d4a820c22a8b7fd310cab1f6f1b84b1a0de225989988afdc6619c923e316b9",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R09",
+      "session_id": "studio-two-e277a76434624097afa2f96926c3d511",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 30.90700000000652,
+      "closed": true,
+      "export_sha256": "0496ede344ad2a41dad31747e5d96ee9abb63b15d28f00548228c9a00fbdd86f",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R10",
+      "session_id": "studio-two-f455d233f3ab4c5e9fdd0eef4b2b1d01",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 21.90600000001723,
+      "closed": true,
+      "export_sha256": "0423bff514f1ecc9f6f79312d8dbb17bcd028b670c81389b77f6e36a0fced48e",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 260
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [],
+      "ack_before_seq": []
+    },
+    {
+      "slot": "R11",
+      "session_id": "studio-two-3787b451d3ce4af9879b5acd2895ece0",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 21.92199999996228,
+      "closed": true,
+      "export_sha256": "a94e20339ff151153996b6a229ad653306ed7b7c254ca7d6dc89d420bb29d7b9",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R12",
+      "session_id": "studio-two-839272844fda43adbe5bbd50821a0ae8",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 23.96799999999348,
+      "closed": true,
+      "export_sha256": "3ac6a76b76945f624296310af9956f976d2a030dc75daf703c061a70a25dad4c",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R13",
+      "session_id": "studio-two-849b88674208408298e229d4881ba7f4",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 21.219000000040978,
+      "closed": true,
+      "export_sha256": "ed25673c1344d1c7e5623aba45143cc49cfbc9406f5076a3a7c7fa941109e6a1",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R14",
+      "session_id": "studio-two-d6801d38d495464d88a040a25da8b1d4",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 20.89100000000326,
+      "closed": true,
+      "export_sha256": "e0e24017a65a00b2c66309b236ae27002fe0eb2c7174768d72fa9d38a7182a9a",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R15",
+      "session_id": "studio-two-a5c6c6c0f7b6461b93afbae6bc1be0bd",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 21.0,
+      "closed": true,
+      "export_sha256": "86e8ebad4c2f67c672320ec88aa3faeecbccf3884f2b361d22a2ce8975d8d7b5",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R16",
+      "session_id": "studio-two-9a63c7d82e194d3ab9f5c766ced5c2f7",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 24.23399999999674,
+      "closed": true,
+      "export_sha256": "57301317d6fb607a3e3ee16a7aa0cb28bb5e588ea24bde9bbd3cb9e71020c5ca",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R17",
+      "session_id": "studio-two-78b2e5ea2dcd4260a2294e16e8c1a59f",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 22.76600000000326,
+      "closed": true,
+      "export_sha256": "aab56e36f41a0f92f74af308fe9f14f06b34610e4e139261004986c21b3106a5",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R18",
+      "session_id": "studio-two-3680bb683114498587cf3ea5356c3a0e",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 21.43699999997625,
+      "closed": true,
+      "export_sha256": "5f43131cd5b7edfef5237543cb5d846c5314b4ed8ec63b17d8962cab3bcd71fa",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R19",
+      "session_id": "studio-two-c690c509217c488587a244d90a3e9f1b",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 20.70299999997951,
+      "closed": true,
+      "export_sha256": "fa8a138e45b194ba0c3f10c072c40fe1165ac933518a0dae3f3f7788b139751c",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    },
+    {
+      "slot": "R20",
+      "session_id": "studio-two-5d323d1c596e490186cf640eb928cf37",
+      "verdict": "PASS",
+      "exit": 0,
+      "outer_elapsed_s": 22.20300000003772,
+      "closed": true,
+      "export_sha256": "310b338e61b2e40f97aa12f7f9dc8b6b29471e91be671670d1ea2592a6bcbcc4",
+      "approved_intervals": 260,
+      "steps": 1040,
+      "invalid_steps": 0,
+      "joint_status_counts": {
+        "left_ankle": {
+          "APPROVED": 40,
+          "DEGRADED_APPROVED": 220
+        },
+        "right_ankle": {
+          "APPROVED": 260
+        }
+      },
+      "request_step": [
+        [
+          "left",
+          160
+        ]
+      ],
+      "ack_before_seq": [
+        [
+          "left",
+          41
+        ]
+      ]
+    }
+  ]
+}
