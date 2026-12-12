@@ -1,0 +1,113 @@
+{
+  "id": "studio-two-a489ec8672f34fefa0f85fc224a274a3",
+  "source": "Two prostheses (preview) | live QNX 8 + MuJoCo",
+  "config": {
+    "roles": "two-prosthesis",
+    "arm": "X2",
+    "direction": "right-to-left",
+    "offset": 0.0,
+    "profile": "restricted",
+    "degraded": false,
+    "policy_budget_ms": 50
+  },
+  "started_utc": "2026-12-05T17:04:00.693530+00:00",
+  "ended_utc": "2026-12-05T17:04:28.944493+00:00",
+  "status": "completed",
+  "reason": null,
+  "events": [
+    {
+      "kind": "start_requested",
+      "utc": "2026-12-05T17:04:00.693530+00:00",
+      "host_monotonic_ns": "372395578000000"
+    },
+    {
+      "kind": "native_ready",
+      "utc": "2026-12-05T17:04:05.994811+00:00",
+      "host_monotonic_ns": "372400875000000",
+      "roles": "two-prosthesis"
+    },
+    {
+      "kind": "completed",
+      "utc": "2026-12-05T17:04:28.944493+00:00",
+      "host_monotonic_ns": "372423828000000",
+      "physics_steps": 1040
+    }
+  ],
+  "steps": 1040,
+  "manifest": {
+    "roles": "two-prosthesis",
+    "direction": "right-to-left",
+    "mode": "LIVE NATIVE-QNX",
+    "production_elf_sha256": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+    "transport": "stdio",
+    "initial_state_sha256": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+    "conditioning_source": "Stage C HOST-ONLY, repeat 1",
+    "steps_per_interval": 4,
+    "requested_intervals": 260,
+    "physics_timestep_s": 0.0025,
+    "host_gate_timeout_ns": 1000000000,
+    "guest_watchdog_ns": 250000000,
+    "policy_budget_ms": null,
+    "result": {
+      "session_id": "studio-two-a489ec8672f34fefa0f85fc224a274a3",
+      "arm": "X2",
+      "direction": "right-to-left",
+      "offset_m_s": 0.0,
+      "repeat": 1,
+      "completed": true,
+      "termination": "completed",
+      "samples": 1041,
+      "window_samples": 321,
+      "weight_n": 279.98055941166155,
+      "peak_abs_pitch_rad": 0.01942221137286326,
+      "min_com_z_m": 0.7643576281248055,
+      "normal_excess_peak_n": 10.799591514971326,
+      "normal_excess_duration_s": 0.40750000000000003,
+      "normal_excess_integral_n_s": 1.8291657892029571,
+      "peak_abs_support_x_n": 10.686801684303425,
+      "rms_support_x_n": 7.324219830772088,
+      "peak_abs_support_y_nm": 0.0,
+      "rms_support_y_nm": 0.0,
+      "peak_abs_support_z_n": 0.0,
+      "rms_support_z_n": 0.0,
+      "loaded_peak_resultant_n": 234.81377119617753,
+      "loaded_peak_normal_n": 234.78403904430058,
+      "left_peak_resultant_n": 266.509241839637,
+      "left_peak_normal_n": 266.50881119532426,
+      "left_command_total_variation": 0.7279705035317563,
+      "left_peak_slew_per_s": 2.0000000000000018,
+      "left_peak_abs_command": 0.3424781510233574,
+      "right_peak_resultant_n": 234.81377119617753,
+      "right_peak_normal_n": 234.78403904430058,
+      "right_command_total_variation": 0.31488750027547624,
+      "right_peak_slew_per_s": 2.0,
+      "right_peak_abs_command": 0.1731893693034197,
+      "peak_abs_pitch_rate_rad_s": 0.08026378762267128,
+      "initial_state_sha256": "15cf9998eaf4d9e723eeaaa65c37e6dd38dcca6e9c4afd93a4c7e79bb4f7f828",
+      "final_state_sha256": "20a431a1274042ec32627de192ca19069f790a20f99bb24bb3715e262a4488ef",
+      "attempted": 260,
+      "approved": 260,
+      "steps": 1040
+    },
+    "channel_exit": 0
+  },
+  "stopped_legs": [],
+  "decision_counts": {
+    "APPROVED": 260
+  },
+  "before_readback": {
+    "utc": "2026-12-05T17:04:06.286781+00:00",
+    "id": "studio-two-a489ec8672f34fefa0f85fc224a274a3",
+    "status": "running",
+    "physics_steps": 4,
+    "sample_count": 1
+  },
+  "after_readback": {
+    "utc": "2026-12-05T17:04:10.624974+00:00",
+    "id": "studio-two-a489ec8672f34fefa0f85fc224a274a3",
+    "status": "running",
+    "physics_steps": 216,
+    "sample_count": 54
+  },
+  "guest_observer_exit": 0
+}
