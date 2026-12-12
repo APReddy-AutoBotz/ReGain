@@ -1,0 +1,169 @@
+{
+  "variant": "baseline",
+  "launcher": "two",
+  "uid_domain_fields": "real, effective, saved",
+  "guest_argv": [
+    "/tmp/regain-20261128/regain-two-loop-feb4c892d0d1e9f6",
+    "two-q-right-to-left-0-1-L2",
+    "L2",
+    "right-to-left",
+    "285"
+  ],
+  "sha256_guest": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+  "exit": 0,
+  "stderr": [
+    "role=supervisor fifo=1 scheduler=1 requested=10 assigned=10 effective=10 set_error=0 get_error=0",
+    "role=left-policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0",
+    "role=right-policy fifo=1 scheduler=1 requested=8 assigned=8 effective=8 set_error=0 get_error=0",
+    "role=ingress fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0",
+    "bound role=0 pid=32845859 scoid=65539",
+    "bound role=1 pid=32845856 scoid=65537",
+    "bound role=2 pid=32845858 scoid=65538",
+    "role=dispatch fifo=1 scheduler=1 requested=9 assigned=9 effective=9 set_error=0 get_error=0",
+    "service_decision seq=1 channel=fixed assigned=10 effective=10"
+  ],
+  "frames": [
+    {
+      "type": "READY",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "arm": "A",
+      "roles": "two-prosthesis"
+    },
+    {
+      "type": "DECISION",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 1,
+      "host_sent_monotonic_ns": "19871968000000",
+      "received_ns": "179455442202652",
+      "decided_ns": "179455442340476",
+      "joints": {
+        "left_ankle": {
+          "status": "APPROVED",
+          "command": -0.02,
+          "reason": "OK"
+        },
+        "right_ankle": {
+          "status": "APPROVED",
+          "command": -0.02,
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "type": "DECISION",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 2,
+      "host_sent_monotonic_ns": "19871984000000",
+      "received_ns": "179455443889985",
+      "decided_ns": "179455443968853",
+      "joints": {
+        "left_ankle": {
+          "status": "APPROVED",
+          "command": -0.04,
+          "reason": "OK"
+        },
+        "right_ankle": {
+          "status": "APPROVED",
+          "command": -0.017959289608461763,
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "type": "DECISION",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 3,
+      "host_sent_monotonic_ns": "19871984000000",
+      "received_ns": "179455444220797",
+      "decided_ns": "179455444261708",
+      "joints": {
+        "left_ankle": {
+          "status": "APPROVED",
+          "command": -0.04908541692972389,
+          "reason": "OK"
+        },
+        "right_ankle": {
+          "status": "APPROVED",
+          "command": -0.017273559072035694,
+          "reason": "OK"
+        }
+      }
+    },
+    {
+      "type": "DECISION",
+      "version": 2,
+      "generation": 1,
+      "session_id": "two-q-right-to-left-0-1-L2",
+      "seq": 4,
+      "host_sent_monotonic_ns": "19871984000000",
+      "received_ns": "179455444489892",
+      "decided_ns": "179455444647081",
+      "joints": {
+        "left_ankle": {
+          "status": "APPROVED",
+          "command": -0.04949851606226808,
+          "reason": "OK"
+        },
+        "right_ankle": {
+          "status": "APPROVED",
+          "command": -0.016975970619663258,
+          "reason": "OK"
+        }
+      }
+    }
+  ],
+  "processes": [
+    {
+      "pid": 32837662,
+      "ppid": 32800790,
+      "priority": 10,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    },
+    {
+      "pid": 32845856,
+      "ppid": 32837662,
+      "priority": 8,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    },
+    {
+      "pid": 32845858,
+      "ppid": 32837662,
+      "priority": 8,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    },
+    {
+      "pid": 32845859,
+      "ppid": 32837662,
+      "priority": 9,
+      "ruid": 1000,
+      "euid": 1000,
+      "suid": 1000,
+      "named": 86,
+      "eol": "DD--",
+      "locked_both": 0
+    }
+  ]
+}

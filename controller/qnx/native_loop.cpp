@@ -1,6 +1,7 @@
 // Lockstep simulation experiment over a dedicated, pinned SSH session.
 // Only the ingress process owns the host stream. The supervisor owns approvals.
 #include "observation_reader.h"
+#include "policy_abilities.h"
 #include "supervisor_service.h"
 #include "../core/policy.h"
 #include "../supervision/guard.h"
@@ -140,6 +141,7 @@ int bind_peer(pid_t server, int chid) {
 }
 
 int policy(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
+    restrict_policy_abilities();
     if (!configure_role("policy", cfg.supervisor_priority - 2)) return 1;
     const int coid = bind_peer(parent, chid);
     if (coid == -1 || !write_all(ready, "P", 1)) return 1;

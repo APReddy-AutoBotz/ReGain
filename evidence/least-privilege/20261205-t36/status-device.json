@@ -1,0 +1,5 @@
+{
+  "executable_sha256": "2dfb839d3ca14416e1dba0de0ed88e149da3e4e46d63bcb64acca3bb7f27fabc",
+  "registration": "registered /dev/regain/status pid=35704848 uid=1000",
+  "type_and_permissions": "cr--r--r--  1 root root 0,   1 2026-12-05 16:41 /dev/regain/status"
+}

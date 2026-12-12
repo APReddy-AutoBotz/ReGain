@@ -1,6 +1,7 @@
 // Preview launcher. One ingress, two separately bound policy children and one supervisor.
 #include "two_service.h"
 #include "observation_reader.h"
+#include "policy_abilities.h"
 #include "../core/policy.h"
 #include <algorithm>
 #include <array>
@@ -122,6 +123,7 @@ int bind(pid_t parent,int chid) {
     ConnectDetach(coid); errno=error?error:EPROTO; return -1;
 }
 int policy(pid_t parent,int chid,const Config& cfg,int side,int jobs,int ready) {
+    restrict_policy_abilities();
     if (!configure_role(side?"right-policy":"left-policy",cfg.priority-2)) return 1;
     int coid=bind(parent,chid);
     if (coid==-1 || !write_all(ready,"P",1)) return 1;
@@ -202,6 +204,7 @@ bool fault(std::string_view body,const Config& cfg,pid_t parent,int chid,const s
             const pid_t replacement=fork();
             if (!replacement) {
                 close(STDIN_FILENO); close(STDOUT_FILENO);
+                restrict_policy_abilities();
                 _exit(bind(parent,chid)==-1 && errno==EPERM ? 0 : 1);
             }
             if (replacement<0 || !child_ok(replacement)) return false;
