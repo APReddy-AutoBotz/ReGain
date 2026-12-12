@@ -27,9 +27,13 @@ async function main() {
     assert.equal(await section.evaluate(el=>el===document.querySelector("main").lastElementChild &&
       Boolean(document.querySelector("#qnx").compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)),true);
     const sentences=await section.locator("#knee-description p").allTextContents();
-    const report=await fs.readFile(path.join(root,"evidence/above-knee/20261205-feasibility/report.md"),"utf8");
-    assert.equal(sentences.length,3);
-    assert.ok(report.includes(sentences.join(" ")));
+    assert.deepEqual(sentences,[
+      "In a host simulation, losing the controller of a virtual prosthetic knee under load let the knee fold about 40 degrees.",
+      "A fixed brake sized for standing load slowed the fold, then slipped. A stronger brake held, but the body leaned harder on its support, and in the reverse transfer it stopped the knee from bending when it needed to.",
+      "A fixed brake cannot both hold and release, so the above-knee preview was not built. That trade-off is the next research question."
+    ]);
+    assert.match(await section.getByRole("link",{name:"Read the full feasibility report"}).getAttribute("href"),
+      /\/evidence\/above-knee\/20261205-feasibility\/report\.md$/);
     await section.scrollIntoViewIfNeeded();
     await section.screenshot({path:path.join(output,"landing-section.png")});
     const playback=await section.locator("video").evaluate(async video=>{
