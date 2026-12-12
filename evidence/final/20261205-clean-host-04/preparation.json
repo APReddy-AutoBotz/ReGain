@@ -1,0 +1,89 @@
+{
+  "local_export_root": "runs/20261205-clean-host-prep",
+  "exports_committed": false,
+  "workbench_stops": [
+    {
+      "port": 8765,
+      "state": "completed",
+      "samples": 260,
+      "utc": "2026-12-05T01:53:43.724641+00:00",
+      "archive": "runs/20261205-clean-host-prep/8765-studio-two-355f24114fd048459f8689f8a72e4b54.zip",
+      "sha256": "b1704827f71d936ffa55b270c236636d76c7f19368a1a44cd007b4e92cfdf940",
+      "exit": 0,
+      "message": "Workbench stopped.",
+      "exported_session": "studio-two-355f24114fd048459f8689f8a72e4b54"
+    },
+    {
+      "port": 8773,
+      "state": "fault",
+      "samples": 41,
+      "utc": "2026-12-05T01:53:45.823316+00:00",
+      "archive": "runs/20261205-clean-host-prep/8773-studio-two-ef7bf1a136a1459e8b0c98f7079b08bf.zip",
+      "sha256": "b1a45dfd8943889365085bf385055214c5d0b07542647944bdaa607f7d15b4c1",
+      "exit": 0,
+      "message": "Workbench stopped.",
+      "exported_session": "studio-two-ef7bf1a136a1459e8b0c98f7079b08bf"
+    },
+    {
+      "port": 8799,
+      "state": "completed",
+      "samples": 260,
+      "utc": "2026-12-05T01:53:47.540603+00:00",
+      "archive": "runs/20261205-clean-host-prep/8799-studio-two-b10d052178a54f21a4e1181657cc08de.zip",
+      "sha256": "95c44ef4d4c4365a7f25aac41eba99d30f239e72012d9536f19a8f9cb7a6973d",
+      "exit": 0,
+      "message": "Workbench stopped.",
+      "exported_session": "studio-two-b10d052178a54f21a4e1181657cc08de"
+    },
+    {
+      "port": 8803,
+      "state": "completed",
+      "samples": 260,
+      "utc": "2026-12-05T01:53:49.463666+00:00",
+      "archive": "runs/20261205-clean-host-prep/8803-studio-two-e9435288cbb74370a5a9ca6928b04920.zip",
+      "sha256": "c6c8dca5743ad24eace33f505baf0a7e581f72c113b1dcf1fff114327cc279f6",
+      "exit": 0,
+      "message": "Workbench stopped.",
+      "exported_session": "studio-two-e9435288cbb74370a5a9ca6928b04920"
+    },
+    {
+      "port": 8811,
+      "state": "idle",
+      "samples": 0,
+      "utc": "2026-12-05T01:53:51.407333+00:00",
+      "exit": 0,
+      "message": "Workbench stopped."
+    }
+  ],
+  "static_preview_stops": [
+    {
+      "port": 8772,
+      "directory": "runs/browser-motion/site",
+      "worker_pid": 20044
+    },
+    {
+      "port": 8798,
+      "directory": "runs/polish-public",
+      "worker_pid": 21896
+    },
+    {
+      "port": 8810,
+      "directory": "runs/last-public",
+      "worker_pid": 16868
+    }
+  ],
+  "static_stop_exit": 0,
+  "verified_closed_loopback_ports": [
+    8765,
+    8772,
+    8773,
+    8798,
+    8799,
+    8803,
+    8810,
+    8811
+  ],
+  "archive_and_socket_check_exit": 0,
+  "guest_check_exit": 0,
+  "quiet_period_before_gate_s": 60
+}

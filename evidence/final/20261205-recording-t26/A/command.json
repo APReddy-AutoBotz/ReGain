@@ -1,0 +1,17 @@
+{
+  "command": [
+    "D:\\ReGain\\.venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "experiments.role_equivalence",
+    "evidence/final/20261205-recording-t26/A/t26-stdio",
+    "--transport",
+    "stdio",
+    "--owner-condition",
+    "Recording workstation as configured by owner. CPU and available memory recorded in host-conditions.json. No resource admission thresholds."
+  ],
+  "started_utc": "2026-12-05T02:06:09.474765+00:00",
+  "ended_utc": "2026-12-05T02:13:47.350016+00:00",
+  "elapsed_s": 457.875,
+  "exit": 0
+}
