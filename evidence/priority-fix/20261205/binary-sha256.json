@@ -1,0 +1,10 @@
+{
+  "regain-loop": {
+    "frozen": "cf126f7f5da7f77c9169ccc5b5e92fbebf4bdbf36fff336b1bd59671e2542264",
+    "candidate": "9f544cb6da467144b5a51bb9d70d8112c7909321e0c52f98c008503057dce16e"
+  },
+  "regain-two-loop": {
+    "frozen": "feb4c892d0d1e9f6d73d77ac6396ed9d9ad2594bfde597e31d2f92ee60113b35",
+    "candidate": "51fcadfdc6bb77c1c423d02536ec6c320e67fc8143e5781c257c446b8b6b1b1c"
+  }
+}

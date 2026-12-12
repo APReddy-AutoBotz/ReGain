@@ -1,0 +1,49 @@
+{
+  "id": "studio-two-3d80646af8234196ac2ccb286ddfe779",
+  "config": {
+    "roles": "two-prosthesis",
+    "arm": "X2",
+    "direction": "right-to-left",
+    "offset": 0.0,
+    "profile": "restricted",
+    "degraded": false,
+    "policy_budget_ms": 50
+  },
+  "started_utc": "2026-12-05T17:25:31.858731+00:00",
+  "ended_utc": "2026-12-05T17:25:33.211593+00:00",
+  "status": "fault",
+  "reason": "QNX startup failed before READY. guest stream disconnected",
+  "ready": false,
+  "steps": 0,
+  "events": [
+    {
+      "kind": "start_requested",
+      "utc": "2026-12-05T17:25:31.858731+00:00",
+      "host_monotonic_ns": "373686734000000"
+    },
+    {
+      "kind": "session_failed",
+      "utc": "2026-12-05T17:25:33.211593+00:00",
+      "host_monotonic_ns": "373688093000000",
+      "reason": "QNX startup failed before READY. guest stream disconnected",
+      "physics_steps": 0
+    }
+  ],
+  "frozen_base": "8b7636dda66d47a0f4cf5809fc2201e2d59a49e2",
+  "candidate_sha256": "51fcadfdc6bb77c1c423d02536ec6c320e67fc8143e5781c257c446b8b6b1b1c",
+  "launches": [
+    {
+      "argv": [
+        "protocol.two_guest",
+        "studio-two-3d80646af8234196ac2ccb286ddfe779",
+        "X2",
+        "right-to-left",
+        "279.98055941166155",
+        "fault-panel",
+        "diag"
+      ],
+      "exit": 1
+    }
+  ],
+  "decisions": 0
+}

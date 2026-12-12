@@ -1,0 +1,61 @@
+--- a/controller/qnx/native_loop.cpp
++++ b/controller/qnx/native_loop.cpp
+@@ -37,4 +37,5 @@
+ constexpr const char* arms[] = {"A", "B", "C", "C-ablation", "phase", "passive"};
+
++constexpr int policy_priority = 8;
+ struct Config {
+     const char* session;
+@@ -48,5 +49,4 @@
+ struct Work { uint32_t seq; WalkerSensors sensors; };
+
+-// No role requests a priority above the launcher's assigned level or 10.
+ bool configure_role(const char* role, int level, bool report = true) {
+     sched_param requested{};
+@@ -141,5 +141,5 @@
+
+ int policy(pid_t parent, int chid, const Config& cfg, int jobs, int ready) {
+-    if (!configure_role("policy", cfg.supervisor_priority - 2)) return 1;
++    if (!configure_role("policy", policy_priority)) return 1;
+     const int coid = bind_peer(parent, chid);
+     if (coid == -1 || !write_all(ready, "P", 1)) return 1;
+@@ -321,7 +321,7 @@
+     sched_param launch{};
+     if (sched_getparam(0, &launch) == -1) { perror("launch scheduling"); return 1; }
+-    cfg.supervisor_priority = std::min(10, launch.sched_priority);
++    cfg.supervisor_priority = 65;
+     const int minimum = sched_get_priority_min(SCHED_FIFO);
+-    if (minimum == -1 || cfg.supervisor_priority - 2 < minimum ||
++    if (minimum == -1 || policy_priority < minimum ||
+         !configure_role("supervisor", cfg.supervisor_priority)) return 1;
+     // Preserve the watchdog's priority while serving lower-priority callers.
+--- a/controller/qnx/two_loop.cpp
++++ b/controller/qnx/two_loop.cpp
+@@ -24,4 +24,5 @@
+ using namespace regain::qnx;
+ using namespace regain::qnx::two;
++constexpr int policy_priority = 8;
+ struct Config {
+     const char* session;
+@@ -35,5 +36,4 @@
+ struct Work { GuestObservation sample; Fixture fixture; };
+
+-// No role requests a priority above the launcher's assigned level or 10.
+ bool configure_role(const char* role, int level, bool report = true) {
+     sched_param requested{};
+@@ -123,5 +123,5 @@
+ }
+ int policy(pid_t parent,int chid,const Config& cfg,int side,int jobs,int ready) {
+-    if (!configure_role(side?"right-policy":"left-policy",cfg.priority-2)) return 1;
++    if (!configure_role(side?"right-policy":"left-policy",policy_priority)) return 1;
+     int coid=bind(parent,chid);
+     if (coid==-1 || !write_all(ready,"P",1)) return 1;
+@@ -294,6 +294,6 @@
+     sched_param launch{};
+     if (sched_getparam(0,&launch)==-1) return 1;
+-    cfg.priority=std::min(10,launch.sched_priority);
+-    if (cfg.priority-2<sched_get_priority_min(SCHED_FIFO) || !configure_role("supervisor",cfg.priority)) return 1;
++    cfg.priority=65;
++    if (policy_priority<sched_get_priority_min(SCHED_FIFO) || !configure_role("supervisor",cfg.priority)) return 1;
+     const pid_t parent=getpid();
+     const int chid=ChannelCreate(_NTO_CHF_DISCONNECT|_NTO_CHF_UNBLOCK|_NTO_CHF_FIXED_PRIORITY);

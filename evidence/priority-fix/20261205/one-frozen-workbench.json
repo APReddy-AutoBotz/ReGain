@@ -1,0 +1,31 @@
+{
+  "id": "studio-89c3eaa968d24c429ab347dea196725f",
+  "started_utc": "2026-12-05T17:20:45.029751+00:00",
+  "ended_utc": "2026-12-05T17:21:03.029499+00:00",
+  "status": "completed",
+  "steps": 1040,
+  "reason": null,
+  "config": {
+    "arm": "C",
+    "profile": "restricted",
+    "offset": 0.0,
+    "degraded": false,
+    "policy_budget_ms": 50
+  },
+  "before_readback": {
+    "id": "studio-89c3eaa968d24c429ab347dea196725f",
+    "utc": "2026-12-05T17:20:46.313690+00:00",
+    "steps": 4,
+    "status": "running"
+  },
+  "after_readback": {
+    "id": "studio-89c3eaa968d24c429ab347dea196725f",
+    "utc": "2026-12-05T17:20:47.072019+00:00",
+    "steps": 52,
+    "status": "running"
+  },
+  "channel_exit": 0,
+  "decision_counts": {
+    "APPROVED": 260
+  }
+}
